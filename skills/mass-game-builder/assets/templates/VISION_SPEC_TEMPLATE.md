@@ -31,7 +31,6 @@ How to fill this in: write as much or as little as you know. Plain sentences and
 - Name:
 - What the player does (inputs) and what happens (rules):
 - Limits and edge cases (cooldowns, caps, what breaks it):
-- Should this be a setting (on/off, strength, range) that the host or player can change? Default value:
 - How it interacts with the other mechanics:
 
 ## 6. Controls and camera
@@ -54,23 +53,17 @@ How to fill this in: write as much or as little as you know. Plain sentences and
 - Characters and plot beats:
 - How is the story told (text, cutscenes, environment)?
 
-## 10. Players and trust
+## 10. Players and multiplayer
 - Single player / local / LAN / online rooms / web:
 - Number of players, co-op or versus, roles:
-- Who can join (friends only, open, password)? Is anything ranked, permanent or paid?
 - What happens when someone leaves or lags?
 
-## 11. Look and feel (your call; the agent will not suggest a style)
-- 2D or 3D, and the look in your own words or with images:
-- References you love, and the one thing you take from each (attach images or links):
-- Mood, realism, how detailed surfaces should be:
-- Colours or looks that must never appear:
+## 11. Look and style
+- 2D or 3D, and the art style (low-poly, pixel art, hand-drawn...):
+- Colors, mood, any references or images to attach:
 - Characters and world look:
 
 ## 12. Audio
-- Sound taste and references (games, films, recordings):
-- Recorded sounds only? (default yes; say if you want something else)
-- Licence floor for downloaded sounds (CC0 only, or CC-BY with credits):
 - Music style and when it plays:
 - Key sound effects the player must hear:
 
@@ -78,14 +71,12 @@ How to fill this in: write as much or as little as you know. Plain sentences and
 - Main menu, pause, settings, HUD (what is always on screen?):
 - Tutorial or onboarding (how does a new player learn it?):
 
-## 14. Platform, performance and release
+## 14. Platform and performance
 - PC / web / mobile, and the weakest machine it must run on:
 - Target frame rate:
-- Release bar: prototype or public/paid release?
-- Owner, store, streaming policy, budget (money you accept spending):
 
 ## 15. Edge cases: what can a clumsy, hostile or unlucky player do?
-- Examples to think about: falling out of the world, spamming a button, quitting mid-round, getting stuck, exploiting a mechanic, a modified client, objects overlapping or sitting inside walls.
+- Examples to think about: falling out of the world, spamming a button, quitting mid-round, getting stuck, exploiting a mechanic.
 
 ## 16. Scope
 - MUST have (the game is not the game without these):
