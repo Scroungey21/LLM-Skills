@@ -1,7 +1,7 @@
 # events.gd - Autoload "Events". A signal bus: categories announce things without knowing who listens.
 # WHAT:     one line per "something happened" message. Nothing else lives here.
 # TALKS TO: anyone emits (Events.round_ended.emit(true)), anyone listens (Events.round_ended.connect(f)).
-# SIBLINGS: net.gd (network) and state.gd (game phase) are the other two shared files.
+# EDIT HERE: add one signal line below per new message. net.gd and state.gd are the other two shared files.
 extends Node
 
 signal round_started
