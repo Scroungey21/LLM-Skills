@@ -1,0 +1,422 @@
+# Design rules for a TP series
+
+These rules apply to every TP and every series this skill writes, whatever the subject. `subject-natures.md` adds the rules for each nature, `anti-patterns.md` lists the defects with checks, and `critic-rubric.md` scores the result.
+
+How to read a rule:
+- **ID**: stable, so a critic can cite it.
+- **Rule**: imperative.
+- **Why**: one line, cause → effect.
+- "Seen:" notes are generic evidence from real course material.
+- "(gap: proposed)": the material never showed this. The rule comes from tool research or judgement.
+
+The reader is a self-learner, often with no teacher. Wherever a classroom relies on a teacher, these rules swap in something the learner can do alone (section 18).
+
+---
+
+## 1. Learning objective and alignment
+
+- **ALIGN-1.** Open each TP with 1–3 objectives. Each one names an observable act on a named object, for example "place three boxes in a row with flexbox" or "measure the speedup for P = 1, 2, 4". Never write "get familiar with X". *Why:* a generic objective hides the target skill → the learner cannot tell what to practise or when they are done. Seen: the same "basic tags" objective reused for CSS and forms labs.
+- **ALIGN-2.** Before writing any TP, build an alignment matrix: *objective → TP step that trains it → check that verifies it → final assessment item*. Each assessed item must have been trained in the same form, with the same tool and vendor. Each trained skill must be checked somewhere. *Why:* in the material this was the most common defect (two subjects in three). Exams tested skills that no lab trained, and labs trained skills that nothing checked → effort and grade come apart.
+- **ALIGN-3.** List every topic of the syllabus or source lesson with its TP. Under "not practised", name the topics left out. Never promise a lab, tool, chapter or project that the series does not deliver. *Why:* a promise that is never delivered leaves the learner hunting for missing material. Seen: "Python for data structures", a framework chapter and three troubleshooting labs, all announced and never delivered.
+- **ALIGN-4.** If the learner faces a paper exam, end each TP with one transfer item in exam form (by hand, no machine) built on the same skill. *Why:* lab skills done with a tool do not transfer by themselves to a paper exam that forbids the tool.
+
+## 2. Prerequisites and the gap between lesson and practice
+
+- **PREREQ-1.** Open each TP with a prerequisites box: the concepts and earlier TPs it assumes, plus a 3–5 question entry check with answers hidden. If the learner fails it, link back to the lesson. *Why:* a missing prerequisite looks like a failure on the new topic → the learner debugs the wrong thing.
+- **PREREQ-2.** Use nothing (command, API, function, formula, notation, metric) that no earlier lesson or TP taught. If a TP needs it, put a half-page reference card in the TP, with a worked example. Define every graded metric (speedup, efficiency, p-value...) before the first TP that grades it. *Why:* in the material, untaught job-control keys, solver syntax, tool functions and speedup formulas each first appeared inside the task → the TP turns into a hunt for documentation.
+- **PREREQ-3.** State every convention the answer depends on: units and prefixes, currency, sign and priority conventions, the depreciation or timing rule, the scheduling assumption. Flag each conversion you make on purpose. *Why:* unstated conventions → two correct answers differ, or a wrong power of ten passes unnoticed.
+- **PREREQ-4.** Keep the lesson and the TP in one world: the same names, addresses, topology and tool vocabulary. Where the tool's term differs from the lesson's (for example "table" in the tool vs "column family" in the lesson), print the mapping. *Why:* a learner who has to translate between two worlds makes errors that belong to neither.
+
+## 3. Fading from guided to open
+
+- **FADE-1. Inside a TP**, go from a worked example to a completion task (fill holes), then a modification (change one condition), then a free task. The last exercise of each TP is open. *Why:* each step removes one support → the learner reaches independence inside one session.
+- **FADE-2. Across a topic**, the first TP on each new tool or topic starts guided again, and later TPs on it fade. *Why:* a new tool resets competence → full openness on a new tool means failure on setup, not on the skill.
+- **FADE-3. Across the series**, aim for these shares of instructions that are spelled out (exact commands or code), against tasks the learner decides alone:
+
+  | Point in the series | Guided / open |
+  |---|---|
+  | TP 1–2 (setup and first contact) | about 80 / 20 |
+  | first third | about 60 / 40 |
+  | middle third | about 40 / 60 |
+  | last third | at most 30 / 70 |
+  | capstone | at most 10 / 90 |
+
+  State the ratio in each TP header. *Why:* in the material, series stuck at 95 % guided trained only clicking. A jump from fully named functions to "implement X" with no starter was larger than the content jump → both failed.
+- **FADE-4.** For a core skill, give it twice: once with every command, once with blanks to fill and a reference appendix that the learner tries not to open. *Why:* recalling the syntax is a separate skill from following it.
+- **FADE-5.** Withdraw the method in stages. First name the method in the statement, then list the candidate methods, then leave it free. Fix simplifying assumptions first, and release them later. *Why:* choosing the method is the hardest step → withdraw it last.
+- **FADE-6.** Every walkthrough step that installs, clicks or configures gets either a prediction before it or a "what would happen if ..." question after it. Each walkthrough TP has at least one decision the learner makes alone. *Why:* pure walkthroughs let a learner finish every step without understanding any of them.
+
+## 4. Figures and screenshots
+
+- **FIG-1. When a figure is required.** Add one when:
+  - the object is itself a picture (circuit, topology, automaton, UML diagram, relation, domain);
+  - geometry or orientation defines the unknown (angles, field directions, port numbers);
+  - a GUI step has several similar controls;
+  - the expected result is visual (page, dashboard, frame);
+  - hidden state must be seen (pointer links, object lifetimes, packet flow).
+
+  *Why:* in these cases text alone lets the learner pick the wrong object → the error is in reading, not in the skill. Seen: an electrostatics problem with no figure, whose correction had to draw it.
+- **FIG-2. GUI screenshots.**
+  - One screenshot per decision.
+  - Box or arrow the exact control.
+  - Show the filled dialog, not the empty one.
+  - Say which defaults to keep and which fields to leave empty.
+  - Crop tight, at readable resolution.
+  - Add the reference value the learner should then see.
+
+  *Why:* most "I clicked something else" errors come from similar buttons → one marked decision per image removes the ambiguity.
+- **FIG-3.** Every screenshot and sample output is taken on the pinned version (ENV-1). State the version in the caption. *Why:* a learner cannot tell a version difference from their own error.
+- **FIG-4.** A target image must agree with its own data and with the instructions. Check counts, labels and text against the statement. *Why:* once a target is caught being wrong, the learner stops trusting all targets.
+- **FIG-5.** For UIs that change often (cloud portals, online tools), name the exact fields and values instead of showing screenshots, and make the learner take the screenshots as evidence. *Why:* a portal screenshot goes stale within months, but field names last longer.
+- **FIG-6.** Keep every diagram as text source (Mermaid, Graphviz DOT, SVG, a table) next to the rendered image. *Why:* a diagram that exists only as an image cannot be searched, copied, diffed or checked by a script.
+- **FIG-7. How to produce a figure as an AI**, in this order of preference (gap: proposed):
+  1. **Real capture on the pinned install with your tools**:
+     - a browser or desktop screenshot;
+     - a headless render (`--write-movie` frames, `kicad-cli pcb render`, a Blender Workbench render);
+     - a plot from the actual run.
+  2. **An official documentation image**, linked or embedded with attribution, and only if its licence allows reuse (see `research-workflow.md` R5; otherwise link only).
+  3. **A generated diagram or plot** (Mermaid, DOT, SVG, matplotlib), made from the same data or code as the statement.
+  4. **As a last resort, a precise description**: every element, label, position and value; marked "figure described, not shown".
+
+  Never invent a screenshot of a UI state you did not observe. *Why:* an invented UI state looks authoritative and is wrong → it teaches a false path.
+- **FIG-8.** When the learner must read a value from a figure, make the reading gradable: print the counts on histogram bars, draw dashed reference lines, print the axis scale, and use exact values for first readings. *Why:* "estimate the median" from an unmarked figure grades eyesight, not method.
+- **FIG-9.** Print each convention on the figure: in/out-of-page symbols, angle orientation, port numbers, units. *Why:* a sign or direction error caused by an unstated convention is not a reasoning error.
+- **FIG-10.** In sensory subjects (music, film, painting, language listening), put the primary material (audio, clip, plate) next to every item named. *Why:* a genre that the learner never hears cannot be recognised.
+
+## 5. Expected outputs and self-verification
+
+- **VERIFY-1.** After every step that produces an observable result, give the expected result in a form the learner can check:
+  - exact console text or log line;
+  - row count or ids;
+  - a value with its tolerance;
+  - a status code;
+  - a state named by a command;
+  - a target figure.
+
+  *Why:* in the material, the missing expected output was the most frequent single defect → a plausible wrong result passes, and the learner learns the wrong thing with confidence. Seen: a timing task finished with 400 ms instead of 1 s because no behaviour was stated.
+- **VERIFY-2.**
+  - When the output is text, give it as text, never as a screenshot of another machine.
+  - Mark the parts that vary by machine ("addresses will differ"; "timing varies").
+  - Date and version every sample.
+
+  *Why:* the learner must know which differences are errors and which are normal.
+- **VERIFY-3.** When the point of a step is understanding, show its expected result only after the learner writes a prediction. Put it under a "check yourself" fold, or in the key. *Why:* an answer shown before the prediction removes the prediction.
+- **VERIFY-4.** Every number the learner computes or measures gets a tolerance and a sanity bound. Examples: resistor tolerance and meter loading; v < c; α > 0; the plausible range of an impedance; the expected order of magnitude (gap: proposed). *Why:* power-of-ten errors were the most common error in computed physical values, and no material stated a tolerance → a stated range catches them at once.
+- **VERIFY-5.** Choose inputs so that the correct output is easy to recognise:
+  - one constant value everywhere;
+  - a known total;
+  - a planted known answer (a known open port, a known password, a known missing record).
+
+  *Why:* a known result lets the learner check without a reference run, and shows a silent failure at once.
+- **VERIFY-6.** Build in redundant verification:
+  - the same quantity by two methods;
+  - a hand result first, then the tool on the same data;
+  - a library function as referee for the learner's own implementation;
+  - the first rows of a hand table must equal the program's first rows.
+
+  Say explicitly that the two must agree. *Why:* agreement between independent routes is the cheapest proof, and disagreement locates the error.
+- **VERIFY-7.** Pair each command family with the command that reveals the resulting state (`ls -l`, `ip neigh`, `show vlan brief`, `SELECT` after `UPDATE`). End each TP with a validation table: each check, the command that shows it, and the expected result. *Why:* many results are side effects that the action itself never displays.
+- **VERIFY-8.** Where the tool allows it, give machine checks:
+  - an assert after each code step, whose message names the missing step;
+  - a `check` script that prints PASS or FAIL and returns an exit code;
+  - the tool's own checker (simulator completion score, `--check-only`, ERC/DRC exit codes, test runners).
+
+  *Why:* feedback at the moment of error works without a teacher.
+- **VERIFY-9.** Never accept an exit code alone as proof. Check that the artefact exists and has the expected size, count and content. *Why:* some tools exit 0 having done nothing (for example a render with no camera) (gap: proposed).
+- **VERIFY-10.** For visual targets (a page, a layout, a dashboard), give the target image plus 3–5 measurable constraints (sizes, colours, order) and say what may differ ("text is free; structure and colours must match"). *Why:* without stated constraints, "match the picture" is impossible to judge, so the effort goes to arbitrary details.
+- **VERIFY-11.** Make test data discriminate. Include at least one query or run with a tiny result the learner can check by eye, and one with a large result checked by counting. Make sure no expected result is empty or trivial by accident. *Why:* in the material, a leftover dataset made one query return nothing and a DISTINCT remove nothing → right and wrong answers looked the same.
+- **VERIFY-12.** Turn every classroom checkpoint ("call the teacher") into an evidence checkpoint. The checkpoint names the state reached and the evidence to capture: command output, screenshot with personal prompt, photo with checklist, multimeter reading. The AI grades it (section 18). *Why:* a state that cannot be inferred from a file needs proof captured at the moment it exists.
+- **VERIFY-13. Checks that hold for every learner.** A check script shipped to the learner must:
+  - accept the reference solution for every key in the seed sweep (CORR-9);
+  - reject at least one known-wrong solution;
+  - stay valid over each seeded parameter's whole range. Size its test runs and tolerances from the parameter card, never from one sample: the smallest arena with the highest speed, the shortest list, the station that is already in the target state.
+
+  *Why:* seen in a review. A movement check started at the centre and ran for one second. On small, fast cards the body hit a wall, so the check failed correct code for about 28 % of keys. A check that rejects a correct learner teaches them to distrust every check.
+
+## 6. Knowledge-check questions
+
+- **KCHECK-1. Placement:** *predict* before the action, *act*, then *explain* after it using the learner's own result. Put at least one predict-explain pair in every TP. *Why:* a prediction made before the result makes the learner commit, so the result can surprise them. Questions asked only afterwards get answered from the screen.
+- **KCHECK-2. Kinds that check understanding** (use several per TP):
+  - predict an output or state;
+  - "why did no error appear?";
+  - "what would happen if ...";
+  - "which method does not apply here, and why";
+  - find a counterexample;
+  - near-pairs (`T[i]+4` vs `T[i+4]`);
+  - give the same object in three forms (table, diagram, code);
+  - "why not" for a rejected input;
+  - "conclusion?" after a change of parameter;
+  - propose a definition from your own result;
+  - classify a new case;
+  - justify one choice among several valid designs;
+  - "could the tool's report have predicted this?";
+  - "how would the other approach have done it?".
+
+  *Why:* each of these needs a model of the mechanism → it cannot be answered by copying a step.
+- **KCHECK-3. Avoid:**
+  - a single fact recalled from one slide;
+  - "What do you notice?" with no observation designed to be noticed;
+  - "Discuss" with nothing to compare;
+  - MCQ distractors that are obviously absurd;
+  - games that show the answer list.
+
+  *Why:* these pass by memory or by guessing → they measure nothing.
+- **KCHECK-4.** Every interpretive question has a key. The key lists the elements a good answer contains and the known misconceptions (for example "the p-value is P(H0)"). Use the misconceptions as distractors in closed questions. *Why:* without a key, the AI's grading drifts. With known misconceptions, it can name the exact error.
+- **KCHECK-5. Explain-back.** End each TP with 3–5 prompts the learner answers in their own words, quoting their own numbers. The AI grades the answers against KCHECK-4. Reject placeholders (empty, "...", under about 2 sentences), and ask one follow-up on the weakest answer. *Why:* this replaces the classroom oral check. A report that only pastes commands proves the learner typed, not that they understood.
+- **KCHECK-6. Spaced retrieval.** Open each TP with 3–5 quick questions from TPs two or more sessions back, and bring back items the learner missed. *Why:* a one-pass series fades. Items retrieved again at growing intervals stay.
+
+## 7. Planned debugging and figure-it-out moments
+
+- **DEBUG-1.** Each TP contains at least one labelled debugging moment. State the symptom, the task (diagnose, explain, fix), and where the evidence lives (log, stack trace, capture, measurement; not just "the page looks wrong"). *Why:* most programming series in the material had none, and all their bugs were accidental → learners met debugging first in real work, with no method.
+- **DEBUG-2. Planted bugs ("build it wrong on purpose").**
+  - Give a broken file or project with the real error text, or with a defect that has a symptom.
+  - Announce how many faults there are ("three anomalies").
+  - Take the faults from the subject's typical-mistakes and version-trap lists.
+  - Ask for line, cause and fix, and one commit per fix where Git is used.
+
+  *Why:* a counted, typical fault trains the search method, and the count tells the learner when to stop.
+- **DEBUG-3. Announced failures.** Say "this will not work yet; find out why" or "do not fix anything yet". Break one thing at a time with an *apply → observe → explain → undo* table. *Why:* single-cause, announced faults teach the link from symptom to cause. Several faults at once teach frustration.
+- **DEBUG-4. Silent-failure traps.** Include at least one step where the result is wrong and no error appears (a query matching 0 rows, an ignored field, a kernel that did not launch). Ask "why no error?", then add the check that would have caught it. *Why:* "no error" is not "correct" → this is the habit real work needs most.
+- **DEBUG-5. Failure before fix.** Show the problem before the mechanism that solves it: negative stock before the lock, a one-way ping before the return route, a refused command before the privilege. Let a tool prove the failure. Make the naive solution fail by design. *Why:* a mechanism met before its problem looks arbitrary.
+- **DEBUG-6. Counterexamples (mathematics).** Pair each block of proofs with true/false items, each settled by one counterexample. Add a trap whose answer flips at a special value. Let the learner find a counterexample numerically before proving the general case. *Why:* a counterexample is how mathematics debugs a false claim.
+- **DEBUG-7. Divergence cases (numerical methods, signals, ML).** Make the learner run one parameter that diverges, oscillates or aliases (step too large, sampling period too long, learning rate too high). Ask for a prediction from theory first, then an explanation. *Why:* in the material, divergence showed up in plots but was never asked about → its lesson was lost.
+- **DEBUG-8.** Run every file you give: starter, data, statement code, key. Fix each accidental defect, or turn it into a labelled "find the error" item. Never leave an accidental bug unmarked. *Why:* weak learners copy an unmarked defect, and strong ones lose the session on it.
+- **DEBUG-9. Version traps.** For each TP, look up the pinned version's renamed or removed APIs, moved menus and changed defaults (see `research-workflow.md` R2). Put one "old-tutorial trap" box per TP: the wrong snippet, the symptom on the pinned version, and the fix. When the trap is also the TP's planted bug (DEBUG-2), the box and any reference card give the symptom only. The fix goes in the key, and the box points to the key after the attempt. *Why:* learners copy tutorials written for older versions, and this is where they will actually break. Seen in a review: trap boxes and reference cards that printed the fixes for the same TP's planted bugs, so the debugging task was solved before it started.
+- **DEBUG-10. Shared state.** Every topic about concurrency, transactions, caches or races gets a two-actor lab: two sessions or threads, a run that gives a different total each time, a run that hangs. The learner reproduces it, explains it and fixes it. *Why:* on paper the phenomenon cannot be observed. The material taught it only on slides.
+- **DEBUG-11.** Announce a known trap only when meeting it costs more than the lesson is worth. When you do announce it, ask the learner to confirm its effect on the output. *Why:* a trap that is only announced is read and forgotten. One that is met, or confirmed, is remembered.
+
+## 8. Graphs and measurement
+
+- **MEASURE-1.** Require a plot when the claim is about a shape or a trend: growth rate, convergence or divergence, a comparison of conditions, a signal in time or frequency, a sampling distribution, a fit. Every plot must have:
+  - one idea;
+  - axes with units;
+  - the predicted curve laid over the measured one;
+  - log scales when values span decades;
+  - a one-line caption saying what it shows.
+
+  *Why:* a growth rate or a convergence is seen on a plot, not in a table of numbers.
+- **MEASURE-2.** Give a measurement protocol for every timed or measured quantity:
+  - sizes (doubling);
+  - repeats and how to average them;
+  - seed;
+  - the timer and its unit;
+  - warm-up;
+  - build flags;
+  - a minimum duration (enlarge tiny workloads);
+  - a "machine" line (cores, GPU, versions);
+  - a table template;
+  - a ratio check (t(2n)/t(n)).
+
+  *Why:* without a protocol the curves come out flat or noisy, and two learners get different speedups from the same code.
+- **MEASURE-3.** Before publishing, check two things. First, the test data really makes the measured quantity vary. Second, the expected theory curve agrees with the theory taught. *Why:* in the material, one input set was solved on the first try every time, and one statement asked for an O(n²) comparison on an O(n) algorithm → the experiment could not agree with its own theory.
+- **MEASURE-4.** Put a "what to look for" sentence with every plot, then ask for the learner's own reading. *Why:* a first-time reader does not know what features a plot can show.
+- **MEASURE-5.** In physical, signal and electronics subjects, run a **measure → model → compare** loop: predict a value, measure it (bench, simulator or given noisy data), state the uncertainty, compare, and explain the gap (gap: proposed). *Why:* without the comparison step the model is never tested. It was missing in every physics and signals course of the material.
+- **MEASURE-6.** Grade quantities that do not depend on the machine (iteration counts, operation counts, correctness). Treat time as relative (before/after on the same machine). *Why:* absolute times depend on the learner's hardware.
+- **MEASURE-7.** Ask for an estimate (order of magnitude) before each new kind of computation, then compare (gap: proposed). *Why:* estimating first builds the sense that catches wrong results.
+
+## 9. Anti-copy and personalisation
+
+The aim for a self-learner is not to police anyone. It is to make sure the result can only come from the learner's own run and reasoning, so that copying a solution online or pasting it from an AI does not complete the TP.
+
+- **COPY-1. Per-learner parameters.** Derive constants, starting points, dataset samples, graph weights, thresholds or chart data from a learner seed (a chosen number or a name hash), and print the seed in every evidence item. *Why:* a copied solution then gives the wrong numbers. In most of the material all students had identical data.
+- **COPY-2. Identity in the evidence.**
+  - Put the learner's name or seed in the shell prompt, hostnames, device names, topic prefixes and file names, so that every screenshot shows it.
+  - A screenshot without it does not count.
+  - Never give all learners a shared account.
+
+  *Why:* identical accounts make every screenshot interchangeable.
+- **COPY-3. Interpret your own numbers.** Ask questions that can only be answered with the learner's run: "quote two differences you measured", "why is your third value lower?", "what does your sensitivity report predict for +1 unit?". *Why:* the interpretation then depends on data no one else has.
+- **COPY-4. Variants differ in structure.** When you give variants, change a constraint or the shape of the task (in place, no extra array, one pass, no library, another data domain), not only the numbers. *Why:* a memorised solution survives a change of numbers, but not a change of constraint.
+- **COPY-5. Explain-back.** For key TPs and the capstone, the AI asks 2–3 follow-up questions on the learner's own code or result: change one line and predict, explain one design choice. See KCHECK-5. *Why:* an oral defence was the strongest check in the material. Explain-back is its version for a learner working alone.
+- **COPY-6. Only transparent devices.** Every check in a TP this skill writes is visible to the learner and stated: seeds, identity markers, own-number questions, explain-back. The skill never puts hidden or invisible instructions in a TP (white or tiny text, text addressed to AI tools, payloads meant to trap generated answers). *Why:* a visible device trains the skill it checks. A hidden one trains nothing, shows the learner nothing, is read aloud by screen readers, and fails when the tool ignores it. Seen: one take-home exercise carried invisible text addressed to AI assistants. The transparent devices above check the same thing in the open.
+- **COPY-7.** Give the work done without supervision (take-home, capstone) the strongest devices: personal data plus explain-back. *Why:* unsupervised work is where copying is easiest.
+- **COPY-8.** Use a per-learner seed, never a shared fixed seed, when randomness matters. Say explicitly what changes when the seed changes. *Why:* a shared seed removes both the variation and the lesson. An unexplained seed creates a hidden trap ("why do I get the same result every run?").
+
+## 10. Scaffolding and starter files
+
+- **SCAFF-1.** In starter files, write the plumbing (input handling, data loading, printing, build files) and leave the target skill blank. Mark each file with a legend: `TODO` (learner writes), `NEW` (learner creates), `DO NOT MODIFY`. Number the placeholders and refer to those numbers in the text. *Why:* time goes to the skill, not to boilerplate, and a bounded hole tells the learner what to write.
+- **SCAFF-2. Leak check.** For each open question, search the starter, its types, names, comments, file names, sample data and shipped files for the answer. If it is there, remove it, or turn the question into "justify why". Never ship the solution with the starter. No sheet names a path inside `answers/`, and no starter reads from it; the learner should never need to open that folder before attempting. *Why:* in the material, a variable's declared type gave away the design asked for, and shipped zips held the full solutions → the "write" verbs checked nothing.
+- **SCAFF-3.** The starter compiles and runs as given, except for the gaps you declare, and those are listed in the TP. *Why:* an accidental typo in given code costs the session and teaches nothing.
+- **SCAFF-4.** Where the grading is mechanical, impose the contract (names, signatures, form fields, file names) and give a test that checks it. Do not impose the design where designing it is the skill. *Why:* a fixed interface allows automatic checking, but imposing it removes the design decision.
+- **SCAFF-5. Data.**
+  - Ship the data with the TP: a deterministic generator script or a versioned file bundle.
+  - State the encoding, the case rules and the expected row counts.
+  - Start with a dataset small enough to inspect every row, rejects included.
+  - Then shape larger data so the lesson shows up by counting (a hot key, a missing reference, a skewed partition).
+
+  *Why:* missing or drifting data blocks the TP. An encoding change silently changed the result counts in one archive lab.
+- **SCAFF-6.** Put the reference material the TP needs inside it: datasheet pages, a pseudocode card, a command cheat sheet linked to the exercise numbers, formula reminders. *Why:* a dependency outside the TP breaks for a self-learner.
+- **SCAFF-7. Notebooks** are exercises, not demos:
+  - a parameter cell;
+  - one folded toolbox cell for plumbing;
+  - `TODO` cells, each followed by an assert;
+  - a results table to fill;
+  - no pre-executed outputs.
+
+  *Why:* a pre-executed demo cannot be wrong, so it cannot teach, and its stale outputs lock in mismatches.
+
+## 11. Environment, version pinning and the setup gate
+
+- **ENV-1.**
+  - Pin exact versions in every TP header: tool, runtime, OS, image tags, packages.
+  - Say why each pin was chosen, and what breaks if the learner upgrades.
+  - Use identical pins in every file of the series.
+  - Pin non-software subjects to a method, standard or kit (see `research-workflow.md` R2).
+
+  *Why:* labs written against two versions fail in ways the learner cannot diagnose.
+- **ENV-2. Setup gate (TP 0 or Part 0): "empty but running".** Before any content, the learner reaches a visible working empty state. It includes:
+  - install steps per OS;
+  - a verification command with its exact expected output;
+  - for each step, its known failure message and the cause, ordered by likelihood;
+  - a fallback route;
+  - downloads to do before the session;
+  - first-run traps found by probing the tool (PATH, first-run wizards, missing library tables).
+
+  *Why:* setup failures are the first obstacle. A gate that has passed lets every later failure be placed in the content.
+- **ENV-3.** Date and version every handout, sample output and screenshot, with a "valid for versions ..." line. Re-check them when the pin changes. *Why:* stale years, links and panels tell the learner the material is unreliable.
+- **ENV-4.** Later TPs reuse the setup by reference ("as in TP 1") and describe only what changes. Reuse the same names for environments, containers and projects across TPs. *Why:* repeated setup text drifts, but a stated change gets read.
+- **ENV-5.** Name the engine, OS, shell and privileges once. Check every command in the series against them. Never switch engine or syntax mid-series without a TP that says so. *Why:* in the material, shell syntax taught on the wrong shell and two SQL dialects used without notice both failed silently.
+- **ENV-6.** State the hardware needed, give a fallback for learners without it (simulator, CPU path, hosted notebook), and ask for a "machine" line in reports. *Why:* a GPU or board the learner lacks makes the TP undoable, and results without the hardware stated cannot be compared.
+- **ENV-7.** Choose between simulation and real hardware on purpose. Say what the simulation hides (wrong pins, voltage levels, contact bounce), state any time scaling ("30 s here stands for 1 h"), and prefer "simulate, then build" with the same schematic. Build a mechanism by hand before using the tool that automates it. *Why:* a simulator removes the failures the real thing would teach, and a tool that hides its mechanism hides the lesson.
+
+## 12. Safety and isolation
+
+- **SAFE-1. Physical work.** Put a safety box on page 1 of every TP with physical risk, and repeat the hazard at the step where it applies. It protects the person first, then the equipment. In soldering and electronics, include:
+  - no mains-powered circuits;
+  - power off while wiring;
+  - ventilation on before heating;
+  - eye protection;
+  - lead hygiene;
+  - burn first aid;
+  - ESD.
+
+  *Why:* in the material, the only safety box protected the boards, and mains, flyback diodes and ESD were never mentioned.
+- **SAFE-2. Wiring gate without a teacher.** Before first power-up the learner submits three things:
+  - a photo of the wiring next to the schematic;
+  - a ticked checklist (polarity, values, level shifting);
+  - multimeter readings: no short between supply and ground, continuity on each net.
+
+  The AI checks them before saying "power on". Then use a current-limited or battery supply. *Why:* this replaces the teacher's wiring check, which caught errors before they damaged parts or people.
+- **SAFE-3. Security labs.** Each TP opens with a scope box: allowed hosts, network mode, forbidden actions, what to do if unsure. Then make the environment enforce it: host-only network, synthetic accounts and specimens, time limits. Use no external targets, unless the TP names them as hosts intended for practice. Give technique and structure, not attack sequences beyond what the TP needs. *Why:* a legal notice that the environment does not enforce is skipped, and permission is never practised.
+- **SAFE-4.** Never tell the learner to disable a defence without a later step that restores it and re-tests with the same tool. Pair each attack with one defence measured on the same traffic. *Why:* an attack guaranteed by a disabled defence teaches the tool, not the security.
+- **SAFE-5. Destructive commands.** Confine the blast radius: a VM, a namespace, copies, a tree the learner built. Script an idempotent cleanup that removes only that TP's objects and names what must survive. Say what the isolation does *not* cover (for example, namespaces share the filesystem). Teach a snapshot or rollback before the first destructive step. *Why:* a mistake should cost seconds, not the machine.
+- **SAFE-6. Cost.** Before creating any billed or irreversible resource, put a check step in front of it (evidence of region, size and quota). Add a budget-alert step, and make deletion a numbered step with evidence. *Why:* a forgotten cloud resource costs real money.
+- **SAFE-7. Secrets.**
+  - Never print real credentials or shared keys.
+  - Use synthetic or per-learner credentials.
+  - Include a step that stores secrets outside the code (a secrets store or environment variable) and checks that they are not in Git.
+
+  *Why:* learners copy what the handout shows, including bad secret habits.
+- **SAFE-8.** Download only official builds and verify hashes where they are published. Open third-party project files with auto-run scripts off. Treat add-ons and plugins as code (gap: proposed). *Why:* project files and plugins can run code on the learner's machine.
+- **SAFE-9.** In photo-based or people-based labs: use the learner's own or openly licensed references, get consent from any model, offer alternatives without people, and strip location metadata from submitted photos (gap: proposed). *Why:* submitted photos can expose third parties and the learner's location.
+
+## 13. Deliverables, grading and rubrics
+
+- **DELIV-1.** Every TP ends with a deliverable block:
+  - file and folder names;
+  - format;
+  - size or page limit;
+  - the evidence required ("every command with its output");
+  - the time budget;
+  - what is *not* graded.
+
+  Put it in the TP itself, not elsewhere. *Why:* in the material, deliverable pages were often empty, and limits contradicted each other.
+- **DELIV-2.** Each evidence item has three parts: *the command or action*, *the proof* (output, screenshot with personal marker, photo), and *the technical explanation* in the learner's words. Ask the learner to interpret each capture, not just attach it. *Why:* reports that only paste output become transcripts.
+- **DELIV-3.** Grade practical TPs by checkpoints reached, with published equal weights, plus a short explanation. *Why:* checkpoints reward progress made on real states, and a small report proves understanding.
+- **DELIV-4. Rubrics for open-ended artefacts** (diagrams, designs, drawings, joints, animations, essays, recordings, dashboards). Each rubric has 3–6 criteria. Each criterion has:
+  - 4 levels (1 not present, 2 partly, 3 reliable, 4 deliberate and controlled), each with an observable descriptor;
+  - the *facts every acceptable answer must show* and the *legitimate choices*, with a one-line justification required for each choice;
+  - its measurable part where one exists (photo-measured ratio, script check), separate from its judged part.
+
+  Give the rubric before the task. The learner scores themselves first, the AI scores second, and both scores are recorded. Use an external standard when one exists (for solder joints, the acceptability categories and the clause of the standard). (gap: proposed) *Why:* there was no rubric for any open task in the material, so grading was arbitrary and feedback absent.
+- **DELIV-5.** Fit the report template to the subject. For a parallel lab: hardware, sizes, process counts, a T/S/E table and one plot. Never reuse another course's template. *Why:* a template that asks about the wrong variables gets answers about the wrong variables.
+- **DELIV-6.** Give each exercise a time budget in minutes, and check that they add up to the session. *Why:* over-long TPs end with the open part, where the learning is, left undone.
+
+## 14. Complexity steps between sessions
+
+- **STEP-1.** Each TP header lists three things. **New**: at most one new structural concept, plus at most one new tool. **Reused**: named earlier TPs and skills. **Jump**: small, medium or large, with the reason. Never add a new tool and a new concept in the same exercise. Split any TP that would add more. *Why:* when a TP changes several things at once, the learner cannot tell which one caused the failure.
+- **STEP-2.** Introduce a new notation or tool on a task the learner has already solved: the same exercise first as an algorithm and then in code, an index version then a pointer version, one benchmark through each new method. *Why:* only the new element is unknown, so it is learned faster.
+- **STEP-3.** Create the need before the feature. Scale the task until the naive approach fails (5 values, then 100; one result, then three). *Why:* a feature that answers a felt need is understood and kept.
+- **STEP-4.** Build staircases where each question breaks the previous solution: blocking delay → timer → button → toggle → state machine. *Why:* each break motivates the next mechanism.
+- **STEP-5.** Insert a bridge exercise wherever the series changes level of abstraction, for example operation counting before recurrences, or a numeric case before the general model. *Why:* in the material, the steepest failures happened at unbridged jumps.
+
+## 15. Recurring threads and the capstone
+
+- **THREAD-1.** Run one domain, dataset or system through the series, with a vocabulary that persists (message names, entity names). Each TP adds to it. *Why:* the learner's attention moves from the new domain to the new skill, and the parts later connect in the capstone.
+- **THREAD-2.** When a TP builds on the previous one, provide a baseline state, a checklist of what must already exist, and a step that runs the old version first.
+  - The baseline for TPn is the reference state at the end of TPn−1, shipped inside TPn's own `starter/` folder. It holds only what TPn−1 asked for: no open-task solutions and no keys.
+  - Never send the learner into `answers/` for it (SCAFF-2).
+
+  *Why:* otherwise one failed TP cascades into every later one. Seen in a review: sheets told learners to copy the baseline from a folder that also held the answer keys.
+- **THREAD-3.** End the series with an integrating capstone that makes every component run together end to end. Give it staged checkpoints, the DELIV-4 rubric, an explain-back defence, and a short design document. *Why:* integration is a skill of its own. Where the material dropped its integration lab, the components were never run together.
+- **THREAD-4.** When the series compares methods, tools or designs, end with a comparison TP: one table, one overlaid plot, a written verdict. *Why:* the comparison data already exist, and the synthesis is where the series pays off.
+- **THREAD-5.** Train transfer: repeat a done task in a second tool or vendor, with documentation only. *Why:* transfer shows the concept was learned, not just the clicks.
+
+## 16. Corrections and answer keys
+
+- **CORR-1.** Keep keys in separate files and reveal them only after the learner has submitted an attempt. Never put them in the statement, the starter or its comments. *Why:* a key that the learner can read before attempting replaces the attempt.
+- **CORR-2.** Run every reference solution on the pinned environment, with the shipped data, and paste its real output beside it. A key that has not been run is not a key. *Why:* in the material, wrong keys (off-by-one bounds, uninitialised variables, wrong totals, mismatched columns) were the most harmful errors, because learners study from them.
+- **CORR-3.** Write full reasoning: a method reminder, then every step with the rule it uses and its intermediate values, the invariant or state meaning, a "why not" for each rejected option, and a second method where one exists. *Why:* a final answer alone cannot show the learner where their reasoning went wrong.
+- **CORR-4.** Add a "common errors" section: each error, its symptom, why it happens, the fix (gap: proposed). *Why:* this section was missing in nearly every subject, yet it holds the feedback a learner needs most.
+- **CORR-5.** Put verification checks in the key (totals that reconcile, identities that must hold, a bound respected). *Why:* a key that checks itself catches its own slips, and shows the learner how to check.
+- **CORR-6.** Check that the key matches the statement: numbering, names, thresholds and values. *Why:* a mismatch makes a correct learner look wrong.
+- **CORR-7.** Mark any key that has not been executed or checked as "unverified", and test at least one of its numbers against a bound. *Why:* unverified keys (including AI-generated ones) carried power-of-ten errors that nothing caught.
+- **CORR-8.** For open artefacts, give a model solution with the reason for each key choice, the alternatives that are also accepted, and the rubric scores the model itself would get. *Why:* a single photographed diagram suggests that only one answer is right.
+- **CORR-9. Seed sweep.** Verifying two showcase keys is not enough. Run every reference solution and every shipped check over:
+  - about 20 random keys;
+  - the keys that hit each seeded parameter's minimum and maximum;
+  - one key for each branch that depends on the seed (an item already in the target state, an empty group, an equal value at a threshold).
+
+  To find those keys, script the seed→parameter function and search the key space. Every claim a sheet makes about seeded values ("a plausible 5-digit number", "station S03 is active") must hold for every key in the sweep, or be reworded.
+
+  *Why:* seen in reviews of two series. Both writers verified two keys only. A reference fix failed for 1 seed in 20, a "5-digit seed" claim was false for half the keys, and a check failed correct code for 28 % of them.
+- **CORR-10. Run the learner's procedure, not your harness.** A reference run follows the sheet's own steps: its commands, its order, its windows and its timing. A helper script may repeat the run, but it does not replace one run done as written.
+  - When a step depends on human timing ("start window B within 10 s"), either test it at the fastest and slowest plausible human, or remove the timing dependence. For example, the setup script writes a start time that both actors wait for.
+
+  *Why:* seen in a review. The writer launched both actors of a race together from one script, but the sheet asked a human to start the second window "within 10 s". Done by hand, the race showed no anomaly, so the lab's lesson disappeared.
+- **CORR-11. Printed code is the code that ran.** Every code block in a sheet or key that mirrors a file must be identical to the file that was run (generate the block from the file, or extract and run the block). No tool may rewrap, reflow or reformat text inside code blocks. Layout problems belong to the renderer (`scripts/md2pdf.py` handles long lines, lists and code inside quotes). *Why:* seen in a review. A layout script wrapped comments onto code lines in a key. The `.js` files ran correctly, but the functions the learner reads in the key gave a SyntaxError.
+
+## 17. Consistency checks across the materials
+
+Run these before publishing, mechanically where possible (see `anti-patterns.md`):
+
+- **CONSIST-1.** Use one numbering and naming scheme across files, titles and headers. Label editions, and never mark old versions as alternatives. *Why:* collisions send the learner to the wrong file.
+- **CONSIST-2.** One source table (addresses, names, values) feeds the text, the commands and the checks. *Why:* addresses swapped between text and commands were common.
+- **CONSIST-3.** Every reference inside a document ("the figure below", "the table above", objectives listed) exists. *Why:* a missing referent stops the learner.
+- **CONSIST-4.** Proofread anything copied: headers, objectives and prompts carried over from other TPs. *Why:* copied objectives describe the wrong lab.
+- **CONSIST-5.** Data files agree with the schema: column counts, complete lines, scripts that run in file order. *Why:* a truncated or misaligned file fails far from its cause.
+- **CONSIST-6.** Check the parameter scales: the test values put the effect where it can be seen (for example test frequencies near the corner frequency). *Why:* in the material, an effect tested three decades from where it happens produced identical curves.
+- **CONSIST-7.** Every threshold is a named constant shared by all its uses, and every branch of a multi-way condition is covered, including equality. *Why:* in the material, two thresholds differed and a correct program disagreed with the reference.
+- **CONSIST-8.** Run each statement once on the target (tool, board or simulator) before release. *Why:* wrong pins and impossible configurations survive on paper, but fail at once on the target.
+- **CONSIST-9.** Published material contains no hidden or invisible text. The text a script extracts must match what a reader sees. *Why:* see COPY-6.
+- **CONSIST-10.** Declare every repeated exercise as deliberate repetition, or remove it. *Why:* an unexplained duplicate looks like an error and wastes time.
+
+## 18. Adapting classroom devices for a self-learner
+
+| In a classroom | In this skill |
+|---|---|
+| Teacher checks the wiring before power | SAFE-2: photo beside the schematic, checklist, multimeter short and continuity readings, then current-limited power |
+| "Call the teacher" checkpoint | VERIFY-12: evidence checkpoint (output, screenshot with personal prompt, photo), graded by the AI |
+| Oral check or defence | KCHECK-5 / COPY-5: explain-back with follow-up questions on the learner's own code or numbers |
+| Teacher demonstrates the failure branch | ENV-2: failure message, cause and fix printed at the step |
+| Answers handed out after the session | CORR-1: key revealed after the learner submits an attempt |
+| Peer comparison of results | VERIFY-6 / COPY-1: independent second method, and the learner's seed in every number |
+| Instructor-supplied specimen or target | SAFE-3: synthetic specimen generated or shipped with the TP |
+| Teacher grades open work | DELIV-4: rubric given first; learner scores, then the AI scores, and the gap is recorded |
+| Lab room equipment | ENV-6: hardware list with a fallback (simulator, CPU path, hosted service) |
+
+## 19. Order of work when designing a TP
+
+1. Objectives and the alignment row (ALIGN-1, ALIGN-2).
+2. New, reused and jump (STEP-1); prerequisites box (PREREQ-1).
+3. Environment pins and the gate, or a reference to the gate (ENV-1, ENV-2).
+4. Steps with a fading plan (FADE-1); expected result for each (VERIFY-1); predict-explain pairs (KCHECK-1).
+5. Debugging moment(s): planted, announced, silent, divergence or counterexample (DEBUG-1..7, DEBUG-9).
+6. Personalisation: seed, identity markers, own-number questions (COPY-1..3).
+7. Figures, made by the FIG-7 ladder; plots and protocol (MEASURE-1..2).
+8. Starter files and leak check (SCAFF-1, SCAFF-2); data (SCAFF-5).
+9. Safety box where relevant (SAFE-1..7).
+10. Deliverable block, time budget and rubric (DELIV-1, DELIV-4, DELIV-6); explain-back (KCHECK-5).
+11. The key, run for real by the sheet's own procedure, with common errors (CORR-1..5, CORR-10, CORR-11).
+12. The seed sweep over the references and the shipped checks (CORR-9, VERIFY-13).
+13. The consistency pass (section 17), then the critic (`critic-rubric.md`).
