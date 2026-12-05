@@ -21,7 +21,7 @@ The design knowledge is in `references/`. It was distilled from a real archive o
 | `references/design-rules.md` | The rules for one TP and for a series, with stable IDs (ALIGN-, VERIFY-, DEBUG-, COPY-...) |
 | `references/subject-natures.md` | 24 nature profiles (practice loop, verification, figures, debugging moments, safety) and how to mix them |
 | `references/research-workflow.md` | Mode R: from a subject name to a knowledge tree, levels, pinned sources |
-| `references/tp-template.md` | Skeletons for the syllabus, a TP sheet, an answer key, and the HTML variant |
+| `references/tp-template.md` | Skeletons for the syllabus, a TP sheet, an answer key, the HTML variant and the instructor note |
 | `references/anti-patterns.md` | Defects found in real material, each with a mechanical check |
 | `references/critic-rubric.md` | The /100 rubric and the blocking defects used in the critic pass |
 | `scripts/md2pdf.py` | Markdown → A4 PDF (`pip install markdown pymupdf`) |
@@ -94,7 +94,8 @@ Fill template A of `tp-template.md`.
   - Across the series, the open share grows toward the capstone [FADE-*].
 - **Thread and capstone:** one dataset, project, board or scene grows across the TPs. The capstone runs the whole system end to end [THREAD-*].
 - **Debugging plan:** one labelled debugging moment per TP, drawn from the nature's typical failures and the research's version traps [DEBUG-*].
-- **Personalisation plan:** what the learner's seed changes (data, parameters, constants, target values), and the explain-back each TP asks for [COPY-*]. Use only visible devices; never hidden instructions.
+- **Personalisation plan:** what the learner's seed changes (data, parameters, constants, target values, and from TP01 the structural variants), and the explain-back each TP asks for [COPY-*]. Ship an empty key; refuse the example keys. Use only visible devices; never hidden instructions.
+- **Learner package:** the manifest, the delivery rule, and one baseline copy rule for every TP [DELIV-7, THREAD-2]. Author tools go in an instructor note (template E).
 - **Safety gate** first, for physical, electrical, chemical or offensive-security subjects [SAFE-*].
 
 Show the syllabus to the learner before writing every TP, unless the run is unattended.
@@ -104,8 +105,8 @@ Show the syllabus to the learner before writing every TP, unless the run is unat
 Fill template B of `tp-template.md`, applying `design-rules.md` section by section. Its section 19 gives the order of work: objective → expected outputs → checks → debugging moment → scaffolding → figures. In short:
 
 - **Expected result after every observable step**: the exact output, a value with its tolerance, or a reference image [VERIFY-*]. This was the most missing element in real material.
-- **Predict → act → explain** questions around the key steps. Explanations must use the learner's own numbers [KCHECK-*].
-- **One planned debugging moment**: a planted bug ("build it wrong on purpose, then fix it"), an announced failure, or a silent-failure trap. Give hints in increasing strength and a way to confirm the fix [DEBUG-*].
+- **Predict → act → explain** questions around the key steps. Explanations must use the learner's own numbers. The answers go in the sheet's closing sections, never in the key [KCHECK-*, VERIFY-3].
+- **One planned debugging moment**: a planted bug ("build it wrong on purpose, then fix it"), an announced failure, or a silent-failure trap. Plant it on what an earlier TP taught; its fix appears nowhere in this TP's learner material. Give hints in increasing strength and a way to confirm the fix [DEBUG-*].
 - **Figures only where they prevent a confusion or let the learner verify**, produced honestly [FIG-*]:
   1. real screenshots or renders from running the tool;
   2. official documentation images, with attribution and only if the licence allows;
@@ -113,17 +114,22 @@ Fill template B of `tp-template.md`, applying `design-rules.md` section by secti
 
   Never invent a UI. When none of these is possible, write a precise description and mark it as one.
 - **Measurement and plots** when the nature calls for them: the axes, units, expected shape and tolerance, and the interpretation [MEASURE-*].
-- **Starter files that run as given and leak no answer** [SCAFF-*].
+- **Starter files that run as given and leak no answer** through any channel (objectives, cards, hints, figures, check scripts), and cards that meet no graded criterion of the open task [SCAFF-2, SCAFF-8].
 - **The setup gate in TP01** and whenever the environment changes [ENV-*].
+- **Objective lines re-derived** from the finished sheet [ALIGN-1].
 
 Then write the answer key (template C) in `answers/`, never beside the sheet.
 
 ## Step 5: Build and verify (do not skip)
 
 1. **Run every reference solution.** That means every command, query, program, script, scene, render and design check, on the pinned version. Paste the real outputs into the key, and into the sheet's Expected blocks where they are not secret [CORR-*].
-   - **Follow the sheet's own procedure** at least once: its commands, order, windows and timing. A helper harness may repeat the run but does not replace it. Run timing-dependent steps at human pace, or redesign them so they don't depend on timing [CORR-10].
-   - **Sweep the seeds**, not two showcase keys: about 20 random keys, plus the keys at each seeded parameter's minimum and maximum and one per seed-dependent branch. Every reference and every shipped check must pass for every key, and every claim about seeded values must hold [CORR-9, VERIFY-13].
+   - **Follow the sheet's own procedure** at least once: its commands, order, windows and timing. A helper harness may repeat the run but does not replace it. Run timing-dependent steps at human pace, or redesign them so they don't depend on timing. A person does each GUI step once, with a click-through protocol and a diff tool; until then mark it "not clicked through" [CORR-10].
+   - **Run a spec-minimal solution** of each open task and TODO through every later Expected and check, with negative controls that must miss [CORR-12].
+   - **Run every failure-table fix** to the gate's PASS, and probe the version traps in the idioms the sheet teaches, not only in the given code [ENV-2, DEBUG-9].
+   - **Sweep the seeds**, not two showcase keys: about 20 random keys, plus the keys at each seeded parameter's minimum and maximum and one per seed-dependent branch. Every reference, spec-minimal solution and shipped check must pass for every key, and every claim about seeded values must hold. Size check margins from the worst case over the parameter space, and prove them over every seed when the space is finite. Checks fail on an empty key [CORR-9, VERIFY-13].
+   - **Tools report PASS, FAIL or ENV ERROR**, and author tools never default to the reference keys or protected state [VERIFY-14].
    - **Printed code is the code that ran.** Generate code blocks from the run files, and diff them in the check script. Never write a tool that rewraps or edits the Markdown for layout [CORR-11].
+   - **Every number comes from a named run.** Each pasted block names its output file, and every evidence log records the hashes of its inputs [CORR-13, CORR-14].
    - When a tool cannot run where you are, say so in the key ("not run: <reason>") and lower your confidence in the critic report. Never present unrun output as real.
 2. For non-software subjects:
    - Check every number, standard clause and safety claim against the cited sources.
@@ -131,17 +137,18 @@ Then write the answer key (template C) in `answers/`, never beside the sheet.
 3. Run the mechanical checks of `anti-patterns.md` across the series:
    - versions consistent between files;
    - starter files load;
-   - no answers in the sheets, no sheet path into `answers/`, no trap box that prints a planted bug's fix;
+   - no answers in the sheets, no sheet path into `answers/`, no planted bug's fix anywhere in its TP's learner material;
+   - no learner file cites author tools or reviews, and the syllabus has its manifest [DELIV-7];
    - every assessed item trained;
    - no invisible text.
 
-   Make the series check script **compare things, not only confirm that files exist**: Expected blocks against real outputs, printed code against run files, matrix references against real section numbers.
+   Make the series check script **compare things, not only confirm that files exist**: Expected blocks against real outputs, printed code against run files, matrix references against the items they name. Prove it by mutation: each known defect put back into a copy must make a named check fail [CONSIST-11].
 4. Render: `python scripts/md2pdf.py TPnn/TPnn.md` for each sheet, the syllabus and the keys. Open one page image of each PDF to check the layout. Build the HTML variant only if it was chosen at intake (template D).
 
 ## Step 6: Critic pass
 
 - Give the finished series to a **separate reviewer**: a fresh sub-agent when you can launch one, otherwise a separate pass started from the files only.
-- The reviewer gets `critic-rubric.md` and the files, and is not told who wrote them. It does not read your own self-review.
+- The reviewer gets `critic-rubric.md`, the files and the instructor note, which says exactly what each runnable tool writes. It is not told who wrote them, and it does not read your own self-review.
 - It scores each criterion 0–4 with quoted evidence, applies the blocking-defect caps, and lists fixes.
 - It runs things itself, including at least one learner key of its own choosing.
 - A writer's self-score is not a critic score. In practice, self-scores came out 10 to 35 points higher than an independent review.
@@ -152,6 +159,7 @@ Then write the answer key (template C) in `answers/`, never beside the sheet.
 ```
 tplab-<subject>/
   00-syllabus.md / .pdf
+  INSTRUCTOR.md        author tools, what each writes, click-through log (never handed out)
   research/            (mode R) knowledge-tree.md, levels.md, resources.md, notes.md, sources/
   TP01-<slug>/         TP01.md, TP01.pdf, starter/, data/, figures/
   ...
