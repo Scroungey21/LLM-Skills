@@ -258,9 +258,10 @@ The aim for a self-learner is not to police anyone. It is to make sure the resul
   - the sheet's objectives, header, hints, cards, trap boxes, Expected blocks above the prompt, and the syllabus;
   - figures, and the text or script they are drawn from;
   - the starter, its types, names, comments, file names and sample data;
-  - every shipped file, check scripts included.
+  - every shipped file, check scripts included;
+  - the HTML pages, with their inlined scripts and self-check data (template D).
 
-  If it is there, remove it, or turn the question into "justify why". Never ship the solution with the starter. A shipped check says *that* an answer is wrong without holding the rule in readable form: it compares against stored ids, counts or a digest, and plants values that are the same for every seed where it can. No sheet names a path inside `answers/`, and no starter reads from it; the learner should never need to open that folder before attempting. *Why:* in the material, a variable's declared type gave away the design asked for, and shipped zips held the full solutions → the "write" verbs checked nothing. Seen in a review: one series leaked three answers through channels its leak check did not scan, a figure, an objective line and a check script's predicate.
+  If it is there, remove it, or turn the question into "justify why". Never ship the solution with the starter. A shipped check says *that* an answer is wrong without holding the rule in readable form: it compares against stored ids, counts or a digest, and plants values that are the same for every seed where it can. No sheet names a path inside `answers/`, and no starter reads from it; the learner should never need to open that folder before attempting. The series check runs these leak checks over the HTML pages too (`md2html.py --check` with the series' deny list of answer tokens). *Why:* in the material, a variable's declared type gave away the design asked for, and shipped zips held the full solutions → the "write" verbs checked nothing. Seen in a review: one series leaked three answers through channels its leak check did not scan, a figure, an objective line and a check script's predicate.
 - **SCAFF-3.** The starter compiles and runs as given, except for the gaps you declare, and those are listed in the TP. *Why:* an accidental typo in given code costs the session and teaches nothing.
 - **SCAFF-4.** Where the grading is mechanical, impose the contract (names, signatures, form fields, file names) and give a test that checks it. Do not impose the design where designing it is the skill. *Why:* a fixed interface allows automatic checking, but imposing it removes the design decision.
 - **SCAFF-5. Data.**
@@ -337,6 +338,14 @@ The aim for a self-learner is not to police anyone. It is to make sure the resul
   *Why:* learners copy what the handout shows, including bad secret habits.
 - **SAFE-8.** Download only official builds and verify hashes where they are published. Open third-party project files with auto-run scripts off. Treat add-ons and plugins as code (gap: proposed). *Why:* project files and plugins can run code on the learner's machine.
 - **SAFE-9.** In photo-based or people-based labs: use the learner's own or openly licensed references, get consent from any model, offer alternatives without people, and strip location metadata from submitted photos (gap: proposed). *Why:* submitted photos can expose third parties and the learner's location.
+- **SAFE-10. Third-party assets and their provenance.** Third-party models, textures, HDRIs, sounds, fonts, rigs and add-ons may be used when their licence permits the series' use of them. Prefer CC0; with CC BY, print the attribution.
+  - Give each file one manifest row: source URL, licence, version or date, file name, size and SHA-256.
+  - The learner downloads each file from its source, asked file by file. The series ships a file itself only when its licence allows redistribution.
+  - Rigs and add-ons are code: before a TP relies on one, test it on the pinned release by the TP's own steps, and record the tested version in its row (SAFE-8). A platform's compatibility metadata is a claim, not a test.
+  - The series check verifies every hash. A mismatch is an ENV ERROR whose message says to download the file again; it is never a learner FAIL (VERIFY-14). Evidence logs record the hashes (CORR-14).
+  - Photos or recordings of people or private places also follow SAFE-9.
+
+  *Why:* a file re-uploaded under the same name silently changes renders and counts; a bundle shipped against its licence cannot be shared; and listed add-ons can exclude the pinned release (gap: proposed). Seen in research: three free extensions listed on the official platform declared a maximum version that excluded the pinned release.
 
 ## 13. Deliverables, grading and rubrics
 
@@ -414,6 +423,7 @@ The aim for a self-learner is not to police anyone. It is to make sure the resul
 - **CORR-10. Run the learner's procedure, not your harness.** A reference run follows the sheet's own steps: its commands, its order, its windows and its timing. A helper script may repeat the run, but it does not replace one run done as written.
   - When a step depends on human timing ("start window B within 10 s"), either test it at the fastest and slowest plausible human, or remove the timing dependence. For example, the setup script writes a start time that both actors wait for.
   - **GUI steps are done once by a person** on the pinned version, at human pace, before release. A script that writes the same files does not count. Prepare a click-through protocol (each GUI step in order, what to save, the FIG-7 captures to take) and a diff tool that compares the files the GUI saved with the sheet's Expected blocks, ignoring generated ids. Until a person has run it, the step's header says "not clicked through" and the key says "not run: needs a person".
+  - Design every GUI step so that it leaves its result in a saved file that a shipped check reads (weights, painted pixels or a node tree in a saved project), not only a flag the learner sets.
 
   *Why:* seen in reviews. The writer launched both actors of a race together from one script, but the sheet asked a human to start the second window "within 10 s". Done by hand, the race showed no anomaly, so the lab's lesson disappeared. In another series every editor step was produced by scripts and menu paths came from the manual, across three rounds.
 - **CORR-11. Printed code is the code that ran.** Every code block in a sheet or key that mirrors a file must be identical to the file that was run (generate the block from the file, or extract and run the block). A block that prints only part of a run (the query inside a print wrapper) is marked "extract of <file>", and its text is byte-identical to that part of the file. No tool may rewrap, reflow or reformat text inside code blocks. Layout problems belong to the renderer (`scripts/md2pdf.py` handles long lines, lists and code inside quotes). *Why:* seen in a review. A layout script wrapped comments onto code lines in a key. The `.js` files ran correctly, but the functions the learner reads in the key gave a SyntaxError.
@@ -466,7 +476,7 @@ Run these before publishing, mechanically where possible (see `anti-patterns.md`
 6. Personalisation: seed, empty default key, identity markers, own-number questions, structural variants (COPY-1..4).
 7. Figures, made by the FIG-7 ladder from their real text source; plots and protocol (FIG-6, MEASURE-1..2).
 8. Starter files, the leak check over every channel and the scaffold budget (SCAFF-1, SCAFF-2, SCAFF-8); data (SCAFF-5).
-9. Safety box where relevant (SAFE-1..7).
+9. Safety box where relevant (SAFE-1..7); every third-party asset in the manifest, with its hash (SAFE-10).
 10. Deliverable block, time budget and rubric, matching the syllabus (DELIV-1, DELIV-4, DELIV-6); explain-back (KCHECK-5); the objective lines re-derived from the finished sheet (ALIGN-1).
 11. The key, run for real by the sheet's own procedure, GUI steps by a person, with common errors (CORR-1..5, CORR-10, CORR-11).
 12. The spec-minimal solutions and their negative controls (CORR-12).

@@ -59,7 +59,7 @@ The critic runs every check listed here (`critic-rubric.md`). Entries marked **[
 **AP-9. Starter code leaks the answer.** [SCAFF-2] **[blocking]**
 - Symptom: a declared type, variable name, comment, file name or sample output reveals an answer to an open design question; full solutions sit in the starter archive; a notebook already holds a solved task; the statement prints its own answers.
 - Harm: the "write" and "propose" verbs check nothing.
-- Check: for each open question, write the answer's key tokens (class names, the relationship, the value). Grep the starter, its comments, its data and all shipped files for them, and also the sheet's objectives, header, hints, cards and trap boxes, the figures with their source text, and the shipped check scripts. Diff the shipped files against the key. Only an open task's solution found this way is this blocking defect. A predicted value found there is AP-25, a planted bug's fix is AP-56, and a check's readable rule is a SCAFF-2 defect; none of these caps the score unless it is an open task's solution.
+- Check: for each open question, write the answer's key tokens (class names, the relationship, the value). Grep the starter, its comments, its data and all shipped files for them, and also the sheet's objectives, header, hints, cards and trap boxes, the figures with their source text, the shipped check scripts, and the HTML pages with their inline scripts. Diff the shipped files against the key. Only an open task's solution found this way is this blocking defect. A predicted value found there is AP-25, a planted bug's fix is AP-56, and a check's readable rule is a SCAFF-2 defect; none of these caps the score unless it is an open task's solution.
 
 **AP-10. Given code does not run as given.** [SCAFF-3, DEBUG-8]
 - Symptom: a typo in supplied code, an undeclared variable, a demo that does not compile, stale page references in stubs, placeholders that crash with no message.
@@ -126,7 +126,7 @@ The critic runs every check listed here (`critic-rubric.md`). Entries marked **[
 **AP-55. The writer's harness replaces the learner's procedure.** [CORR-10]
 - Symptom: the reference outputs come from a script that does things differently from the sheet: both actors launched at the same instant, a database pre-seeded, a step skipped. A timed human step ("start window B within 10 s") was never tried at human speed.
 - Harm: followed as written, the step does not produce the Expected result, so the lab's lesson (here, the race anomaly) disappears.
-- Check: for each step, compare the sheet's commands and order with what the harness ran. Repeat at least one run by the sheet's procedure, and run every timing-dependent step at the slowest plausible human pace. Every GUI step was done once by a person, with a click-through log and a diff of the saved files against the sheet; otherwise its header says "not clicked through" (CORR-10).
+- Check: for each step, compare the sheet's commands and order with what the harness ran. Repeat at least one run by the sheet's procedure, and run every timing-dependent step at the slowest plausible human pace. Every GUI step was done once by a person, with a click-through log and a diff of the saved files against the sheet; otherwise its header says "not clicked through" (CORR-10). Each GUI step leaves a result in a saved file that a shipped check reads.
 
 **AP-58. The spec is narrower than its Expected.** [CORR-12] (not blocking)
 - Symptom: a later Expected or a shipped check needs a helper, field or call that the task's spec never asks for; the reference passes only because its author knew it.
@@ -293,7 +293,7 @@ The critic runs every check listed here (`critic-rubric.md`). Entries marked **[
 **AP-46. A key shipped with the statement.** [CORR-1]
 - Symptom: the solution in the same file or archive, or pages after the statement.
 - Harm: the attempt is skipped.
-- Check: no key content in statement or starter files; keys revealed only after submission. Grep every sheet and starter for `answers/` and `answers\`. Any instruction to open, copy from or read that folder before the attempt is this defect, even for a "baseline" (THREAD-2).
+- Check: no key content in statement or starter files; keys revealed only after submission. Grep every sheet, HTML page and starter for `answers/` and `answers\`. Any instruction to open, copy from or read that folder before the attempt is this defect, even for a "baseline" (THREAD-2).
 
 **AP-60. Learner material that cites the author's workshop.** [DELIV-7] (not blocking)
 - Symptom: a sheet caption, key, starter comment or syllabus that names an author tool, a review round, a fix note, an evidence folder or a research file; a syllabus with no learner-package manifest; an author tool that holds a solution, named in learner material.

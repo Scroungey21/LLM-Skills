@@ -22,7 +22,6 @@ import re
 import sys
 
 import markdown
-import pymupdf
 
 CSS = """
 body { font-family: sans-serif; font-size: 10.5pt; line-height: 1.35; }
@@ -53,8 +52,10 @@ def split_long_tokens(code_line):
     return pieces.split("\n")
 
 
-def prepare(text):
-    """Return a copy of the Markdown that the renderer handles well (see the module docstring)."""
+def prepare(text, wrap_code=True):
+    """Return a copy of the Markdown that the renderer handles well (see the module docstring).
+
+    wrap_code=False keeps every code line exactly as written (md2html.py uses it: a browser scrolls)."""
     out, fence, fence_quoted = [], None, False
     for line in text.split("\n"):
         quoted = line.startswith(">")
@@ -70,7 +71,8 @@ def prepare(text):
                 fence = None
                 out.append(">" if fence_quoted else line)
             else:
-                for piece in split_long_tokens(body if fence_quoted else line):
+                code_line = body if fence_quoted else line
+                for piece in (split_long_tokens(code_line) if wrap_code else [code_line]):
                     out.append("> " + "    " + piece if fence_quoted else piece)
             continue
         if LIST_ITEM.match(body) and out:
@@ -85,6 +87,7 @@ def prepare(text):
 
 
 def render(md_path, pdf_path):
+    import pymupdf  # imported here so that md2html.py can reuse prepare() without PyMuPDF
     base = os.path.dirname(os.path.abspath(md_path))
     text = open(md_path, encoding="utf-8").read()
     title_match = re.search(r"^#\s+(.+)$", text, re.M)

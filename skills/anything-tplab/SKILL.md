@@ -25,6 +25,7 @@ The design knowledge is in `references/`. It was distilled from a real archive o
 | `references/anti-patterns.md` | Defects found in real material, each with a mechanical check |
 | `references/critic-rubric.md` | The /100 rubric and the blocking defects used in the critic pass |
 | `scripts/md2pdf.py` | Markdown → A4 PDF (`pip install markdown pymupdf`) |
+| `scripts/md2html.py` | Markdown → one offline HTML page (template D): hints, seed field, hashed self-checks, `--check`, `--test-seed` |
 
 ## Step 0: Intake (one batch of questions, each with a default)
 
@@ -137,13 +138,13 @@ Then write the answer key (template C) in `answers/`, never beside the sheet.
 3. Run the mechanical checks of `anti-patterns.md` across the series:
    - versions consistent between files;
    - starter files load;
-   - no answers in the sheets, no sheet path into `answers/`, no planted bug's fix anywhere in its TP's learner material;
+   - no answers in the sheets or the HTML pages, no path into `answers/`, no planted bug's fix anywhere in its TP's learner material (`md2html.py --check` with a deny list covers the pages);
    - no learner file cites author tools or reviews, and the syllabus has its manifest [DELIV-7];
    - every assessed item trained;
    - no invisible text.
 
    Make the series check script **compare things, not only confirm that files exist**: Expected blocks against real outputs, printed code against run files, matrix references against the items they name. Prove it by mutation: each known defect put back into a copy must make a named check fail [CONSIST-11].
-4. Render: `python scripts/md2pdf.py TPnn/TPnn.md` for each sheet, the syllabus and the keys. Open one page image of each PDF to check the layout. Build the HTML variant only if it was chosen at intake (template D).
+4. Render: `python scripts/md2pdf.py TPnn/TPnn.md` for each sheet, the syllabus and the keys. Open one page image of each PDF to check the layout. Build the HTML variant only if it was chosen at intake: `python scripts/md2html.py TPnn/TPnn.md html/TPnn.html --seed html/seed.js --checks html/checks.json --deny <deny list>`, after `--test-seed` has passed (template D).
 
 ## Step 6: Critic pass
 
