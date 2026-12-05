@@ -59,7 +59,7 @@ The critic runs every check listed here (`critic-rubric.md`). Entries marked **[
 **AP-9. Starter code leaks the answer.** [SCAFF-2] **[blocking]**
 - Symptom: a declared type, variable name, comment, file name or sample output reveals an answer to an open design question; full solutions sit in the starter archive; a notebook already holds a solved task; the statement prints its own answers.
 - Harm: the "write" and "propose" verbs check nothing.
-- Check: for each open question, write the answer's key tokens (class names, the relationship, the value). Grep the starter, its comments, its data and all shipped files for them. Diff the shipped files against the key.
+- Check: for each open question, write the answer's key tokens (class names, the relationship, the value). Grep the starter, its comments, its data and all shipped files for them, and also the sheet's objectives, header, hints, cards and trap boxes, the figures with their source text, and the shipped check scripts. Diff the shipped files against the key. Only an open task's solution found this way is this blocking defect. A predicted value found there is AP-25, a planted bug's fix is AP-56, and a check's readable rule is a SCAFF-2 defect; none of these caps the score unless it is an open task's solution.
 
 **AP-10. Given code does not run as given.** [SCAFF-3, DEBUG-8]
 - Symptom: a typo in supplied code, an undeclared variable, a demo that does not compile, stale page references in stubs, placeholders that crash with no message.
@@ -79,7 +79,12 @@ The critic runs every check listed here (`critic-rubric.md`). Entries marked **[
 **AP-13. Several new things at once.** [STEP-1]
 - Symptom: one TP adds three mechanisms (for example interface, abstract class and generic lists), or a new tool and a new concept in the same exercise.
 - Harm: the learner cannot tell which novelty caused the failure.
-- Check: count the "New" items in each TP header. More than one concept plus one tool is flagged.
+- Check: count the "New" items in each TP header, and the new concepts its sections actually practise (a new data model counts). More than one concept plus one tool is flagged, and so is a header whose "New" line differs from its syllabus row.
+
+**AP-59. Open tasks eroded by their scaffolding.** [SCAFF-8] (not blocking)
+- Symptom: a card, worked example, hint or trap-box example that already meets a graded criterion of the open task (it gives the task's skeleton, the operator it needs, or the fix it asks for), so the open task becomes a completion task.
+- Harm: the last exercise, where independence is built, checks nothing; each item looks defensible alone, so the erosion recurs in every TP.
+- Check: for each open task, list its graded criteria. For each shipped card, example, hint and trap box, mark which criteria it already meets. Any mark is a defect.
 
 ## D. Expected outputs and verification
 
@@ -116,12 +121,27 @@ The critic runs every check listed here (`critic-rubric.md`). Entries marked **[
 **AP-54. Only the showcase seeds verified.** [CORR-9, VERIFY-13] **[blocking when a shipped check rejects the reference]**
 - Symptom: the key and the check script were run for two named keys only. A shipped check fails correct code on some cards (a body hits a wall in a small, fast arena). A reference fix breaks when the seed has already put an item in the target state. A sheet claim about seeded values ("a 5-digit seed") is false for many keys.
 - Harm: a correct learner is told they are wrong, or meets a branch nobody ran. They learn to distrust the checks.
-- Check: script the seed→parameter function. Run every reference and every shipped check over about 20 random keys, plus the keys at each parameter's minimum and maximum and one per seed-dependent branch. Every check must pass the reference for every key. Grep the sheets for claims about seeded values and test each one on the sweep.
+- Check: script the seed→parameter function. Run every reference and every shipped check over about 20 random keys, plus the keys at each parameter's minimum and maximum and one per seed-dependent branch. Every check must pass the reference for every key. Grep the sheets for claims about seeded values and test each one on the sweep. Where the seed space is finite, a script proves each check's margins over every seed from the check's own constants. Each check fails on an empty key, and so do all its siblings (VERIFY-13).
 
 **AP-55. The writer's harness replaces the learner's procedure.** [CORR-10]
 - Symptom: the reference outputs come from a script that does things differently from the sheet: both actors launched at the same instant, a database pre-seeded, a step skipped. A timed human step ("start window B within 10 s") was never tried at human speed.
 - Harm: followed as written, the step does not produce the Expected result, so the lab's lesson (here, the race anomaly) disappears.
-- Check: for each step, compare the sheet's commands and order with what the harness ran. Repeat at least one run by the sheet's procedure, and run every timing-dependent step at the slowest plausible human pace.
+- Check: for each step, compare the sheet's commands and order with what the harness ran. Repeat at least one run by the sheet's procedure, and run every timing-dependent step at the slowest plausible human pace. Every GUI step was done once by a person, with a click-through log and a diff of the saved files against the sheet; otherwise its header says "not clicked through" (CORR-10).
+
+**AP-58. The spec is narrower than its Expected.** [CORR-12] (not blocking)
+- Symptom: a later Expected or a shipped check needs a helper, field or call that the task's spec never asks for; the reference passes only because its author knew it.
+- Harm: a learner who follows the spec exactly cannot reach the Expected, and concludes their correct work is wrong.
+- Check: for each open task and TODO, run a solution built only from the spec's bullets through every later Expected and check, over the seed sweep, plus negative controls written to a looser reading that must miss. Grep each starter's TODO comments for helpers the sheet's spec does not name.
+
+**AP-61. Evidence that cannot vouch for the current files.** [CORR-13, CORR-14] (not blocking)
+- Symptom: a check reads a stored log ("737 of 737 runs OK") without checking that its inputs are unchanged; pasted blocks are matched against the union of all outputs; superseded runs still sit in the folder the check reads; a number in prose or a figure that no output file holds.
+- Harm: a stale or wrong claim passes every check, and the learner meets a value the material never produced.
+- Check: each evidence log starts with input hashes, and the series check recomputes them. Each pasted block names its output file and matches it. Every number in prose, figures and objectives is found in a named output file.
+
+**AP-62. A tool that hides environment failures or touches protected state by default.** [VERIFY-14] (not blocking)
+- Symptom: a stopped server, a crash or a missing binary reported as FAIL (or as PASS); a sweep summary that counts such keys; an author tool that, given no argument, runs on the learner's reference keys or rebuilds protected data.
+- Harm: environment faults are filed as series defects or hidden by them, and a routine command destroys the state the keys were produced from.
+- Check: run each check and tool against an unreachable server (a port where nothing listens) or a wrong binary path, never by stopping a server others rely on; each must report an ENV ERROR with its own exit code. Run each author tool with no argument; it must print usage and stop.
 
 ## E. Figures
 
@@ -155,7 +175,7 @@ The critic runs every check listed here (`critic-rubric.md`). Entries marked **[
 **AP-25. Questions only after the action.** [KCHECK-1]
 - Symptom: every question follows a step whose output is on screen; no prediction anywhere in the TP.
 - Harm: answers are read off the screen, not reasoned.
-- Check: each TP contains at least one prediction that the learner records before the corresponding action.
+- Check: each TP contains at least one prediction that the learner records before the corresponding action. Each predicted value is absent from all the text above its prompt (header and objectives included) and from every Expected block before its reveal, and its answer sits in the sheet's closing section, not in the key (VERIFY-3).
 
 **AP-26. A debugging moment that exists by accident and is not used.** [DEBUG-1, DEBUG-8]
 - Symptom: a given program with a hidden defect, an undocumented hardware limit that makes a launch fail silently, a diverging step size in a plot, bugs in the answer key. None of them is named or questioned.
@@ -173,16 +193,16 @@ The critic runs every check listed here (`critic-rubric.md`). Entries marked **[
 - Check: each concurrency or isolation topic has a two-actor lab with an observed anomaly.
 
 **AP-56. The trap box solves the debugging task.** [DEBUG-9, SCAFF-2]
-- Symptom: an "old-tutorial trap" box, a reference card or a conventions note that prints the fix for the same TP's planted bugs.
+- Symptom: an "old-tutorial trap" box, a reference card, a conventions note, a hint, an objective line, a figure or the starter that prints the fix for the same TP's planted bugs, or a hint that maps each fault to the row that fixes it. Placing the card after the debug moment does not change this.
 - Harm: the planted-bug task is solved before it starts, and the learner never practises the search.
-- Check: for each planted bug, grep the sheet, its cards and the starter comments for the fixed line. It may appear only in the key.
+- Check: for each planted bug, list its fix tokens (the fixed line, the renamed API, the corrected base type). Grep the whole TP's learner material for them: sheet, header, objectives, cards, hints, Expected blocks, trap box, explain-back, figures and their sources, starters, and the syllabus row. They may appear only in the key. A planted bug on the API this TP's card must teach is flagged (DEBUG-2).
 
 ## G. Anti-copy and personalisation
 
 **AP-29. Identical data and accounts for everyone.** [COPY-1, COPY-2]
 - Symptom: the same constants, datasets, graphs and VM account for every learner; screenshots with no personal marker.
 - Harm: any solution or screenshot can be reused, and nothing proves the learner ran anything.
-- Check: grep each TP for the seed or identity marker. The expected outputs in the key must be functions of the seed, not constants.
+- Check: grep each TP for the seed or identity marker. The expected outputs in the key must be functions of the seed, not constants. The shipped config holds no key the checks accept, and every check refuses the sheets' example keys outside a marked example mode (COPY-1).
 
 **AP-30. Variants that change only the numbers.** [COPY-4]
 - Symptom: "variant B" with the same structure and new constants; old editions filed as if they were variants.
@@ -204,7 +224,7 @@ The critic runs every check listed here (`critic-rubric.md`). Entries marked **[
 **AP-33. A setup with no failure branch.** [ENV-2]
 - Symptom: the install steps show only success; the failure is "see the demo"; no verification command; no fallback.
 - Harm: the learner's first failure is undiagnosable and happens before any content.
-- Check: each setup step has a verification command, its expected output, and at least one known failure with cause and fix.
+- Check: each setup step has a verification command, its expected output, and at least one known failure with cause and fix. Each failure row was run: its message reproduced, and its fix applied until the gate prints PASS (ENV-2).
 
 **AP-34. Engine or shell switched silently.** [ENV-5]
 - Symptom: the answers use one SQL dialect while a later sheet names another engine; shell syntax for a shell the OS does not use by default.
@@ -274,6 +294,11 @@ The critic runs every check listed here (`critic-rubric.md`). Entries marked **[
 - Symptom: the solution in the same file or archive, or pages after the statement.
 - Harm: the attempt is skipped.
 - Check: no key content in statement or starter files; keys revealed only after submission. Grep every sheet and starter for `answers/` and `answers\`. Any instruction to open, copy from or read that folder before the attempt is this defect, even for a "baseline" (THREAD-2).
+
+**AP-60. Learner material that cites the author's workshop.** [DELIV-7] (not blocking)
+- Symptom: a sheet caption, key, starter comment or syllabus that names an author tool, a review round, a fix note, an evidence folder or a research file; a syllabus with no learner-package manifest; an author tool that holds a solution, named in learner material.
+- Harm: the learner looks for files they never receive, or finds the one that holds the answers; review history reads as if the material were unfinished.
+- Check: grep every learner-facing file for the author tool names, `critic/`, `tools/` paths of the author's tree, review and fix-round wording, and research file names. Only the manifest's "never handed out" line may name them. The syllabus has a manifest and states the delivery rule.
 
 **AP-47. Correction = final answer only.** [CORR-3, CORR-4]
 - Symptom: boxed values with no steps; "see the lesson"; a photographed notebook; no common errors.

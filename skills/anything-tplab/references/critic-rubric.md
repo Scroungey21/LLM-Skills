@@ -10,8 +10,11 @@ The academic critic uses this rubric to score a TP series written by the skill. 
    - Run at least one learner key of your own choosing, plus a few keys at the extremes of the seeded parameters, through the references and the shipped checks (AP-54).
    - Diff printed code in the keys and sheets against the files that ran (AP-45, AP-57).
    - Do not read the writer's self-review before scoring.
-3. **Score each per-TP criterion for each TP**, from 0 to 4, using the anchors below. A criterion's series score is the **mean over the TPs, rounded down to the nearest 0.5**. Report the weakest TP for each criterion.
+   - Before running any series tool, read what it writes (the instructor note, DELIV-7, or the tool's source). Run tools that write inside the series on a copy of it.
+   - List in the report every file your runs created or changed, by-products such as `__pycache__` included, and every scratch state you created and removed.
+3. **Score each per-TP criterion for each TP** as a whole number from 0 to 4, using the anchors below. A criterion's series score is the **mean over the TPs, rounded down to the nearest 0.5**. Report the weakest TP for each criterion.
 4. **Score each series-level criterion once**, from 0 to 4, in steps of 0.5, so that series and per-TP criteria move by the same grain.
+   - When the series is only partly written (planned TPs, a capstone named but not written), score the plan as written and list in the report what can only be confirmed once those TPs exist.
 5. **For every score, quote the evidence** the criterion asks for: a file, a section or step, and a short excerpt or a count. A score with no quoted evidence counts as 0.
 6. **Compute the total** (below), then apply the blocking caps.
 7. **Report:**
@@ -149,6 +152,7 @@ total = Σ over the 13 criteria of  weight × score / 4
 - The per-TP criteria use their series score (mean over the TPs, rounded down to 0.5).
 - The weights add up to 100: P1 8, P2 12, P3 8, P4 10, P5 8, P6 7, P7 7, P8 6, S1 8, S2 7, S3 7, S4 5, S5 7.
 - If P8 is n/a for **every** TP, share its 6 points across P1–P7 in proportion to their weights (each weight × 66/60).
+  - Worked example: P2's weight becomes 12 × 66/60 = 13.2, and P1's 8 × 1.1 = 8.8. A P2 series score of 3.5 gives 13.2 × 3.5 / 4 = 11.55 points. Round only the final total.
 - If P8 is n/a for only some TPs, average P8 over the TPs where it applies.
 - Round the total to the nearest integer.
 
@@ -169,6 +173,8 @@ Each blocking defect found caps the total, whatever the criteria add up to. When
 | A given starter or data file that does not run or load as given, with no declared gap, in more than one TP | AP-10, AP-38 | 60 |
 | More than one assessed item never trained in any TP | AP-1 | 60 |
 | Versions that conflict between files for the same tool | AP-32 | 65 |
+
+"Printed reference code that differs from the file that ran": a printed block whose text appears byte for byte in the file that ran, and differs only by the wrapper the file puts around it (a print helper, `.toArray()`), does not differ. Say in the report which blocks you read this way. (CORR-11 asks writers to mark such blocks as extracts.)
 
 ## Report template
 
