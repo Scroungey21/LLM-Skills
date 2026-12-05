@@ -170,14 +170,37 @@ Rules for the sheet:
 
 ## D. Interactive HTML variant (only when the learner asks for it)
 
-The Markdown stays the source. The HTML page adds:
-- collapsible hints in increasing strength;
-- a seed field that recomputes the learner's parameters in the page;
-- self-check fields that compare the learner's entered value with the expected value or tolerance, for values that are not secrets.
+The Markdown stays the source. `scripts/md2html.py` reads one sheet and writes one self-contained page, `html/TPnn.html`; it never writes Markdown. The page keeps the sheet's section order and content (code blocks byte for byte, tabs included) and works offline: CSS and scripts are inline, images are embedded as data URIs (or referenced relatively with `--link-images`), and nothing is fetched from the network.
 
-Never put the answer key in the page. It keeps the TP's section order and works offline.
+```text
+python md2html.py TPnn/TPnn.md html/TPnn.html --seed html/seed.js --checks html/checks.json --deny tools/deny.txt
+python md2html.py --check html/TPnn.html --deny tools/deny.txt --source TPnn/TPnn.md
+python md2html.py --hash-check <id> <value> [--tol <t>]
+python md2html.py --test-seed html/seed.js --ref <module.py:function | "command"> --keys <keys.txt> [--node <path>]
+```
 
----
+Every mode reports PASS (exit 0), FAIL (exit 1) or ENV ERROR (exit 2: node or a file missing, a reference that crashes, a usage error) [VERIFY-14]. A build ends with `--check` on the page it wrote.
+
+**Conventions in the sheet** (nothing to add for most sheets):
+- **Hints:** a paragraph that starts with "Hints" and says "increasing strength" (bold or not), directly followed by a numbered list, as template B asks for. Each item becomes a closed "Hint n" block that opens on a click. For a sheet in another language, pass `--hints-label <regex>`.
+- **Closing sections:** "Prediction answers", "Check yourself" and "Answers to the entry check" are folded behind a "Show" block [VERIFY-3].
+
+**The seed module** (`html/seed.js`, one per series) is a classic script, inlined into the page. Its contract:
+- It defines `function tplabSeed(key)` with `function` or `var`, never `export` or a top-level `let`/`const` only, so the same file runs inlined and in the test harness. It may add `if (typeof module !== "undefined") module.exports = { tplabSeed };`.
+- `tplabSeed(key)` returns a flat object of the learner's parameters (numbers, strings, or arrays of them), named as in the sheet. For an unusable key (empty, no letter or digit), it returns `{ error: "<what to fix>" }`, and the page shows that message (an empty field shows a prompt instead) [VERIFY-13].
+- **It shows only what this TP gives the learner.** The module is learner material, so its code and its output pass the leak check [SCAFF-2]. It never ports a function the learner writes in this TP, and never shows a value the sheet asks them to compute or predict. A TP in which the learner writes the seed function itself is built without `--seed`, or with a reduced module. The deny list carries that TP's TODO and open-task answer tokens, not only its debugging fixes. Seen when this tool was first run: a series' full seed module put the TODO functions and the open task's reference algorithm into the first TP's page, the very TP in which the learner writes them.
+- Optional: `var TPLAB_EXAMPLE_KEYS = [...]`. The page then marks every key whose result equals an example key's result as "example key, not your hand-in", so spelling variants are caught too [COPY-1].
+- It uses no network and no storage. Port integer arithmetic exactly: `Math.imul(...) >>> 0` for 32-bit hashes, `BigInt` where a product passes 2^53 (a linear congruential generator does), and Python's floor `%` and `//` where the reference uses them on negative numbers.
+- **Test the port before publishing:** `--test-seed` runs `tplabSeed` in node over a keys file and compares each result with the reference implementation, field by field, and prints a diff for each mismatch. The reference is `module.py:function` (a Python function from key to dict) or a command that reads one JSON key per line on stdin and prints one JSON object per line. The keys file has one key per line, and a blank line is the empty key; use the CORR-9 sweep keys plus the empty key, upper case, spaces, accents and digits only. Error texts are compared by presence only.
+
+**Self-checks** compare a value the learner types with the expected one, without the page holding the value:
+- `html/checks.json` holds only salted SHA-256 digests. Make each entry with `--hash-check` from a value of a real run [CORR-13], then add `"after": "<start of a heading>"` (the check goes at the end of that section) and `"label"`. The build refuses any other field, so a plain value cannot slip in.
+- **exact** checks are for words and integers: the text is NFC-normalised, trimmed, lower-cased, with spaces collapsed, and plain decimals are canonical ("3.0" = "3").
+- **band** checks (`--tol t`) are for measured numbers: the digests cover bands of width t/2 (or `--width`) around the value. The page accepts every value within ±t, and can accept up to one band width beyond it. A decimal comma is accepted.
+- The page compares digests with `crypto.subtle`, or with an inline SHA-256 when that is missing. Python builds and the page checks with the same normalisation; test both on a few inputs when you change it.
+- **Say plainly what a digest does not do.** It keeps the value out of the page's source, but a value with few possibilities (a small integer, a yes/no) can be found by trying them all. Use self-checks for learning feedback, never for graded items. A value that depends on the learner's seed cannot be hashed into a page shared by every key: leave it to the shipped check script, and say so in the sheet.
+
+**Never in the page:** the answer key, anything read from `answers/`, a planted bug's fix, an open task's solution. `--check` fails on a path inside `answers/`, on any value of the series' deny list (the key's answer tokens, kept in the author's tree and never handed out [DELIV-7]), on an external URL in an attribute or CSS rule that loads a resource (`src`, `srcset`, `<link href>`, `url()`, `@import`; ordinary `<a href>` links are fine), on a network call in an inline script, and, with `--source`, on a heading sequence, code block or table count that differs from the sheet [SCAFF-2]. The build refuses an input under `answers/` and an output that is not `.html`.
 
 ## E. `INSTRUCTOR.md` (series root, never handed to the learner) [DELIV-7]
 

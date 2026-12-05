@@ -345,19 +345,97 @@ Each profile has the same fields:
 - **Pitfalls:** 95 % walkthroughs; blurry captures; design skills handed over ready-made; dashboards with no question.
 - **A TP is:** one artefact built from a small inspectable dataset, reconciled with its source, and used to answer a stated question.
 
-## 20. Creative 3D software (animation, modelling)
-- **Loop:** reference → block out the key poses → spline or refine → check the numbers by script → playblast or render → critique → polish.
-- **Verify, in three tiers:**
-  - [S] structure by script (keys on contact frames, constraints, frame range, output files present);
-  - [Q] motion by sampling evaluated positions (decaying apex heights, foot drift under a threshold, cycle continuity, parabola fit);
-  - [V] human eye with a rubric (appeal, weight, timing).
-- **Figures:** rendered frames or a playblast; graph-editor curves; reference footage frames.
-- **Debug:** a render that "succeeds" with no camera and no file (check the output, VERIFY-9); API removals from older versions; foot sliding; an action not assigned to its slot.
-- **Anti-copy:** the learner's own video reference; a per-learner timing chart (frame counts); critique notes citing frame numbers.
-- **Safety:** auto-run scripts off for downloaded files; wrist and eye breaks; keep renders small.
-- **Env:** pin the release (LTS vs latest, with the features that exist only in latest flagged); headless rendering with an explicit engine; only own or generated rigs and assets.
-- **Pitfalls:** tutorials for older versions; menu items that need a UI and do not run headless; judging only by eye when numbers exist.
-- **A TP is:** one principle or mechanic animated on a simple rig, checked at [S] and [Q] by script and at [V] by rubric.
+## 20. Creative 3D software (modelling, game assets, rigging, animation, look-dev, rendering)
+
+**Evidence.** Every claim below about what a script can check cites a headless probe that passed on Blender 5.3.0 (Windows 11, AMD Radeon 890M integrated GPU, December 2026), run as `blender -b --factory-startup --python-exit-code 1 --python <probe>.py`. Probe ids are written "probe Pnn" so they are not read as rubric criteria. On another tool or another pin, probe again before relying on a claim (`research-workflow.md` R6, ENV-1).
+
+| Probe | What it ran |
+|---|---|
+| P01 | bmesh topology metrics and applied transforms, on a fixture with known answers |
+| P02 | UV islands, overlap, UV space used and texel density |
+| P03 | Cycles devices (CPU, GPU), timed renders cold and warm, EEVEE |
+| P04 | high-to-low normal bake, with a control bake |
+| P05 | glTF and FBX export, then re-import and count comparison |
+| P06 | Rigify enable, generate, and reopen without the add-on |
+| P07 | automatic weights, normalisation, deform hierarchy |
+| P08 | Geometry Nodes scatter with a seed |
+| P09 | environment pieces and version-sensitive names (engines, compositor, sky, ocean, DoF) |
+| P10 | wheel driver, Follow Path, motion blur on and off |
+| P11 | render metrics read back with numpy, across seeds, devices and engines |
+| P12 | what a saved `.blend` keeps, and which GUI operators refuse to run headless |
+| P13 | bundled add-on inventory |
+| P14 | exit code of a failing script with and without `--python-exit-code` |
+
+- **Loop, by sub-domain.** Each TP takes one sub-loop as its primary loop (see "Mixing natures", rule 1):
+
+  | Sub-loop | Practice loop |
+  |---|---|
+  | Modelling | reference and real dimensions → block-out → topology → hygiene check → detail (bevels, modifiers) → check again |
+  | Game asset | high poly → low poly → UV → bake → PBR textures → LODs → export → re-import and compare → engine import |
+  | Rigging and skinning | metarig → generate → weights → normalise → deform test across poses |
+  | Animation | reference → key poses → breakdowns → spline → check the numbers → render or playblast → critique → polish |
+  | Procedural and drivers | parameters and seed → evaluate → count or measure over frames → vary one parameter |
+  | Look-dev and photoreal | reference photos → camera and lens → light (HDRI or sky) → materials → EEVEE iterations → Cycles final with denoising → compositing → compare with the reference |
+
+- **Verify, in three tiers:** [S] structure by script, [Q] quantities by script, [V] human eye with a rubric. A check script opens the saved `.blend` in a new process and reads it. What a script can verify, with its instrument and tolerance:
+
+  | Check | Instrument | Tolerance | Probe |
+  |---|---|---|---|
+  | Topology | bmesh counts: triangles, quads, n-gons, non-manifold edges, loose and duplicate vertices, flipped faces on closed islands | exact integers; test the detector on a fixture with known answers first | P01 |
+  | Transforms and real size | scale and rotation applied; `object.dimensions` in metres | applied: exact; size: a design choice (for example ±1 % of the declared size), say so | P01 |
+  | UVs | islands, overlapping island pairs and overlap pixels, UV space used, loops outside 0–1, texel density per island in px/m for the declared texture size | overlap 0 unless stacking is declared; density band a design choice (for example ±10 % of the target) | P02 |
+  | Bake output | the image exists at the declared size; its non-black share; its share of non-flat normal pixels compared with a control bake of the low poly onto itself | relative to the control (the control's non-flat share was 0), never an absolute pixel value | P04 |
+  | Export round-trip | export, re-import in a fresh scene, compare counts | triangles, materials, images, bones and actions equal. Known deltas: glTF raises the vertex count (seams and hard edges split vertices) and adds a bone-shape helper mesh; FBX with leaf bones adds one bone per chain end (`*_end`). Compare triangles, not vertices, and exclude `*_end` bones or export without leaf bones | P05 |
+  | Rigify rig | generation in a script; bone counts by prefix (DEF, ORG, MCH), deform flags, invalid drivers, DEF-bone world positions before and after a control move | counts exact on the pinned Rigify; invalid drivers 0; a DEF bone moves when its control moves (IK and FK); the rig also works in a new process without the add-on | P06 |
+  | Weights | per-vertex weight sum, influences per vertex, unweighted vertices, weights on non-deform bones, deform-parent chain | automatic weights sum to 0.975–0.998, not 1: normalise (and limit influences) before export, then require sums of 1 within 1e-4, influences ≤ the declared limit, 0 unweighted vertices | P07 |
+  | Geometry Nodes | instance count from the evaluated depsgraph; a hash of the instance positions | with a fixed seed: same count and hash on every run; another seed changes them; count ≈ density × area | P08 |
+  | Drivers and constraints | evaluate at several frames: wheel angle against distance / radius; distance to the path and tangent alignment | from the measured error with a margin (the driver error was below 1e-6 rad; the path error 0.02 m) | P10 |
+  | Settings | engine id, view transform, sky type, depth of field, motion blur, evaluated ocean height range over time | exact values | P09 |
+  | Render metrics | render to EXR or PNG, load the file and read it with numpy (a Render Result's pixels cannot be read headless): mean luminance; mask coverage through the Object Index pass (or holdout alpha); mean absolute pixel difference; streak width with motion blur on and off | luminance within 1 % of the reference render on the same engine; coverage within ±0.005 of the declared share; pixel difference ≤ 4 × the seed-noise floor measured on the learner's own scene; never compare EEVEE with Cycles | P10, P11 |
+
+  **Never compare images by hash.** In probe P11, the same scene differed between two seeds, between CPU and GPU with the same seed, and between denoised engines. A hash would fail correct work, so checks use the metrics above. A render check also checks that the file exists, with its resolution and frame count (VERIFY-9).
+- **What needs the GUI.** These refuse to run headless (probe P12):
+  - sculpt and weight-paint strokes;
+  - interactive tools such as loop-cut slide;
+  - viewport renders (`render.opengl`) and screenshots.
+
+  Every GUI step must leave a state in the saved `.blend` that a shipped check reads (probe P12): vertex-group weights, a sculpt's displacement against the base mesh or a mask attribute, painted image pixels, shape keys, the modifier stack, node trees, markers. An image with no user is dropped on save, so painted images are packed or given a fake user (probe P12). A custom property or text block the learner ticks can locate the step, but it proves nothing alone. A person still clicks the step through once before release (CORR-10, AP-55).
+- **Headless traps for check writers:**
+  - `-b --python` exits 0 after a Python exception unless `--python-exit-code 1` is passed (probe P14). Pass it, and still print PASS or FAIL (VERIFY-9, VERIFY-14).
+  - Run with `--factory-startup` and never save preferences, so the learner's add-ons and settings cannot change a result.
+  - Rigify in a script needs `addon_utils.enable("rigify", default_set=True)`. It lasts for the session only; `default_set=False` raises a KeyError inside Rigify's own register (probe P06).
+  - 5.x renames that break 4.x snippets:
+    - the EEVEE id is `BLENDER_EEVEE`, not `BLENDER_EEVEE_NEXT` (probe P09);
+    - the compositor is `scene.compositing_node_group`; `scene.node_tree` and `CompositorNodeComposite` are gone, and file output is `CompositorNodeOutputFile` (probe P09);
+    - a Geometry Nodes modifier input is set through `mod.properties.inputs[<socket id>]["value"]`, and `mod["Socket_2"] = ...` raises a TypeError (probe P08);
+    - motion blur is `scene.render.use_motion_blur` and `scene.render.motion_blur_shutter`; `scene.cycles.motion_blur_shutter` is gone (probe P10);
+    - the Musgrave texture node is gone (its types moved to Noise Texture) (probe P09); `mesh.use_auto_smooth` is gone (probe P12);
+    - `Material.use_nodes` prints a deprecation warning (probe P03).
+  - Re-fetch `preferences.addons["cycles"].preferences` after a factory reset: a kept pointer crashed Blender (probe P03).
+  - A GPU device type with no devices falls back to the CPU silently. Read the device actually used from the `--debug-cycles` log (probe P03).
+- **Render budgets.** Never type a timing by hand.
+  1. Measure on the target machine: render the TP's test frames with its own settings, cold and warm, and log the seconds and the device actually used (probe P03).
+  2. Record the numbers from that log in the sheet, with a "machine" line (CORR-13, ENV-6).
+  3. Size the samples, resolution and frame counts so that every render step fits the TP's time budget (DELIV-6) on an integrated GPU. Extrapolate a sequence from its test frames before rendering it.
+  4. Iterate in EEVEE, the fastest in probe P03. Render with Cycles at the end, with denoising. In probe P03 an integrated GPU through HIP rendered Cycles at about CPU speed, so plan on CPU numbers and treat the GPU as optional.
+  5. Checks gate on the declared budget, never on an absolute time.
+- **Assets.** Third-party models, textures, HDRIs, rigs and add-ons follow SAFE-10: a licence that permits the use (prefer CC0), a manifest row with a SHA-256 hash, and add-ons and rigs version-tested on the pinned release. A platform's compatibility metadata is a claim, not a test. Bundled add-ons (Rigify, Node Wrangler, glTF, FBX) need no download (probe P13); do not install a site copy over a bundled one. Reference photos of people or places follow SAFE-9.
+- **Figures:** renders made by the run (EEVEE, Workbench or Cycles through `render.render`, since viewport renders refuse headless, probe P12); the reference photo next to the render, with the metrics printed; graph-editor curves; node trees and paint states captured during the click-through (FIG-7).
+- **Debug:**
+  - a render that "succeeds" with no camera and no file (VERIFY-9), or a check that "passes" because an exception exited 0 (probe P14);
+  - unapplied scale that skews bevels and texel density (probe P01);
+  - overlapping UV islands that corrupt a bake (probe P02);
+  - weights that do not sum to 1 (probe P07);
+  - an FBX that comes back with extra bones (probe P05);
+  - a 4.x snippet that meets a 5.x rename (the traps above);
+  - a silent CPU fallback that blows the render budget (probe P03);
+  - a painted image lost on save (probe P12);
+  - foot sliding, and an action not assigned to its slot.
+- **Anti-copy:** seed-derived targets (real-world dimensions, a texel density, a Geometry Nodes seed and density, a focal length, a sun angle, a wheel radius); the learner's own reference photos and video; a per-learner timing chart; critique notes citing frame numbers; the key in render file names.
+- **Safety:** auto-run Python off for downloaded `.blend` files, and add-ons treated as code (SAFE-8); asset provenance (SAFE-10); people in references (SAFE-9); long renders heat a laptop, so keep them within the measured budget; wrist and eye breaks.
+- **Env:** pin the release (LTS vs latest, with the features that exist only in latest flagged); checks run in the tool's bundled Python with an explicit engine; state the GPU path and its CPU fallback (ENV-6); one project layout for the series (source, export, textures, checks, renders, asset manifest).
+- **Pitfalls:** tutorials for older versions; menu items that need a UI and do not run headless; judging only by eye when numbers exist; image hashes as checks; heavy assets (8k textures, multi-million-polygon models) on an integrated GPU.
+- **A TP is:** one asset, rig, shot or look on the series' thread scene, checked at [S] and [Q] by a shipped script that reads the saved `.blend` and the rendered files, and at [V] by a rubric, with every render inside a measured budget.
 
 ## 21. Business and economics
 - **Loop:** scenario → extract the data into a timeline table → compute the indicators → apply the decision rules → test sensitivity → recommend, with one risk.
