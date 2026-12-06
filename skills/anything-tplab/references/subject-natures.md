@@ -12,6 +12,7 @@ Each profile has the same fields:
 - **Env**: the environment.
 - **Pitfalls**: problems specific to this nature.
 - **A TP is**: what one TP means for this nature.
+- **Look**: the page's look (PAGE-7): the theme preset of `md2html.py`, where the palette and type come from, the tone, and what the hero and the concept strip show.
 
 ---
 
@@ -44,6 +45,7 @@ Each profile has the same fields:
   - consoles that break accented text;
   - tutorials for older language versions.
 - **A TP is:** one new concept in a fixed frame (entities + container + test), with a solved old task re-posed in the new notation, ending in a free task and a key that has been run.
+- **Look:** technical, preset `lab` with the editor's code colours; calm and exact. Hero: the finished program's real output. Concept strip: memory or box-and-arrow states. Each step ends on its exact "you should see" line.
 
 ## 2. Frameworks and app development (web back-end, enterprise Java, mobile, front-end)
 - **Loop:** configure the build → reach "empty but running" → add one layer → test that layer alone → connect it → observe the runtime evidence (log, status code, network panel).
@@ -68,6 +70,7 @@ Each profile has the same fields:
   - deliverables defined only in an LMS page;
   - traps announced instead of met.
 - **A TP is:** one layer or feature added to a running app that grows across the series, verified by status codes, logs and data state.
+- **Look:** technical, preset `lab` tinted with the framework's brand colour; calm. Hero: the running page or a status-code exchange. Concept strip: a layer and request-flow map.
 
 ## 3. Game engines (Unity, Godot ...)
 - **Loop:** script → run a scene → observe (in play and in logs) → assert with scripted input → tune.
@@ -94,6 +97,7 @@ Each profile has the same fields:
   - defaults change between minor versions;
   - headless runs cannot judge visuals or "feel": mark those steps as eye-only and give them a rubric.
 - **A TP is:** one mechanic in a small playable scene, with an automated behaviour test and one human-judged item.
+- **Look:** creative tool, preset `studio` in the editor's own greys and accent, its UI font through the system stack; encouraging, like a game-dev tutorial. Hero: the playable scene. Concept strip: node or signal sketches. Real annotated editor screenshots.
 
 ## 4. Algorithmics and data structures (complexity made measurable)
 - **Loop:** trace on paper → predict cost → implement → measure → plot over the theory → explain the gap.
@@ -114,6 +118,7 @@ Each profile has the same fields:
   - a jump from operation counting to recurrences with no bridge (STEP-5);
   - a structure TP with no I/O example.
 - **A TP is:** a paper TD item implemented, measured and compared with its prediction.
+- **Look:** technical, preset `lab`; exact. Hero: the structure drawn after the last operation. Concept strip: box-and-arrow states and a cost curve.
 
 ## 5. Parallel and high-performance programming
 - **Loop:** sequential baseline → parallelise one part → check correctness against the baseline → measure speedup and efficiency → explain the overhead.
@@ -125,6 +130,7 @@ Each profile has the same fields:
 - **Env:** state the hardware needed and give a fallback (CPU-only variant, hosted runtime); give one timer and one unit; decide whether GPU time counts memory copies.
 - **Pitfalls:** speedup defined first inside an assessment; inputs that do not make the time grow; a report template from another course.
 - **A TP is:** one parallel pattern applied to a known kernel, with correctness checked against the baseline and scaling measured.
+- **Look:** technical, preset `lab`; exact. Hero: the speedup plot. Concept strip: decomposition and communication diagrams.
 
 ## 6. Databases and query languages (relational and NoSQL)
 - **Loop:** model on paper → load known data → query → compare with the expected rows and counts → explain (plan, trace) → contrast with the other model.
@@ -151,6 +157,7 @@ Each profile has the same fields:
   - concurrency only on paper;
   - indexing never measured.
 - **A TP is:** one construct (or one data-model family) on one shared domain, with exact expected results and one measured performance step.
+- **Look:** technical, preset `lab` with the shell's colours for query output; exact. Hero: the data model with its result rows. Concept strip: entity and dependency map.
 
 ## 7. Mathematics: proof and computation
 - **Loop:** compute small cases → observe → conjecture → prove → check the proof's claim numerically → write the result in exam form.
@@ -167,6 +174,7 @@ Each profile has the same fields:
   - no common errors listed;
   - exams that test untrained items.
 - **A TP is:** a "show that ... hence ..." ladder with one numerical rung added, and a final paper-only transfer item (ALIGN-4).
+- **Look:** technical, preset `atelier` (paper); patient. Hero: the key figure or the statement to prove. Concept strip: small worked pictures (domain, cobweb, level set).
 
 ## 8. Applied optimisation and numerical methods
 - **Loop:** model (variables, objective, constraints) → solve by hand on a small case → encode → solve with the tool → match the optimum → perturb → interpret.
@@ -182,6 +190,7 @@ Each profile has the same fields:
 - **Env:** pin the solver, spreadsheet or library versions (GUI menus differ across versions); ship the instance files.
 - **Pitfalls:** missing expected optima; a solution bundled with the statement; tool work never assessed; divergence plotted but never questioned.
 - **A TP is:** one method on a fixed benchmark family, compared with the previous method on the same table.
+- **Look:** technical, preset `lab`; exact. Hero: the feasible region with the optimum marked. Concept strip: model parts (variables, objective, constraints) as one map.
 
 ## 9. Statistics
 - **Loop:** state the question → check the conditions → compute or simulate → read the graph → conclude in context → state what the result does not mean.
@@ -193,6 +202,7 @@ Each profile has the same fields:
 - **Env:** one language for the labs and the assessed code; data shipped with its expected first rows.
 - **Pitfalls:** labs in one tool and exams in another; no interpretation rubric; wrong published solutions; seed traps left unexplained.
 - **A TP is:** one inference or description method applied to a real dataset, with a context sentence graded by its key.
+- **Look:** technical, preset `lab`; careful. Hero: the dataset's key plot. Concept strip: sampling distribution and conditions as drawn cards.
 
 ## 10. Physics and signals
 - **Loop:** predict (model) → measure or simulate → compare with uncertainty → explain the gap → refine the model (MEASURE-5).
@@ -213,6 +223,7 @@ Each profile has the same fields:
   - no estimate before computing;
   - unverified AI-made keys.
 - **A TP is:** one measurable claim, predicted, measured (real or simulated) and compared within a stated tolerance.
+- **Look:** technical, preset `lab`; exact. Hero: the setup diagram with conventions printed on it. Concept strip: model → measure → compare loop.
 
 ## 11. Electronics, embedded and IoT
 - **Loop:** schematic → part identification → wiring → wiring gate → power → verify each link with a known-good tool → code against it → observe the physical behaviour.
@@ -239,6 +250,7 @@ Each profile has the same fields:
   - a "known-good bring-up" step per peripheral.
 - **Pitfalls:** statements never run on the target; no pass condition or tolerance; credentials printed; integration labs dropped.
 - **A TP is:** one new peripheral or link brought up, verified physically, and added to a system that grows across the series.
+- **Look:** technical with a bench feel, preset `lab`; careful. Hero: a photo of the finished assembly. Concept strip: pinout and signal-flow cards. Annotated photos and wiring diagrams in the PAGE-5 colours.
 
 ## 12. EDA and PCB design
 - **Loop:** schematic capture → ERC → footprints → layout → DRC with schematic parity → fabrication outputs → inspection of those outputs.
@@ -256,6 +268,7 @@ Each profile has the same fields:
 - **Env:** pin the EDA version; resolve the CLI path (it may not be on PATH); check the global libraries before the first check; record the fab's capabilities, dated, as the design-rule input.
 - **Pitfalls:** headless checks failing on library configuration rather than on the design; fab guides written for older versions; layout quality that no CLI measures (mark it as judged by eye).
 - **A TP is:** one board stage (capture, layout, or fab package) gated by a script that must exit 0.
+- **Look:** tool, preset `studio` in the EDA tool's canvas colours; encouraging. Hero: the 3D render of the board. Concept strip: net, footprint and rule cards. Real annotated screenshots.
 
 ## 13. Systems, OS and administration
 - **Loop:** predict the state → run the command → reveal the state with a verification command → explain → script it → clean up.
@@ -267,6 +280,7 @@ Each profile has the same fields:
 - **Env:** state OS version, privileges and shell once and check every command against them; keep lecture and lab on the same hosts and names.
 - **Pitfalls:** theory chapters with no observable (memory, file systems); answers printed in the sheet; numbering collisions; shell syntax for another shell.
 - **A TP is:** one system mechanism made observable on a disposable machine, with an idempotent build and cleanup.
+- **Look:** technical, preset `lab` with terminal colours; calm. Hero: the observed state (process tree, permissions). Concept strip: mechanism and dependency map.
 
 ## 14. Networking and cloud
 - **Loop:** design the plan (on paper) → build device by device → verify after each addition → break one thing → diagnose → restore.
@@ -284,6 +298,7 @@ Each profile has the same fields:
 - **Env:** name vendor, device model and software version; prefer local emulation (namespaces, emulators); for cloud, start with a quota/region check and name exact fields instead of portal screenshots.
 - **Pitfalls:** address plans designed only on paper and never built; vendor assessed ≠ vendor practised; promised troubleshooting labs never delivered; brittle cloud versions.
 - **A TP is:** one protocol or service configured on a topology that grows device by device, with captured evidence and one designed fault.
+- **Look:** technical, preset `lab`; exact. Hero: the topology figure, which is the spec. Concept strip: protocol flow diagrams.
 
 ## 15. Security
 - **Loop:** scope → observe the normal behaviour → attack in the isolated lab → observe with a tool → defend → re-test with the same tool → recommend.
@@ -295,6 +310,7 @@ Each profile has the same fields:
 - **Env:** attacker and victim VMs from pinned images; isolation enforced, not just claimed.
 - **Pitfalls:** a legal boilerplate standing in for design; lessons that lag the labs; security reasoning asked only on the exam.
 - **A TP is:** one attack technique paired with its detection or defence, measured on the same traffic inside an enforced scope.
+- **Look:** technical, preset `lab` with a dark terminal panel; serious about scope. Hero: the lab topology with its network mode. Concept strip: attack → detect → defend flow.
 
 ## 16. Modelling and design (UML-like)
 - **Loop:** read the scenario → extract actors and entities → draw → check against the required facts and against the earlier diagrams → justify the choices → refine.
@@ -306,6 +322,7 @@ Each profile has the same fields:
 - **Env:** name the notation and one tool (or paper); text-based diagram tools allow automatic checks of structure.
 - **Pitfalls:** one photographed "right" answer; ambiguous texts producing wrong rather than different answers; a new domain in every TD; no link to the code.
 - **A TP is:** one diagram type on a case that carries across the series, graded by the facts-and-choices rubric (DELIV-4).
+- **Look:** technical, preset `atelier`; reflective. Hero: the finished diagram of the running case. Concept strip: notation cards drawn in the diagram tool's style.
 
 ## 17. Formal theory (automata, grammars, compilation)
 - **Loop:** define → build in several representations → test with accepted and rejected inputs → prove or explain → implement or run.
@@ -317,6 +334,7 @@ Each profile has the same fields:
 - **Env:** a small language or simulator, pinned; plain code is enough.
 - **Pitfalls:** figures only as images; no tool to check an automaton; labs never assessed; unique answers easy to copy.
 - **A TP is:** one formal object built, translated between representations, and tested with inputs chosen to expose errors.
+- **Look:** technical, preset `atelier`; precise. Hero: the machine or tree for the TP's language. Concept strip: the same object in two representations.
 
 ## 18. Data science, ML and AI
 - **Loop:** protocol (splits, what is measured once) → baseline → change one variable → measure → read the plot → interpret with own numbers → state the limits.
@@ -333,6 +351,7 @@ Each profile has the same fields:
 - **Env:** a check cell first that tests the real dependency (GPU, key); a folded toolbox cell; pinned model names (they change often).
 - **Pitfalls:** labs over-length for the session; dependence on external quotas; evaluation taught only by slogans; notebooks as read-only demos.
 - **A TP is:** one controlled experiment on a held-out set, with one knob changed, graded mainly on the written interpretation.
+- **Look:** technical, preset `lab` with notebook colours; curious. Hero: the result plot with its printed verdict. Concept strip: data-split and pipeline flow.
 
 ## 19. GUI tools (office, BI, spreadsheets)
 - **Loop:** see the target artefact → build it step by step → reconcile with the source → answer a question the artefact is for.
@@ -344,6 +363,7 @@ Each profile has the same fields:
 - **Env:** pin the versions (menus move); a dependency-order checklist (service running → connector → tool); a fallback import path.
 - **Pitfalls:** 95 % walkthroughs; blurry captures; design skills handed over ready-made; dashboards with no question.
 - **A TP is:** one artefact built from a small inspectable dataset, reconciled with its source, and used to answer a stated question.
+- **Look:** tool, preset `lab` in the application's own ribbon colours and UI font; encouraging. Hero: the finished artefact (dashboard, sheet). Concept strip: source → model → visual flow. Real annotated screenshots.
 
 ## 20. Creative 3D software (modelling, game assets, rigging, animation, look-dev, rendering)
 
@@ -436,6 +456,7 @@ Each profile has the same fields:
 - **Env:** pin the release (LTS vs latest, with the features that exist only in latest flagged); checks run in the tool's bundled Python with an explicit engine; state the GPU path and its CPU fallback (ENV-6); one project layout for the series (source, export, textures, checks, renders, asset manifest).
 - **Pitfalls:** tutorials for older versions; menu items that need a UI and do not run headless; judging only by eye when numbers exist; image hashes as checks; heavy assets (8k textures, multi-million-polygon models) on an integrated GPU.
 - **A TP is:** one asset, rig, shot or look on the series' thread scene, checked at [S] and [Q] by a shipped script that reads the saved `.blend` and the rendered files, and at [V] by a rubric, with every render inside a measured budget.
+- **Look:** creative tool, preset `studio`: the tool's greys (#1d1d1d, #2b2b2b), its selection orange #f5a623, cyan #40d2ff for what the tool changes, its UI font (Inter) through the system stack; encouraging, like good game-dev tutorials. Hero: the finished render or prop. Concept strip: drawn SVGs of the idea (scale as a multiplier, an origin). Real annotated screenshots. Look A is the model.
 
 ## 21. Business and economics
 - **Loop:** scenario → extract the data into a timeline table → compute the indicators → apply the decision rules → test sensitivity → recommend, with one risk.
@@ -447,6 +468,7 @@ Each profile has the same fields:
 - **Env:** a spreadsheet (pinned) or a script; all conventions stated (PREREQ-3).
 - **Pitfalls:** decision justification asked but never taught; cases off-topic for the stated goal; student-made keys with arithmetic errors.
 - **A TP is:** one decision case, computed in a sheet, stress-tested, and argued in a short memo graded by rubric.
+- **Look:** technical, preset `lab`; decisive. Hero: the cumulative cash-flow or value profile. Concept strip: indicator cards and their decision rules.
 
 ## 22. Soft skills and languages
 - **Loop:** scenario → attempt (write, speak, act) → compare with a model → feedback → second attempt → spaced reuse.
@@ -462,6 +484,7 @@ Each profile has the same fields:
 - **Env:** a recorder, a word limit and a time box per activity.
 - **Pitfalls:** solved vignettes (model shown before the attempt); recall-only exams; no rubric; one pass per topic; readings above the stated level.
 - **A TP is:** one micro-skill practised on several short scenarios of rising difficulty, with two attempts and rubric feedback.
+- **Look:** creative, preset `atelier` in warm colours; encouraging and personal. Hero: the situation (a scene, a chart to describe). Concept strip: phrase or structure cards. Model answers shown only after the attempt.
 
 ## 23. Craft and art (drawing, painting)
 - **Loop:** observe → measure (sighting) → block in → photograph the block-in → refine (value, edges) → photograph → compare with the reference → self-assess.
@@ -480,6 +503,7 @@ Each profile has the same fields:
 - **Env:** pin one method and its vocabulary; name the competing schools and say which rule applies to each exercise (eraser, ruler).
 - **Pitfalls:** photos that hide errors through crop and filters; numeric tolerances that are design choices (say so); tracing a reference.
 - **A TP is:** one fundamental (proportion, value, perspective, form) drawn from observation, photo-measured where possible, rubric-judged otherwise.
+- **Look:** creative, preset `atelier` from the medium's own paper and pigment tones; encouraging. Hero: the finished study beside its reference. Concept strip: drawn diagrams of the fundamental (sighting, value scale). Photos annotated in the PAGE-5 colours.
 
 ## 24. Physical manual skills (soldering, bench work)
 - **Loop:** safety gate → set up the bench → practise one joint type → inspect (photo + multimeter) → classify against the standard → rework → functional test.
@@ -510,6 +534,7 @@ Each profile has the same fields:
 - **Env:** pin one workmanship standard and class, one alloy, one starter kit; consumables listed with approximate cost; recheck kit stock.
 - **Pitfalls:** quoting numeric acceptance limits that sit behind a paywall (cite the clause instead); old revision terms; settings tied to one station.
 - **A TP is:** one joint or rework type on a kit, passed on photo + multimeter + function, with safety evidence.
+- **Look:** craft, preset `atelier`; careful and encouraging, safety first. Hero: a macro photo of a good joint. Concept strip: joint anatomy and heat-path diagrams. Annotated macro photos.
 
 ---
 
@@ -525,3 +550,4 @@ Most real subjects combine natures (an IoT course = electronics + programming + 
 6. **Hand-offs between sibling subjects are explicit.** The output of one nature is the input of the next (PCB fabrication outputs → soldering BOM and placement; research tree nodes marked `[external]`). State the file and the checkpoint where the work changes hands. *Why:* an unstated hand-off loses files or formats between subjects → the next TP starts broken.
 7. **Anti-copy uses the most personal device available**: own measurements beat own seeds, and own seeds beat identity markers. Explain-back covers all natures in the capstone. *Why:* the more personal the evidence, the harder it is to copy → explain-back closes the remaining gaps.
 8. **Rubrics merge by criterion**, not by averaging: keep the measurable criteria of the measurable nature, and add the judged criteria of the creative or craft nature. *Why:* averaging hides a failed measurable criterion behind a good judged one.
+9. **One look per series.** The series takes the look line of the nature whose tool the learner spends the most time in, and uses it on every TP (PAGE-7). *Why:* a look that changes from TP to TP reads as a different course.

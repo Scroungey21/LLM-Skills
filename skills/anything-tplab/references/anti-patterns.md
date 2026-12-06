@@ -1,6 +1,6 @@
 # Anti-patterns: defects seen in real TP material
 
-Every entry here was seen in real university lab, tutorial or exam material, or, from AP-54 on, in independent reviews of series written with this skill. Each one gives:
+Every entry here was seen in real university lab, tutorial or exam material, or, from AP-54 on, in independent reviews of series written with this skill, and, from AP-63 on, in the learner's own verdict on those series. Each one gives:
 - **Symptom**: what the designer or critic sees.
 - **Harm**: why it hurts learning.
 - **Check**: a mechanical test to run on the series.
@@ -175,7 +175,7 @@ The critic runs every check listed here (`critic-rubric.md`). Entries marked **[
 **AP-25. Questions only after the action.** [KCHECK-1]
 - Symptom: every question follows a step whose output is on screen; no prediction anywhere in the TP.
 - Harm: answers are read off the screen, not reasoned.
-- Check: each TP contains at least one prediction that the learner records before the corresponding action. Each predicted value is absent from all the text above its prompt (header and objectives included) and from every Expected block before its reveal, and its answer sits in the sheet's closing section, not in the key (VERIFY-3).
+- Check: each TP contains at least one prediction that the learner records before the corresponding action. Each predicted value is absent from all the text above its prompt (header and objectives included) and from every Expected block before its reveal, and its answer sits in the sheet's closing section, or in a folded reveal right after its prompt, not in the key (VERIFY-3).
 
 **AP-26. A debugging moment that exists by accident and is not used.** [DEBUG-1, DEBUG-8]
 - Symptom: a given program with a hidden defect, an undocumented hardware limit that makes a launch fail silently, a diverging step size in a plot, bugs in the answer key. None of them is named or questioned.
@@ -339,3 +339,27 @@ The critic runs every check listed here (`critic-rubric.md`). Entries marked **[
 - Symptom: a "layout fixer" or "print layout" script that edits the Markdown in place, rewrapping code lines, moving fences or reflowing text to make the PDF look right. Printed code then differs from the files that ran (wrapped comments swallow the next statement), and a "continuation is indented" convention appears in the sheets to explain it.
 - Harm: the code the learner reads or copies no longer runs, while every check on the real files still passes.
 - Check: no script under `tools/` writes to a `.md` file except to insert code generated from a run file. Diff every printed code block against its source file. Render with `scripts/md2pdf.py`, which fixes layout in memory.
+
+## K. The learner page
+
+Seen in the learner's own verdict on the first sheets written with this skill (2026-12-05), not in the archive.
+
+**AP-63. A wall of text.** [PAGE-1, PAGE-2, PAGE-3] (not blocking)
+- Symptom: paragraphs where step cards should be; a part with no picture; explanations before the action; a full TP showing thousands of visible words. Seen: 492 words and 0 pictures for a part that look A showed in 272 words and 9 pictures; full sheets of 4,700–6,100 words with 2 images.
+- Harm: the learner reads before doing, loses the action among the explanations, and judges the page "very confusing".
+- Check: `python scripts/md2html.py --budget <sheet.md>` on every sheet. Any limit exceeded, or no step cards, is this defect.
+
+**AP-64. Rule tags in learner text.** [PAGE-4] (not blocking)
+- Symptom: "[ENV-2]", "[DEBUG-*]", "[COPY-*, KCHECK-*]" in a sheet's headings or paragraphs.
+- Harm: the learner reads the author's bookkeeping as if it were content.
+- Check: the budget check counts rule tags in the visible and folded text of each page; the count must be 0. The key and `INSTRUCTOR.md` may carry them.
+
+**AP-65. Listings in the learner text.** [PAGE-4, VERIFY-1] (not blocking)
+- Symptom: a pasted 20-line Expected output, a folder listing or a long setup transcript left open on the page; the TP opens with setup instead of its goal picture.
+- Harm: the one line that matters (the verdict, the value) drowns, and the first screen is setup, not the goal.
+- Check: the budget check's "longest visible code block" stays within the limit. The setup sits in a folded setup block, and each long listing is folded or printed by the shipped check.
+
+**AP-66. Fix rounds that grow the page.** [PAGE-6] (not blocking)
+- Symptom: each review round adds caveats, notes and provenance to the learner page, and none is removed. Seen: the critic rubric never measured readability, so fix rounds kept adding text.
+- Harm: the page gets longer with every round of "fixes", and less usable.
+- Check: the fix report quotes the `--budget` word count of each page it touched, before and after. A page that grew while over its whole-TP target is this defect.
