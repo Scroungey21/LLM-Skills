@@ -216,6 +216,13 @@ Turns a past exam (photos, PDF, or text) into a typeset exam with a full step-by
 Packages a revision or study project (course inputs, generated guides and PDFs, sources, HTML artifacts, docs) into one zip with a handoff and a paste-ready context prompt.
 *Use this to export, back up, move, or hand off a project to another account or chat.*
 
+### 25. `github-repo-page`
+**GitHub Repo Page Builder**
+Builds or rebuilds a repo page: README, real screenshots, demo GIFs, About text, topics and a legal note. It first classifies the project (game or mod, desktop app, CLI, library, reverse-engineering tool, web app, AI skill repo), then follows the layout that works for that type, drives the real app to capture media, writes in plain language, and lints the README for filler phrases, missing alt text and oversized media.
+- **Researched layouts:** section orders per project type taken from about 75 real READMEs and GitHub's docs.
+- **Scripts:** a Windows window driver and recorder, a frames-to-GIF tool with a size budget, and a README linter.
+*Use this when you want a repo that looks good, explains itself, and does not read like generated text.*
+
 ## How to Use
 
 This repository offers skills in two different formats depending on where you intend to use them:
