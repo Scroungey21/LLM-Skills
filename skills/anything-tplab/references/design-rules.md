@@ -17,7 +17,7 @@ The reader is a self-learner, often with no teacher. Wherever a classroom relies
 
 - **ALIGN-1.** Open each TP with 1–3 objectives. Each one names an observable act on a named object, for example "place three boxes in a row with flexbox" or "measure the speedup for P = 1, 2, 4". Never write "get familiar with X". Set the objectives first, then re-derive their lines from the finished sheet: every number or observable an objective names appears in the Expected of a step that objective feeds, and no objective holds an answer token (SCAFF-2). *Why:* a generic objective hides the target skill → the learner cannot tell what to practise or when they are done. Seen: the same "basic tags" objective reused for CSS and forms labs. Seen in reviews: objective lines that kept counts from an earlier draft of another section, or printed the answer to a prediction.
 - **ALIGN-2.** Before writing any TP, build an alignment matrix: *objective → TP step that trains it → check that verifies it → final assessment item*. Each assessed item must have been trained in the same form, with the same tool and vendor. Each trained skill must be checked somewhere. *Why:* in the material this was the most common defect (two subjects in three). Exams tested skills that no lab trained, and labs trained skills that nothing checked → effort and grade come apart.
-- **ALIGN-3.** List every topic of the syllabus or source lesson with its TP. Under "not practised", name the topics left out. Never promise a lab, tool, chapter or project that the series does not deliver. *Why:* a promise that is never delivered leaves the learner hunting for missing material. Seen: "Python for data structures", a framework chapter and three troubleshooting labs, all announced and never delivered.
+- **ALIGN-3.** List every topic of the syllabus or source lesson with its TP. Under "not practised", name the topics left out; a niche skill can be left out or moved to "Going further" on the grounds of its low use (STEP-6). Never promise a lab, tool, chapter or project that the series does not deliver. *Why:* a promise that is never delivered leaves the learner hunting for missing material. Seen: "Python for data structures", a framework chapter and three troubleshooting labs, all announced and never delivered.
 - **ALIGN-4.** If the learner faces a paper exam, end each TP with one transfer item in exam form (by hand, no machine) built on the same skill, and list it in the TP's graded parts. *Why:* lab skills done with a tool do not transfer by themselves to a paper exam that forbids the tool.
 
 ## 2. Prerequisites and the gap between lesson and practice
@@ -58,14 +58,14 @@ The reader is a self-learner, often with no teacher. Wherever a classroom relies
   *Why:* in these cases text alone lets the learner pick the wrong object → the error is in reading, not in the skill. Seen: an electrostatics problem with no figure, whose correction had to draw it.
 - **FIG-2. GUI screenshots.**
   - One screenshot per decision.
-  - Box or arrow the exact control.
+  - Box or arrow the exact control: orange for what the learner does, cyan for what the tool changes (PAGE-5).
   - Show the filled dialog, not the empty one.
   - Say which defaults to keep and which fields to leave empty.
   - Crop tight, at readable resolution.
   - Add the reference value the learner should then see.
 
   *Why:* most "I clicked something else" errors come from similar buttons → one marked decision per image removes the ambiguity.
-- **FIG-3.** Every screenshot and sample output is taken on the pinned version (ENV-1). State the version in the caption. *Why:* a learner cannot tell a version difference from their own error.
+- **FIG-3.** Every screenshot and sample output is taken on the pinned version (ENV-1). State the version in the caption, or once in the page's footer line for all its pictures (PAGE-4). *Why:* a learner cannot tell a version difference from their own error.
 - **FIG-4.** A target image must agree with its own data and with the instructions. Check counts, labels and text against the statement, and every number against the run it comes from (CORR-13). *Why:* once a target is caught being wrong, the learner stops trusting all targets.
 - **FIG-5.** For UIs that change often (cloud portals, online tools), name the exact fields and values instead of showing screenshots, and make the learner take the screenshots as evidence. *Why:* a portal screenshot goes stale within months, but field names last longer.
 - **FIG-6.** Keep every diagram as text source (Mermaid, Graphviz DOT, SVG, a table) next to the rendered image. The text source is the real source: render the image from it, or write both from the same code, so that every label and number in the image is in the source. Every number a figure prints comes from a run (CORR-13). *Why:* a diagram that exists only as an image cannot be searched, copied, diffed or checked by a script. Seen in a review: the `.mmd` files were descriptions while a separate script drew the PNGs, which then printed a duration no run produced and a fix the source did not show.
@@ -93,6 +93,8 @@ The reader is a self-learner, often with no teacher. Wherever a classroom relies
   - a state named by a command;
   - a target figure.
 
+  On the learner page the expected result is the step card's annotated picture or its one "You should see:" line; a longer listing folds, or is printed by the shipped check (PAGE-2, PAGE-4).
+
   *Why:* in the material, the missing expected output was the most frequent single defect → a plausible wrong result passes, and the learner learns the wrong thing with confidence. Seen: a timing task finished with 400 ms instead of 1 s because no behaviour was stated.
 - **VERIFY-2.**
   - When the output is text, give it as text, never as a screenshot of another machine.
@@ -104,6 +106,7 @@ The reader is a self-learner, often with no teacher. Wherever a classroom relies
   - Put the prediction answers, and every Expected block that shows a predicted value, in the sheet's own closing sections ("Check yourself: the runs behind your predictions", then "Prediction answers"; template B). The step keeps a short Expected line that says what to look at and points to that section.
   - Never put them in the key: a prediction reveal is not key content, and no sheet sends the learner into `answers/` (CORR-1, SCAFF-2).
   - A predicted value appears nowhere before its prompt either: not in an earlier step's Expected, a header, an objective or a figure (KCHECK-1).
+  - A guess-and-reveal (PAGE-1) is the one exception to the closing sections: its answer sits right after the prompt, written as a "Reveal" paragraph, and stays folded until the learner opens it. The HTML folds it in place; the printable twin moves it to a closing section "Your guesses: the answers" (template D).
 
   *Why:* an answer shown before the prediction removes the prediction. Seen in reviews: sheets pointed into the full key ten times for prediction answers, so the learner opened the file that also held the open-task solutions; and an earlier step's Expected block answered a later prediction.
 - **VERIFY-4.** Every number the learner computes or measures gets a tolerance and a sanity bound. Examples: resistor tolerance and meter loading; v < c; α > 0; the plausible range of an impedance; the expected order of magnitude (gap: proposed). *Why:* power-of-ten errors were the most common error in computed physical values, and no material stated a tolerance → a stated range catches them at once.
@@ -147,7 +150,7 @@ The reader is a self-learner, often with no teacher. Wherever a classroom relies
 
 ## 6. Knowledge-check questions
 
-- **KCHECK-1. Placement:** *predict* before the action, *act*, then *explain* after it using the learner's own result. Put at least one predict-explain pair in every TP. The answers go in the sheet's closing sections, never in the key (VERIFY-3). Check each predicted value against all the text above its prompt, header and objectives included, and against every Expected block between the prompt and its reveal. *Why:* a prediction made before the result makes the learner commit, so the result can surprise them. Questions asked only afterwards get answered from the screen.
+- **KCHECK-1. Placement:** *predict* before the action, *act*, then *explain* after it using the learner's own result. Put at least one predict-explain pair in every TP. The answers go in the sheet's closing sections, or in a folded reveal right after a guess prompt, never in the key (VERIFY-3). Check each predicted value against all the text above its prompt, header and objectives included, and against every Expected block between the prompt and its reveal. *Why:* a prediction made before the result makes the learner commit, so the result can surprise them. Questions asked only afterwards get answered from the screen.
 - **KCHECK-2. Kinds that check understanding** (use several per TP):
   - predict an output or state;
   - "why did no error appear?";
@@ -291,7 +294,7 @@ The aim for a self-learner is not to police anyone. It is to make sure the resul
   - Pin non-software subjects to a method, standard or kit (see `research-workflow.md` R2).
 
   *Why:* labs written against two versions fail in ways the learner cannot diagnose.
-- **ENV-2. Setup gate (TP 0 or Part 0): "empty but running".** Before any content, the learner reaches a visible working empty state. It includes:
+- **ENV-2. Setup gate (TP 0 or Part 0): "empty but running".** Before any content, the learner reaches a visible working empty state. On the page it is a folded setup block with one visible line saying what the gate proves (PAGE-4). It includes:
   - install steps per OS;
   - a verification command with its exact expected output;
   - for each step, its known failure message and the cause, ordered by likelihood;
@@ -388,6 +391,12 @@ The aim for a self-learner is not to police anyone. It is to make sure the resul
 - **STEP-3.** Create the need before the feature. Scale the task until the naive approach fails (5 values, then 100; one result, then three). *Why:* a feature that answers a felt need is understood and kept.
 - **STEP-4.** Build staircases where each question breaks the previous solution: blocking delay → timer → button → toggle → state machine. *Why:* each break motivates the next mechanism.
 - **STEP-5.** Insert a bridge exercise wherever the series changes level of abstraction, for example operation counting before recurrences, or a numeric case before the general model. *Why:* in the material, the steepest failures happened at unbridged jumps.
+- **STEP-6. Fundamental tools first, most-used first.**
+  - Teach the fundamental tools first, each on its own small task. Later TPs adapt them to scenarios that combine them.
+  - Within that order, put the skills practitioners use most first and the niche ones later. Rank them by the core or niche mark of the levels research (`research-workflow.md` R4: how many job postings, syllabi and official getting-started paths name each skill), or by the learner's course.
+  - The syllabus carries one line justifying the order (template A). The topological order of the tree (Step 3) still holds; STEP-6 breaks its ties.
+
+  *Why:* the learner asked to learn "the fundamental tools first, then adapt them to scenarios; the most-used skills first, niche ones later"; a niche skill met early costs time the core skills need.
 
 ## 15. Recurring threads and the capstone
 
@@ -422,7 +431,7 @@ The aim for a self-learner is not to police anyone. It is to make sure the resul
   *Why:* seen in reviews of two series. Both writers verified two keys only. A reference fix failed for 1 seed in 20, a "5-digit seed" claim was false for half the keys, and a check failed correct code for 28 % of them.
 - **CORR-10. Run the learner's procedure, not your harness.** A reference run follows the sheet's own steps: its commands, its order, its windows and its timing. A helper script may repeat the run, but it does not replace one run done as written.
   - When a step depends on human timing ("start window B within 10 s"), either test it at the fastest and slowest plausible human, or remove the timing dependence. For example, the setup script writes a start time that both actors wait for.
-  - **GUI steps are done once by a person** on the pinned version, at human pace, before release. A script that writes the same files does not count. Prepare a click-through protocol (each GUI step in order, what to save, the FIG-7 captures to take) and a diff tool that compares the files the GUI saved with the sheet's Expected blocks, ignoring generated ids. Until a person has run it, the step's header says "not clicked through" and the key says "not run: needs a person".
+  - **GUI steps are done once by a person** on the pinned version, at human pace, before release. A script that writes the same files does not count. Prepare a click-through protocol (each GUI step in order, what to save, the FIG-7 captures to take) and a diff tool that compares the files the GUI saved with the sheet's Expected blocks, ignoring generated ids. Until a person has run it, the page's footer line names the steps "not clicked through" (PAGE-4) and the key says "not run: needs a person".
   - Design every GUI step so that it leaves its result in a saved file that a shipped check reads (weights, painted pixels or a node tree in a saved project), not only a flag the learner sets.
 
   *Why:* seen in reviews. The writer launched both actors of a race together from one script, but the sheet asked a human to start the second window "within 10 s". Done by hand, the race showed no anomaly, so the lab's lesson disappeared. In another series every editor step was produced by scripts and menu paths came from the manual, across three rounds.
@@ -471,7 +480,7 @@ Run these before publishing, mechanically where possible (see `anti-patterns.md`
 1. Objectives and the alignment row (ALIGN-1, ALIGN-2).
 2. New, reused and jump, equal to the syllabus row (STEP-1); prerequisites box, host language included (PREREQ-1, PREREQ-2).
 3. Environment pins and the gate, or a reference to the gate; every failure fix run (ENV-1, ENV-2); the baseline and its copy rule (THREAD-2).
-4. Steps with a fading plan (FADE-1); expected result for each, varying parts marked (VERIFY-1, VERIFY-2); predict-explain pairs, answered in the closing sections (KCHECK-1, VERIFY-3).
+4. Steps with a fading plan (FADE-1), one action per step card (PAGE-2); expected result for each, varying parts marked (VERIFY-1, VERIFY-2); predict-explain pairs, answered in the closing sections or a folded reveal (KCHECK-1, VERIFY-3).
 5. Debugging moment(s): planted on earlier material, announced, silent, divergence or counterexample; version traps probed in the taught idioms (DEBUG-1..7, DEBUG-9).
 6. Personalisation: seed, empty default key, identity markers, own-number questions, structural variants (COPY-1..4).
 7. Figures, made by the FIG-7 ladder from their real text source; plots and protocol (FIG-6, MEASURE-1..2).
@@ -483,4 +492,64 @@ Run these before publishing, mechanically where possible (see `anti-patterns.md`
 13. The seed sweep over the references, the spec-minimal solutions and the shipped checks, with margins proven over the parameter space (CORR-9, VERIFY-13); every tool with three outcomes and explicit targets (VERIFY-14).
 14. Every number and pasted block traced to a named run, and every evidence log hashed (CORR-13, CORR-14).
 15. The learner-package manifest and the instructor note (DELIV-7).
-16. The consistency pass (section 17), the series check proven by mutation (CONSIST-11), then the critic (`critic-rubric.md`).
+16. The learner page (section 20): the component set, the theme from the nature's look line, real annotated screenshots, and `md2html.py --budget` passing for every sheet (PAGE-1..8).
+17. The consistency pass (section 17), the series check proven by mutation (CONSIST-11), then the critic (`critic-rubric.md`).
+
+## 20. The learner page: visual first, doing first
+
+The learner judged the first sheets "very ugly and very confusing because they include a lot of text", and picked a look ("Studio", look A) in which pictures carry the steps and words only fill gaps. These rules make that look the default for every sheet, whatever the subject. The HTML page is the learner's face (template D); the PDF is its printable twin from the same Markdown. The rules above still decide *what* a TP contains; this section decides how it reaches the learner's eyes.
+
+- **PAGE-1. A fixed component set.** Build the learner page only from these components, in this order. Nothing else sits at the top level, apart from part titles and the closing sections.
+  1. **Hero:** the goal picture (the finished result), the title, one lead line, goal chips (the objectives as short targets, ALIGN-1) and a tag line (TP, part, minutes).
+  2. **Concept strip:** at most 3 small cards, each a drawn diagram (SVG) plus one or two sentences. Only the concepts and dependencies the steps need.
+  3. **Step cards:** one per action (PAGE-2).
+  4. **Folded "why?":** the extra explanation, reference or note, folded inside the card it clarifies. Use it only where it clarifies a technical, context-specific or tool-specific detail.
+  5. **Guess-and-reveal:** before a surprising result, a one-line guess prompt with its answer folded below it (KCHECK-1, VERIFY-3).
+  6. **Checkpoint:** a box listing the 2–4 states to check by eye, with the scripted check folded inside it (VERIFY-8).
+  7. **Hints in increasing strength:** numbered hints, each folded, pointing to evidence and never to a planted fix (DEBUG-9).
+
+  A safety box (SAFE-1) or a scope box (SAFE-3) is the one other top-level block: it sits right after the hero, before the setup, and is never folded. The build refuses one inside the setup block.
+
+  The setup gate, the debug moment, the open task, the explain-back and the deliverable use the same components: the setup becomes a folded setup block, the debug moment a card with its symptom picture and hints, and the open task a card of goal chips. *Why:* a fixed set lets the learner read the page by its shapes (picture, do line, check), and makes every page of the series look alike.
+- **PAGE-2. A step card does one action.** It has:
+  - a verb title of at most about 6 words;
+  - one "do" line, with keys as keys (<kbd>Ctrl</kbd> <kbd>A</kbd>) and menu paths joined by "›". It has one sentence per action, plus at most one more: a second action toward the same result, or what you then see;
+  - at least one picture or diagram: a real annotated screenshot (PAGE-8), a render, a plot, or a drawn diagram of the data or flow. Where the result is text, a "You should see:" line with the exact output may stand in for the picture (VERIFY-2), on at most 1 card in 3 of the page (rounded down);
+  - optionally one folded "why?", one guess-and-reveal, a legend and a self-check.
+
+  The card's picture or its "you should see" line is the step's expected result (VERIFY-1). *Why:* in look A every step was understood from its picture first; the words only named the keys.
+- **PAGE-3. Budgets, measured.** These targets and limits come from look A, measured by the check itself. Visible words leave out folded parts; titles, summaries and legends count.
+
+  | Measure | Look A | Target | Limit |
+  |---|---|---|---|
+  | Words per step card | 14–52, mean 25 | ≤ 30 | ≤ 60 |
+  | Sentences in a do line | 1–2 | 1 | 2 |
+  | Pictures or diagrams per step card | 1–2 | ≥ 1 | ≥ 1; a "You should see" line alone on at most 1 card in 3 (PAGE-2) |
+  | Concept cards | 3, each with a diagram | ≤ 3 | 3, each with a diagram |
+  | Words per concept card | 15–17 | ≤ 20 | ≤ 30 |
+  | Hero words | 49 | ≤ 50 | ≤ 70 |
+  | Longest paragraph or list item | 27 words | ≤ 30 | ≤ 50 |
+  | Longest visible code block | none visible | ≤ 6 lines | ≤ 12 lines; longer ones fold or go to a starter file |
+  | Rule tags in learner text | 0 | 0 | 0 |
+  | Visible words on the whole TP | 272 for one 30-minute part of 5 steps | ≤ 1,500 | ≤ 2,000 |
+
+  The whole-TP figure is about five parts like look A's (≈ 1,360 words), plus the open task, the debug moment and the explain-back. For comparison, the sheet it replaced used 492 words and 0 pictures for the same part, and its full TP01 showed 3,468 visible words and 2 pictures.
+
+  **Enforced:** `python scripts/md2html.py --budget <page.html | sheet.md>` measures every card and prints PASS, FAIL or ENV ERROR (exit 0, 1 or 2). A build with `--enforce-budget` fails when the budget fails, and the series check runs `--budget` on every sheet. Over a target is reported; over a limit fails. *Why:* the rubric never measured readability, so critic scores never saw it, and fix rounds kept adding text.
+- **PAGE-4. What leaves the learner page.** Each of these moves; the machinery behind it stays, presented in one line plus a fold.
+  - Rule tags such as "[ENV-2]": into the key and `INSTRUCTOR.md` only; the critic finds rules by section.
+  - Expected listings longer than the code limit: a one-line "you should see" (the verdict line, the value) on the page, with the full listing folded or left to the shipped check that prints it.
+  - Evidence, provenance and author notes ("values read by a script", "not clicked through", hashes, how a figure was made): into `INSTRUCTOR.md` and the key. The page keeps a one-line footer naming the pinned version and any steps not yet clicked through (CORR-10, ENV-3).
+  - Long setup and folder listings: a folded setup block, with one visible line saying what the gate proves. A safety or scope box never moves into it: it stays visible before the setup (PAGE-1).
+  - Checks, seed sweeps and debug files stay. The page shows the one command in a fold and the one line that means PASS.
+
+  *Why:* the first sheets opened with PowerShell setup and long folder listings, and carried rule tags in learner text; a learner reads that as noise before the first action.
+- **PAGE-5. Two annotation colours with one meaning.** On every screenshot and diagram, **orange means "you do this"** (the control to click, the field to type into) and **cyan means "the tool changes this"** (the value or state that results). Number the marks in step order, use "!" for a value to look at, and add a legend line (`**Legend:** orange 1 = you type · cyan 2 = Blender fills in`) when both colours appear. The page's `--you` and `--tool` theme colours are the same two colours, so the do line, the badges and the pictures agree. *Why:* one fixed meaning lets a glance at the picture answer "what do I touch, and what should change?".
+- **PAGE-6. A fix never grows the page.** A fix round that adds words to a learner page cuts at least as many words from the same page, unless the page was under its whole-TP target before the fix. The fix report quotes the `--budget` word count before and after. Text that a fix needs and the page cannot hold goes into a fold, the key or `INSTRUCTOR.md`. *Why:* in the first series every fix round added text, and none removed any.
+- **PAGE-7. The look follows the subject's nature.** Each nature in `subject-natures.md` has a look line: where the palette and type come from, the tone, and what the hero and the concept strip show. Write it as the series' theme (`md2html.py --theme`, a preset plus overrides) and state it in the syllabus.
+  - Creative and tool subjects take the palette and type from the tool's own interface, use an encouraging tone, and show real annotated screenshots.
+  - Technical subjects stay visual first, using a concept or dependency map instead of decoration, diagrams of data or flow, and an exact "you should see" line.
+  - Fonts are system stacks, or local font files whose licence allows embedding; the page loads nothing from the network (template D).
+
+  *Why:* the learner asked for pages that are "not dumb and boring", in the subject's own visual world.
+- **PAGE-8. Real annotated screenshots for GUI tools.** Produce GUI pictures with the recipe in `references/gui-captures.md`. A windowed run of the pinned tool, driven by a timer, sets each state and saves a capture. A crop-and-annotate pass (`scripts/annotate.py`) then draws the PAGE-5 marks, one decision per picture (FIG-2). The footer says when the states were set by a script; a person's click-through (CORR-10) still checks them. *Why:* the captures in look A took one scripted run; drawn imitations of a UI teach a false path (FIG-7).

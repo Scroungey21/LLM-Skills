@@ -63,6 +63,7 @@ When evidence for a level is thin (for example no certification exists), say so 
 For each level:
 - list the node ids;
 - give **3–6 concrete projects or results** with **acceptance criteria that can be checked**. For example: "`dotnet build` exits 0 with no warnings; non-numeric input never crashes it (tested by piping `abc` as input)". "Understands classes" is not a criterion.
+- mark each node **core** or **niche**, by how many of the sources above name it (the job postings, syllabi and curricula, plus the official guide's getting-started path), with the count. The syllabus orders TPs by it (design-rules STEP-6).
 
 ## R5. Find, check and download resources (`resources.md`, `sources/`)
 

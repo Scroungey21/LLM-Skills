@@ -1,5 +1,7 @@
 # Critic rubric for a TP series
 
+**Version of 2026-12-06: not comparable with earlier scores.** This version adds P9 (presentation and readability) and rebalances the weights. A total given before this change does not compare with one given after it; re-score the older series with this version before comparing them.
+
 The academic critic uses this rubric to score a TP series written by the skill. It scores the materials only; it does not judge the topic choice. The criteria come from `design-rules.md` (rule ids in brackets), and the mechanical checks come from `anti-patterns.md` (AP-n).
 
 ## How to score
@@ -9,6 +11,7 @@ The academic critic uses this rubric to score a TP series written by the skill. 
    - Run independently of the writer's helper scripts, and follow the sheet's own procedure as a learner would (AP-55).
    - Run at least one learner key of your own choosing, plus a few keys at the extremes of the seeded parameters, through the references and the shipped checks (AP-54).
    - Diff printed code in the keys and sheets against the files that ran (AP-45, AP-57).
+   - Run `md2html.py --budget` on every sheet, and compare the word counts with the previous round's where a fix round happened (P9; AP-63 to AP-66).
    - Do not read the writer's self-review before scoring.
    - Before running any series tool, read what it writes (the instructor note, DELIV-7, or the tool's source). Run tools that write inside the series on a copy of it.
    - List in the report every file your runs created or changed, by-products such as `__pycache__` included, and every scratch state you created and removed.
@@ -27,9 +30,9 @@ Anchor meaning, for all criteria: **0** absent, **1** token or wrong, **2** part
 
 ---
 
-## Per-TP criteria (66 points)
+## Per-TP criteria (69 points)
 
-### P1. Objective, prerequisites and alignment row (weight 8) [ALIGN-1, ALIGN-2, PREREQ-1, PREREQ-2]
+### P1. Objective, prerequisites and alignment row (weight 7) [ALIGN-1, ALIGN-2, PREREQ-1, PREREQ-2]
 - **0**: no objective, or "get familiar with ..."; nothing on prerequisites.
 - **1**: objectives listed, but vague or unrelated to the steps; tools used that were never introduced.
 - **2**: observable objectives; a prerequisites list with no entry check; one or two untaught commands or formulas.
@@ -37,7 +40,7 @@ Anchor meaning, for all criteria: **0** absent, **1** token or wrong, **2** part
 - **4**: as 3, plus conventions and units stated (PREREQ-3) and an explicit link to the assessment item each objective feeds.
 - **Quote:** the objectives line; one objective→step→check chain; any command or formula used with no earlier source (AP-6).
 
-### P2. Expected outputs and self-verification (weight 12) [VERIFY-1..12]
+### P2. Expected outputs and self-verification (weight 11) [VERIFY-1..12]
 - **0**: no expected results.
 - **1**: expected results for under half of the observable steps, or given as another machine's screenshots.
 - **2**: at least half covered; numbers without tolerances; some silent-failure risk unaddressed; exit codes trusted alone.
@@ -53,7 +56,7 @@ Anchor meaning, for all criteria: **0** absent, **1** token or wrong, **2** part
 - **4**: as 3, plus a spaced-retrieval opener, follow-up questions on the weakest answer, and questions that need the learner's own numbers.
 - **Quote:** one prediction prompt and where it sits; one interpretive question with its key; the explain-back prompts.
 
-### P4. Planned debugging and figure-it-out moments (weight 10) [DEBUG-1..11]
+### P4. Planned debugging and figure-it-out moments (weight 9) [DEBUG-1..11]
 - **0**: success path only; accidental defects left unlabelled.
 - **1**: a "common mistakes" warning list, but nothing for the learner to diagnose.
 - **2**: one debugging moment, but unlabelled, multi-cause, or with no stated evidence source.
@@ -69,7 +72,7 @@ Anchor meaning, for all criteria: **0** absent, **1** token or wrong, **2** part
 - **4**: as 3, plus decisions inside every walkthrough, the method withdrawn in stages, and data shipped deterministically with counts and encoding.
 - **Quote:** the declared ratio and the new/reused line; the leak-check result for each open question (AP-9); the last exercise's text.
 
-### P6. Environment, versions and setup gate (weight 7) [ENV-1..7]
+### P6. Environment, versions and setup gate (weight 5) [ENV-1..7]
 - **0**: no versions; no setup.
 - **1**: tools named without versions, or with versions that conflict between files.
 - **2**: versions pinned in places; a setup that shows only success.
@@ -77,7 +80,7 @@ Anchor meaning, for all criteria: **0** absent, **1** token or wrong, **2** part
 - **4**: as 3, plus a hardware fallback and a "machine" line where relevant, first-run traps found by probing the tool, and a dated "valid for versions" line.
 - **Quote:** the pin table; one failure branch; any version string that disagrees with the pins (AP-32).
 
-### P7. Figures, plots and measurement (weight 7) [FIG-1..10, MEASURE-1..7]
+### P7. Figures, plots and measurement (weight 5) [FIG-1..10, MEASURE-1..7]
 - **0**: required figures missing (FIG-1 cases), or figures that contradict their data.
 - **1**: figures present but unreadable, unmarked, or from another version.
 - **2**: needed figures present; some captions or conventions missing; plots with no protocol.
@@ -86,7 +89,7 @@ Anchor meaning, for all criteria: **0** absent, **1** token or wrong, **2** part
 - **Quote:** the list of figures and their purpose; one plot's caption; the protocol; evidence that parameters make the effect visible (AP-15).
 
 ### P8. Safety and isolation (weight 6) [SAFE-1..9]
-If the TP has no physical, security, destructive, cost or secrets risk, mark it **n/a**. Its weight is then shared out in proportion across P1–P7.
+If the TP has no physical, security, destructive, cost or secrets risk, mark it **n/a**. Its weight is then shared out in proportion across P1–P7 and P9.
 - **Destructive** includes any step that would destroy data if run against the wrong target: dropping a database, wiping a folder, resetting a board or a cloud project. Such a TP is not n/a.
 - For a software TP whose only risk is this kind of step, read the anchors this way:
   - **3**: a guard refuses to run on the wrong target (wrong host, port, folder or project), and a one-line warning sits at the step.
@@ -99,9 +102,18 @@ If the TP has no physical, security, destructive, cost or secrets risk, mark it 
 - **4**: as 3, plus a snapshot or rollback, cost gates with a budget alert, and what the isolation does not cover stated.
 - **Quote:** the safety box; the gate's evidence list; the network mode or power source.
 
-## Series-level criteria (34 points)
+### P9. Presentation and readability (weight 10) [PAGE-1..8]
+Score it from the output of `python scripts/md2html.py --budget <sheet.md>`, run by the critic, and from a look at the page and its PDF twin.
+- **0**: a wall of text. There are no step cards, and either the page shows more than twice the whole-TP limit (over 4,000 visible words) or it has fewer than one picture per five steps.
+- **1**: step cards absent or token; the budget check fails the whole-TP limit; rule tags, long listings or author notes in the learner text.
+- **2**: the component set used in some parts only; the budget check fails on some cards (words, pictures or do lines) while meeting the whole-TP limit; or it passes, but long setup or listings stay visible.
+- **3**: `--budget` PASS, so every limit is met; the full component set where it applies; no rule tags, listings or author notes in learner text (AP-64, AP-65); marks in the PAGE-5 colours; a theme that follows the nature's look line (PAGE-7).
+- **4**: as 3, plus the targets met on at least 80 % of the step cards, a real annotated capture for every GUI step (PAGE-8), and a word count that did not grow across fix rounds (PAGE-6, AP-66).
+- **Quote:** the budget check's summary lines (visible words, pictures, components, the worst card); any rule tag or listing found; the word counts before and after the last fix round.
 
-### S1. Alignment and coverage across the series (weight 8) [ALIGN-2, ALIGN-3, ALIGN-4]
+## Series-level criteria (31 points)
+
+### S1. Alignment and coverage across the series (weight 7) [ALIGN-2, ALIGN-3, ALIGN-4]
 - **0**: no syllabus, or assessment items unrelated to the TPs.
 - **1**: a syllabus exists; several assessed items are untrained (AP-1) or several promises undelivered (AP-3).
 - **2**: an alignment matrix exists, with 1–2 untrained assessed items or unchecked strands.
@@ -109,7 +121,7 @@ If the TP has no physical, security, destructive, cost or secrets risk, mark it 
 - **4**: as 3, plus paper-form transfer items where the learner faces a paper exam, and the capstone rubric covering every objective.
 - **Quote:** the matrix; every gap found by the AP-1, AP-2 and AP-3 checks.
 
-### S2. Progression and complexity steps (weight 7) [FADE-3, STEP-1..5]
+### S2. Progression and complexity steps (weight 6) [FADE-3, STEP-1..5]
 - **0**: no visible order; or the TPs are independent with no fade.
 - **1**: an order exists, but with cliffs (AP-12) or TPs that add several concepts (AP-13).
 - **2**: a fade across the series, with one cliff or one unbridged change of abstraction.
@@ -133,7 +145,7 @@ If the TP has no physical, security, destructive, cost or secrets risk, mark it 
 - **4**: as 3, plus a final comparison TP where methods were compared, and a transfer task in a second tool.
 - **Quote:** the thread's artefact as it appears in three TPs; the capstone's checkpoint list.
 
-### S5. Corrections and consistency (weight 7) [CORR-1..8, CONSIST-1..10, DELIV-1..6]
+### S5. Corrections and consistency (weight 6) [CORR-1..8, CONSIST-1..10, DELIV-1..6]
 - **0**: no keys; or keys inside the statements.
 - **1**: final answers only; keys not run; mismatches with the statements.
 - **2**: keys with reasoning but no run output, or no common errors; some consistency defects (numbering, references, data files).
@@ -146,13 +158,13 @@ If the TP has no physical, security, destructive, cost or secrets risk, mark it 
 ## Computing the total
 
 ```
-total = Σ over the 13 criteria of  weight × score / 4
+total = Σ over the 14 criteria of  weight × score / 4
 ```
 
 - The per-TP criteria use their series score (mean over the TPs, rounded down to 0.5).
-- The weights add up to 100: P1 8, P2 12, P3 8, P4 10, P5 8, P6 7, P7 7, P8 6, S1 8, S2 7, S3 7, S4 5, S5 7.
-- If P8 is n/a for **every** TP, share its 6 points across P1–P7 in proportion to their weights (each weight × 66/60).
-  - Worked example: P2's weight becomes 12 × 66/60 = 13.2, and P1's 8 × 1.1 = 8.8. A P2 series score of 3.5 gives 13.2 × 3.5 / 4 = 11.55 points. Round only the final total.
+- The weights add up to 100: P1 7, P2 11, P3 8, P4 9, P5 8, P6 5, P7 5, P8 6, P9 10, S1 7, S2 6, S3 7, S4 5, S5 6.
+- If P8 is n/a for **every** TP, share its 6 points across P1–P7 and P9 in proportion to their weights (each weight × 69/63).
+  - Worked example: P2's weight becomes 11 × 69/63 ≈ 12.048, and P9's 10 × 69/63 ≈ 10.952. A P2 series score of 3.5 gives 12.048 × 3.5 / 4 ≈ 10.54 points. Round only the final total.
 - If P8 is n/a for only some TPs, average P8 over the TPs where it applies.
 - Round the total to the nearest integer.
 
@@ -182,7 +194,7 @@ Each blocking defect found caps the total, whatever the criteria add up to. When
 Series: <title>   TPs scored: <n>   Ran: <what was executed, or why not>
 | Criterion | Weight | Score (0-4) | Points | Weakest TP | Evidence quoted |
 |---|---|---|---|---|---|
-| P1 ... | 8 | 3 | 6.0 | TP04 | "..." (TP04 §1) |
+| P1 ... | 7 | 3 | 5.25 | TP04 | "..." (TP04 §1) |
 ...
 Total before caps: <x>   Blocking defects: <list with locations>   Total after caps: <y>   Band: <...>
 Fixes (criteria scored < 3): <criterion> → <rule id>: <concrete change>, x3

@@ -1,24 +1,50 @@
-"""Render a TP written in Markdown to one self-contained, offline HTML page (template D).
+"""Render a TP written in Markdown to one self-contained, offline HTML page (template D),
+the learner's default face, and measure a page against the PAGE-3 budgets.
 
 usage:
-  build   python md2html.py TP01.md OUT.html [--seed seed.js] [--checks checks.json]
-                            [--deny deny.txt] [--hints-label REGEX] [--link-images]
+  build   python md2html.py TP01.md OUT.html [--theme studio|lab|atelier|theme.json]
+                            [--seed seed.js] [--checks checks.json] [--deny deny.txt]
+                            [--labels labels.json] [--hints-label REGEX] [--link-images]
+                            [--enforce-budget]
   check   python md2html.py --check OUT.html [--deny deny.txt] [--source TP01.md]
+  budget  python md2html.py --budget OUT.html | TP01.md
   hash    python md2html.py --hash-check ID VALUE [--tol T [--width W]]
   seed    python md2html.py --test-seed seed.js --ref "<command>" | module.py:function
                             --keys keys.txt [--node PATH]
 needs:  pip install markdown   (node >= 18 only for --test-seed)
 
-Exit codes (VERIFY-14): 0 PASS, 1 FAIL, 2 ENV ERROR or usage.
+Exit codes (VERIFY-14): 0 PASS, 1 FAIL, 2 ENV ERROR or usage. A build exits 1 when its
+--check fails, and also when --enforce-budget is given and --budget fails.
 
 The Markdown is the source and is only read: this script writes one .html file and
 never writes Markdown. Code blocks keep their exact text (tabs included); a browser
-scrolls long lines instead of wrapping them (CORR-11).
+scrolls long lines instead of wrapping them (CORR-11). md2pdf.py renders the same
+source as the printable twin.
 
 Conventions read from the sheet (template D in references/tp-template.md):
+- Hero: the H1, then a paragraph in italics only (the tag: "*TP01 · Part 3 · 30 min*"),
+  a lead paragraph, a bullet list (the goal chips) and one image whose title is its
+  caption (![alt](img/hero.png "Your goal")). Without the italic tag line there is no hero.
+- Cards: attr_list classes on headings. {.concept} (add .you or .tool for the colour):
+  a concept card; consecutive ones form the strip. {.step}: a step card, numbered through
+  the page ({.part} restarts the count); its first paragraph is the "do" line.
+  {.check}: the checkpoint box. {.setup}: a section whose body is folded.
+- Folds: a blockquote whose first paragraph is only a bold label folds behind that
+  label; one whose bold label ends with "?" ("Why SM_?") folds behind the question.
+  A blockquote labelled "**Safety:**" (or Danger, Warning, Scope) is never folded: it becomes a
+  visible box, and the build refuses one inside a {.setup} block.
+- Guess and reveal: a blockquote that starts "**Guess first:**" and holds a paragraph
+  starting "**Reveal:**"; everything from "Reveal" on is folded.
+- "**Legend:** orange 1 = you type · cyan 2 = Blender fills in" becomes coloured dots
+  (orange: you do this; cyan: the tool changes this). "**You should see:**" marks the
+  exact expected line of a step. A bold text with "›" is a menu path. Two or more
+  images in one paragraph sit side by side. An image of a local .svg file is inlined.
+- A top-level paragraph after the last horizontal rule, with no heading after it, is the footer.
 - Hints: a paragraph that starts with "Hints" and says "increasing strength" (bold or
   not), directly followed by a numbered list. Each item becomes a closed <details>
-  "Hint n". --hints-label REGEX replaces the default pattern (another language).
+  "Hint n". --hints-label REGEX replaces the default pattern (another language);
+  --labels takes a JSON object with any of the keys hints, guess, reveal, legend, see, safety,
+  setup (regexes, setup is the summary text) for the other labels.
 - Closing sections: headings that start with "Prediction answers", "Check yourself" or
   "Answers to the entry check" get their content folded in a closed <details>.
 - Self-checks come from --checks (a JSON file of hashes, never plain values; build its
@@ -26,6 +52,9 @@ Conventions read from the sheet (template D in references/tp-template.md):
   heading starts with its "after" text.
 - Seed: --seed names the series' classic-script module that defines tplabSeed(key);
   it is inlined into the page.
+- Theme: a preset (studio: a dark tool UI; lab: light technical; atelier: warm paper)
+  or a JSON file {"preset": ..., "--you": "#f5a623", ...} that overrides its variables.
+  Fonts are system stacks: the page loads nothing from the network.
 
 The build refuses an input or a checks file under an "answers" folder, refuses to
 write over its input, and runs --check on the page it wrote (with --deny if given).
@@ -50,6 +79,8 @@ PASS, FAIL, ENV = 0, 1, 2
 HERE = os.path.dirname(os.path.abspath(__file__))
 DEFAULT_HINTS = r"^\s*(?:<strong>)?\s*hints?\b[^<]*?(?:</strong>)?[^<]*increasing strength"
 COLLAPSE = ("Prediction answers", "Check yourself", "Answers to the entry check")
+LABELS = {"hints": DEFAULT_HINTS, "guess": r"^guess first\b", "reveal": r"^reveal\b", "legend": r"^legend\b",
+          "see": r"^you should see\b", "setup": "Open the setup", "safety": r"^(?:safety|danger|warning|scope)\b"}
 EXTENSIONS = ["tables", "fenced_code", "sane_lists", "attr_list", "md_in_html", "toc"]
 TAB = ""  # tabs inside code survive python-markdown's tab expansion through this placeholder
 
@@ -231,31 +262,118 @@ var TPLAB = (function () {
 })();
 """
 
+# Per-series themes (PAGE-7): the nature's look line in subject-natures.md names the preset
+# and any colours or fonts to take from the tool. --you: "you do this" (orange family);
+# --tool: "the tool changes this" (cyan family); the same two colours as the annotations.
+THEMES = {
+    "studio": {"scheme": "dark", "--bg": "#1d1d1d", "--panel": "#2b2b2b", "--panel2": "#333333", "--ink": "#e8e8e8",
+               "--dim": "#a9a9a9", "--line": "#3d3d3d", "--you": "#f5a623", "--tool": "#40d2ff", "--on-accent": "#1d1d1d",
+               "--you-soft": "rgba(245,166,35,.15)", "--good": "#7bd88f", "--bad": "#ff8a8a", "--code": "#151515",
+               "--check-bg": "linear-gradient(135deg,#2f3b23,#26301d)", "--check-line": "#4d6b2f",
+               "--font": "Inter, \"Segoe UI\", system-ui, sans-serif",
+               "--mono": "ui-monospace, \"Cascadia Mono\", Consolas, monospace"},
+    "lab": {"scheme": "light", "--bg": "#f6f7f9", "--panel": "#ffffff", "--panel2": "#eef1f5", "--ink": "#16191d",
+            "--dim": "#555c66", "--line": "#d5dae1", "--you": "#c2410c", "--tool": "#0e7490", "--on-accent": "#ffffff",
+            "--you-soft": "rgba(194,65,12,.14)", "--good": "#1d6b2f", "--bad": "#a32020", "--code": "#eef1f5",
+            "--check-bg": "#eaf5ea", "--check-line": "#9cc79c",
+            "--font": "\"Segoe UI\", system-ui, -apple-system, Roboto, sans-serif",
+            "--mono": "ui-monospace, \"Cascadia Mono\", Consolas, monospace"},
+    "atelier": {"scheme": "light", "--bg": "#f6f1e7", "--panel": "#fffaf0", "--panel2": "#efe6d6", "--ink": "#2a2420",
+                "--dim": "#6b6158", "--line": "#dccfb9", "--you": "#c2410c", "--tool": "#0f766e", "--on-accent": "#ffffff",
+                "--you-soft": "rgba(194,65,12,.14)", "--good": "#3f6b1d", "--bad": "#a32020", "--code": "#efe8da",
+                "--check-bg": "#eef3e2", "--check-line": "#b5c48f",
+                "--font": "Charter, \"Sitka Text\", Cambria, Georgia, serif",
+                "--mono": "ui-monospace, \"Cascadia Mono\", Consolas, monospace"},
+}
+THEME_VALUE = re.compile(r"^[#\w\s,.%()\"'+-]*$")
+
 CSS = """
-:root { --bg: #ffffff; --fg: #1b1b1b; --muted: #5a5a5a; --line: #c8c8c8; --code: #f3f3f3;
-        --quote: #f6f6f6; --good: #1d6b2f; --bad: #a32020; --accent: #2a5db0; }
-@media (prefers-color-scheme: dark) {
-  :root { --bg: #161616; --fg: #e6e6e6; --muted: #a8a8a8; --line: #444; --code: #232323;
-          --quote: #1e1e1e; --good: #6fcf86; --bad: #ff8a8a; --accent: #8ab4ff; } }
-html { background: var(--bg); }
-body { background: var(--bg); color: var(--fg); font: 16px/1.5 system-ui, sans-serif;
-       max-width: 52rem; margin: 0 auto; padding: 1rem; overflow-wrap: break-word; }
-h1 { font-size: 1.7rem; } h2 { border-bottom: 1px solid var(--line); margin-top: 2rem; }
-a { color: var(--accent); }
-code { font-family: ui-monospace, Consolas, monospace; background: var(--code); padding: 0 .2em; }
-pre { background: var(--code); border: 1px solid var(--line); padding: .6rem; overflow-x: auto; tab-size: 4; }
-pre code { padding: 0; white-space: pre; }
-.tplab-table { overflow-x: auto; } table { border-collapse: collapse; margin: .5rem 0; }
-th, td { border: 1px solid var(--line); padding: .25rem .5rem; vertical-align: top; text-align: left; }
-blockquote { border-left: 4px solid var(--muted); margin: .8rem 0; padding: .1rem .8rem; background: var(--quote); }
-img { max-width: 100%; height: auto; }
-details { border: 1px solid var(--line); border-radius: 4px; padding: .3rem .6rem; margin: .4rem 0; }
-summary { cursor: pointer; font-weight: 600; }
-.tplab-box { border: 2px solid var(--accent); border-radius: 6px; padding: .5rem .8rem; margin: 1rem 0; }
-.tplab-selfcheck input, .tplab-box input { font: inherit; padding: .2rem .4rem; max-width: 100%; }
-.tplab-good { color: var(--good); font-weight: 600; } .tplab-bad { color: var(--bad); font-weight: 600; }
-.tplab-note { color: var(--muted); }
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--font);overflow-x:clip;overflow-wrap:break-word}
+.wrap{max-width:1040px;margin:auto;padding:0 max(4vw,16px) 24px}
+img{max-width:100%;height:auto;display:block;border-radius:10px}
+a{color:var(--tool)}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.06;font-weight:800;margin:.6em 0 .35em;text-wrap:balance}
+h2{font-size:24px;line-height:1.2;margin:1.6em 0 .5em}
+code{font-family:var(--mono);background:var(--code);padding:0 .25em;border-radius:4px}
+pre{background:var(--code);border:1px solid var(--line);border-radius:8px;padding:10px 12px;overflow-x:auto;tab-size:4;font-size:13px}
+pre code{padding:0;background:none;white-space:pre}
+kbd{font:600 14px var(--font);background:var(--panel2);border:1px solid var(--line);border-bottom-width:3px;border-radius:6px;padding:1px 7px;white-space:nowrap}
+.path{color:var(--you);font-weight:600}
+.tplab-table{overflow-x:auto} table{border-collapse:collapse;margin:.5rem 0}
+th,td{border:1px solid var(--line);padding:.3rem .55rem;vertical-align:top;text-align:left}
+blockquote{border-left:4px solid var(--line);margin:.8rem 0;padding:.1rem .9rem;background:var(--panel2);border-radius:0 8px 8px 0}
+details{margin-top:12px;background:var(--panel2);border-radius:10px;padding:8px 12px}
+summary{cursor:pointer;font-weight:600;color:var(--tool)}
+details p{margin:6px 0 2px}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;padding:clamp(28px,5vw,64px) 0 28px}
+.hero h1{margin:.2em 0 .35em}
+.tag{display:inline-block;background:var(--you);color:var(--on-accent);font-weight:800;border-radius:999px;padding:3px 12px;font-size:14px}
+.lead{color:var(--dim);font-size:18px;margin:0 0 18px}
+.goals{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0;list-style:none}
+.goals li{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:14px}
+.goals strong{color:var(--you)}
+.shot{position:relative;margin:0;border-radius:14px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.35);border:1px solid var(--line)}
+.shot img{border-radius:0}
+.shot figcaption{position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,.65);color:#fff;font-size:13px;padding:3px 9px;border-radius:6px}
+.concept{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0 36px}
+.c{background:var(--panel);border-radius:14px;padding:16px 18px;border:1px solid var(--line)}
+.c h3{margin:0 0 4px;font-size:17px}.c p{margin:0;color:var(--dim);font-size:15px}
+.c svg,.c img{width:100%;height:70px;margin-bottom:8px;object-fit:contain}
+.c.you h3{color:var(--you)}.c.tool h3{color:var(--tool)}
+.step{display:grid;grid-template-columns:64px minmax(0,1fr);gap:18px;margin:0 0 30px}
+.num{width:56px;height:56px;border-radius:50%;background:var(--you);color:var(--on-accent);font-weight:800;font-size:24px;display:grid;place-items:center;box-shadow:0 0 0 6px var(--you-soft)}
+.body{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px clamp(14px,2.5vw,24px)}
+.body>h2,.body>h3{margin:0 0 6px;font-size:24px;line-height:1.15}
+.do{font-size:17px;margin:0 0 12px}
+.see strong{color:var(--tool)}
+.pics{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin:8px 0 4px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--dim);margin:8px 0 0}
+.dot{display:inline-block;width:18px;height:18px;border-radius:50%;text-align:center;font:800 12px/18px var(--font);color:var(--on-accent);margin-right:6px}
+.dot.you{background:var(--you)}.dot.tool{background:var(--tool)}
+.fold p,.reveal p{color:var(--dim)}
+.safety{border:2px solid var(--bad);border-radius:12px;padding:6px 18px;margin:0 0 24px;background:var(--panel)}
+.safety>p:first-child strong{color:var(--bad)}
+.guess{border:2px dashed var(--you);border-radius:12px;padding:10px 14px;margin-top:12px}
+.guess>p:first-child strong{color:var(--you)}
+.check{background:var(--check-bg);border:1px solid var(--check-line);border-radius:16px;padding:20px 24px;margin:6px 0 40px}
+.check>h2{margin:0 0 10px}.check ul{margin:0;padding-left:20px}.check li{margin:3px 0}
+.setup{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:6px 20px 14px;margin:0 0 30px}
+.setup>h2{margin:.6em 0 0;font-size:20px}
+.tplab-hints details summary{color:var(--you)}
+.foot{color:var(--dim);font-size:13px;padding:0 0 24px}
+.tplab-box{border:2px solid var(--tool);border-radius:12px;padding:.6rem .9rem;margin:1rem 0;background:var(--panel)}
+.tplab-selfcheck input,.tplab-box input{font:inherit;padding:.2rem .4rem;max-width:100%}
+.tplab-good{color:var(--good);font-weight:600}.tplab-bad{color:var(--bad);font-weight:600}
+.tplab-note{color:var(--dim)}
+@media(max-width:700px){.hero,.concept,.step{grid-template-columns:minmax(0,1fr)}.num{width:44px;height:44px;font-size:20px}}
 """
+
+
+def theme_css(theme):
+    """:root variables for a preset name or a theme JSON file (PAGE-7); values are checked, never url() or @import."""
+    theme = theme or "lab"
+    if theme in THEMES:
+        spec = {"preset": theme}
+    else:
+        if not os.path.isfile(theme):
+            raise ValueError("theme is neither a preset (%s) nor a file: %s" % (", ".join(THEMES), theme))
+        spec = json.load(open(theme, encoding="utf-8"))
+        if not isinstance(spec, dict) or spec.get("preset", "lab") not in THEMES:
+            raise ValueError("a theme file is a JSON object whose \"preset\" is one of: %s" % ", ".join(THEMES))
+    values = dict(THEMES[spec.get("preset", "lab")])
+    for key, value in spec.items():
+        if key == "preset":
+            continue
+        if key not in values:
+            raise ValueError("unknown theme key %r (known: %s)" % (key, ", ".join(sorted(values))))
+        if not isinstance(value, str) or not THEME_VALUE.match(value) or re.search(r"url\s*\(|expression", value, re.I):
+            raise ValueError("theme value refused for %s: %r" % (key, value))
+        values[key] = value
+    if values["scheme"] not in ("light", "dark"):
+        raise ValueError("theme scheme must be light or dark")
+    return ":root{color-scheme:%s;%s}" % (values["scheme"], ";".join("%s:%s" % (k, v) for k, v in values.items() if k != "scheme"))
 
 
 # ---------------------------------------------------------------- build
@@ -308,6 +426,29 @@ def embed_images(page, base, link_only):
     return re.sub(r'(<img\b[^>]*?\s)src="([^"]*)"', repl, page)
 
 
+SVG_UNSAFE = re.compile(r"<script|<foreignObject|\son\w+\s*=|(?:xlink:)?href\s*=\s*[\"']\s*(?!#)", re.I)
+
+
+def inline_svgs(page, base):
+    """An image of a local .svg file is inlined, so its strokes and labels stay sharp and searchable (FIG-6)."""
+    def repl(m):
+        tag = m.group(0)
+        src = html.unescape(re.search(r'\ssrc="([^"]*)"', tag).group(1))
+        if re.match(r"^(?:[a-z][a-z0-9+.-]*:|//)", src, re.I) or not src.lower().endswith(".svg"):
+            return tag
+        path = os.path.normpath(os.path.join(base, src))
+        if not os.path.isfile(path):
+            raise ValueError("image not found: %s" % path)
+        svg = open(path, encoding="utf-8").read()
+        svg = re.sub(r"<\?xml.*?\?>|<!DOCTYPE[^>]*>|<!--.*?-->", "", svg, flags=re.S).strip()
+        if not svg.startswith("<svg") or SVG_UNSAFE.search(svg):
+            raise ValueError("refused SVG (script, event handler, link or not an <svg> root): %s" % path)
+        alt = re.search(r'\salt="([^"]*)"', tag)
+        label = ' role="img" aria-label="%s"' % alt.group(1) if alt and alt.group(1) else ' aria-hidden="true"'
+        return "<svg" + label + svg[4:]
+    return re.sub(r"<img\b[^>]*>", repl, page)
+
+
 def balanced_end(page, start, tag):
     """Index just after the </tag> that closes the <tag ...> opening at `start`."""
     depth, pos = 0, start
@@ -352,6 +493,201 @@ def fold_hints(page, label_re):
         pos, groups = ol_end, groups + 1
     out.append(page[pos:])
     return "".join(out), groups
+
+
+# ---------------------------------------------------------------- page components (PAGE-2, template D)
+
+def plain(fragment):
+    return html.unescape(re.sub(r"<[^>]+>", "", fragment)).strip()
+
+
+def lead_label(p_inner):
+    """(label html, rest html) when a paragraph starts with a bold label, else None."""
+    m = re.match(r"\s*<strong>(.*?)</strong>(.*)$", p_inner, re.S)
+    return (m.group(1), m.group(2)) if m else None
+
+
+def paragraph_body(rest):
+    rest = re.sub(r"^\s*:?\s*", "", rest)
+    if not rest.strip():
+        return ""
+    return rest if re.fullmatch(r"\s*<img\b[^>]*>\s*", rest) else "<p>%s</p>" % rest
+
+
+def blockquote_component(inner, labels):
+    """A labelled blockquote becomes a fold or a guess box; any other blockquote stays (None)."""
+    m = re.match(r"\s*<p>(.*?)</p>", inner, re.S)
+    head = lead_label(m.group(1)) if m else None
+    if not head:
+        return None
+    label, rest = head
+    after = inner[m.end():]
+    text = plain(label)
+    if re.search(labels["safety"], text, re.I):  # a safety box is never folded (PAGE-1)
+        return '<div class="safety">\n%s</div>' % inner
+    if re.search(labels["guess"], text, re.I):
+        pos = 0
+        for p in re.finditer(r"<p>(.*?)</p>", after, re.S):
+            lab = lead_label(p.group(1))
+            if lab and re.search(labels["reveal"], plain(lab[0]), re.I):
+                reveal = paragraph_body(lab[1]) + after[p.end():]
+                summary = html.escape(plain(lab[0]).rstrip(":").strip())
+                return ('<div class="guess">\n%s%s<details class="reveal"><summary>%s</summary>\n%s</details>\n</div>'
+                        % (m.group(0), after[pos:p.start()], summary, reveal))
+        raise ValueError("a 'Guess first' box has no 'Reveal' paragraph: %s" % plain(inner)[:80])
+    if not plain(rest):
+        return '<details class="fold"><summary>%s</summary>\n%s</details>' % (label, after)
+    if text.endswith("?"):
+        return '<details class="fold"><summary>%s</summary>\n%s%s</details>' % (label, paragraph_body(rest), after)
+    return None
+
+
+def legend_html(rest):
+    items = []
+    for item in plain(rest).split("·"):
+        m = re.fullmatch(r"\s*(orange|cyan)\s+(\S+)\s*=\s*(.+?)\s*", item)
+        if not m:
+            raise ValueError("legend item not understood (write 'orange 1 = you type'): %r" % item)
+        colour = "you" if m.group(1) == "orange" else "tool"
+        items.append('<span><span class="dot %s">%s</span>%s</span>' % (colour, html.escape(m.group(2)), html.escape(m.group(3))))
+    return '<div class="legend">%s</div>' % "".join(items)
+
+
+def components(page, labels):
+    """Folds, guess boxes, legends, "you should see" lines, menu paths and picture rows."""
+    out, pos = [], 0
+    while True:
+        start = page.find("<blockquote>", pos)
+        if start < 0:
+            break
+        end = balanced_end(page, start, "blockquote")
+        inner = page[start + len("<blockquote>"):end - len("</blockquote>")]
+        made = blockquote_component(inner, labels)
+        out.append(page[pos:start])
+        out.append(made if made is not None else page[start:end])
+        pos = end
+    out.append(page[pos:])
+    page = "".join(out)
+
+    def para(m):
+        lab = lead_label(m.group(1))
+        if lab and re.search(labels["legend"], plain(lab[0]), re.I):
+            return legend_html(lab[1].lstrip(" :"))
+        if lab and re.search(labels["see"], plain(lab[0]), re.I):
+            return '<p class="see">%s</p>' % m.group(1)
+        if re.fullmatch(r"(?:\s*<img\b[^>]*>\s*){2,}", m.group(1)):
+            return '<div class="pics">%s</div>' % m.group(1).strip()
+        if re.fullmatch(r"\s*<img\b[^>]*>\s*", m.group(1)):
+            return m.group(1).strip()  # a picture is a block of its own
+        return m.group(0)
+    page = re.sub(r"<p>(.*?)</p>", para, page, flags=re.S)
+    return re.sub(r"<strong>([^<]*›[^<]*)</strong>", r'<strong class="path">\1</strong>', page)
+
+
+def classes_of(head):
+    m = re.search(r'\sclass="([^"]*)"', head)
+    return m.group(1).split() if m else []
+
+
+MARKS = {"step", "concept", "you", "tool", "check", "setup", "part"}
+
+
+def strip_marks(head):
+    """The card classes are consumed by layout(); a heading keeps only its other classes."""
+    def repl(m):
+        rest = [c for c in m.group(1).split() if c not in MARKS]
+        return ' class="%s"' % " ".join(rest) if rest else ""
+    return re.sub(r'\sclass="([^"]*)"', repl, head, count=1)
+
+
+def hero_html(head, body):
+    """H1 + italic tag line + lead + goal chips + hero picture, laid out as look A's hero; None if there is no tag line."""
+    m = re.match(r"\s*<p><em>(.*?)</em></p>", body, re.S)
+    if not m:
+        return None
+    rest, text, extra = body[m.end():], [head], []
+    text.insert(0, '<span class="tag">%s</span>' % m.group(1))
+    shot, pos = "", 0
+    for block in re.finditer(r"\s*(<p>.*?</p>|<ul>.*?</ul>|<(blockquote|details|div|ol|table|pre)\b.*?</\2>|<hr\s*/?>|<img\b[^>]*>)",
+                             rest, re.S):
+        if rest[pos:block.start()].strip():
+            extra.append(rest[pos:block.start()])  # never drop what the patterns do not know
+        pos = block.end()
+        b = block.group(1)
+        img = re.fullmatch(r"(?:<p>\s*)?(<img\b[^>]*>)(?:\s*</p>)?", b, re.S)
+        if img and not shot:
+            cap = re.search(r'\stitle="([^"]*)"', img.group(1))
+            shot = '<figure class="shot">%s%s</figure>' % (img.group(1), "<figcaption>%s</figcaption>" % cap.group(1) if cap else "")
+        elif b.startswith("<p>") and len(text) == 2:
+            text.append('<p class="lead">%s</p>' % b[3:-4])
+        elif b.startswith("<ul>") and '<ul class="goals">' not in "".join(text):
+            text.append('<ul class="goals">%s</ul>' % b[4:-5])
+        else:
+            extra.append(b)
+    extra.append(rest[pos:])
+    return '<header class="hero">\n<div>\n%s\n</div>\n%s\n</header>\n%s' % ("\n".join(text), shot, "\n".join(extra))
+
+
+def concept_card(level, head, body, cls):
+    pic = re.search(r"<p>\s*(<svg\b.*?</svg>|<img\b[^>]*>)\s*</p>|(<svg\b.*?</svg>|<img\b[^>]*>)", body, re.S)
+    if pic:
+        body = body[:pic.start()] + body[pic.end():]
+        pic = pic.group(1) or pic.group(2)
+    colour = " you" if "you" in cls else (" tool" if "tool" in cls else "")
+    return '<div class="c%s">%s%s%s</div>\n' % (colour, pic or "", head, body)
+
+
+def layout(page, labels):
+    """Wrap the sections in look A's structure: hero, concept strip, step cards, checkpoint, setup, footer."""
+    footer = ""
+    last = list(re.finditer(r"<hr\s*/?>", page))
+    if last:
+        tail = page[last[-1].end():]
+        if not HEADING.search(tail) and re.fullmatch(r"(?:\s*<p>.*?</p>)+\s*", tail, re.S):
+            page, footer = page[:last[-1].start()], '<footer class="foot">%s</footer>\n' % tail.strip()
+    sections = split_sections(page)
+    out, i, number, strip = [sections[0][3]], 1, 0, []
+    while i < len(sections):
+        level, text, head, body = sections[i]
+        j = i + 1
+        cls = classes_of(head)
+        head = strip_marks(head)
+        while ({"step", "check", "setup"} & set(cls) and j < len(sections) and sections[j][0] > level
+               and not {"step", "concept"} & set(classes_of(sections[j][2]))):  # deeper plain headings belong to the card
+            body += sections[j][2] + sections[j][3]
+            j += 1
+        if "concept" in cls:
+            strip.append(concept_card(level, head, body, cls))
+            i = j
+            continue
+        if strip:
+            out.append('<section class="concept" aria-label="Key ideas">\n%s</section>\n' % "".join(strip))
+            strip = []
+        hero = hero_html(head, body) if level == 1 else None
+        if hero:
+            out.append(hero)
+        elif "step" in cls:
+            number += 1
+            body = re.sub(r"^(\s*)<p>(?!\s*<img)", r'\1<p class="do">', body, count=1)
+            out.append('<article class="step"><div class="num">%d</div><div class="body">\n%s%s</div></article>\n'
+                       % (number, head, body))
+        elif "check" in cls:
+            out.append('<section class="check">\n%s%s</section>\n' % (head, body))
+        elif "setup" in cls:
+            first = re.match(r"\s*<p>.*?</p>", body, re.S)  # one visible line says what the setup proves
+            lead, body = (first.group(0), body[first.end():]) if first else ("", body)
+            if 'class="safety"' in body:
+                raise ValueError("a safety box would be folded inside the setup block: put it before the setup heading")
+            out.append('<section class="setup">\n%s%s<details><summary>%s</summary>\n%s</details></section>\n'
+                       % (head, lead, html.escape(labels["setup"]), body))
+        else:
+            if "part" in cls:
+                number = 0
+            out.append(head + body)
+        i = j
+    if strip:
+        out.append('<section class="concept" aria-label="Key ideas">\n%s</section>\n' % "".join(strip))
+    return "".join(out) + footer
 
 
 HEADING = re.compile(r"<h([1-6])\b[^>]*>(.*?)</h\1>", re.S | re.I)
@@ -434,25 +770,42 @@ def load_checks(path):
     return checks
 
 
-def build(md_path, out_path, seed_path=None, checks_path=None, hints_label=DEFAULT_HINTS, link_images=False):
+def load_labels(path, hints_label):
+    labels = dict(LABELS, hints=hints_label)
+    if path:
+        extra = json.load(open(path, encoding="utf-8"))
+        unknown = set(extra) - set(LABELS)
+        if not isinstance(extra, dict) or unknown:
+            raise ValueError("labels file: a JSON object with keys among %s (unknown: %s)" % (", ".join(LABELS), sorted(unknown)))
+        labels.update(extra)
+    return labels
+
+
+def build(md_path, out_path, seed_path=None, checks_path=None, hints_label=DEFAULT_HINTS, link_images=False,
+          theme=None, labels_path=None):
     if under_answers(md_path):
         raise ValueError("refused: the input is under an answers folder: %s" % md_path)
     if not out_path.lower().endswith(".html"):
         raise ValueError("the output must be a .html file: %s" % out_path)
     if os.path.abspath(out_path) == os.path.abspath(md_path):
         raise ValueError("the output would overwrite the input")
+    labels = load_labels(labels_path, hints_label)
+    root_css = theme_css(theme)
     markdown, prepare = load_markdown()
     text = open(md_path, encoding="utf-8").read()
-    title_match = re.search(r"^#\s+(.+)$", text, re.M)
+    title_match = re.search(r"^#\s+(.+?)(?:\s*\{[^}]*\})?\s*$", text, re.M)
     title = title_match.group(1).strip() if title_match else os.path.basename(md_path)
-    body = markdown.markdown(prepare(protect_tabs(text), wrap_code=False), extensions=EXTENSIONS, output_format="html")
+    body = markdown.markdown(prepare(protect_tabs(text), wrap_code=False, print_twin=False),
+                             extensions=EXTENSIONS, output_format="html")
     body = body.replace(TAB, "\t")
-    body = embed_images(body, os.path.dirname(os.path.abspath(md_path)), link_images)
+    base = os.path.dirname(os.path.abspath(md_path))
+    body = embed_images(inline_svgs(body, base), base, link_images)
     body = re.sub(r"<table>", '<div class="tplab-table"><table>', body)
     body = re.sub(r"</table>", "</table></div>", body)
-    body, hint_groups = fold_hints(body, hints_label)
+    body, hint_groups = fold_hints(body, labels["hints"])
+    body = components(body, labels)
     checks = load_checks(checks_path)
-    body = assemble(split_sections(body), checks)
+    body = layout(assemble(split_sections(body), checks), labels)
 
     seed_html = ""
     if seed_path:
@@ -466,15 +819,15 @@ def build(md_path, out_path, seed_path=None, checks_path=None, hints_label=DEFAU
                      '<input type="text" aria-label="Your learner key" autocomplete="off" spellcheck="false">\n'
                      '<div class="tplab-params"></div></section>\n'
                      '<script>\n%s\n</script>\n' % seed_src)
-    first_h1_end = re.search(r"</h1>", body)
+    first_h1_end = re.search(r"</header>", body) or re.search(r"</h1>", body)
     if seed_html and first_h1_end:
         body = body[:first_h1_end.end()] + "\n" + seed_html + body[first_h1_end.end():]
     else:
         body = seed_html + body
     page = ("<!doctype html>\n<html lang=\"%s\">\n<head>\n<meta charset=\"utf-8\">\n"
             "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>%s</title>\n"
-            "<style>%s</style>\n</head>\n<body>\n%s\n<script>%s</script>\n</body>\n</html>\n"
-            % ("en", html.escape(title), CSS, body, RUNTIME_JS))
+            "<style>%s%s</style>\n</head>\n<body>\n<div class=\"wrap\">\n%s\n</div>\n<script>%s</script>\n</body>\n</html>\n"
+            % ("en", html.escape(title), root_css, CSS, body, RUNTIME_JS))
     with open(out_path, "w", encoding="utf-8", newline="\n") as f:
         f.write(page)
     return {"hint_groups": hint_groups, "self_checks": len(checks), "seed": bool(seed_path), "bytes": len(page.encode("utf-8"))}
@@ -588,7 +941,8 @@ def check_page(page_path, deny_path=None, source_md=None):
             findings.append("network call in an inline script: %s" % m.group(0))
     if source_md:
         src = open(source_md, encoding="utf-8").read()
-        md_heads = [re.sub(r"\s+#*\s*$", "", h).strip() for h in re.findall(r"^#{1,6}\s+(.+)$", strip_fences(src), re.M)]
+        md_heads = [re.sub(r"\s*\{:?[^}]*\}\s*$", "", re.sub(r"\s+#*\s*$", "", h)).strip()  # attr_list {.step} dropped
+                    for h in re.findall(r"^#{1,6}\s+(.+)$", strip_fences(src), re.M)]
         page_heads = [html.unescape(re.sub(r"<[^>]+>", "", m.group(2))).strip() for m in HEADING.finditer(raw)]
         md_plain = [re.sub(r"[`*_]", "", h) for h in md_heads]
         page_heads = [re.sub(r"[`*_]", "", h) for h in page_heads]
@@ -624,6 +978,218 @@ def strip_fences(text):
             continue
         out.append(line)
     return "\n".join(out)
+
+
+# ---------------------------------------------------------------- --budget (PAGE-3)
+
+# (target, limit). Derived from look A ("Studio", TP01 part 3, the look the learner picked);
+# references/design-rules.md PAGE-3 gives the measured values behind each number.
+BUDGET = {
+    "step_words": (30, 60),         # visible words per step card, title, do line, legend and summaries included
+    "do_sentences": (1, 2),         # sentences in a step's do line: one action, plus at most one "you see" or second action
+    "concept_cards": (3, 3),        # cards in the concept strip
+    "concept_words": (20, 30),      # visible words per concept card
+    "hero_words": (50, 70),         # tag, title, lead, goal chips, caption
+    "page_words": (1500, 2000),     # visible words on the whole page (one TP)
+    "paragraph_words": (30, 50),    # the longest visible paragraph or list item
+    "code_lines": (6, 12),          # the longest visible code block, in lines (longer ones fold)
+}
+SEE_ONLY_SHARE = 3  # at most 1 step card in 3 (rounded down) may show a "you should see" line and no picture
+WORD = re.compile(r"\S*\w\S*")
+RULE_TAG = re.compile(r"\[(?:ALIGN|CONSIST|COPY|CORR|DEBUG|DELIV|ENV|FADE|FIG|KCHECK|MEASURE|PAGE|PREREQ|SAFE|SCAFF"
+                      r"|STEP|THREAD|VERIFY|AP)-(?:\d+|\*)")  # the families of design-rules.md, and the anti-patterns
+VOID = {"br", "img", "input", "meta", "link", "hr", "source", "base", "wbr", "col", "area", "embed", "track"}
+
+
+class Budget(HTMLParser):
+    """Visible words (folded <details> bodies, scripts, styles and SVG text left out), pictures and components."""
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.stack, self.steps, self.cards, self.paras, self.codes, self.tags = [], [], [], [], [], []
+        self.words = self.hero_words = self.svg_depth = 0
+        self.count = {"img": 0, "img_visible": 0, "svg": 0, "hero": 0, "concept_strip": 0, "check": 0,
+                      "fold": 0, "guess": 0, "hints": 0, "see": 0}
+        self.step_labels = 0
+
+    def where(self):
+        hidden = folded = False
+        for i, (tag, cls) in enumerate(self.stack):
+            if tag in ("script", "style", "head", "title", "template", "svg"):
+                hidden = True
+            if tag == "details" and not any(t == "summary" for t, _ in self.stack[i + 1:]):
+                folded = True
+        return hidden, folded
+
+    def nearest(self, test):
+        for tag, cls in reversed(self.stack):
+            if test(tag, cls):
+                return tag, cls
+        return None
+
+    def handle_starttag(self, tag, attrs):
+        cls = (dict(attrs).get("class") or "").split()
+        hidden, folded = self.where()
+        if tag in ("img", "svg") and not (tag == "svg" and self.svg_depth):
+            self.count[tag] += 1
+            if tag == "img" and not folded:
+                self.count["img_visible"] += 1
+            if self.steps and self.nearest(lambda t, c: "step" in c):
+                self.steps[-1]["pics" if not folded else "folded_pics"] += 1
+            if self.cards and self.nearest(lambda t, c: t == "div" and "c" in c):
+                self.cards[-1]["pics"] += 1
+        if tag == "svg":
+            self.svg_depth += 1
+        if "step" in cls and not re.fullmatch(r"h[1-6]", tag):
+            self.steps.append({"title": "", "words": 0, "do": "", "pics": 0, "folded_pics": 0, "see": 0})
+        if tag == "div" and "c" in cls and self.nearest(lambda t, c: "concept" in c):
+            self.cards.append({"words": 0, "pics": 0})
+        plain_fold = (tag == "details" and not {"reveal", "tplab-hint", "tplab-closing"} & set(cls)
+                      and not self.nearest(lambda t, c: "guess" in c))
+        for name, test in (("hero", tag == "header" and "hero" in cls), ("concept_strip", "concept" in cls and tag == "section"),
+                           ("check", "check" in cls and tag == "section"), ("fold", plain_fold),
+                           ("guess", "guess" in cls), ("hints", "tplab-hints" in cls), ("see", "see" in cls)):
+            if test:
+                self.count[name] += 1
+                if name == "see" and self.steps and self.nearest(lambda t, c: "step" in c):
+                    self.steps[-1]["see"] += 1
+        if tag in ("p", "li"):
+            self.paras.append(0)
+        if tag == "pre" and not folded and not hidden:
+            self.codes.append("")
+        if tag == "br" and self.steps and self.nearest(lambda t, c: t == "p" and "do" in c):
+            self.steps[-1]["do"] += "\n"  # a line break in the do line starts another action
+        if tag not in VOID:
+            self.stack.append((tag, cls))
+
+    def handle_startendtag(self, tag, attrs):
+        self.handle_starttag(tag, attrs)
+        if tag not in VOID and self.stack and self.stack[-1][0] == tag:
+            self.stack.pop()
+            if tag == "svg":
+                self.svg_depth -= 1
+
+    def handle_endtag(self, tag):
+        if tag == "svg" and self.svg_depth:
+            self.svg_depth -= 1
+        while self.stack:
+            if self.stack.pop()[0] == tag:
+                break
+
+    def handle_data(self, data):
+        hidden, folded = self.where()
+        if hidden:
+            return
+        if self.nearest(lambda t, c: t == "pre"):
+            if not folded and self.codes:
+                self.codes[-1] += data
+            return
+        self.tags += RULE_TAG.findall(data)  # folded text is learner text too
+        if folded:
+            return
+        n = len(WORD.findall(data))
+        self.words += n
+        if self.paras and self.nearest(lambda t, c: t in ("p", "li")):
+            self.paras[-1] += n
+        if re.match(r"\s*Step\s+\d", data):
+            self.step_labels += 1
+        if self.nearest(lambda t, c: t == "header" and "hero" in c):
+            self.hero_words += n
+        if self.cards and self.nearest(lambda t, c: t == "div" and "c" in c):
+            self.cards[-1]["words"] += n
+        if self.steps and self.nearest(lambda t, c: "step" in c):
+            step = self.steps[-1]
+            step["words"] += n
+            if self.nearest(lambda t, c: t in ("h2", "h3")) and len(step["title"]) < 80:
+                step["title"] += data
+            if self.nearest(lambda t, c: t == "p" and "do" in c):
+                step["do"] += data
+
+
+def sentences(text):
+    parts = []
+    for line in text.split("\n"):
+        parts += re.split(r"(?<=[.!?])\s+(?=[A-Z0-9<(\"“])", re.sub(r"\s+", " ", line).strip())
+    return len([s for s in parts if WORD.search(s)])
+
+
+def measure(page_html):
+    b = Budget()
+    b.feed(page_html)
+    b.close()
+    headings = len(re.findall(r"<h[23]\b", page_html))
+    return b, headings
+
+
+def budget_report(path):
+    """Print the PAGE-3 measures of a page (or of a sheet, rendered first) and return PASS or FAIL."""
+    if path.lower().endswith(".md"):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = os.path.join(tmp, "page.html")
+            build(path, out)
+            raw = open(out, encoding="utf-8").read()
+    else:
+        raw = open(path, encoding="utf-8").read()
+    b, headings = measure(raw)
+    over, notes = [], []
+
+    def judge(name, value, what):
+        target, limit = BUDGET[name]
+        if value > limit:
+            over.append("%s: %s > limit %s" % (what, value, limit))
+        elif value > target:
+            notes.append("%s: %s > target %s" % (what, value, target))
+
+    steps = b.steps
+    n_steps = len(steps) or max(b.step_labels, headings, 1)
+    print("BUDGET %s" % path)
+    print("  components: hero %s, concept cards %d, step cards %d, checkpoint %s, folds %d, guess boxes %d, hint groups %d"
+          % ("yes" if b.count["hero"] else "no", len(b.cards), len(steps), "yes" if b.count["check"] else "no",
+             b.count["fold"], b.count["guess"], b.count["hints"]))
+    print("  page: %d visible words, %d pictures (<img>, %d visible, folded ones included in the count) + %d SVG diagrams"
+          % (b.words, b.count["img"], b.count["img_visible"], b.count["svg"]))
+    print("  per step%s: %.0f words, %.2f pictures (%d steps)"
+          % (" card (mean)" if steps else " (no step cards: estimated from %s)" % ("'Step n' labels" if b.step_labels else "headings"),
+             sum(s["words"] for s in steps) / n_steps if steps else b.words / n_steps, (sum(s["pics"] + s["folded_pics"] for s in steps) if steps
+                                 else b.count["img"] + b.count["svg"]) / n_steps, n_steps))
+    longest_code = max([len(c.strip("\n").split("\n")) for c in b.codes if c.strip()] or [0])
+    print("  hero %d words, longest paragraph %d words, longest visible code block %d lines, rule tags %d"
+          % (b.hero_words, max(b.paras or [0]), longest_code, len(b.tags)))
+    if not steps:
+        over.append("component set: no step cards ({.step} headings)")
+    for i, s in enumerate(steps, 1):
+        k = sentences(s["do"])
+        print("  step %d %-34s %3d words, do line %d sentence(s), %d picture(s)%s%s"
+              % (i, '"%s"' % s["title"].strip()[:32], s["words"], k, s["pics"],
+                 " +%d folded" % s["folded_pics"] if s["folded_pics"] else "", ", a 'you should see' line" if s["see"] else ""))
+        judge("step_words", s["words"], "step %d words" % i)
+        judge("do_sentences", k, "step %d do-line sentences" % i)
+        if k == 0:
+            over.append("step %d: no do line (its first paragraph)" % i)
+        if s["pics"] == 0 and not s["see"]:
+            over.append("step %d: no picture, diagram or 'you should see' line" % i)
+    see_only = [i for i, s in enumerate(steps, 1) if s["pics"] == 0 and s["see"]]
+    if len(see_only) > len(steps) // SEE_ONLY_SHARE:  # a text result may stand in for the picture, on few cards
+        over.append("step cards with only a 'you should see' line: %d (steps %s), more than 1 in %d"
+                    % (len(see_only), ", ".join(map(str, see_only)), SEE_ONLY_SHARE))
+    judge("concept_cards", len(b.cards), "concept cards")
+    for i, c in enumerate(b.cards, 1):
+        judge("concept_words", c["words"], "concept card %d words" % i)
+        if not c["pics"]:
+            over.append("concept card %d: no drawn diagram" % i)
+    if b.count["hero"]:
+        judge("hero_words", b.hero_words, "hero words")
+    judge("page_words", b.words, "page words")
+    judge("paragraph_words", max(b.paras or [0]), "longest paragraph words")
+    judge("code_lines", longest_code, "longest visible code block lines")
+    if b.tags:
+        over.append("rule tags in the learner text: %d (%s)" % (len(b.tags), ", ".join(sorted(set(b.tags))[:6])))
+    for line in over:
+        print("  OVER LIMIT  " + line)
+    for line in notes:
+        print("  over target " + line)
+    print("BUDGET %s: %s (%d over limit, %d over target)" % ("PASS" if not over else "FAIL", path, len(over), len(notes)))
+    return PASS if not over else FAIL
 
 
 # ---------------------------------------------------------------- --test-seed
@@ -786,13 +1352,26 @@ def main(argv):
             print("FAIL " + f)
         print("HTML CHECK %s: %s (%d findings)" % ("PASS" if not findings else "FAIL", page, len(findings)))
         return PASS if not findings else FAIL
+    if "--budget" in args:
+        page = take(args, "--budget")
+        if args:
+            raise UsageError("unknown arguments: %s" % " ".join(args))
+        if not os.path.isfile(page):
+            raise EnvironmentError("file not found: %s" % page)
+        try:
+            return budget_report(page)
+        except ValueError as e:
+            print("BUDGET FAIL: the sheet does not build: %s" % e)
+            return FAIL
     seed, checks, deny = take(args, "--seed"), take(args, "--checks"), take(args, "--deny")
     hints = take(args, "--hints-label", DEFAULT_HINTS)
+    theme, labels = take(args, "--theme"), take(args, "--labels")
     link = take(args, "--link-images", False, has_value=False)
+    enforce = take(args, "--enforce-budget", False, has_value=False)
     if len(args) != 2:
         raise UsageError("build needs exactly TP.md and OUT.html")
     try:
-        info = build(args[0], args[1], seed, checks, hints, link)
+        info = build(args[0], args[1], seed, checks, hints, link, theme, labels)
     except ValueError as e:
         print("BUILD FAIL: %s" % e)
         return FAIL
@@ -802,7 +1381,8 @@ def main(argv):
     for f in findings:
         print("FAIL " + f)
     print("HTML CHECK %s (%d findings)" % ("PASS" if not findings else "FAIL", len(findings)))
-    return PASS if not findings else FAIL
+    budget = budget_report(args[1]) if enforce else PASS
+    return PASS if not findings and budget == PASS else FAIL
 
 
 if __name__ == "__main__":
