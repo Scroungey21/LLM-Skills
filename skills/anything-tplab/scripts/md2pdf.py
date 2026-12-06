@@ -15,6 +15,11 @@ fixed in memory only, so do not write a "layout fixer" that edits the source:
   characters). The source keeps the exact code, so learners should copy code
   from the .md or the starter files, not from the PDF.
 Nested lists need 4 spaces of indentation; 2 spaces render as one flat list.
+
+This PDF is the printable twin of the HTML page (template D): the same source, so
+the attr_list classes ({.step}, {.concept}, {.check}) disappear, step headings get
+their numbers, raster pictures print at half their pixel width (at most 380 pt wide: PRINT_SCALE), folds print as quotes, and each guess box's "Reveal" moves to a
+closing section "Your guesses: the answers", since paper cannot fold it.
 """
 import io
 import os
@@ -22,7 +27,6 @@ import re
 import sys
 
 import markdown
-import pymupdf
 
 CSS = """
 body { font-family: sans-serif; font-size: 10.5pt; line-height: 1.35; }
@@ -53,8 +57,59 @@ def split_long_tokens(code_line):
     return pieces.split("\n")
 
 
-def prepare(text):
-    """Return a copy of the Markdown that the renderer handles well (see the module docstring)."""
+STEP_HEAD = re.compile(r"^(#{1,6})\s+(.*?)\s*(\{:?[^}]*\})\s*$")
+
+
+def twin_markdown(text):
+    """The printable twin of an HTML-first sheet (template D): number the {.step} headings, which
+    the page shows as badges, and move each guess box's "Reveal" to a closing section, because
+    paper cannot fold it (VERIFY-3)."""
+    lines, out, reveals, number, fence = text.split("\n"), [], [], 0, None
+    i = 0
+    while i < len(lines):
+        line = lines[i]
+        s = line.lstrip("> ").lstrip()
+        if s.startswith(("```", "~~~")):
+            fence = None if fence and s.startswith(fence) else (fence or s[:3])
+        m = STEP_HEAD.match(line) if fence is None else None
+        if m and ".part" in m.group(3):
+            number = 0
+        elif m and ".step" in m.group(3):
+            number += 1
+            line = "%s %d. %s %s" % (m.group(1), number, m.group(2), m.group(3))
+        if fence is None and GUESS.match(line):
+            j = i
+            while j < len(lines) and lines[j].startswith(">"):
+                j += 1
+            block = lines[i:j]
+            cut = next((k for k, l in enumerate(block) if REVEAL.match(l)), None)
+            if cut is not None:
+                reveals.append(["**Guess %d.** %s" % (len(reveals) + 1, GUESS.sub("", block[0]).strip()), ""]
+                               + [re.sub(r"^>\s?", "", l) for l in block[cut:]])
+                block = block[:cut] + ["> *Answer: \"Your guesses\" at the end, guess %d.*" % len(reveals)]
+            out += block
+            i = j
+            continue
+        out.append(line)
+        i += 1
+    if reveals:
+        out += ["", "## Your guesses: the answers", ""]
+        for r in reveals:
+            out += r + [""]
+    return "\n".join(out)
+
+
+GUESS = re.compile(r"^>\s*\*\*Guess first:?\*\*:?")
+REVEAL = re.compile(r"^>\s*\*\*Reveal:?\*\*:?")
+
+
+def prepare(text, wrap_code=True, print_twin=True):
+    """Return a copy of the Markdown that the renderer handles well (see the module docstring).
+
+    wrap_code=False keeps every code line exactly as written (md2html.py uses it: a browser scrolls).
+    print_twin=False leaves step numbers and reveals to the page (md2html.py)."""
+    if print_twin:
+        text = twin_markdown(text)
     out, fence, fence_quoted = [], None, False
     for line in text.split("\n"):
         quoted = line.startswith(">")
@@ -70,7 +125,8 @@ def prepare(text):
                 fence = None
                 out.append(">" if fence_quoted else line)
             else:
-                for piece in split_long_tokens(body if fence_quoted else line):
+                code_line = body if fence_quoted else line
+                for piece in (split_long_tokens(code_line) if wrap_code else [code_line]):
                     out.append("> " + "    " + piece if fence_quoted else piece)
             continue
         if LIST_ITEM.match(body) and out:
@@ -84,12 +140,34 @@ def prepare(text):
     return "\n".join(out)
 
 
+PRINT_SCALE = 0.5      # a screenshot prints at half its pixel width (1 px = 1 pt would fill the page)
+PRINT_MAX_PT = 380     # and never wider than this (the text column is about 495 pt)
+IMG_TAG = re.compile(r'<img[^>]*?src="([^"]+\.(?:png|jpe?g))"[^>]*?>', re.I)
+
+
+def scale_images(html, base):
+    """Print each raster picture at PRINT_SCALE of its pixel width, so a sheet of step pictures does not
+    run to twice the pages of its words. Only the print twin does this; the HTML page keeps the pictures."""
+    import pymupdf
+
+    def one(m):
+        path = os.path.join(base, m.group(1))
+        try:
+            width = pymupdf.Pixmap(path).width
+        except (OSError, ValueError, RuntimeError):
+            return m.group(0)
+        pt = min(round(width * PRINT_SCALE), PRINT_MAX_PT)
+        return m.group(0).replace("<img", '<img style="width:%dpt"' % pt, 1)
+    return IMG_TAG.sub(one, html)
+
+
 def render(md_path, pdf_path):
+    import pymupdf  # imported here so that md2html.py can reuse prepare() without PyMuPDF
     base = os.path.dirname(os.path.abspath(md_path))
     text = open(md_path, encoding="utf-8").read()
     title_match = re.search(r"^#\s+(.+)$", text, re.M)
     title = title_match.group(1).strip() if title_match else os.path.basename(md_path)
-    html = markdown.markdown(prepare(text), extensions=EXTENSIONS)
+    html = scale_images(markdown.markdown(prepare(text), extensions=EXTENSIONS), base)
 
     story = pymupdf.Story(html=html, user_css=CSS, archive=pymupdf.Archive(base))
     page_rect = pymupdf.paper_rect("a4")
