@@ -1,6 +1,6 @@
 # Anti-patterns: defects seen in real TP material
 
-Every entry here was seen in real university lab, tutorial or exam material, or, from AP-54 on, in independent reviews of series written with this skill. Each one gives:
+Every entry here was seen in real university lab, tutorial or exam material, or, from AP-54 on, in independent reviews of series written with this skill, and, from AP-63 on, in the learner's own verdict on those series. Each one gives:
 - **Symptom**: what the designer or critic sees.
 - **Harm**: why it hurts learning.
 - **Check**: a mechanical test to run on the series.
@@ -59,7 +59,7 @@ The critic runs every check listed here (`critic-rubric.md`). Entries marked **[
 **AP-9. Starter code leaks the answer.** [SCAFF-2] **[blocking]**
 - Symptom: a declared type, variable name, comment, file name or sample output reveals an answer to an open design question; full solutions sit in the starter archive; a notebook already holds a solved task; the statement prints its own answers.
 - Harm: the "write" and "propose" verbs check nothing.
-- Check: for each open question, write the answer's key tokens (class names, the relationship, the value). Grep the starter, its comments, its data and all shipped files for them, and also the sheet's objectives, header, hints, cards and trap boxes, the figures with their source text, and the shipped check scripts. Diff the shipped files against the key. Only an open task's solution found this way is this blocking defect. A predicted value found there is AP-25, a planted bug's fix is AP-56, and a check's readable rule is a SCAFF-2 defect; none of these caps the score unless it is an open task's solution.
+- Check: for each open question, write the answer's key tokens (class names, the relationship, the value). Grep the starter, its comments, its data and all shipped files for them, and also the sheet's objectives, header, hints, cards and trap boxes, the figures with their source text, the shipped check scripts, and the HTML pages with their inline scripts. Diff the shipped files against the key. Only an open task's solution found this way is this blocking defect. A predicted value found there is AP-25, a planted bug's fix is AP-56, and a check's readable rule is a SCAFF-2 defect; none of these caps the score unless it is an open task's solution.
 
 **AP-10. Given code does not run as given.** [SCAFF-3, DEBUG-8]
 - Symptom: a typo in supplied code, an undeclared variable, a demo that does not compile, stale page references in stubs, placeholders that crash with no message.
@@ -126,7 +126,7 @@ The critic runs every check listed here (`critic-rubric.md`). Entries marked **[
 **AP-55. The writer's harness replaces the learner's procedure.** [CORR-10]
 - Symptom: the reference outputs come from a script that does things differently from the sheet: both actors launched at the same instant, a database pre-seeded, a step skipped. A timed human step ("start window B within 10 s") was never tried at human speed.
 - Harm: followed as written, the step does not produce the Expected result, so the lab's lesson (here, the race anomaly) disappears.
-- Check: for each step, compare the sheet's commands and order with what the harness ran. Repeat at least one run by the sheet's procedure, and run every timing-dependent step at the slowest plausible human pace. Every GUI step was done once by a person, with a click-through log and a diff of the saved files against the sheet; otherwise its header says "not clicked through" (CORR-10).
+- Check: for each step, compare the sheet's commands and order with what the harness ran. Repeat at least one run by the sheet's procedure, and run every timing-dependent step at the slowest plausible human pace. Every GUI step was done once by a person, with a click-through log and a diff of the saved files against the sheet; otherwise its header says "not clicked through" (CORR-10). Each GUI step leaves a result in a saved file that a shipped check reads.
 
 **AP-58. The spec is narrower than its Expected.** [CORR-12] (not blocking)
 - Symptom: a later Expected or a shipped check needs a helper, field or call that the task's spec never asks for; the reference passes only because its author knew it.
@@ -175,7 +175,7 @@ The critic runs every check listed here (`critic-rubric.md`). Entries marked **[
 **AP-25. Questions only after the action.** [KCHECK-1]
 - Symptom: every question follows a step whose output is on screen; no prediction anywhere in the TP.
 - Harm: answers are read off the screen, not reasoned.
-- Check: each TP contains at least one prediction that the learner records before the corresponding action. Each predicted value is absent from all the text above its prompt (header and objectives included) and from every Expected block before its reveal, and its answer sits in the sheet's closing section, not in the key (VERIFY-3).
+- Check: each TP contains at least one prediction that the learner records before the corresponding action. Each predicted value is absent from all the text above its prompt (header and objectives included) and from every Expected block before its reveal, and its answer sits in the sheet's closing section, or in a folded reveal right after its prompt, not in the key (VERIFY-3).
 
 **AP-26. A debugging moment that exists by accident and is not used.** [DEBUG-1, DEBUG-8]
 - Symptom: a given program with a hidden defect, an undocumented hardware limit that makes a launch fail silently, a diverging step size in a plot, bugs in the answer key. None of them is named or questioned.
@@ -293,7 +293,7 @@ The critic runs every check listed here (`critic-rubric.md`). Entries marked **[
 **AP-46. A key shipped with the statement.** [CORR-1]
 - Symptom: the solution in the same file or archive, or pages after the statement.
 - Harm: the attempt is skipped.
-- Check: no key content in statement or starter files; keys revealed only after submission. Grep every sheet and starter for `answers/` and `answers\`. Any instruction to open, copy from or read that folder before the attempt is this defect, even for a "baseline" (THREAD-2).
+- Check: no key content in statement or starter files; keys revealed only after submission. Grep every sheet, HTML page and starter for `answers/` and `answers\`. Any instruction to open, copy from or read that folder before the attempt is this defect, even for a "baseline" (THREAD-2).
 
 **AP-60. Learner material that cites the author's workshop.** [DELIV-7] (not blocking)
 - Symptom: a sheet caption, key, starter comment or syllabus that names an author tool, a review round, a fix note, an evidence folder or a research file; a syllabus with no learner-package manifest; an author tool that holds a solution, named in learner material.
@@ -339,3 +339,27 @@ The critic runs every check listed here (`critic-rubric.md`). Entries marked **[
 - Symptom: a "layout fixer" or "print layout" script that edits the Markdown in place, rewrapping code lines, moving fences or reflowing text to make the PDF look right. Printed code then differs from the files that ran (wrapped comments swallow the next statement), and a "continuation is indented" convention appears in the sheets to explain it.
 - Harm: the code the learner reads or copies no longer runs, while every check on the real files still passes.
 - Check: no script under `tools/` writes to a `.md` file except to insert code generated from a run file. Diff every printed code block against its source file. Render with `scripts/md2pdf.py`, which fixes layout in memory.
+
+## K. The learner page
+
+Seen in the learner's own verdict on the first sheets written with this skill (2026-12-05), not in the archive.
+
+**AP-63. A wall of text.** [PAGE-1, PAGE-2, PAGE-3] (not blocking)
+- Symptom: paragraphs where step cards should be; a part with no picture; explanations before the action; a full TP showing thousands of visible words. Seen: 492 words and 0 pictures for a part that look A showed in 272 words and 9 pictures; full sheets of 4,700–6,100 words with 2 images.
+- Harm: the learner reads before doing, loses the action among the explanations, and judges the page "very confusing".
+- Check: `python scripts/md2html.py --budget <sheet.md>` on every sheet. Any limit exceeded, or no step cards, is this defect.
+
+**AP-64. Rule tags in learner text.** [PAGE-4] (not blocking)
+- Symptom: "[ENV-2]", "[DEBUG-*]", "[COPY-*, KCHECK-*]" in a sheet's headings or paragraphs.
+- Harm: the learner reads the author's bookkeeping as if it were content.
+- Check: the budget check counts rule tags in the visible and folded text of each page; the count must be 0. The key and `INSTRUCTOR.md` may carry them.
+
+**AP-65. Listings in the learner text.** [PAGE-4, VERIFY-1] (not blocking)
+- Symptom: a pasted 20-line Expected output, a folder listing or a long setup transcript left open on the page; the TP opens with setup instead of its goal picture.
+- Harm: the one line that matters (the verdict, the value) drowns, and the first screen is setup, not the goal.
+- Check: the budget check's "longest visible code block" stays within the limit. The setup sits in a folded setup block, and each long listing is folded or printed by the shipped check.
+
+**AP-66. Fix rounds that grow the page.** [PAGE-6] (not blocking)
+- Symptom: each review round adds caveats, notes and provenance to the learner page, and none is removed. Seen: the critic rubric never measured readability, so fix rounds kept adding text.
+- Harm: the page gets longer with every round of "fixes", and less usable.
+- Check: the fix report quotes the `--budget` word count of each page it touched, before and after. A page that grew while over its whole-TP target is this defect.

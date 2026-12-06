@@ -1,6 +1,6 @@
 ---
 name: "anything-tplab"
-description: "Turns any subject into a university-style series of practical labs (TPs/labs): a researched knowledge tree with beginner, career-capable and expert expectations; a syllabus with an alignment matrix; then incremental TP sheets. Each sheet has expected outputs at every step, predict-and-explain checks, planned debugging moments, per-learner variants that resist copying, and separate answer keys whose reference solutions were actually run. Delivered as Markdown + PDF, with optional interactive HTML. Works from the learner's own course files, or from just the subject's name (it researches and downloads consistent, version-pinned sources). Use for TPs, labs, practical work, travaux pratiques, a hands-on learning path, \"teach me X by doing\", lab sheets or exercises for a tool, language, engine, instrument, craft or skill. Not for revision guides, mock exams, cheat sheets or summaries."
+description: "Turns any subject into a university-style series of practical labs (TPs/labs): a researched knowledge tree with beginner, career-capable and expert expectations; a syllabus with an alignment matrix; then incremental TP sheets. Each sheet has expected outputs at every step, predict-and-explain checks, planned debugging moments, per-learner variants that resist copying, and separate answer keys whose reference solutions were actually run. Delivered as one Markdown source rendered two ways: an offline interactive HTML page (the learner's default face) and a printable PDF twin. Works from the learner's own course files, or from just the subject's name (it researches and downloads consistent, version-pinned sources). Use for TPs, labs, practical work, travaux pratiques, a hands-on learning path, \"teach me X by doing\", lab sheets or exercises for a tool, language, engine, instrument, craft or skill. Not for revision guides, mock exams, cheat sheets or summaries."
 ---
 
 # anything-tplab: learn anything through a designed series of labs
@@ -21,10 +21,11 @@ The design knowledge is in `references/`. It was distilled from a real archive o
 | `references/design-rules.md` | The rules for one TP and for a series, with stable IDs (ALIGN-, VERIFY-, DEBUG-, COPY-...) |
 | `references/subject-natures.md` | 24 nature profiles (practice loop, verification, figures, debugging moments, safety) and how to mix them |
 | `references/research-workflow.md` | Mode R: from a subject name to a knowledge tree, levels, pinned sources |
-| `references/tp-template.md` | Skeletons for the syllabus, a TP sheet, an answer key, the HTML variant and the instructor note |
+| `references/tp-template.md` | Skeletons for the syllabus, a TP sheet, an answer key, the HTML page (default face) and the instructor note |
 | `references/anti-patterns.md` | Defects found in real material, each with a mechanical check |
 | `references/critic-rubric.md` | The /100 rubric and the blocking defects used in the critic pass |
 | `scripts/md2pdf.py` | Markdown → A4 PDF (`pip install markdown pymupdf`) |
+| `scripts/md2html.py` | Markdown → one offline HTML page (template D): hints, seed field, hashed self-checks, `--check`, `--test-seed` |
 
 ## Step 0: Intake (one batch of questions, each with a default)
 
@@ -43,8 +44,8 @@ Ask once about whatever the request has not settled. Use the environment's quest
    - Operating system, installed tools and their versions, hardware and materials budget, internet access.
    - Default: inspect the machine if you can; otherwise assume a free toolchain and no purchases.
 5. **Format.**
-   - Default: **Markdown + PDF**.
-   - **Ask whether to add interactive HTML**: either as an extra, or as the main format.
+   - Default: **one Markdown source, rendered as an offline HTML page (the learner's default face) and a PDF (the printable twin)**.
+   - Ask only if the learner wants one face dropped (for example PDF only, for a printer or an e-reader).
    - Also ask the language. Default: the learner's language.
 6. **Personalisation and assessment.**
    - The learner key used for seeds (default: the first name) and whether to add a final graded capstone (default: yes).
@@ -88,6 +89,8 @@ Then continue as in mode A, with the downloaded sources as the base material.
 Fill template A of `tp-template.md`.
 
 - **Map:** order the tree nodes into TPs following the topological order. Each TP gets 1–3 objectives and a bounded set of new concepts, and reuses earlier ones [STEP-*].
+- **Order of learning:** the fundamental tools first, then scenarios that combine them; the most-used skills first, the niche ones later. One syllabus line justifies the order [STEP-6].
+- **Look:** turn the nature's look line into the series theme (palette and type, tone, what the heroes show) [PAGE-7].
 - **Alignment matrix:** every objective is trained, checked, and (when there is an assessment) assessed in the same form and with the same tool [ALIGN-2]. Nothing is assessed without being trained.
 - **Fading plan:**
   - Inside a topic, the first TP gives exact commands and the later TPs give only goals.
@@ -104,11 +107,12 @@ Show the syllabus to the learner before writing every TP, unless the run is unat
 
 Fill template B of `tp-template.md`, applying `design-rules.md` section by section. Its section 19 gives the order of work: objective → expected outputs → checks → debugging moment → scaffolding → figures. In short:
 
-- **Expected result after every observable step**: the exact output, a value with its tolerance, or a reference image [VERIFY-*]. This was the most missing element in real material.
-- **Predict → act → explain** questions around the key steps. Explanations must use the learner's own numbers. The answers go in the sheet's closing sections, never in the key [KCHECK-*, VERIFY-3].
+- **Visual first, doing first** (section 20): a hero with the goal picture, at most 3 concept cards, then one step card per action: a verb title, one do line, a picture. A "why?" is folded, and only where it clarifies a technical detail. Stay within the budgets [PAGE-1..3]. Rule tags, evidence, author notes, long listings and long setup leave the learner page [PAGE-4].
+- **Expected result after every observable step**: the card's annotated picture, or an exact "You should see:" line (a value with its tolerance, the verdict line); longer outputs fold [VERIFY-*]. This was the most missing element in real material.
+- **Predict → act → explain** questions around the key steps. Explanations must use the learner's own numbers. The answers go in a folded reveal after the guess, or in the sheet's closing sections, never in the key [KCHECK-*, VERIFY-3].
 - **One planned debugging moment**: a planted bug ("build it wrong on purpose, then fix it"), an announced failure, or a silent-failure trap. Plant it on what an earlier TP taught; its fix appears nowhere in this TP's learner material. Give hints in increasing strength and a way to confirm the fix [DEBUG-*].
-- **Figures only where they prevent a confusion or let the learner verify**, produced honestly [FIG-*]:
-  1. real screenshots or renders from running the tool;
+- **A picture for every step card**, produced honestly [FIG-*, PAGE-8]:
+  1. real screenshots or renders from running the tool, marked orange where the learner acts and cyan where the tool changes [PAGE-5] (recipe: `references/gui-captures.md`, marks: `scripts/annotate.py`);
   2. official documentation images, with attribution and only if the licence allows;
   3. diagrams and plots generated from data or scripts.
 
@@ -137,13 +141,14 @@ Then write the answer key (template C) in `answers/`, never beside the sheet.
 3. Run the mechanical checks of `anti-patterns.md` across the series:
    - versions consistent between files;
    - starter files load;
-   - no answers in the sheets, no sheet path into `answers/`, no planted bug's fix anywhere in its TP's learner material;
+   - no answers in the sheets or the HTML pages, no path into `answers/`, no planted bug's fix anywhere in its TP's learner material (`md2html.py --check` with a deny list covers the pages);
    - no learner file cites author tools or reviews, and the syllabus has its manifest [DELIV-7];
    - every assessed item trained;
-   - no invisible text.
+   - no invisible text;
+   - `md2html.py --budget` passes on every sheet [PAGE-3].
 
    Make the series check script **compare things, not only confirm that files exist**: Expected blocks against real outputs, printed code against run files, matrix references against the items they name. Prove it by mutation: each known defect put back into a copy must make a named check fail [CONSIST-11].
-4. Render: `python scripts/md2pdf.py TPnn/TPnn.md` for each sheet, the syllabus and the keys. Open one page image of each PDF to check the layout. Build the HTML variant only if it was chosen at intake (template D).
+4. Render both faces of every sheet from its one source (template D). The HTML page is the learner's default face: `python scripts/md2html.py TPnn/TPnn.md html/TPnn.html --theme <series theme> --seed html/seed.js --checks html/checks.json --deny <deny list> --enforce-budget`, after `--test-seed` has passed. The PDF is the printable twin: `python scripts/md2pdf.py TPnn/TPnn.md TPnn/TPnn.pdf`, also for the syllabus and the keys. Open one page image of each PDF to check the layout.
 
 ## Step 6: Critic pass
 
@@ -153,6 +158,7 @@ Then write the answer key (template C) in `answers/`, never beside the sheet.
 - It runs things itself, including at least one learner key of its own choosing.
 - A writer's self-score is not a critic score. In practice, self-scores came out 10 to 35 points higher than an independent review.
 - Fix every blocking defect and every criterion scored below 2, then score again. Report both scores.
+- A fix never grows a page: a fix that adds words cuts as many from the same page, and the fix report quotes each page's `--budget` word count before and after [PAGE-6].
 
 ## Output layout
 
@@ -165,7 +171,7 @@ tplab-<subject>/
   ...
   answers/             TP01-key.md / .pdf ...   (kept apart)
   critic/              scores.md (both rounds)
-  html/                (optional) TP01.html ...
+  html/                TP01.html ... (the default face), seed.js, checks.json, theme.json
 ```
 
 ## Rules
