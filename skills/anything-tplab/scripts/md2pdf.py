@@ -111,8 +111,15 @@ def prepare(text, wrap_code=True, print_twin=True):
     if print_twin:
         text = twin_markdown(text)
     out, fence, fence_quoted = [], None, False
-    for line in text.split("\n"):
+    lines = text.split("\n")
+    for i, line in enumerate(lines):
         quoted = line.startswith(">")
+        if fence is None and not line.strip() and out and out[-1].startswith(">") and out[-1] != ">":
+            nxt = next((x for x in lines[i + 1:] if x.strip()), "")
+            if nxt.startswith(">") and not REVEAL.match(nxt):
+                # Python-Markdown merges two quotes that only blank lines separate (a fold would vanish
+                # into the box before it): a comment line between them keeps them two quotes.
+                out.extend(["", "<!-- -->"])
         body = (line[2:] if line.startswith("> ") else line[1:]) if quoted else line
         stripped = body.lstrip()
         if fence is None and stripped.startswith(("```", "~~~")):
