@@ -99,7 +99,7 @@ None of these is applied: each would change a score already given, or a cap, wei
 | brief (not in skill) | 3 rows: L25, L38, L39 |
 | rejected | 6 rows: L35, L36, L37, R06, R07, R08 |
 | Section F (Blender research and the HTML extra, 2026-12-05) | 15 rows: rule or reference edits L40, L41, L42, L43, L44, L45, L49, L52, L53; new rule L46 (SAFE-10); new script `md2html.py` L47, L50, L51; script edit L48 (`md2pdf.py`); R25 score-moving rubric change (not applied) |
-| Section G (the visual, concise look, 2026-12-06) | 21 rows: new rules L54-L61, L67 (PAGE-1..8, STEP-6); template edits L62, L63; script edits L64, L65; rule edit L66; rubric change applied L68 (P9); anti-patterns L69 (AP-63..66); SKILL.md L70, L71; look-A fix round L72-L74 |
+| Section G (the visual, concise look, 2026-12-06) | 22 rows: new rules L54-L61, L67 (PAGE-1..8, STEP-6); template edits L62, L63; script edits L64, L65; rule edit L66; rubric change applied L68 (P9); anti-patterns L69 (AP-63..66); SKILL.md L70, L71; look-A fix round L72-L75 |
 
 **Rule ids.**
 - New: VERIFY-14, SCAFF-8, DELIV-7, CORR-12, CORR-13, CORR-14, CONSIST-11; AP-58, AP-59, AP-60, AP-61, AP-62 (all "not blocking").
@@ -162,7 +162,8 @@ Source of every row: "user style verdict 2026-12-05, look A picked 2026-12-06". 
 | L72 | A number badge on a picture is never clipped by the crop and can sit beside its box (`badge_at`), so it does not cover the label above a field. | fix round on the TP01 look-A rewrite, 2026-12-06 (two badges overlapped text) | FIG-2 / PAGE-5 (silent on badge placement) | edit `scripts/annotate.py` | `s31_rename` and `s32_dims` re-rendered and read. |
 | L73 | The printable twin prints a screenshot at half its pixel width, at most 380 pt, so a sheet of step pictures does not double its page count. | fix round on the TP01 look-A rewrite, 2026-12-06 (PDF 13 → 17 pages) | none | edit `scripts/md2pdf.py` | TP01 sheet PDF 17 → 13 pages; one page image read. |
 | L74 | The capture recipe redirects Blender's temporary folder into the throwaway profile. | fix round on the TP01 look-A rewrite, 2026-12-06 (`quit.blend` written to the real temp folder) | gui-captures.md | edit `references/gui-captures.md` | Recipe line only; not run. |
+| L75 | Two quotes that only blank lines separate stay two quotes: `prepare()` puts a comment line between them (a quote opening with a bold label; a "**Reveal:**" quote is exempt), because Python-Markdown merged them and the second fold or guess box vanished. | Godot TP01 browser check, 2026-12-07 (8 folds gone); Blender TP01 had 5 | none | edit `scripts/md2pdf.py` `prepare()` (md2html reuses it) | Blender TP01 page: 18 -> 23 folds; Godot page byte-identical; `check_series` page part PASS. |
 
-**Counts for section G:** 21 rows: new rules L54-L61 and L67 (PAGE-1..8, STEP-6); template edits L62, L63; script edits L64, L65; rule edit L66; rubric change L68 (applied); anti-patterns L69; SKILL.md L70, L71; look-A fix round L72-L74.
+**Counts for section G:** 22 rows: new rules L54-L61 and L67 (PAGE-1..8, STEP-6); template edits L62, L63; script edits L64, L65; rule edit L66; rubric change L68 (applied); anti-patterns L69; SKILL.md L70, L71; look-A fix round L72-L75.
 
 **Rule ids in section G.** New: PAGE-1 to PAGE-8, STEP-6; AP-63, AP-64, AP-65, AP-66 (all not blocking); rubric P9. Edited: VERIFY-1, VERIFY-3, KCHECK-1, AP-25, CORR-10, FIG-2, FIG-3, ENV-2, ALIGN-3, §19 order of work (items 4 and 16, new 17); templates A, B, D, E; `subject-natures.md` field list, 24 look lines, mixing rule 9.
