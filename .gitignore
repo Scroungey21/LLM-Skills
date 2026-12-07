@@ -2,3 +2,4 @@
 .omp/
 
 /tplab-workspace/
+__pycache__/
