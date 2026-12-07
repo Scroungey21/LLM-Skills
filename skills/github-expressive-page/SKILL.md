@@ -1,5 +1,5 @@
----
-name: github-repo-page
+﻿---
+name: github-expressive-page
 description: Build or rebuild a GitHub repository page (README, screenshots, demo GIFs, About text, topics, social preview, legal note) that is clear, good-looking and written in plain human language. Covers games, game mods, patches and launchers, desktop apps, CLI and developer tools, libraries, reverse-engineering and preservation tools, web apps, data projects, and AI skill or prompt repos. Use whenever the user wants a README, a "good looking" or "intuitive" repo page, screenshots or GIFs for a repo, a repo made public, or says the README feels generic or AI-written. Also use to publish a new project to GitHub with a proper page.
 ---
 
@@ -87,7 +87,7 @@ Run all of these and read the output yourself:
 
 ## 7. Check, then ship
 
-1. `python scripts/lint_readme.py README.md` → fix every ERROR, read every WARN.
+1. `python scripts/lint_readme.py README.md` â†’ fix every ERROR, read every WARN.
 2. Render check: open the repo page (or `gh repo view --web`) and look at the first screen at normal width and on a phone width. Confirm images load, GIFs play, links resolve.
 3. Re-read as the stranger: can they say what it is, see it, and run it in 60 seconds?
 4. Create the repo (`gh repo create <name> --private --source . --push` or push to the named one), set About/topics, report the URL and the list of things the user must still do by hand (social preview, going public, license choice).
