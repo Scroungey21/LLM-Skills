@@ -1,0 +1,2262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Leaf–Spine Fabric — Calm Reference Lab</title>
+<style>
+:root{
+  --bg:#070a10;--panel:rgba(10,15,25,.96);--line:#1f2b3d;
+  --srv:#5b9dff;--leaf:#34d399;--spine:#fbbf24;--ss:#f472b6;--city:#e2e8f0;
+  --mono:'SFMono-Regular',Consolas,Menlo,monospace;--go:#93c5fd;--ok:#86efac;
+}
+*{box-sizing:border-box}
+body{margin:0;overflow:hidden;background:var(--bg);color:#dbe4f0;
+     font-family:'Segoe UI',system-ui,sans-serif}
+canvas{display:block}
+button,select,input{background:#111a28;color:#dbe4f0;border:1px solid var(--line);
+  border-radius:6px;padding:6px 9px;font:10.5px var(--mono);cursor:pointer}
+button:hover,select:hover,input:hover{border-color:#3b82f6}
+.lbl{background:rgba(6,10,18,.92);padding:3px 7px;border-radius:4px;border:1px solid;
+  font:9.5px var(--mono);font-weight:700;letter-spacing:.4px;white-space:nowrap}
+.term{border-bottom:1px dotted #7dd3fc;color:#bae6fd;cursor:help}
+.term:hover{color:#fff;background:rgba(125,211,252,.10)}
+
+#guide{position:absolute;left:16px;top:14px;z-index:30;width:355px;background:var(--panel);
+  border:1px solid #2b3d55;border-left:3px solid #38bdf8;border-radius:9px;padding:10px 12px;
+  backdrop-filter:blur(8px)}
+#guide .who{font:9.5px var(--mono);color:#7dd3fc;letter-spacing:.8px;margin-bottom:5px}
+#guideText{font-size:12px;line-height:1.5;min-height:34px}
+
+#rail{position:absolute;top:14px;left:50%;transform:translateX(-50%);z-index:30;
+  background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:8px 14px;
+  text-align:center;min-width:440px;backdrop-filter:blur(8px)}
+#crumb{font:10.5px var(--mono);color:#93c5fd}
+#crumb i{color:#475569;font-style:normal}
+#next{margin-top:6px;font-size:12px;font-weight:650;color:#bfdbfe}
+#progressLine{margin-top:4px;font:10px var(--mono);color:#64748b}
+
+#tools{position:absolute;top:14px;right:16px;z-index:30;display:flex;gap:6px;align-items:center}
+
+#ins{position:absolute;top:102px;right:16px;width:430px;max-height:calc(100vh - 184px);
+  z-index:25;background:var(--panel);border:1px solid var(--line);border-radius:10px;
+  display:flex;flex-direction:column;overflow:hidden;box-shadow:0 18px 60px rgba(0,0,0,.65)}
+#ins-h{padding:10px 13px;border-bottom:1px solid var(--line)}
+#ins-t{font-size:13.5px;font-weight:700}
+#ins-s{font:10px var(--mono);opacity:.62;margin-top:3px;line-height:1.45}
+#tabs{display:flex;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.tab{padding:7px 9px;font:9.5px var(--mono);cursor:pointer;opacity:.5;
+  border-bottom:2px solid transparent;letter-spacing:.4px}
+.tab.on{opacity:1;border-bottom-color:#3b82f6;color:#93c5fd;background:rgba(59,130,246,.08)}
+#body{padding:11px 13px;overflow:auto;font-size:11.5px;line-height:1.6;flex:1}
+
+.block{border:1px solid var(--line);border-radius:7px;padding:9px 10px;margin-bottom:9px;
+  background:rgba(8,13,22,.55)}
+.block h4{margin:0 0 6px;font-size:11px;letter-spacing:.5px;color:#93c5fd;text-transform:uppercase}
+.block p{margin:5px 0}
+.kv{width:100%;border-collapse:collapse;font:10.2px var(--mono)}
+.kv th{width:110px;text-align:left;color:#64748b;font-weight:500;vertical-align:top;padding:4px 5px;border-bottom:1px solid rgba(31,43,61,.6)}
+.kv td{padding:4px 5px;border-bottom:1px solid rgba(31,43,61,.6)}
+.checkBtn{width:100%;text-align:left;margin:4px 0;padding:8px;border-color:#334155}
+.checkBtn:hover{background:#16243a;border-color:#3b82f6}
+#feedback{margin-top:7px;font:10.3px/1.5 var(--mono);display:none;border-left:2px solid #3b82f6;padding-left:8px}
+#feedback.good{border-left-color:#22c55e;color:#bbf7d0}
+#feedback.review{border-left-color:#f59e0b;color:#fde68a}
+
+table{width:100%;border-collapse:collapse;font:10.2px var(--mono)}
+th{text-align:left;color:#64748b;font-weight:500;padding:5px 3px;border-bottom:1px solid var(--line)}
+td{padding:5px 3px;border-bottom:1px solid rgba(31,43,61,.5);vertical-align:top}
+tr.hot td{background:rgba(59,130,246,.14);color:#bfdbfe}
+.port{color:#7dd3fc;cursor:pointer;text-decoration:underline dotted}
+.led{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:5px;background:#22c55e;box-shadow:0 0 6px #22c55e}
+.led.a{background:#f59e0b;box-shadow:0 0 6px #f59e0b}
+pre{background:#060a12;border:1px solid var(--line);border-radius:6px;padding:9px;
+  font:10px/1.55 var(--mono);color:#a5d6ff;white-space:pre-wrap;margin:0}
+.cm{color:#5b6b82}.kw{color:#c4b5fd}.ip{color:#86efac}
+.chip{display:inline-block;font:8.5px var(--mono);padding:1px 5px;border-radius:3px;margin:0 5px 4px 0}
+.chip.r{background:#14532d;color:#bbf7d0;border:1px solid #22c55e}
+.chip.s{background:#422006;color:#fde68a;border:1px solid #f59e0b}
+.chip.a{background:#3b0764;color:#e9d5ff;border:1px solid #a855f7}
+.hexrow{display:block;padding:2px 5px;border-left:2px solid transparent}
+.hexrow.on{background:rgba(147,197,253,.10);border-left-color:#3b82f6;color:#dbeafe}
+.ref{border:1px solid #2b3d55;border-radius:8px;padding:9px 10px;margin-bottom:9px;background:#08101d}
+.ref h3{margin:0 0 5px;font-size:12.5px;color:#bfdbfe}
+.ref .kind{font:9.5px var(--mono);color:#64748b;margin-bottom:6px}
+.ref .lab{font:9.5px var(--mono);color:#7dd3fc;margin:4px 0}
+.ref ul{margin:5px 0 0 18px;padding:0}
+.ref li{margin:2px 0}
+.rel{display:inline-block;margin:2px 4px 0 0;padding:1px 5px;border:1px solid #334155;border-radius:4px;background:#0b1422}
+#glossarySearch{width:100%;margin-bottom:9px}
+
+#mission{position:absolute;left:16px;bottom:74px;z-index:30;display:flex;gap:6px;align-items:center;
+  background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 10px;
+  max-width:calc(100vw - 470px);overflow-x:auto}
+.node{width:118px;min-width:118px;padding:7px 6px;border-radius:7px;border:1px solid var(--line);
+  font:9.5px var(--mono);cursor:pointer;opacity:.48;line-height:1.35;transition:.18s}
+.node:hover{opacity:.85}
+.node.on{opacity:1;border-color:#3b82f6;background:rgba(59,130,246,.10);box-shadow:0 0 12px rgba(59,130,246,.18)}
+.node.done{opacity:.78;border-color:#22c55e;color:#bbf7d0}
+.node b{display:block;font-size:11px;margin-bottom:2px}
+
+#dock{position:absolute;bottom:12px;left:16px;right:16px;z-index:30;display:flex;gap:9px;
+  align-items:center;background:var(--panel);border:1px solid var(--line);
+  border-radius:9px;padding:8px 12px;font:10px var(--mono)}
+#progress{flex:1;height:7px;background:#0b1422;border:1px solid var(--line);border-radius:5px;overflow:hidden}
+#progressFill{height:100%;width:0;background:#3b82f6;transition:width .2s}
+#hopLabel{min-width:92px;color:#93c5fd}
+#keyHint{opacity:.48;white-space:nowrap}
+
+#tip{position:absolute;z-index:50;pointer-events:none;display:none;background:#0b1220;
+  border:1px solid #3b82f6;border-radius:5px;padding:6px 9px;font:10px var(--mono);color:#bfdbfe}
+#refcard{position:fixed;z-index:80;display:none;width:370px;max-height:62vh;overflow:auto;
+  background:rgba(7,12,22,.985);border:1px solid #3b82f6;border-radius:9px;padding:10px 11px;
+  box-shadow:0 18px 60px #000;pointer-events:auto}
+#refcard.pinned{border-color:#a3e635}
+#refhead{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:7px}
+#refhead b{font:11px var(--mono);color:#bfdbfe}
+#refhead button{padding:2px 7px}
+#refnote{font:9.5px var(--mono);color:#64748b;margin-top:7px}
+#activeDiv{background:rgba(6,10,18,.94);border:1px solid #3b82f6;border-radius:6px;
+  padding:5px 8px;font:9.5px/1.45 var(--mono);color:#bfdbfe;max-width:250px;box-shadow:0 0 14px rgba(59,130,246,.25)}
+</style>
+</head>
+
+<body>
+<div id="guide">
+  <div class="who">LESSON GUIDE · CALM REFERENCE MODE</div>
+  <div id="guideText">Step 1. Read the Summary block. Hover any dotted term for a reference card. Click a term to pin it.</div>
+</div>
+
+<div id="rail">
+  <div id="crumb">DCN-A <i>›</i> PATH <i>›</i> OVERVIEW</div>
+  <div id="next">Next action: start the path.</div>
+  <div id="progressLine">Checks completed: 0 / 5</div>
+</div>
+
+<div id="tools">
+  <select id="path">
+    <option value="normal" selected>Normal path · VXLAN EVPN → metro optical core</option>
+    <option value="failure">Failure path · Eth1/49 flap → ECMP rehash</option>
+  </select>
+  <button id="glossaryBtn">REFERENCE LIBRARY</button>
+  <button id="overview">OVERVIEW</button>
+  <button id="quietTop">QUIET</button>
+</div>
+
+<div id="ins">
+  <div id="ins-h"><div id="ins-t">— overview —</div><div id="ins-s">Click a device, then a port cage. Zoom with scroll.</div></div>
+  <div id="tabs">
+    <div class="tab on" data-t="summary">SUMMARY</div>
+    <div class="tab" data-t="ports">PORTS</div>
+    <div class="tab" data-t="frame">FRAME</div>
+    <div class="tab" data-t="hex">HEX</div>
+    <div class="tab" data-t="phy">PHY</div>
+    <div class="tab" data-t="config">CONFIG</div>
+    <div class="tab" data-t="glossary">GLOSSARY</div>
+  </div>
+  <div id="body"></div>
+</div>
+
+<div id="mission"></div>
+
+<div id="dock">
+  <button id="play">PLAY PATH</button>
+  <button id="prev">◀ PREV</button>
+  <button id="nextHop">NEXT ▶</button>
+  <button id="replay">REPLAY</button>
+  <button id="quiet">QUIET</button>
+  <span id="hopLabel">HOP 1 / 5</span>
+  <div id="progress"><div id="progressFill"></div></div>
+  <span id="keyHint">1–9 jump · R replay · Q quiet · ? help · Esc close reference</span>
+</div>
+
+<div id="tip"></div>
+<div id="refcard"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/renderers/CSS2DRenderer.js"></script>
+
+<script>
+/* ============================================================
+   0 · SCENE
+   ============================================================ */
+const scene = new THREE.Scene();
+scene.fog = new THREE.FogExp2(0x070a10, .013);
+
+const camera = new THREE.PerspectiveCamera(42, innerWidth/innerHeight, .05, 200);
+camera.position.set(11, 8.5, 15);
+
+const renderer = new THREE.WebGLRenderer({antialias:true});
+renderer.setSize(innerWidth, innerHeight);
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.outputEncoding = THREE.sRGBEncoding;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.15;
+document.body.appendChild(renderer.domElement);
+
+const labelR = new THREE.CSS2DRenderer();
+labelR.setSize(innerWidth, innerHeight);
+Object.assign(labelR.domElement.style,{position:'absolute',top:'0',pointerEvents:'none'});
+document.body.appendChild(labelR.domElement);
+
+const controls = new THREE.OrbitControls(camera, renderer.domElement);
+controls.target.set(0, 2.6, 0);
+controls.enableDamping = true;
+controls.dampingFactor = .08;
+controls.minDistance = .35;
+controls.maxDistance = 55;
+controls.autoRotate = true;
+controls.autoRotateSpeed = .18;
+
+scene.add(new THREE.AmbientLight(0xffffff, .42));
+const key = new THREE.DirectionalLight(0xdbeafe, 1.05); key.position.set(6,12,8); scene.add(key);
+const rim1 = new THREE.PointLight(0x3b82f6,.9,30); rim1.position.set(-7,5,-6); scene.add(rim1);
+const rim2 = new THREE.PointLight(0xf472b6,.7,30); rim2.position.set(7,6,4); scene.add(rim2);
+
+/* ============================================================
+   1 · GLOSSARY + REFERENCE BLOCK SYSTEM
+   ============================================================ */
+function g(title, kind, summary, useful, lab, refs, see, detail){
+  return {
+    title, kind, summary, useful, lab,
+    refs: Array.isArray(refs) ? refs : [refs || "Lab reference"],
+    see: Array.isArray(see) ? see : (see ? [see] : []),
+    detail: detail || "No extra prerequisite is required for this lesson."
+  };
+}
+
+const GLOSSARY = {
+"NIC": g("NIC","Hardware / Network Interface Controller","A NIC is the server hardware that sends and receives Ethernet frames.","It connects a host to a switch port and exposes interfaces such as ens1f0.","In this lab, the NIC has two 25G SFP28 links in an LACP bond.","IEEE 802.3; Dell PowerEdge R750; Broadcom BCM57504",["Server","SFP28","LACP","bond0","ens1f0"]),
+"VXLAN": g("VXLAN","Protocol / encapsulation","VXLAN carries a Layer-2 Ethernet frame inside a UDP/IP packet.","It lets VLAN-like Layer-2 segments cross a Layer-3 underlay.","In this lab, VLAN 120 is mapped to VNI 10200 at the Leaf VTEP.","RFC 7348",["VTEP","VNI","Underlay","Overlay","UDP"]),
+"VXLAN EVPN": g("VXLAN EVPN","Architecture / control plane + data plane","VXLAN provides encapsulation; EVPN distributes MAC and IP reachability using BGP.","It replaces flood-and-learn behavior with control-plane learning.","The Leaf uses EVPN Type-2 to learn the remote host MAC.","RFC 7348; RFC 8365",["VXLAN","EVPN","BGP","Type-2","VTEP"]),
+"VTEP": g("VTEP","Virtual Tunnel Endpoint","A VTEP is the device that adds or removes the VXLAN outer header.","It is the boundary between VLAN/VNI overlay and IP underlay.","In this lab, the Leaf switch is the VTEP, not the server.","RFC 7348 §4",["VXLAN","VNI","NVE","Outer IP","Inner frame"]),
+"VNI": g("VNI","VXLAN Network Identifier","A VNI is a 24-bit identifier that selects the VXLAN segment.","It plays the overlay role similar to a VLAN ID, but at much larger scale.","VNI 10200 represents tenant VLAN 120.","RFC 7348",["VNI 10200","VLAN","VXLAN header"]),
+"VNI 10200": g("VNI 10200","Lab value","The lab VNI mapped from VLAN 120.","It labels the overlay segment carried across the underlay.","Hex value in the VXLAN header is 0x0027D8.","RFC 7348; lab configuration",["VNI","VLAN 120","VXLAN"]),
+"VLAN": g("VLAN","Layer-2 segmentation","A VLAN separates Ethernet broadcast domains on switches.","It groups hosts and ports at Layer 2.","The server access port is assigned VLAN 120.","IEEE 802.1Q",["VLAN 120","Access port","Layer 2"]),
+"VLAN 120": g("VLAN 120","Lab value","The tenant VLAN used for Host-3 and the remote host.","It is mapped to VNI 10200 by the Leaf.","The host sends untagged frames; the access port assigns VLAN 120.","IEEE 802.1Q; NX-OS VLAN mapping",["VLAN","VNI 10200","Access port"]),
+"Underlay": g("Underlay","Network layer","The underlay is the routed IP network that carries VXLAN packets.","It provides reachability between VTEP loopbacks.","Spines route outer IP from 10.255.1.3 to 10.255.1.12.","RFC 8365; IPv4 routing",["Overlay","VTEP","BGP","/31"]),
+"Overlay": g("Overlay","Network abstraction","The overlay is the virtual Layer-2 network carried inside encapsulation.","It hides tenant MAC/VLAN movement from the physical underlay.","Inner frame remains unchanged while outer IP changes per hop.","RFC 7348; RFC 8365",["Underlay","Inner frame","Outer IP"]),
+"Outer IP": g("Outer IP","Encapsulation header","The outer IP header is the VTEP-to-VTEP delivery header.","Underlay routers read this header, not the tenant IP.","Outer IPv4 destination is remote VTEP 10.255.1.12.","RFC 791; RFC 7348",["Inner frame","VTEP","TTL"]),
+"Inner frame": g("Inner frame","Encapsulated payload","The original Ethernet/IP/TCP frame from the tenant host.","It is carried unchanged through the VXLAN tunnel.","The Spine cannot read VNI or inner tenant addresses.","RFC 7348",["Outer IP","VXLAN header","TCP SYN"]),
+"Encapsulation": g("Encapsulation","Operation","Encapsulation wraps one protocol data unit inside another.","It lets an overlay packet cross a different underlying network.","At the Leaf, the inner frame gains outer Ethernet, IPv4, UDP, and VXLAN headers.","RFC 7348",["Decapsulation","VXLAN","Overlay"]),
+"Decapsulation": g("Decapsulation","Operation","Decapsulation removes an outer header and exposes the original payload.","It occurs at the tunnel endpoint.","The remote VTEP removes VXLAN before sending to the remote access port.","RFC 7348",["Encapsulation","VTEP"]),
+"No decap": g("No decap","Forwarding behavior","Spines do not remove VXLAN headers in this design.","This keeps Spine forwarding simple and scalable.","Spine-1 only decrements outer TTL and routes the outer IP.","RFC 8365; Clos fabric design",["Underlay","Spine","Outer IP"]),
+"NO DECAP": g("NO DECAP","Forwarding behavior","Spines do not remove VXLAN headers in this design.","This keeps Spine forwarding simple and scalable.","Spine-1 only decrements outer TTL and routes the outer IP.","RFC 8365; Clos fabric design",["Underlay","Spine","Outer IP"]),
+"EVPN": g("EVPN","BGP address family","Ethernet VPN distributes MAC/IP reachability using BGP.","It provides control-plane learning for VXLAN overlays.","EVPN Type-2 tells Leaf-1 where the remote MAC exists.","RFC 8365",["VXLAN EVPN","BGP","Type-2","Route Reflector"]),
+"BGP": g("BGP","Routing protocol","Border Gateway Protocol exchanges reachability between autonomous systems or fabric nodes.","In EVPN fabrics it carries MAC/IP route information.","The Leaf peers with Spine route reflectors in AS 65000.","RFC 4271; RFC 8365",["EVPN","AS","Route Reflector"]),
+"Route Reflector": g("Route Reflector","BGP role","A route reflector re-advertises BGP routes to clients without a full mesh.","It reduces iBGP peering scale.","The Spine reflects EVPN routes between Leaf VTEPs.","RFC 4456; RFC 8365",["BGP","Spine","EVPN"]),
+"Type-2": g("Type-2","EVPN route type","EVPN Type-2 carries MAC/IP advertisement routes.","It tells remote VTEPs which MAC is behind which VTEP.","The Leaf uses Type-2 instead of unknown-unicast flooding.","RFC 8365",["EVPN","MAC","VTEP"]),
+"Type-5": g("Type-5","EVPN route type","EVPN Type-5 carries IP prefix routes.","It supports inter-subnet routing in symmetric IRB designs.","Not used in the main lab path; included for reference.","RFC 9136; RFC 8365",["EVPN","Layer 3","IRB"]),
+"IRB": g("IRB","Integrated Routing and Bridging","IRB routes between VNIs using a gateway on the fabric.","It allows inter-VNI or inter-subnet forwarding.","Not used in the main lab path, because this path is same-subnet L2 VNI.","RFC 8365; vendor EVPN guides",["Type-5","Layer 3","VNI"]),
+"NVE": g("NVE","Network Virtualization Edge","An NVE is the logical interface or entity that performs VXLAN encapsulation.","It ties VNIs to a source VTEP address.","On NX-OS this appears as interface nve1.","RFC 7348 terminology; NX-OS",["nve1","VTEP","VNI"]),
+"nve1": g("nve1","NX-OS interface","The NX-OS logical VXLAN interface.","It uses loopback1 as the VTEP source and lists member VNIs.","In this lab, nve1 has member VNI 10200.","Cisco NX-OS VXLAN configuration",["NVE","VTEP","Lo1"]),
+"vxlan0": g("vxlan0","Linux interface example","A Linux VXLAN interface name often used when the host itself is a VTEP.","It is not present in this bare-metal host design.","The CONFIG tab states no vxlan0 exists on the server.","Linux ip-link VXLAN documentation",["VTEP","VXLAN","netplan"]),
+"Loopback": g("Loopback","Logical interface","A loopback is a stable virtual interface not tied to one physical port.","It stays up if one physical link fails.","Lo1 is the VTEP address 10.255.1.3.","IPv4 loopback design; vendor CLI",["Lo0","Lo1","VTEP"]),
+"Lo0": g("Lo0","Loopback interface 0","A common router/switch loopback for router ID or underlay identity.","It provides stable control-plane identity.","Used in the lab as part of underlay and BGP identity.","Vendor CLI convention",["Loopback","BGP"]),
+"Lo1": g("Lo1","Loopback interface 1","A second loopback often used as VTEP source.","It separates router ID from VXLAN tunnel source.","Lo1 is 10.255.1.3 on Leaf-1.","NX-OS VXLAN design",["VTEP","nve1","Loopback"]),
+"Loopback1": g("Loopback1","Loopback interface 1","A second loopback often used as VTEP source.","It separates router ID from VXLAN tunnel source.","Config line source-interface loopback1 points to Lo1.","NX-OS VXLAN design",["VTEP","nve1","Lo1"]),
+"/31": g("/31","IPv4 point-to-point prefix","A /31 subnet has two usable addresses for a point-to-point link.","It conserves IPv4 space on fabric links.","Eth1/49 and Spine Et1/3 use /31 addressing.","RFC 3021",["Underlay","Routed port","IPv4"]),
+"ECMP": g("ECMP","Equal-Cost Multipath","ECMP forwards traffic over multiple equal-cost next hops.","It increases bandwidth and provides fast failover.","Leaf-1 uses Eth1/49 and Eth1/50 as ECMP uplinks.","RFC 2991; RFC 8365 fabrics",["maximum-paths 2","Rehash","Spine"]),
+"maximum-paths 2": g("maximum-paths 2","NX-OS BGP setting","Allows two equal-cost BGP paths in the routing table.","It installs both uplinks for ECMP.","This is why the failure path can rehash to Eth1/50.","Cisco NX-OS BGP documentation",["ECMP","Eth1/50","BGP"]),
+"MLAG": g("MLAG","Multi-Chassis Link Aggregation","MLAG lets two switches appear as one LACP peer to a host.","It gives dual-homed servers active links with hitless single-switch failure.","The server bond connects to an MLAG pair of Leaf switches.","IEEE 802.3ad; vendor MLAG/vPC design",["LACP","bond0","Leaf"]),
+"LACP": g("LACP","Link Aggregation Control Protocol","LACP negotiates a bundle of physical links.","It detects member-link consistency and failure.","bond0 uses ens1f0 and ens1f1 with LACP.","IEEE 802.3ad / 802.1AX",["MLAG","bond0","ens1f0"]),
+"bond0": g("bond0","Linux bond interface","A Linux aggregated interface combining physical NICs.","It provides one IP interface over multiple physical links.","bond0 carries 10.10.1.23/24 with MTU 9216.","Linux bonding; netplan",["LACP","ens1f0","MTU 9216"]),
+"ens1f0": g("ens1f0","Linux NIC name","A physical server NIC interface name.","It identifies the first 25G port in the bond.","ens1f0 connects to Leaf-1 Eth1/7.","Linux predictable network interface names",["NIC","bond0","Eth1/7"]),
+"Eth1/7": g("Eth1/7","Nexus access port","A 25G SFP28 access port on the Leaf.","It receives the server's untagged Ethernet frame and assigns VLAN 120.","This is the ingress port for Host-3.","Cisco Nexus 93180YC-FX port map",["Access port","VLAN 120","Leaf"]),
+"Eth1/49": g("Eth1/49","Nexus QSFP28 uplink","A 100G QSFP28 uplink port on the Leaf.","It is a routed /31 uplink into the underlay.","Normal path sends the VXLAN-encapsulated frame here.","Cisco Nexus 93180YC-FX; RFC 3021",["QSFP28","VXLAN","ECMP"]),
+"Eth1/50": g("Eth1/50","Nexus QSFP28 uplink","A second 100G QSFP28 uplink port on the Leaf.","It is the second ECMP path.","The failure path rehashes traffic to Eth1/50.","Cisco Nexus 93180YC-FX; ECMP",["ECMP","Rehash","maximum-paths 2"]),
+"Eth1/53": g("Eth1/53","MLAG peer-link port","A 100G port used as an MLAG peer-link.","It synchronizes the MLAG pair and carries peer-link traffic.","Used in the intra-rack MLAG reference, not the main VXLAN path.","Cisco NX-OS vPC/MLAG design",["MLAG","Leaf","LACP"]),
+"Et1/3": g("Et1/3","Spine downlink port","A 100G port on the Spine facing a Leaf.","It receives the VXLAN packet and routes the outer IP.","Spine-1 receives on Et1/3.","Cisco Nexus 9364C port map",["Spine","Outer IP","No decap"]),
+"Et1/49": g("Et1/49","Spine uplink port","A 100G port on the Spine facing a Super-Spine.","It forwards the underlay packet toward the core.","Spine-1 sends on Et1/49.","Cisco Nexus 9364C port map",["Super-Spine","Underlay"]),
+"Et3/1": g("Et3/1","Super-Spine downlink port","A 100G downlink on the Super-Spine.","It receives traffic from Spines.","SuperSpine-1 receives on Et3/1.","Arista 7280DR3-style lab mapping",["Super-Spine","Spine"]),
+"Et1/1": g("Et1/1","400G coherent optics port","A 400G router port carrying a 400ZR+ optic.","It converts electrical packet data into a coherent optical wavelength.","SuperSpine-1 sends on Et1/1 toward ROADM ch36.","OIF-400ZR; Arista 7280DR3-style configuration",["400ZR+","ROADM","C-band"]),
+"Et2/1": g("Et2/1","400G coherent optics port","A second 400G router port carrying a 400ZR+ optic.","It provides another optical degree or ECMP path.","Used in the optical reference map.","OIF-400ZR",["400ZR+","ROADM"]),
+"ch36": g("ch36","DWDM channel 36","A specific C-band wavelength channel.","It identifies the optical carrier passed through the ROADM.","The lab uses λ1550.12 nm as ch36.","ITU-T G.694.1",["C-band","Wavelength","ROADM"]),
+"ch37": g("ch37","DWDM channel 37","A second C-band wavelength channel.","It provides another optical path.","Listed in the ROADM and Super-Spine reference tables.","ITU-T G.694.1",["C-band","Wavelength","ROADM"]),
+"1550.12 nm": g("1550.12 nm","Optical wavelength","A C-band wavelength used by coherent DWDM systems.","It is the optical carrier for the 400ZR+ signal.","The lab maps Et1/1 to λ1550.12 nm ch36.","ITU-T G.694.1; OIF-400ZR",["C-band","400ZR+","Wavelength"]),
+"TCP SYN": g("TCP SYN","TCP control message","A TCP SYN is the first packet of a TCP handshake.","It opens a connection or tests reachability.","The lab follows one TCP 443 SYN from 10.10.1.23 to 10.10.1.47.","RFC 793",["IPv4","Port","Frame"]),
+"IPv4": g("IPv4","Internet Protocol version 4","IPv4 provides logical addressing and routing.","It carries both the inner tenant packet and the outer VXLAN packet.","Outer IPv4 source/destination are VTEP loopbacks.","RFC 791",["Outer IP","TTL","DF bit"]),
+"UDP": g("UDP","Transport protocol","UDP provides a simple datagram header with source and destination ports.","VXLAN uses UDP port 4789 as a well-known destination.","The VXLAN packet is carried in UDP/4789.","RFC 768; RFC 7348",["VXLAN","VXLAN header","Port"]),
+"VXLAN header": g("VXLAN header","8-byte encapsulation header","The VXLAN header contains flags, reserved fields, and the 24-bit VNI.","It tells the remote VTEP which overlay segment the packet belongs to.","VNI 10200 appears as 0x0027D8.","RFC 7348 §4",["VNI","VXLAN","UDP"]),
+"MTU": g("MTU","Maximum Transmission Unit","MTU is the largest frame or packet a link can carry without fragmentation.","VXLAN adds overhead, so underlay MTU must be raised.","All lab links use MTU 9216.","RFC 791; IEEE 802.3; vendor configuration",["MTU 9216","Jumbo frame","DF bit"]),
+"MTU 9216": g("MTU 9216","Jumbo MTU lab value","A common data-center jumbo MTU setting.","It leaves room for VXLAN encapsulation without dropping frames.","Configured on server bond0, Leaf uplinks, Spine links, and Super-Spine.","Vendor NX-OS / EOS / Linux netplan practice",["MTU","Jumbo frame","VXLAN"]),
+"DF bit": g("DF bit","IPv4 Don't Fragment flag","A flag telling routers not to fragment a packet.","If an underlay link is too small and DF is set, the packet is dropped.","In this lab DF is set on the outer packet; underlay MTU must be large enough.","RFC 791",["Fragmentation","MTU","Outer IP"]),
+"Fragmentation": g("Fragmentation","IP operation","Fragmentation splits an IP packet into smaller pieces.","It is undesirable for high-speed VXLAN underlays because it adds load and reordering risk.","This design avoids fragmentation by using MTU 9216.","RFC 791",["DF bit","MTU","Underlay"]),
+"Jumbo frame": g("Jumbo frame","Ethernet frame size","An Ethernet frame larger than the standard 1500-byte payload.","It supports encapsulation overhead and storage/network workloads.","MTU 9216 is a jumbo-frame setting.","IEEE 802.3; vendor switch documentation",["MTU","MTU 9216"]),
+"CRC": g("CRC","Cyclic Redundancy Check","A CRC detects bit errors in a frame.","It protects link-level integrity.","The Frame tab marks peer receive as CRC OK.","IEEE 802.3",["FCS","Frame"]),
+"FCS": g("FCS","Frame Check Sequence","The Ethernet trailer containing the CRC.","It is checked on ingress and regenerated on egress.","Each hop terminates and recreates the local Ethernet FCS.","IEEE 802.3",["CRC","Frame"]),
+"TTL": g("TTL","IPv4 Time To Live","TTL limits packet lifetime and is decremented by each router.","It prevents loops.","Spine-1 decrements outer TTL from 64 to 63.","RFC 791",["Outer IP","Spine","Router"]),
+"MAC": g("MAC","Media Access Control address","A MAC address identifies a Layer-2 Ethernet interface.","Switches use MAC addresses to forward frames.","EVPN Type-2 advertises MAC-to-VTEP binding.","IEEE 802; RFC 8365",["EVPN","Type-2","Layer 2"]),
+"ARP": g("ARP","Address Resolution Protocol","ARP maps an IPv4 address to a local Ethernet MAC address.","Hosts use it before sending Ethernet frames on a LAN.","EVPN can reduce ARP flooding by distributing MAC/IP bindings.","RFC 826; RFC 8365",["MAC","IPv4","EVPN"]),
+"Ethernet": g("Ethernet","Layer-2 framing","Ethernet defines frames, MAC addresses, VLAN tags, and local link behavior.","It is the base frame format for the access and overlay inner frame.","The host sends an untagged Ethernet frame into an access port.","IEEE 802.3; IEEE 802.1Q",["Frame","MAC","VLAN"]),
+"Switch": g("Switch","Network device","A switch forwards frames or packets between ports.","It can operate at Layer 2, Layer 3, or both.","Leaf and Spine devices are switches; Spines act as Layer-3 transit.","IEEE 802.1D; RFC 791 routing concepts",["Router","Leaf","Spine"]),
+"Router": g("Router","Layer-3 device","A router forwards IP packets based on routing tables.","It decrements TTL and rewrites Layer-2 headers per hop.","Spines route the outer VXLAN IP packet.","RFC 791",["TTL","Outer IP","Underlay"]),
+"Leaf": g("Leaf","Clos fabric tier","A Leaf is the access-layer switch connected to servers and Spines.","It is commonly the VTEP in VXLAN EVPN designs.","Leaf-1 receives on Eth1/7 and sends on Eth1/49.","RFC 8365; Clos fabric design",["ToR","VTEP","Spine"]),
+"Spine": g("Spine","Clos fabric tier","A Spine provides Layer-3 transit between Leaf switches.","It keeps the fabric scalable by not decapsulating overlay traffic.","Spine-1 reads only outer IP and forwards to Super-Spine.","RFC 8365; Clos fabric design",["Leaf","Super-Spine","No decap"]),
+"Super-Spine": g("Super-Spine","Clos/core tier","A Super-Spine aggregates multiple pods or Spine layers.","It provides scale and inter-pod/inter-DCN core connectivity.","SuperSpine-1 connects the fabric to coherent 400ZR+ optics.","Clos / fat-tree fabric design; OIF-400ZR",["Spine","DCN","400ZR+"]),
+"ToR": g("ToR","Top of Rack","A ToR switch sits at the top of a server rack.","It provides the first network aggregation point for servers.","The Leaf is the ToR in this lab.","Data-center network design",["Rack","Leaf","Server"]),
+"Pod": g("Pod","Data-center block","A pod is a repeatable unit containing racks, Leafs, and Spines.","It simplifies scaling and failure domains.","POD 1 and POD 2 are shown as wireframe boundaries.","Clos fabric design",["Rack","DCN","Spine"]),
+"Rack": g("Rack","Physical enclosure","A rack contains servers, switches, power, and cabling.","It defines the physical placement of ToR switches and hosts.","Each rack has servers plus a Leaf switch.","Data-center physical design",["Server","ToR","Pod"]),
+"DCN": g("DCN","Data Center Network","A DCN is the internal network fabric of a data center.","It connects racks, pods, and exit/core layers.","DCN-A is the main modeled data center.","RFC 8365; data-center architecture",["Pod","DCN-A","DCN-B"]),
+"DCN-A": g("DCN-A","Lab data center","The source data center modeled in the 3D scene.","It contains the server, Leaf, Spine, and Super-Spine path.","The normal path starts in DCN-A.","Lab model",["DCN","Pod","City-wide network"]),
+"DCN-B": g("DCN-B","Remote data center marker","A remote data center represented as a boundary, not fully modeled.","It shows where the metro wavelength exits toward another fabric.","The ROADM east direction points to this boundary.","Lab simplification",["DCN","ROADM","SIM"]),
+"City-wide network": g("City-wide network","Metro network","A metro or city-scale optical network connecting sites.","It carries wavelengths between data centers.","The ROADM ch36 express path represents this link.","ITU-T G.709; metro optical design",["Metro network","ROADM","DWDM"]),
+"Metro network": g("Metro network","Metro network","A city-scale transport network between sites.","It provides long-haul fiber and wavelength switching.","The lab uses a 12 km metro optical segment.","ITU-T G.709",["City-wide network","ROADM","12 km"]),
+"12 km": g("12 km","Lab fiber distance","The modeled metro fiber distance.","It gives a concrete propagation-delay scale.","Used in the ROADM reference summary; timing in this lab is simplified.","Lab simplification",["SIM","Propagation delay","ROADM"]),
+"Propagation delay": g("Propagation delay","Physical timing","The time a signal takes to travel through a medium.","It is roughly 5 microseconds per kilometer in fiber.","The lab shows delay as a visible optical hop, not as particles.","Physics of fiber propagation",["12 km","Clock","SIM"]),
+"ROADM": g("ROADM","Reconfigurable Optical Add-Drop Multiplexer","A ROADM switches wavelength channels without converting them to IP packets.","It is used in DWDM metro and long-haul optical networks.","The ROADM expresses ch36 from west to east.","ITU-T G.694.1; ITU-T G.709",["DWDM","Wavelength","Degree-2"]),
+"Metro ROADM": g("Metro ROADM","Optical shelf","A ROADM deployed in a metro network.","It expresses, adds, or drops wavelength channels.","The lab device has no IP address.","ITU-T G.709",["ROADM","City-wide network","OSC"]),
+"ROADM Degree-2": g("ROADM Degree-2","ROADM topology","A ROADM with two optical directions or degrees.","It can pass wavelengths west/east or add/drop locally.","The lab shows degree-2 west/east express.","ITU-T G.709; optical transport design",["Degree-2","ROADM","Wavelength"]),
+"Degree-2": g("Degree-2","ROADM topology","A ROADM with two optical directions or degrees.","It can pass wavelengths west/east or add/drop locally.","The lab shows degree-2 west/east express.","ITU-T G.709; optical transport design",["ROADM","Wavelength"]),
+"Express path": g("Express path","Optical pass-through","A wavelength passes through a ROADM without local electrical termination.","It reduces latency and avoids unnecessary packet processing.","ch36 is an express pass-through.","ITU-T G.709",["ROADM","Wavelength","OTU4"]),
+"DWDM": g("DWDM","Dense Wavelength Division Multiplexing","DWDM carries many wavelength channels on one fiber.","It scales fiber capacity by using separate optical colors.","ch36 and ch37 are DWDM channels.","ITU-T G.694.1",["Wavelength","C-band","ROADM"]),
+"C-band": g("C-band","Optical band","The conventional C-band is a range of low-loss fiber wavelengths around 1550 nm.","It is widely used for DWDM transport.","λ1550.12 nm is a C-band channel in this lab.","ITU-T G.694.1",["DWDM","1550.12 nm","400ZR+"]),
+"C+L": g("C+L","Optical bands","C+L means a system uses both C-band and L-band wavelength ranges.","It increases available optical channels.","The ROADM faceplate label says C+L 96 channels.","ITU-T G.694.1",["C-band","DWDM"]),
+"Wavelength": g("Wavelength","Optical carrier","A wavelength is the color of light used to carry an optical signal.","DWDM systems assign different wavelengths to different channels.","The ROADM switches the wavelength, not the IP packet.","ITU-T G.694.1",["Lambda","DWDM","ROADM"]),
+"Lambda": g("Lambda","Optical carrier","Lambda is another name for an optical wavelength channel.","It is often written as λ.","The lab uses λ1550.12 nm.","ITU-T G.694.1",["Wavelength","C-band"]),
+"400ZR+": g("400ZR+","Coherent optic","A 400G coherent pluggable optic for metro/DCI links.","It places the coherent DSP and laser in a router pluggable module.","Et1/1 uses 400ZR+ to generate λ1550.12 nm.","OIF-400ZR; vendor EOS/NX-OS optical docs",["QSFP-DD","DP-16QAM","oFEC"]),
+"OIF-400ZR": g("OIF-400ZR","Implementation agreement","OIF's 400ZR implementation agreement defines interoperable 400G coherent optics.","It standardizes framing, FEC, and optical parameters.","Cited for 400ZR+ optics in this lesson.","OIF-400ZR Implementation Agreement",["400ZR+","oFEC","DP-16QAM"]),
+"ITU-T G.709": g("ITU-T G.709","OTN standard","ITU-T G.709 defines Optical Transport Network framing.","It defines OTU/ODU layers and optical channel transport.","Cited for ROADM/OTU4 optical layer.","ITU-T G.709",["OTN","OTU4","ROADM"]),
+"G.709": g("G.709","OTN standard","ITU-T G.709 defines Optical Transport Network framing.","It defines OTU/ODU layers and optical channel transport.","Cited on the ROADM faceplate.","ITU-T G.709",["OTN","OTU4","ROADM"]),
+"OTN": g("OTN","Optical Transport Network","OTN is a standardized wrapper for optical transport.","It provides framing, monitoring, and FEC for optical channels.","The metro shelf uses OTN framing as a reference layer.","ITU-T G.709",["OTU4","G.709","ROADM"]),
+"OTU4": g("OTU4","OTN frame rate","OTU4 is an OTN line rate around 100G-class framing.","It is used in optical transport systems.","The ROADM label references G.709 OTU4 framing.","ITU-T G.709",["OTN","G.709"]),
+"OSNR": g("OSNR","Optical Signal-to-Noise Ratio","OSNR measures signal quality relative to optical noise.","It predicts whether coherent FEC can recover bits.","The lab shows OSNR 21.4 dB.","OIF-400ZR; optical engineering",["oFEC","Q-factor","pre-FEC BER"]),
+"OSC": g("OSC","Optical Supervisory Channel","An OSC carries management and monitoring separate from payload wavelengths.","It lets optical shelves communicate without touching client traffic.","The ROADM includes OSC as OAM only.","ITU-T optical supervision practice",["ROADM","DWDM"]),
+"Q-factor": g("Q-factor","Optical quality metric","Q-factor estimates signal quality before/after FEC.","It correlates with bit-error performance.","The Super-Spine config example shows Q 9.8.","Optical coherent system practice",["OSNR","pre-FEC BER","oFEC"]),
+"pre-FEC BER": g("pre-FEC BER","Bit error rate before FEC","The raw bit error rate before forward error correction.","It shows whether the optical link is near FEC limits.","The ROADM config example shows pre-FEC BER 2.1e-3.","OIF-400ZR; optical engineering",["oFEC","OSNR","FEC"]),
+"FEC": g("FEC","Forward Error Correction","FEC adds redundancy so a receiver can correct bit errors without retransmission.","It is essential for high-speed electrical and coherent optical links.","RS-FEC is used on 25G/100G links; oFEC is used on 400ZR+ links.","IEEE 802.3; OIF-400ZR",["RS-FEC","oFEC","pre-FEC BER"]),
+"RS-FEC": g("RS-FEC","Reed-Solomon FEC","A Reed-Solomon forward error correction code used by high-speed Ethernet.","It corrects errors caused by physical lane noise.","The PHY view cites RS(528,514).","IEEE 802.3by; IEEE 802.3bj",["RS(528,514)","NRZ","25G"]),
+"RS(528,514)": g("RS(528,514)","Reed-Solomon code","A Reed-Solomon FEC code with 528 total symbols and 514 data symbols.","It is common in 25G/100G Ethernet PHYs.","Shown as the FEC reference for NRZ lanes.","IEEE 802.3by; IEEE 802.3bj",["RS-FEC","NRZ","FEC"]),
+"oFEC": g("oFEC","Open FEC","Open forward error correction used in coherent optical systems.","It improves tolerance to optical noise.","Used on the 400ZR+ metro link.","OIF-400ZR; OpenROADM practice",["OSNR","DP-16QAM","400ZR+"]),
+"DP-16QAM": g("DP-16QAM","Dual-polarization 16-QAM","A coherent modulation format using two polarizations and 16 I/Q constellation points.","It carries 8 bits per symbol before overhead.","400ZR+ uses a coherent modulation of this class; the lab diagram is simplified.","OIF-400ZR; coherent optics textbooks",["I/Q","Constellation","Symbol","400ZR+"]),
+"I/Q": g("I/Q","In-phase / Quadrature","I/Q describes the two components of a modulated RF/optical carrier.","It lets coherent optics encode bits in amplitude and phase.","The PHY view draws I and Q constellations.","Coherent communications",["DP-16QAM","Constellation","Symbol"]),
+"Constellation": g("Constellation","Modulation diagram","A plot of symbol points in I/Q space.","It shows how bits map to amplitude and phase.","The coherent PHY view draws a 16-point constellation grid.","Digital communications",["I/Q","DP-16QAM","Symbol"]),
+"Symbol": g("Symbol","Modulation unit","A symbol is one transmitted modulation state carrying one or more bits.","Higher-order modulation packs more bits per symbol.","DP-16QAM carries 8 bits per symbol before overhead.","Digital communications",["DP-16QAM","I/Q","Bit"]),
+"Binary": g("Binary","Number system","Binary represents values using bits 0 and 1.","Digital systems map binary states to voltage, charge, light, or magnetic states.","The PHY view maps byte 0x45 to eight bit intervals.","Digital logic; IEEE 802.3 PHY concepts",["Bit","Byte","Voltage"]),
+"Bit": g("Bit","Binary digit","A bit is one binary value: 0 or 1.","It is the smallest information unit in digital systems.","NRZ shows one bit per unit interval.","Digital logic; IEEE 802.3",["Binary","Byte","UI"]),
+"Byte": g("Byte","8 bits","A byte is 8 bits.","It is a common unit for packet fields and memory.","0x45 is one byte: 0100 0101.","RFC and computer architecture convention",["Bit","Binary","0x45"]),
+"0x45": g("0x45","IPv4 header first byte","Hex 0x45 means IPv4 with a 5-word header length.","It identifies IPv4 and a 20-byte header with no options.","The HEX and PHY views start from this byte.","RFC 791",["IPv4","Byte","Binary"]),
+"Voltage": g("Voltage","Electrical potential difference","Voltage is the physical electrical difference that drives current.","Transistors and SerDes drivers encode bits as voltage levels or transitions.","The NRZ PHY diagram shows high and low voltage levels.","Digital electronics; PHY design",["Transistor","NRZ","Binary"]),
+"Transistor": g("Transistor","Semiconductor switch","A transistor controls current using an electric field or input current.","It implements logic gates, SRAM cells, SerDes drivers, and PHY circuits.","This lab does not draw transistor-level V_GS; it starts at PHY voltage rails.","CMOS electronics",["Voltage","Clock edge","Latch"]),
+"Clock edge": g("Clock edge","Digital timing event","A clock edge is the transition that latches or samples digital values.","It synchronizes state changes in synchronous circuits.","The style spec references latch timing; this lab shows unit intervals instead.","Digital design",["Clock","Latch","Transistor"]),
+"Clock": g("Clock","Timing signal","A clock provides periodic timing for digital state changes.","It coordinates sampling, latching, and serial transmission.","GBd and UI are derived from a PHY clock.","Digital design; IEEE 802.3 PHY",["Clock edge","UI","SerDes"]),
+"Latch": g("Latch","Storage element","A latch stores a bit when enabled by a clock or control signal.","It connects electrical sampling to stable digital state.","The style spec mentions latch-level explanation for future bit lessons.","Digital logic",["Clock edge","Bit","Transistor"]),
+"SerDes": g("SerDes","Serializer / Deserializer","SerDes converts parallel digital data into a high-speed serial bit stream and back.","It connects switch ASICs to electrical lanes and optical modules.","The PHY view abstracts a SerDes lane as NRZ bit intervals.","IEEE 802.3 PHY architecture",["ASIC","NRZ","UI"]),
+"Differential pair": g("Differential pair","Electrical signaling","A differential pair uses two complementary wires to improve noise immunity.","High-speed Ethernet lanes commonly use differential signaling.","The NRZ voltage rail represents one differential lane abstractly.","High-speed PCB / PHY design",["NRZ","Voltage","SerDes"]),
+"Laser driver": g("Laser driver","Electrical-to-optical circuit","A laser driver turns electrical bit patterns into optical power modulation.","It converts voltage/current changes into light intensity or modulation.","In coherent optics, modulation is more complex than simple on/off.","Optical transceiver design",["Laser","NRZ","Coherent optic"]),
+"Laser": g("Laser","Optical source","A laser produces coherent light used as an optical carrier.","It enables high-rate fiber communication.","400ZR+ uses a tunable coherent laser.","OIF-400ZR",["Laser driver","Wavelength","Coherent optic"]),
+"Coherent optic": g("Coherent optic","Optical transceiver","A coherent optic encodes data in amplitude, phase, and polarization.","It enables high capacity over metro and long-haul fiber.","400ZR+ is a coherent pluggable optic.","OIF-400ZR",["DP-16QAM","I/Q","400ZR+"]),
+"Transponder": g("Transponder","Optical terminal equipment","A transponder converts client Ethernet signals to a DWDM wavelength.","Older systems often used external transponder shelves.","400ZR+ moves this function into a router pluggable module.","Optical transport design; OIF-400ZR",["400ZR+","ROADM","DWDM"]),
+"NRZ": g("NRZ","Non-Return-to-Zero line code","NRZ encodes one bit as one of two voltage levels.","It is simple and common in 25G/100G electrical lanes.","The PHY view shows 0x45 as eight NRZ unit intervals.","IEEE 802.3by; IEEE 802.3bj",["PAM2","Bit","UI"]),
+"PAM2": g("PAM2","2-level pulse amplitude modulation","PAM2 uses two amplitude levels, equivalent to one bit per symbol.","NRZ is a PAM2-style line code.","The access/uplink electrical lane view uses PAM2/NRZ.","IEEE 802.3 PHY",["NRZ","Symbol","Bit"]),
+"GBd": g("GBd","Gigabaud","Gigabaud is billions of symbols per second.","For NRZ/PAM2, one symbol is one bit.","25.78125 GBd corresponds to about 25 Gbps before overhead.","IEEE 802.3by",["UI","NRZ","Clock"]),
+"UI": g("UI","Unit Interval","A UI is the time duration of one serial symbol.","At 25.78125 GBd, one UI is about 38.8 ps.","The PHY view labels eight UIs for one byte.","IEEE 802.3 PHY",["GBd","Bit","Clock"]),
+"25G": g("25G","25 Gigabit Ethernet","A 25 Gb/s Ethernet link rate.","Common server access links use SFP28 25G.","ens1f0 and ens1f1 are 25G links.","IEEE 802.3by",["SFP28","NRZ","25.78125 GBd"]),
+"25.78125 GBd": g("25.78125 GBd","Ethernet lane rate","The serial baud rate used for 25G Ethernet lanes.","It includes coding overhead around the nominal 25 Gb/s MAC rate.","Shown in the NRZ PHY view.","IEEE 802.3by",["GBd","NRZ","UI"]),
+"100G": g("100G","100 Gigabit Ethernet","A 100 Gb/s Ethernet link rate.","Common QSFP28 uplinks use multiple 25G electrical lanes.","Leaf uplinks Eth1/49 and Eth1/50 are 100G.","IEEE 802.3bj; QSFP28 MSA",["QSFP28","25G","NRZ"]),
+"400G": g("400G","400 Gigabit Ethernet","A 400 Gb/s Ethernet link rate.","Used for high-capacity core and DCI links.","Et1/1 is a 400G coherent optic port.","IEEE 802.3bs; OIF-400ZR",["400ZR+","QSFP-DD","DP-16QAM"]),
+"QSFP28": g("QSFP28","Transceiver form factor","A 100G quad small-form pluggable module.","It commonly carries 4 × 25G electrical lanes.","Leaf uplinks use QSFP28 cages.","QSFP28 MSA; IEEE 802.3bj",["100G","25G","SFP28"]),
+"SFP28": g("SFP28","Transceiver form factor","A 25G small-form pluggable module.","It carries one 25G lane.","Server NIC ports use SFP28 optics.","SFP28 MSA; IEEE 802.3by",["25G","NIC","QSFP28"]),
+"QSFP-DD": g("QSFP-DD","Transceiver form factor","A double-density QSFP form factor used for 400G modules.","It supports 400ZR/400ZR+ coherent pluggables.","Et1/1 uses a 400ZR+ optic in a 400G pluggable form factor.","QSFP-DD MSA; OIF-400ZR",["400ZR+","400G","Coherent optic"]),
+"Transceiver": g("Transceiver","Optical/electrical module","A transceiver converts switch electrical signals to a physical medium.","It terminates the port cage and provides the optic.","SFP28, QSFP28, and QSFP-DD are transceiver form factors.","IEEE 802.3; MSA documents",["Optic","SFP28","QSFP28"]),
+"Optic": g("Optic","Optical module","A pluggable optical transceiver.","It converts electrical lanes to light and back.","400ZR+ is a coherent optic.","MSA / OIF documents",["Transceiver","Laser","400ZR+"]),
+"Port": g("Port","Interface","A port is a physical or logical interface where a frame or packet enters or leaves.","Port names let engineers map configuration to real cages.","The Frame tab shows ingress and egress ports for each hop.","Vendor CLI; IEEE 802.3",["Frame","Message","Access port"]),
+"Frame": g("Frame","Protocol data unit","A frame is a formatted unit carrying headers and payload at a link layer.","Ethernet frames carry IPv4 packets.","The Frame tab describes one active frame hop at a time.","IEEE 802.3; RFC 1122",["Packet","Message","Port"]),
+"Packet": g("Packet","Protocol data unit","A packet is a formatted unit at Layer 3, such as IPv4.","It is carried inside a frame on a link.","The lab tracks an IPv4 TCP SYN packet inside Ethernet/VXLAN frames.","RFC 791",["Frame","IPv4","Message"]),
+"Message": g("Message","Information unit","A message is the semantic payload or event being communicated.","In this lab, it is the TCP SYN and the encapsulated VXLAN frame.","The Frame tab separates receive and send messages.","General networking terminology",["Frame","Packet","TCP SYN"]),
+"Socket": g("Socket","Application networking endpoint","A socket is an OS endpoint used by an application to send or receive network data.","It connects application logic to TCP/IP.","Step 1 begins with an application socket write.","POSIX sockets; RFC 793",["Application","TCP SYN","Server"]),
+"Application": g("Application","Software process","An application is the program producing or consuming network data.","It uses the OS network stack to create messages.","The lab starts with an application requesting a TCP connection.","Operating systems; POSIX sockets",["Socket","Server"]),
+"Server": g("Server","Computer","A server is a computer that runs applications and connects to the network through NICs.","It is the endpoint source or destination of tenant traffic.","Host-3 is a Dell PowerEdge R750-style server.","Dell PowerEdge R750 datasheet",["NIC","Rack","Application"]),
+"PowerEdge R750": g("PowerEdge R750","Server model","A Dell 2U server platform.","Used as a realistic reference for drive bays, NIC ports, and BMC.","The server faceplate is procedurally drawn from this class of hardware.","Dell PowerEdge R750 datasheet",["Server","NIC","BMC"]),
+"BCM57504": g("BCM57504","NIC controller","A Broadcom network controller used in 25G server adapters.","It exposes NIC interfaces such as ens1f0 and ens1f1.","Drawn on the server faceplate.","Broadcom adapter documentation",["NIC","ens1f0","25G"]),
+"BMC": g("BMC","Baseboard Management Controller","A BMC is an out-of-band management controller on a server.","It allows power, console, and health management independent of the main OS.","The server faceplate lists BMC 10.0.0.203.","IPMI / Redfish practice",["Server","Out-of-band"]),
+"Out-of-band": g("Out-of-band","Management path","A management network separate from production data traffic.","It remains available when the host OS or production NICs fail.","BMC uses this type of path.","Data-center operations",["BMC","Server"]),
+"Nexus 93180YC-FX": g("Nexus 93180YC-FX","Switch model","A Cisco Nexus 1U switch with 48 × 25G SFP28 and 6 × 100G QSFP28 ports.","It is commonly used as a Leaf / ToR / VTEP.","The Leaf faceplate uses this port map.","Cisco Nexus 93180YC-FX datasheet",["Leaf","SFP28","QSFP28"]),
+"Nexus 9364C": g("Nexus 9364C","Switch model","A Cisco Nexus 2U switch with 64 × 100G QSFP28 ports.","It is commonly used as a Spine in Clos fabrics.","The Spine faceplate uses this port map.","Cisco Nexus 9364C datasheet",["Spine","QSFP28","100G"]),
+"Arista 7280DR3": g("Arista 7280DR3","Switch/router platform","A high-capacity Arista platform used in core / DCI roles.","It can support coherent 400G optics and segment routing features.","The Super-Spine faceplate uses this style.","Arista 7280R3 / EOS documentation",["Super-Spine","400ZR+","Segment Routing"]),
+"NX-OS": g("NX-OS","Cisco network OS","NX-OS is Cisco's data-center switch operating system.","It provides VLAN, VXLAN, BGP EVPN, and interface configuration.","The Leaf and Spine CONFIG tabs use NX-OS-style syntax.","Cisco NX-OS documentation",["EOS","netplan","VTEP"]),
+"EOS": g("EOS","Arista network OS","EOS is Arista's network operating system.","It supports routing, EVPN, segment routing, and optics telemetry.","The Super-Spine CONFIG tab uses EOS-style syntax.","Arista EOS documentation",["NX-OS","Segment Routing","400ZR+"]),
+"netplan": g("netplan","Linux network configuration","netplan is a Linux network configuration renderer.","It describes bonds, VLANs, MTU, and addresses declaratively.","The host uses netplan to define bond0.","Ubuntu netplan documentation",["bond0","LACP","MTU 9216"]),
+"Access port": g("Access port","Switch port mode","An access port carries one VLAN to an end host.","It assigns a VLAN on ingress and removes tags on egress.","Eth1/7 is assigned VLAN 120.","IEEE 802.1Q; NX-OS",["VLAN 120","switchport","Leaf"]),
+"Routed port": g("Routed port","Layer-3 switch port","A routed port has an IP address and does not switch VLAN frames.","It is used for /31 underlay links.","Eth1/49 is a routed port.","RFC 3021; NX-OS",["/31","no switchport","Underlay"]),
+"switchport": g("switchport","NX-OS Layer-2 mode","switchport configures an interface as a Layer-2 switch port.","It is used for access or trunk VLAN ports.","Eth1/7 uses switchport access VLAN 120.","Cisco NX-OS",["Access port","VLAN","no switchport"]),
+"no switchport": g("no switchport","NX-OS Layer-3 mode","no switchport converts an interface to a routed port.","It allows IP addressing on the interface.","Eth1/49 uses no switchport with a /31 address.","Cisco NX-OS",["Routed port","/31","Underlay"]),
+"Line card": g("Line card","Modular hardware","A line card provides a group of ports in a modular chassis.","It increases port density and separates forwarding hardware.","The Spine faceplate groups ports into line-card blocks.","Vendor chassis design",["ASIC","Port","Spine"]),
+"ASIC": g("ASIC","Application-Specific Integrated Circuit","A switch ASIC forwards packets at hardware speed.","It implements tables, buffers, ACLs, ECMP hashing, and encapsulation.","VXLAN encap and ECMP hash are performed in switch ASIC pipelines.","Switch architecture; vendor datasheets",["SerDes","Line card","ECMP"]),
+"Control plane": g("Control plane","Network decision layer","The control plane builds routing and reachability state.","BGP EVPN and route reflectors are control-plane functions.","During a flap, control-plane state withdraws one path.","RFC 4271; RFC 8365",["Data plane","BGP","Route Reflector"]),
+"Data plane": g("Data plane","Forwarding layer","The data plane forwards actual packets and frames.","It uses tables installed by the control plane.","Leaf-1 forwards VXLAN frames in the data plane.","RFC 8365; switch ASIC design",["Control plane","ASIC","Frame"]),
+"Segment Routing": g("Segment Routing","Source routing architecture","Segment Routing steers packets using SIDs instead of per-hop LDP/RSVP state.","It simplifies traffic engineering in core networks.","The Super-Spine config references an SR node SID.","RFC 8402; Arista EOS",["SR-TE","Underlay","Super-Spine"]),
+"SR-TE": g("SR-TE","Segment Routing Traffic Engineering","SR-TE uses segment lists to steer traffic over engineered paths.","It can choose paths beyond plain shortest-path routing.","Shown as a Super-Spine reference concept.","RFC 8402; RFC 8664",["Segment Routing","Underlay"]),
+"AS": g("AS","Autonomous System","An AS is a routed domain under one administrative policy.","BGP uses AS numbers to exchange routes.","Leaf AS is 65001; core AS is 65000.","RFC 4271; RFC 6996 private AS numbers",["BGP","Underlay"]),
+"Autonomous System": g("Autonomous System","Routing domain","An AS is a routed domain under one administrative policy.","BGP uses AS numbers to exchange routes.","Leaf AS is 65001; core AS is 65000.","RFC 4271",["AS","BGP"]),
+"BGP withdraw": g("BGP withdraw","Control-plane update","A BGP withdraw says a previously advertised route is no longer available.","It triggers routing-table removal and ECMP rehash.","The failure path announces withdrawal of the Eth1/49 next hop.","RFC 4271",["BGP","Reconvergence","ECMP"]),
+"EVPN purge": g("EVPN purge","Control-plane cleanup","An EVPN purge removes stale MAC/IP reachability after a failure.","It prevents forwarding toward a failed path or endpoint.","The failure path shows EVPN state cleanup.","RFC 8365",["EVPN","BGP withdraw","Type-2"]),
+"Link flap": g("Link flap","Physical link failure","A link flap is a port transitioning down/up or losing carrier.","It forces control-plane reconvergence.","Eth1/49 flap is the failure scenario.","IEEE 802.3; vendor link-debounce docs",["Carrier","BFD","Reconvergence"]),
+"Flap": g("Flap","Instability event","A flap is a repeated or single up/down state change.","It can cause routing churn if not dampened.","The failure path uses an Eth1/49 down event.","Vendor high-availability design",["Link flap","BGP withdraw","ECMP"]),
+"Carrier": g("Carrier","Physical signal detection","Carrier indicates a valid physical signal on a link.","Loss of carrier brings a port down.","Eth1/49 has no carrier in the failure path.","IEEE 802.3 PHY",["Link flap","Transceiver"]),
+"BFD": g("BFD","Bidirectional Forwarding Detection","BFD rapidly detects forwarding-path failures.","It can speed BGP reconvergence.","Mentioned in the failure timing reference.","RFC 5880",["BGP","Reconvergence","Link flap"]),
+"Rehash": g("Rehash","ECMP path selection","Rehash selects a new equal-cost next hop after a path is removed.","It preserves traffic by using another ECMP member.","The failure path rehashes from Eth1/49 to Eth1/50.","RFC 2991; RFC 8365 fabrics",["ECMP","maximum-paths 2","Eth1/50"]),
+"Reconvergence": g("Reconvergence","Routing recovery","Reconvergence is the process of installing a new valid forwarding state after a change.","It determines outage duration after link or node failure.","The lab uses 180 ms as a SIM timing example.","RFC 4271; vendor HA design",["BGP withdraw","Rehash","BFD"]),
+"180 ms": g("180 ms","SIM timing value","A simplified lab value for failure recovery.","It makes the failure sequence measurable without pretending all vendors are identical.","Real convergence depends on BFD, BGP timers, hardware, and topology.","Lab simplification; vendor HA docs",["SIM","BFD","Reconvergence"]),
+"Active hop": g("Active hop","Lesson state","One selected step in the packet path.","It makes data movement inspectable without decorative particles.","The highlighted 3D link and Frame tab always show the active hop.","Lesson design",["Frame","Particle system","Quiet mode"]),
+"Particle system": g("Particle system","Visual effect","A set of many moving dots or sprites used to suggest flow.","It can be visually noisy and does not show exact port-level state.","Removed from this lesson. Movement is shown by active hop highlights.","Lesson design",["Active hop","Frame","SIM"]),
+"Quiet mode": g("Quiet mode","Interface setting","A reduced-visual mode that hides nonessential city objects and labels.","It lowers extraneous load while keeping technical detail available.","QUIET hides scenery and idle labels; devices and active hop remain.","Cognitive Load Theory; Mayer coherence principle",["Active hop","SIM","Fidelity Contract"]),
+"REAL": g("REAL","Fidelity label","The claim matches a standard, datasheet, CLI, or real hardware behavior.","It tells the student the value can be traced.","Used on RFC, IEEE, OIF, ITU-T, and vendor CLI claims.","Fidelity Contract",["SIM","ANALOGY","Fidelity Contract"]),
+"SIM": g("SIM","Fidelity label","The item is simplified or modeled for clarity.","It prevents a teaching simplification from being mistaken for exact hardware behavior.","Used for particle-free timing, one DCN, one remote boundary, and omitted checksums.","Fidelity Contract",["REAL","ANALOGY","Fidelity Contract"]),
+"ANALOGY": g("ANALOGY","Fidelity label","The item is a comparison, not literal hardware behavior.","It keeps metaphors clearly separate from facts.","No unlabeled analogy is used in the main frame path.","Fidelity Contract",["REAL","SIM","Fidelity Contract"]),
+"Fidelity Contract": g("Fidelity Contract","Lesson rule","Every technical claim is labeled REAL, SIM, or ANALOGY and includes references.","It prevents confident but vague explanations.","Chips appear in Summary, Frame, PHY, HEX, and CONFIG blocks.","RFC / IEEE / OIF / ITU-T / vendor documentation",["REAL","SIM","ANALOGY"]),
+"Cognitive Load Theory": g("Cognitive Load Theory","Learning standard","A theory about limited working memory and types of cognitive load.","It motivates reducing extraneous visuals while keeping accurate technical detail opt-in.","Used for quiet mode, tabs, summaries, and stable layout.","Sweller, 1988/2011",["Mayer","UDL","Quiet mode"]),
+"Mayer": g("Mayer","Multimedia learning principles","Richard Mayer's principles include signaling, contiguity, coherence, segmenting, and pre-training.","They guide placement of labels, reference cards, active hop highlights, and step chunking.","Used for active cage ring, captions near ports, glossary, and path steps.","Mayer, Multimedia Learning",["Cognitive Load Theory","UDL"]),
+"UDL": g("UDL","Universal Design for Learning","A framework offering multiple ways to access, engage with, and express learning.","It supports re-entry, pause, search, glossary, clicking, hovering, and keyboard jumps.","Used for replay, mission jump, tabs, quiet mode, and no penalty.","CAST UDL Guidelines",["Cognitive Load Theory","Mayer"]),
+"Predict–Observe–Explain": g("Predict–Observe–Explain","Learning pattern","Students predict, observe a result, then explain it.","It improves conceptual change and attention.","Each step has one short check with neutral feedback.","White & Gunstone",["Retrieval practice","Check understanding"]),
+"Retrieval practice": g("Retrieval practice","Learning method","Students recall information instead of only rereading it.","It strengthens memory.","Checks ask for VTEP, underlay, no decap, wavelength, and ECMP rehash distinctions.","Roediger & Karpicke",["Predict–Observe–Explain"]),
+"Hick's law": g("Hick's law","Choice-time principle","More visible choices increase decision time.","It motivates one highlighted next action.","The rail and mission strip show one current step.","Hick & Hyman",["UDL","Quiet mode"]),
+"Delay aversion": g("Delay aversion","ADHD-related timing principle","Long delays before feedback reduce attention and reinforcement.","It motivates immediate neutral feedback after each check or click.","Checks return feedback immediately.","Sonuga-Barke; Luman et al.",["ADHD","Retrieval practice"]),
+"ADHD": g("ADHD","Attention regulation","ADHD involves differences in attention regulation, working memory, and delay sensitivity.","Lessons should keep state visible, reduce noise, allow re-entry, and provide immediate feedback.","This lesson uses breadcrumbs, one next action, quiet mode, and no timer pressure.","Clinical/educational ADHD literature",["Delay aversion","UDL","Cognitive Load Theory"]),
+"Check understanding": g("Check understanding","Assessment block","A short two-option question with immediate neutral feedback.","It provides retrieval practice without penalty.","Each path step has one.","Retrieval practice",["Predict–Observe–Explain","Retrieval practice"]),
+"IEEE 802.3by": g("IEEE 802.3by","Standard","IEEE standard for 25 Gb/s Ethernet.","Defines 25G PHY behavior used by SFP28 links.","Cited for 25.78125 GBd NRZ and RS-FEC.","IEEE 802.3by",["25G","SFP28","NRZ"]),
+"802.3by": g("802.3by","Standard","IEEE standard for 25 Gb/s Ethernet.","Defines 25G PHY behavior used by SFP28 links.","Cited for NRZ lane references.","IEEE 802.3by",["25G","NRZ"]),
+"IEEE 802.3bj": g("IEEE 802.3bj","Standard","IEEE standard for 100 Gb/s Ethernet backplane and copper PHYs.","Defines 100G lane/FEC behavior.","Cited for 100G QSFP28 lane references.","IEEE 802.3bj",["100G","QSFP28","RS(528,514)"]),
+"802.3bj": g("802.3bj","Standard","IEEE standard for 100 Gb/s Ethernet PHYs.","Defines 100G lane/FEC behavior.","Cited for 100G lane references.","IEEE 802.3bj",["100G","RS-FEC"]),
+"RFC 7348": g("RFC 7348","VXLAN specification","Defines Virtual eXtensible Local Area Network.","It specifies VXLAN encapsulation, UDP port, and VNI field.","Cited for VTEP, VNI, VXLAN header, and UDP/4789.","IETF RFC 7348",["VXLAN","VNI","VTEP"]),
+"RFC 8365": g("RFC 8365","EVPN overlay specification","Defines using EVPN as a Network Virtualization Overlay control plane.","It specifies EVPN-based VXLAN control-plane behavior.","Cited for EVPN Type-2, route reflectors, and underlay/overlay separation.","IETF RFC 8365",["EVPN","VXLAN EVPN","Type-2"]),
+"RFC 791": g("RFC 791","IPv4 specification","Defines Internet Protocol version 4.","It specifies IPv4 header fields such as TTL and DF.","Cited for Outer IP, TTL, DF bit, and 0x45.","IETF RFC 791",["IPv4","TTL","DF bit"]),
+"RFC 793": g("RFC 793","TCP specification","Defines Transmission Control Protocol.","It specifies SYN and TCP header fields.","Cited for TCP SYN.","IETF RFC 793",["TCP SYN","Port"]),
+"RFC 3021": g("RFC 3021","/31 prefix specification","Allows /31 prefixes on point-to-point IPv4 links.","It conserves address space.","Cited for /31 underlay links.","IETF RFC 3021",["/31","Routed port"]),
+"Layer 2": g("Layer 2","Ethernet layer","Layer 2 forwards frames using MAC addresses and VLANs.","It is used inside server access and overlay inner frames.","VLAN 120 is a Layer-2 segment.","IEEE 802.1D / 802.1Q",["Layer 3","MAC","VLAN"]),
+"Layer 3": g("Layer 3","IP routing layer","Layer 3 forwards packets using IP addresses.","The underlay uses Layer-3 routing between VTEP loopbacks.","Spines route outer IP.","RFC 791",["Layer 2","Underlay","Router"]),
+"L2": g("L2","Layer 2 shorthand","Short form for Layer 2 Ethernet forwarding.","It refers to MAC/VLAN/frame behavior.","The inner frame remains L2 through the overlay.","IEEE 802.1Q",["Layer 2","MAC"]),
+"L3": g("L3","Layer 3 shorthand","Short form for Layer 3 IP routing.","It refers to IP/prefix/routing behavior.","The underlay is L3.","RFC 791",["Layer 3","Underlay"])
+};
+
+const LOWER2KEY = {};
+Object.keys(GLOSSARY).forEach(k => LOWER2KEY[k.toLowerCase()] = k);
+const TERM_KEYS = Object.keys(GLOSSARY).sort((a,b)=>b.length-a.length);
+function escapeRE(s){ return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+const TERM_RE = new RegExp('(?<![A-Za-z0-9_])(' + TERM_KEYS.map(escapeRE).join('|') + ')(?![A-Za-z0-9_])','gi');
+
+function esc(s){ return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+function decorate(root){
+  if(!root) return;
+  const SKIP = new Set(['SCRIPT','STYLE','TEXTAREA','INPUT','SELECT','OPTION','CANVAS']);
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+    acceptNode(n){
+      if(!n.nodeValue || !n.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+      const p = n.parentElement;
+      if(!p || SKIP.has(p.tagName)) return NodeFilter.FILTER_REJECT;
+      if(p.closest('.term') || p.closest('[data-nodeco]')) return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_ACCEPT;
+    }
+  });
+  const nodes = [];
+  while(walker.nextNode()) nodes.push(walker.currentNode);
+
+  nodes.forEach(n=>{
+    const s = n.nodeValue;
+    TERM_RE.lastIndex = 0;
+    if(!TERM_RE.test(s)) return;
+    TERM_RE.lastIndex = 0;
+    const frag = document.createDocumentFragment();
+    let last = 0, m;
+    while((m = TERM_RE.exec(s))){
+      frag.append(document.createTextNode(s.slice(last, m.index)));
+      const key = LOWER2KEY[m[0].toLowerCase()] || m[0];
+      const sp = document.createElement('span');
+      sp.className = 'term';
+      sp.dataset.g = key;
+      sp.tabIndex = 0;
+      sp.textContent = m[0];
+      frag.appendChild(sp);
+      last = m.index + m[0].length;
+    }
+    frag.append(document.createTextNode(s.slice(last)));
+    TERM_RE.lastIndex = 0;
+    n.parentNode.replaceChild(frag, n);
+  });
+}
+
+function decorateAll(){
+  decorate(document.getElementById('guideText'));
+  decorate(document.getElementById('crumb'));
+  decorate(document.getElementById('next'));
+  decorate(document.getElementById('progressLine'));
+  decorate(document.getElementById('ins-t'));
+  decorate(document.getElementById('ins-s'));
+  decorate(document.getElementById('body'));
+  decorate(document.getElementById('mission'));
+  decorate(document.getElementById('activeDiv'));
+  if(document.getElementById('refcard').style.display === 'block') decorate(document.getElementById('refcard'));
+}
+
+function refBlock(key, full){
+  const e = GLOSSARY[key];
+  if(!e) return '';
+  const related = e.see.filter(k=>GLOSSARY[k]).map(k=>`<span class="rel"><span class="term" data-g="${esc(k)}">${esc(k)}</span></span>`).join('');
+  return `<div class="ref">
+    <h3>${esc(e.title)}</h3>
+    <div class="kind">${esc(e.kind)} · <span class="chip r">REAL</span><span class="chip s">SIM</span></div>
+    <div><b>Summary</b><p>${esc(e.summary)}</p></div>
+    <div><b>What it is useful for</b><p>${esc(e.useful)}</p></div>
+    <div class="lab">In this lab: ${esc(e.lab)}</div>
+    ${full ? `<div><b>Need to know</b><p>${esc(e.detail)}</p></div>` : ''}
+    <div><b>References</b><ul>${e.refs.map(r=>`<li>${esc(r)}</li>`).join('')}</ul></div>
+    ${related ? `<div><b>Related terms</b><div>${related}</div></div>` : ''}
+  </div>`;
+}
+
+const refcard = document.getElementById('refcard');
+let pinned = false, hideTimer = null;
+
+function positionRef(target){
+  const r = target.getBoundingClientRect();
+  refcard.style.display = 'block';
+  const w = refcard.offsetWidth || 370;
+  let left = r.right + 12;
+  if(left + w > innerWidth - 12) left = Math.max(12, r.left - w - 12);
+  let top = r.top;
+  top = Math.max(12, Math.min(top, innerHeight - Math.min(refcard.offsetHeight || 420, innerHeight*.62) - 12));
+  refcard.style.left = left + 'px';
+  refcard.style.top = top + 'px';
+}
+
+function showRef(key, target, pin){
+  if(!GLOSSARY[key]) return;
+  pinned = !!pin;
+  refcard.classList.toggle('pinned', pinned);
+  refcard.innerHTML = `<div id="refhead"><b>${pinned ? 'PINNED REFERENCE' : 'HOVER REFERENCE'}</b>
+    <button data-close>×</button></div>
+    ${refBlock(key, pinned)}
+    <div id="refnote">${pinned ? 'Pinned. Press Esc to close.' : 'Click the term to pin the full reference card.'}</div>`;
+  decorate(refcard);
+  positionRef(target);
+}
+function hideRef(){ if(!pinned) refcard.style.display = 'none'; }
+function closeRef(){ pinned=false; refcard.classList.remove('pinned'); refcard.style.display='none'; }
+
+document.addEventListener('mouseover', e=>{
+  if(pinned) return;
+  const t = e.target.closest && e.target.closest('.term');
+  if(t){ clearTimeout(hideTimer); showRef(t.dataset.g, t, false); }
+});
+document.addEventListener('mouseout', e=>{
+  if(pinned) return;
+  const t = e.target.closest && e.target.closest('.term');
+  if(t){ hideTimer = setTimeout(()=>{ if(!refcard.matches(':hover')) hideRef(); }, 260); }
+});
+refcard.addEventListener('mouseenter', ()=>clearTimeout(hideTimer));
+refcard.addEventListener('mouseleave', ()=>{ if(!pinned) hideRef(); });
+document.addEventListener('focusin', e=>{
+  const t = e.target.closest && e.target.closest('.term');
+  if(t && !pinned) showRef(t.dataset.g, t, false);
+});
+document.addEventListener('click', e=>{
+  if(e.target.closest('[data-close]')){ closeRef(); return; }
+  const t = e.target.closest && e.target.closest('.term');
+  if(t && !t.closest('button, .port, .node, .tab')){
+    showRef(t.dataset.g, t, true);
+    return;
+  }
+});
+addEventListener('keydown', e=>{ if(e.key === 'Escape') closeRef(); });
+
+/* ============================================================
+   2 · REAL TEXTURED FACEPLATES
+   ============================================================ */
+const texCache = {};
+function canvasTex(key,w,h,draw){
+  if(texCache[key]) return texCache[key];
+  const c=document.createElement('canvas'); c.width=w; c.height=h;
+  draw(c.getContext('2d'),w,h);
+  const t=new THREE.CanvasTexture(c);
+  t.encoding=THREE.sRGBEncoding; t.anisotropy=8;
+  texCache[key]=t; return t;
+}
+function metal(x,w,h,base){
+  x.fillStyle=base; x.fillRect(0,0,w,h);
+  x.globalAlpha=.07; x.strokeStyle='#fff';
+  for(let i=0;i<h;i+=3){x.beginPath();x.moveTo(0,i);x.lineTo(w,i);x.stroke();}
+  x.globalAlpha=1;
+  x.fillStyle='rgba(0,0,0,.35)'; x.fillRect(0,0,w,5); x.fillRect(0,h-5,w,5);
+  x.strokeStyle='#3b4553'; x.lineWidth=2; x.strokeRect(1,1,w-2,h-2);
+}
+function cage(x,px,py,pw,ph,label,led,big){
+  x.fillStyle='#0b0f16'; x.fillRect(px,py,pw,ph);
+  x.strokeStyle=big?'#67e8f9':'#4b5563'; x.strokeRect(px+.5,py+.5,pw-1,ph-1);
+  x.fillStyle='#111827'; x.fillRect(px+3,py+3,pw-6,ph-6);
+  x.fillStyle='#94a3b8'; x.fillRect(px+pw-5,py+ph/2-3,3,6);
+  x.fillStyle=led; x.shadowColor=led; x.shadowBlur=7;
+  x.beginPath(); x.arc(px+5,py+ph-4,1.8,0,7); x.fill(); x.shadowBlur=0;
+  if(label){x.fillStyle='#9fb0c6';x.font=(big?9:7)+'px monospace';x.fillText(label,px+1,py-2);}
+}
+
+const TEX = {
+ server: canvasTex('srv',1024,180,(x,w,h)=>{
+  metal(x,w,h,'#1b2029');
+  x.fillStyle='#cbd5e1';x.font='bold 17px monospace';
+  x.fillText('PowerEdge R750 · 2U · Dual 25G',22,30);
+  for(let i=0;i<8;i++){
+    const px=22+i*76,py=52;
+    x.fillStyle='#0d1119';x.fillRect(px,py,68,86);
+    x.strokeStyle='#3a4452';x.strokeRect(px+.5,py+.5,67,85);
+    x.fillStyle='#8b97a8';x.fillRect(px+5,py+14,58,26);
+    x.fillStyle='#5b6472';x.fillRect(px+9,py+20,50,3);
+    x.fillStyle='#22c55e';x.shadowColor='#22c55e';x.shadowBlur=6;
+    x.beginPath();x.arc(px+59,py+77,2.4,0,7);x.fill();x.shadowBlur=0;
+    x.fillStyle='#64748b';x.font='9px monospace';x.fillText('NVMe'+i,px+7,py+78);
+  }
+  x.fillStyle='#3b82f6';x.beginPath();x.arc(660,74,6,0,7);x.fill();
+  x.fillStyle='#94a3b8';x.font='10px monospace';x.fillText('UID',650,96);
+  x.fillStyle='#22c55e';x.beginPath();x.arc(700,74,6,0,7);x.fill();x.fillText('PWR',690,96);
+  cage(x,760,56,54,34,'ens1f0','#22c55e',true);
+  cage(x,824,56,54,34,'ens1f1','#f59e0b',true);
+  x.fillStyle='#7dd3fc';x.font='10px monospace';
+  x.fillText('BCM57504 · 2×25G SFP28 → MLAG bond0',760,112);
+  x.fillStyle='#475569';x.fillText('BMC 10.0.0.203 · MTU 9216 end-to-end',22,162);
+ }),
+ leaf: canvasTex('leaf',1024,210,(x,w,h)=>{
+  metal(x,w,h,'#222831');
+  x.fillStyle='#e2e8f0';x.font='bold 16px monospace';
+  x.fillText('Cisco Nexus 93180YC-FX · 1U · ToR / VTEP',20,26);
+  for(let r=0;r<2;r++)for(let i=0;i<24;i++){
+    const n=r*24+i+1;
+    cage(x,20+i*33,44+r*46,28,30,(n%6===0)?''+n:'',(n%5===0)?'#f59e0b':'#22c55e',false);
+  }
+  x.fillStyle='#64748b';x.font='9px monospace';
+  x.fillText('Eth1/1 … Eth1/48  (25G SFP28 · servers / MLAG peer)',20,140);
+  for(let i=0;i<6;i++) cage(x,560+i*74,150,62,38,'Eth1/'+(49+i),'#22e6d6',true);
+  x.fillStyle='#67e8f9';x.font='9.5px monospace';
+  x.fillText('↑ 100G QSFP28 → Spine-1 / Spine-2 (ECMP, MTU 9216)',560,146);
+  x.fillStyle='#475569';x.fillText('Lo0 10.255.0.1/32 · Lo1 10.255.1.3/32 (VTEP) · AS 65001',20,196);
+ }),
+ spine: canvasTex('spine',1024,230,(x,w,h)=>{
+  metal(x,w,h,'#26241c');
+  x.fillStyle='#fcd34d';x.font='bold 16px monospace';
+  x.fillText('Cisco Nexus 9364C · 2U · 64×100G · EVPN RR',20,26);
+  for(let s=0;s<4;s++){
+    const bx=20+s*250;
+    x.strokeStyle='#5b512c';x.strokeRect(bx,40,238,150);
+    x.fillStyle='#8a7a3c';x.font='9px monospace';x.fillText('LC'+(s+1),bx+6,54);
+    for(let i=0;i<16;i++){
+      const n=s*16+i+1;
+      cage(x,bx+8+(i%8)*28,66+((i/8)|0)*56,24,34,(n%8===1)?'Et1/'+n:'',(n%7===0)?'#f59e0b':'#22c55e',false);
+    }
+  }
+  x.fillStyle='#94a3b8';x.font='9.5px monospace';
+  x.fillText('Et1/1–48 → Leafs  |  Et1/49–64 → Super-Spines',20,210);
+ }),
+ ss: canvasTex('ss',1024,210,(x,w,h)=>{
+  metal(x,w,h,'#2b1d28');
+  x.fillStyle='#f9a8d4';x.font='bold 16px monospace';
+  x.fillText('Arista 7280DR3 · 4U · Super-Spine · 400G ZR+',20,26);
+  for(let i=0;i<8;i++){
+    const px=20+i*124;
+    cage(x,px,52,104,62,'Et'+(i+1)+'/1 · 400ZR','#e879f9',true);
+    x.fillStyle='#c084fc';x.font='8.5px monospace';
+    x.fillText('λ C-band ch'+(32+i),px+4,132);
+  }
+  x.fillStyle='#94a3b8';x.font='9.5px monospace';
+  x.fillText('Segment Routing · ECMP 8-way · coherent optic IN the router port',20,164);
+  x.fillStyle='#475569';x.fillText('Lo0 10.255.0.100/32 · AS 65000 · MTU 9216',20,192);
+ }),
+ city: canvasTex('city',1024,200,(x,w,h)=>{
+  metal(x,w,h,'#161c26');
+  x.fillStyle='#e2e8f0';x.font='bold 16px monospace';
+  x.fillText('ROADM Degree-2 · C+L 96ch · G.709 OTU4',20,26);
+  for(let i=0;i<12;i++){
+    const px=20+i*82;
+    x.fillStyle='#0b0f16';x.fillRect(px,50,70,90);
+    x.strokeStyle='#334155';x.strokeRect(px+.5,50.5,69,89);
+    x.fillStyle='#22d3ee';x.shadowColor='#22d3ee';x.shadowBlur=8;
+    x.beginPath();x.arc(px+35,78,4,0,7);x.fill();x.shadowBlur=0;
+    x.fillStyle='#64748b';x.font='8.5px monospace';x.fillText('ch'+(30+i),px+20,132);
+  }
+  x.fillStyle='#94a3b8';x.font='9.5px monospace';
+  x.fillText('OSNR 21.4 dB · oFEC · pure λ switching · no IP here',20,168);
+ })
+};
+
+/* ============================================================
+   3 · HARDWARE, CONFIG, HEX, PATH DATA
+   ============================================================ */
+const COL = {server:0x5b9dff,leaf:0x34d399,spine:0xfbbf24,ss:0xf472b6,city:0xe2e8f0};
+
+const CFG = {
+server:`<span class="cm">! /etc/netplan/01-bond0.yaml — bare-metal host</span>
+<span class="kw">bond0:</span>  <span class="cm"># 802.3ad LACP → MLAG pair</span>
+  interfaces: [<span class="ip">ens1f0</span>, ens1f1]
+  mtu: <span class="ip">9216</span>
+  addresses: [<span class="ip">10.10.1.23/24</span>]
+<span class="cm">! NO vxlan0 on the host. ToR is the VTEP.</span>
+<span class="cm">! ethtool ens1f0 → 25000Mb/s, FEC rs, 25.78125 GBd NRZ</span>`,
+leaf:`<span class="kw">nv overlay evpn</span>
+<span class="kw">feature bgp</span>  <span class="kw">feature vn-segment-vlan-based</span>
+vlan 120 | vn-segment <span class="ip">10200</span>
+<span class="kw">interface nve1</span>
+  source-interface loopback1      <span class="cm">! Lo1 10.255.1.3 = VTEP</span>
+  member vni 10200 | <span class="kw">ingress-replication protocol bgp</span>
+<span class="kw">interface Eth1/7</span>            <span class="cm">! ← Host-3 ens1f0</span>
+  switchport access vlan 120 | spanning-tree portfast
+<span class="kw">interface Eth1/49</span>           <span class="cm">! → Spine-1 Et1/3</span>
+  no switchport | ip address <span class="ip">10.255.0.1/31</span> | mtu <span class="ip">9216</span>
+<span class="kw">interface Eth1/50</span>           <span class="cm">! → Spine-2 Et1/3</span>
+  no switchport | ip address <span class="ip">10.255.0.5/31</span> | mtu <span class="ip">9216</span>
+<span class="kw">router bgp 65001</span>
+  neighbor <span class="ip">10.255.0.11</span> remote-as 65000
+  neighbor <span class="ip">10.255.0.13</span> remote-as 65000
+  address-family l2vpn evpn | send-community both
+  <span class="kw">maximum-paths 2</span>`,
+spine:`<span class="kw">router bgp 65000</span>
+  <span class="kw">route-reflector-client</span>  <span class="cm">! EVPN Type-2 / Type-5</span>
+  neighbor <span class="ip">10.255.1.3</span> remote-as 65001
+  address-family l2vpn evpn | send-community both
+<span class="kw">interface Et1/3</span>   <span class="cm">! ← Leaf-1 Eth1/49</span>
+  ip address <span class="ip">10.255.0.0/31</span> | mtu 9216
+<span class="kw">interface Et1/49</span>  <span class="cm">! ↑ SuperSpine-1</span>
+  ip address <span class="ip">10.255.0.21/31</span>
+<span class="cm">! Spine NEVER decapsulates. Outer IP only.</span>`,
+ss:`<span class="kw">router bgp 65000</span>
+  <span class="kw">traffic-engineering segment-routing</span>
+  node-sid index 100 | <span class="kw">ecmp 8</span>
+<span class="kw">interface Et1/1</span>
+  speed 400g | <span class="kw">optic 400zr-plus</span>
+  wavelength <span class="ip">1550.12 nm (C-band ch36)</span>
+  tx-power -2.1 dBm | fec oFEC | mtu 9216
+<span class="cm">! Coherent laser IN the router. No transponder shelf.</span>
+<span class="kw">show interfaces optics</span> → OSNR 21.4 / Q-factor 9.8`,
+city:`<span class="cm">! L0 optical — no IP config on this shelf</span>
+<span class="kw">degree 2</span> west → DCN-A | east → DCN-B
+channel <span class="ip">36</span> 1550.12nm 400ZR+ G.709 <span class="kw">OTU4</span>
+fec <span class="kw">oFEC</span>  pre-FEC BER 2.1e-3 → post 0
+<span class="kw">add/drop</span>: express path (pass-through)
+<span class="cm">! IP packet never sees this box. It sees a wavelength.</span>`
+};
+
+const HW = {
+server:{sku:'Dell PowerEdge R750 · 8×NVMe · BCM57504 2×25G SFP28',
+ note:'Bare-metal tenant server. The NIC has no VTEP role. The host sends an untagged Ethernet frame into an access port. LACP bond0 uses two physical NIC links for MLAG redundancy.',
+ ports:[['ens1f0','25G SFP28','Leaf-1 Eth1/7','UP · LACP actor'],['ens1f1','25G SFP28','Leaf-2 Eth1/7','UP · LACP partner'],['bond0','2×25G','10.10.1.23/24','MTU 9216'],['BMC','1G RJ45','10.0.0.203','Out-of-band']]},
+leaf:{sku:'Cisco Nexus 93180YC-FX · 48×25G + 6×100G · NX-OS',
+ note:'Leaf / ToR / VTEP. It maps VLAN 120 to VNI 10200, performs VXLAN encapsulation, and sends the outer UDP/4789 packet across ECMP uplinks.',
+ ports:[['Eth1/7','25G access','Host-3 ens1f0','VLAN 120'],['Eth1/8','25G access','Host-4 ens1f0','VLAN 120'],['Eth1/49','100G QSFP28','Spine-1 Et1/3','/31 · ECMP path 1'],['Eth1/50','100G QSFP28','Spine-2 Et1/3','/31 · ECMP path 2'],['Eth1/53','100G MLAG','Leaf-2 Eth1/53','peer-link'],['nve1','VTEP Lo1','10.255.1.3','VNI 10200']]},
+spine:{sku:'Cisco Nexus 9364C · 64×100G QSFP28 · EVPN Route Reflector',
+ note:'Spine. It is a pure Layer-3 transit device and BGP route reflector. It reads only the outer IP header and does not decapsulate VXLAN.',
+ ports:[['Et1/3','100G ←','Leaf-1 Eth1/49','10.255.0.0/31'],['Et1/4','100G ←','Leaf-2 Eth1/49','10.255.0.2/31'],['Et1/19','100G ←','Leaf-3 Eth1/49','POD 2'],['Et1/49','100G ↑','SuperSpine-1 Et3/1','10.255.0.21/31'],['Et1/50','100G ↑','SuperSpine-2','ECMP']]},
+ss:{sku:'Arista 7280DR3 · 400G ZR+ coherent · Segment Routing · AS 65000',
+ note:'Super-Spine / DCN edge. It aggregates pod/core traffic and uses a 400ZR+ coherent optic. The laser and coherent DSP are in the pluggable optic.',
+ ports:[['Et1/1','400G ZR+','ROADM ch36','λ1550.12nm'],['Et2/1','400G ZR+','ROADM ch37','λ1550.92nm'],['Et3/1','100G ↓','Spine-1 Et1/49','SR node-SID 100'],['Lo0','—','10.255.0.100/32','AS 65000']]},
+city:{sku:'Metro ROADM Degree-2 · C+L 96ch · G.709 OTU4 / oFEC',
+ note:'Optical transport shelf. It has no IP address and no MAC forwarding table. It expresses a wavelength channel from west to east.',
+ ports:[['ch36','1550.12nm','DCN-A ⇄ DCN-B','400ZR+ express'],['ch37','1550.92nm','DCN-A ⇄ DCN-C','400ZR+ express'],['OSC','1510nm','supervisory','OAM only']]}
+};
+
+const CITE = {
+access:'REAL · RFC 791 / RFC 793 / IEEE 802.3by',
+vxlan:'REAL · RFC 7348 / RFC 8365',
+underlay:'REAL · RFC 791 / RFC 3021 / RFC 8365',
+optical:'REAL · OIF-400ZR / ITU-T G.694.1 / ITU-T G.709',
+failure:'SIM · lab convergence value, vendor timers vary',
+phy:'REAL · IEEE 802.3by / IEEE 802.3bj / OIF-400ZR; SIM · one-lane diagram and omitted checksums'
+};
+
+const HEX = {
+access:{
+ title:'Inner Ethernet / IPv4 / TCP frame before encapsulation',
+ note:'Byte layout is REAL. Checksum values and omitted Ethernet preamble/FCS are SIM for readability. 0x45 means IPv4 with a 20-byte header.',
+ lines:[
+ '45 00 05 dc 1a 2b 40 00 40 06 xx xx  0a 0a 01 17  0a 0a 01 2f',
+ '└ 0x45 = IPv4, IHL=5 · src 10.10.1.23 → dst 10.10.1.47 · proto 0x06 = TCP',
+ 'b8 27 01 bb 3f 9c 00 00 00 00 00 00 50 02 fa f0 xx xx 00 00',
+ '└ TCP dport 443 = 0x01bb · SYN · this is BEFORE VXLAN encapsulation'
+ ]},
+outer:{
+ title:'VXLAN-encapsulated frame on Eth1/49',
+ note:'Byte layout is REAL. VNI 10200 is 0x0027D8. UDP destination 4789 is 0x12B5. Checksums and full lengths are SIM/placeholder.',
+ lines:[
+ '45 00 05 fe 1a 2b 40 00 40 11 xx xx  0a ff 01 03  0a ff 01 0c',
+ '└ OUTER IPv4: VTEP 10.255.1.3 → remote VTEP 10.255.1.12 · proto 0x11 = UDP',
+ 'c3 51  12 b5  xx xx  xx xx   08 00 00 00 00 27 d8 00',
+ '└ UDP src 50001 dst 4789 | VXLAN flags 0x08 | VNI 10200 = 0x0027D8',
+ '45 00 05 dc 1a 2b 40 00 3f 06 xx xx  0a 0a 01 17  0a 0a 01 2f',
+ '└ INNER frame unchanged · TTL is decremented on the OUTER header only'
+ ]},
+optical:{
+ title:'Optical channel reference, not an IP packet',
+ note:'The ROADM does not inspect IPv4, UDP, or VXLAN. It switches a wavelength. This HEX view shows only that no packet bytes are processed at L0.',
+ lines:[
+ 'client Ethernet → 400ZR+ mapper → oFEC → DP-16QAM I/Q symbols',
+ 'λ ch36 = 1550.12 nm · C-band · express path · OSNR 21.4 dB',
+ 'ROADM action: west λ in → east λ out · no IP · no MAC · no decap'
+ ]}
+};
+
+const PATHS = {
+normal:[
+ {
+  title:'Server sends TCP SYN',
+  short:'Server → Leaf',
+  device:'Host-3.R1.P1', focusPort:'ens1f0', link:'srv_leaf',
+  rxPort:'Socket write', rxMsg:'Application creates a TCP SYN for 10.10.1.47:443.',
+  txPort:'ens1f0 / bond0', txMsg:'Untagged Ethernet frame: IPv4 10.10.1.23 → 10.10.1.47, TCP SYN, VLAN to be assigned by the access port.',
+  layer:'Host / Layer 2 access',
+  summary:'The server NIC sends a normal Ethernet frame. The host does not create VXLAN. The ToR access port assigns VLAN 120 on ingress.',
+  why:'This establishes the physical starting point: a NIC, a bond, a cable, and a switch access port.',
+  refs:[CITE.access,'REAL · netplan / Linux bonding'],
+  fidelity:[['REAL','R750-style server, BCM57504-style NIC, 25G SFP28, LACP bond, netplan MTU 9216'],['SIM','One logical host frame is shown instead of a full OS packet trace']],
+  hex:'access', phy:'nrz',
+  check:{q:'Where is VXLAN encapsulation added?',options:['Server NIC','Leaf VTEP'],answer:1,
+   explain:'Correct. The server has no vxlan0. The Leaf is the VTEP.',
+   review:'Review: open CONFIG for the server. It has bond0 and MTU, but no VTEP or nve1.'}
+ },
+ {
+  title:'Leaf encapsulates into VXLAN',
+  short:'Leaf → Spine',
+  device:'Leaf-1.P1', focusPort:'Eth1/49', link:'leaf_spine1',
+  rxPort:'Eth1/7', rxMsg:'Untagged Ethernet frame received; access VLAN 120 is applied; EVPN Type-2 identifies remote VTEP 10.255.1.12.',
+  txPort:'Eth1/49', txMsg:'VXLAN-encapsulated frame: outer IPv4 10.255.1.3 → 10.255.1.12, UDP/4789, VNI 10200, inner frame unchanged.',
+  layer:'VXLAN EVPN overlay into IP underlay',
+  summary:'The Leaf VTEP maps VLAN 120 to VNI 10200. It adds outer Ethernet, IPv4, UDP, and VXLAN headers, then ECMP-load-shares over Eth1/49 and Eth1/50.',
+  why:'This is the main Leaf–Spine concept: access-layer encapsulation happens at the Leaf, not at the Spine.',
+  refs:[CITE.vxlan,'REAL · Cisco NX-OS nve1 / VLAN-to-VNI mapping'],
+  fidelity:[['REAL','RFC 7348 VXLAN header, UDP/4789, VNI field, NX-OS-style nve1'],['SIM','Ingress replication is shown as a single remote VTEP instead of a full BUM/head-end replication list']],
+  hex:'outer', phy:'nrz',
+  check:{q:'What does the outer IP destination represent?',options:['Tenant host 10.10.1.47','Remote VTEP 10.255.1.12'],answer:1,
+   explain:'Correct. Underlay routers deliver to the remote VTEP, not directly to the inner tenant IP.',
+   review:'Review: open HEX. The first IPv4 line is outer VTEP-to-VTEP; the last IPv4 line is the unchanged inner frame.'}
+ },
+ {
+  title:'Spine routes the underlay',
+  short:'Spine → Super-Spine',
+  device:'Spine-1.P1', focusPort:'Et1/49', link:'spine_ss1',
+  rxPort:'Et1/3', rxMsg:'VXLAN packet with outer IPv4 destination 10.255.1.12; inner frame and VNI are not inspected.',
+  txPort:'Et1/49', txMsg:'Same outer IP packet after routing: TTL 64 → 63, new Ethernet FCS for this link, forwarded toward Super-Spine.',
+  layer:'Layer 3 underlay transit',
+  summary:'The Spine is a router in the underlay. It reads only the outer IP header. It does not decapsulate VXLAN and cannot read VNI 10200.',
+  why:'This is the key scalable design choice: Spines stay simple, while Leafs hold overlay state.',
+  refs:[CITE.underlay,'REAL · BGP EVPN route reflector design'],
+  fidelity:[['REAL','Outer IP routing, TTL decrement, EVPN route reflector role'],['SIM','Only one ECMP next hop is highlighted at a time']],
+  hex:'outer', phy:'nrz',
+  check:{q:'Can the Spine read VNI 10200 in the data plane?',options:['Yes, it decapsulates','No, outer IP only'],answer:1,
+   explain:'Correct. The Spine forwards the outer IP packet. Decapsulation occurs at the remote VTEP.',
+   review:'Review: open FRAME. The receive and send messages both say outer IP; no decapsulation occurs.'}
+ },
+ {
+  title:'Super-Spine drives coherent optics',
+  short:'Super-Spine → ROADM',
+  device:'SuperSpine-1', focusPort:'Et1/1', link:'ss1_roadm',
+  rxPort:'Et3/1', rxMsg:'100G electrical fabric packet from Spine-1.',
+  txPort:'Et1/1 (400ZR+)', txMsg:'Coherent 400ZR+ optical channel: DP-16QAM, oFEC, λ1550.12 nm, C-band ch36, OSNR 21.4 dB.',
+  layer:'Core / optical conversion',
+  summary:'The Super-Spine aggregates the fabric and sends traffic out a coherent 400ZR+ optic. The laser and coherent DSP are inside the pluggable optic.',
+  why:'This connects the virtual packet world to real optical/electrical hardware: bits become modulated light.',
+  refs:[CITE.optical,'REAL · OIF-400ZR / Arista EOS-style optics CLI'],
+  fidelity:[['REAL','400ZR+ coherent pluggable, C-band channel, oFEC, OSNR'],['SIM','The constellation shows one clean 16-QAM grid; real DSP includes framing, training, and impairment compensation']],
+  hex:'optical', phy:'coherent',
+  check:{q:'Where is the DWDM laser in this design?',options:['External transponder shelf','Inside the 400ZR+ router optic'],answer:1,
+   explain:'Correct. 400ZR+ moves coherent modulation into the router pluggable optic.',
+   review:'Review: open CONFIG. Et1/1 has optic 400zr-plus and wavelength 1550.12 nm.'}
+ },
+ {
+  title:'ROADM expresses the wavelength',
+  short:'ROADM → DCN-B',
+  device:'Metro-ROADM', focusPort:'ch36', link:'roadm_remote',
+  rxPort:'ch36 west', rxMsg:'Optical λ1550.12 nm arrives from DCN-A.',
+  txPort:'ch36 east', txMsg:'Same wavelength expressed toward DCN-B over the metro optical core. No IP lookup, no MAC lookup, no VXLAN awareness.',
+  layer:'Layer 0 optical transport',
+  summary:'The ROADM switches a wavelength, not a packet. It has no IP address and does not know about VTEPs, VNIs, tenant MACs, or TCP.',
+  why:'This separates the data-center network from the city-wide optical transport layer.',
+  refs:[CITE.optical,'REAL · ITU-T G.709 / ROADM express path'],
+  fidelity:[['REAL','ROADM express wavelength path, C-band channel, OSNR, oFEC reference'],['SIM','Remote DCN-B is a boundary marker; the remote Leaf and host are not fully modeled']],
+  hex:'optical', phy:'coherent',
+  check:{q:'What does the ROADM forward?',options:['Outer IP packet','A wavelength'],answer:1,
+   explain:'Correct. The ROADM performs an optical express path. The IP packet never terminates on this shelf.',
+   review:'Review: open CONFIG. The shelf has no IP configuration; it lists channel 36 and express path.'}
+ }
+],
+failure:[
+ {
+  title:'Eth1/49 link flap detected',
+  short:'Link down',
+  device:'Leaf-1.P1', focusPort:'Eth1/49', link:'leaf_spine1',
+  linkColor:0xef4444,
+  rxPort:'Eth1/7', rxMsg:'Tenant TCP SYN still arrives from the server.',
+  txPort:'Eth1/49', txMsg:'No carrier. QSFP28 receive loss; /31 neighbor on this link is down. Control plane starts BGP withdraw.',
+  layer:'Failure / control plane',
+  summary:'Eth1/49 loses carrier. The Leaf still has a second ECMP uplink, Eth1/50, installed by maximum-paths 2.',
+  why:'A two-uplink design is useful only if the alternate path is already in the forwarding table.',
+  refs:[CITE.failure,'REAL · IEEE 802.3 carrier / BGP withdraw concepts'],
+  fidelity:[['REAL','Loss of carrier, BGP withdraw, ECMP next-hop removal'],['SIM','Debounce and detection timers are compressed']],
+  hex:'outer', phy:'nrz',
+  check:{q:'What control-plane event removes the failed path?',options:['BGP withdraw','ARP reply'],answer:0,
+   explain:'Correct. BGP withdraw removes the failed next hop from consideration.',
+   review:'Review: ARP maps IPv4 to MAC locally; fabric underlay path removal is BGP/ECMP state.'}
+ },
+ {
+  title:'ECMP rehash to Eth1/50',
+  short:'Rehash',
+  device:'Leaf-1.P1', focusPort:'Eth1/50', link:'leaf_spine2',
+  rxPort:'Eth1/7', rxMsg:'Same inner TCP SYN frame, same VLAN 120, same VNI 10200.',
+  txPort:'Eth1/50', txMsg:'VXLAN frame rehashed to Spine-2 over ECMP path 2. Outer VTEP source/destination remain unchanged.',
+  layer:'ECMP data-plane recovery',
+  summary:'The Leaf removes the failed next hop and hashes the same flow to Eth1/50. The VXLAN tunnel endpoints do not change.',
+  why:'ECMP recovery is fast because both /31 uplinks and both Spine next hops are already installed.',
+  refs:[CITE.failure,'REAL · ECMP / maximum-paths 2'],
+  fidelity:[['REAL','ECMP rehash to an installed next hop'],['SIM','180 ms is a lab value; real value depends on BFD, BGP timers, and ASIC programming']],
+  hex:'outer', phy:'nrz',
+  check:{q:'Does the outer VTEP destination change after rehash?',options:['Yes','No'],answer:1,
+   explain:'Correct. The remote VTEP is still 10.255.1.12. Only the underlay next hop changes.',
+   review:'Review: open HEX. Outer IP destination is the remote VTEP; the selected Spine is an underlay next hop.'}
+ },
+ {
+  title:'Spine-2 forwards the rehashed flow',
+  short:'Spine-2 → core',
+  device:'Spine-2.P1', focusPort:'Et1/49', link:'spine2_ss1',
+  rxPort:'Et1/3', rxMsg:'VXLAN packet arrives on the second ECMP path. Spine-2 also reads only outer IP.',
+  txPort:'Et1/49', txMsg:'Forwarded toward Super-Spine after TTL decrement. EVPN purge removed stale state from the failed path.',
+  layer:'Layer 3 underlay transit after convergence',
+  summary:'Spine-2 continues normal underlay forwarding. It does not need tenant state; it only needs a route to the remote VTEP.',
+  why:'This is why stateless underlay transit scales: Leafs own overlay state; Spines own IP reachability.',
+  refs:[CITE.underlay,CITE.failure],
+  fidelity:[['REAL','Outer IP forwarding and TTL decrement'],['SIM','Full control-plane timer sequence is compressed into three steps']],
+  hex:'outer', phy:'nrz',
+  check:{q:'Why can Spine-2 forward without knowing tenant MACs?',options:['It decapsulates VXLAN','It routes to the remote VTEP'],answer:1,
+   explain:'Correct. The underlay only needs VTEP loopback reachability.',
+   review:'Review: tenant MAC/IP reachability is EVPN control-plane state on Leafs, not a Spine forwarding requirement.'}
+ }
+]};
+
+/* ============================================================
+   4 · GEOMETRY: DEVICES, BOUNDARIES, LINKS, ACTIVE HOP
+   ============================================================ */
+const devices = [], portMeshes = [], links = {}, extras = [], MAT = {};
+
+function faceMat(t){
+  if(!MAT[t]) MAT[t]=new THREE.MeshStandardMaterial({
+    map:TEX[t], roughness:.55, metalness:.55, emissive:COL[t], emissiveIntensity:.06
+  });
+  return MAT[t];
+}
+function label(text,pos,color,extra){
+  const d=document.createElement('div'); d.className='lbl'; d.innerText=text;
+  const hex='#'+new THREE.Color(color).getHexString();
+  d.style.color=hex; d.style.borderColor=hex;
+  const o=new THREE.CSS2DObject(d); o.position.copy(pos); scene.add(o);
+  if(extra) extras.push(o);
+  return o;
+}
+function addDevice(type,name,pos,w,h,d,fp){
+  const dark=new THREE.MeshStandardMaterial({color:0x1a202a,roughness:.7,metalness:.6});
+  const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),[dark,dark,dark,dark,faceMat(type),dark]);
+  m.position.copy(pos); scene.add(m);
+  m.userData={type,name,pos:pos.clone(),w,h,d};
+  devices.push(m);
+  (fp||[]).forEach(p=>{
+    const q=new THREE.Mesh(new THREE.PlaneGeometry(p.w||.075,p.h||.055),
+      new THREE.MeshBasicMaterial({color:p.color||0x67e8f9,transparent:true,opacity:.30,side:THREE.DoubleSide,depthTest:false}));
+    q.position.set(pos.x+p.x,pos.y+p.y,pos.z+d/2+.004);
+    q.renderOrder=5;
+    q.userData={isPort:true,dev:name,devType:type,port:p.id,neighbor:p.to,speed:p.sp,role:p.role};
+    scene.add(q); portMeshes.push(q);
+  });
+  return m;
+}
+function wire(w,h,d,pos,c,txt){
+  const g=new THREE.BoxGeometry(w,h,d);
+  const f=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:.018,depthWrite:false}));
+  f.position.copy(pos); scene.add(f); extras.push(f);
+  const e=new THREE.LineSegments(new THREE.EdgesGeometry(g),new THREE.LineBasicMaterial({color:c,transparent:true,opacity:.30}));
+  e.position.copy(pos); scene.add(e); extras.push(e);
+  if(txt) label(txt,pos.clone().add(new THREE.Vector3(0,h/2+.18,0)),c,true);
+}
+function link(a,b,color,id,arc){
+  const curve = arc
+    ? new THREE.QuadraticBezierCurve3(a,a.clone().lerp(b,.5).add(new THREE.Vector3(0,2.0,0)),b)
+    : new THREE.LineCurve3(a,b);
+  const line=new THREE.Line(new THREE.BufferGeometry().setFromPoints(curve.getPoints(24)),
+    new THREE.LineBasicMaterial({color,transparent:true,opacity:.13}));
+  scene.add(line);
+  const tube=new THREE.Mesh(new THREE.TubeGeometry(curve,24,.018,6,false),
+    new THREE.MeshBasicMaterial({color,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false}));
+  tube.renderOrder=3; scene.add(tube);
+  links[id]={curve,line,tube,base:color};
+}
+
+const DCN = new THREE.Vector3(0,0,0);
+wire(9.2,7,7.4,DCN.clone().add(new THREE.Vector3(0,3.5,0)),0x8b5cf6,'DCN-A · AS 65000');
+
+const ssPos=[new THREE.Vector3(-1.4,6.1,0),new THREE.Vector3(1.4,6.1,0)];
+ssPos.forEach((p,i)=>{
+  addDevice('ss','SuperSpine-'+(i+1),p,2.3,.62,.85,[
+    {x:-.72,y:-.02,id:'Et1/1',to:'ROADM ch36',sp:'400G ZR+',role:'uplink',w:.2,h:.16,color:0xe879f9},
+    {x:-.24,y:-.02,id:'Et2/1',to:'ROADM ch37',sp:'400G ZR+',role:'uplink',w:.2,h:.16},
+    {x:.55,y:-.02,id:'Et3/1',to:'Spine-1 Et1/49',sp:'100G',role:'downlink',w:.2,h:.16,color:0xfbbf24}
+  ]);
+  label('SUPER-SPINE '+(i+1),p.clone().add(new THREE.Vector3(0,.55,0)),COL.ss,true);
+});
+
+[-2.1,2.1].forEach((px,pi)=>[-2.1,2.1].forEach((pz,pj)=>{
+  const pod = new THREE.Vector3(px,0,pz), pid = pi*2+pj+1;
+
+  if(pid===1) wire(3.5,4.3,3.5,pod.clone().add(new THREE.Vector3(0,2.15,0)),0x475569,'POD 1');
+
+  const spines=[-.62,.62].map((dx,k)=>{
+    const p=pod.clone().add(new THREE.Vector3(dx,3.55,0));
+    addDevice('spine','Spine-'+(k+1)+'.P'+pid,p,1.05,.42,.8,[
+      {x:-.30,y:-.02,id:'Et1/3',to:'Leaf-1 Eth1/49',sp:'100G',role:'down',w:.12,h:.13,color:0x34d399},
+      {x:-.05,y:-.02,id:'Et1/4',to:'Leaf-2 Eth1/49',sp:'100G',role:'down',w:.12,h:.13},
+      {x:.32,y:-.02,id:'Et1/49',to:'SuperSpine-1 Et3/1',sp:'100G',role:'up',w:.12,h:.13,color:0xf472b6}
+    ]);
+    return p;
+  });
+  if(pid===1) label('SPINES (RR)',spines[0].clone().add(new THREE.Vector3(0,.45,0)),COL.spine,true);
+
+  [-.7,.7].forEach((rx,ri)=>{
+    const rk=pod.clone().add(new THREE.Vector3(rx,0,0));
+    wire(.72,1.72,.8,rk.clone().add(new THREE.Vector3(0,.86,0)),0x334155);
+
+    const lp=rk.clone().add(new THREE.Vector3(0,1.82,0));
+    addDevice('leaf','Leaf-'+(ri+1)+'.P'+pid,lp,.92,.30,.62,[
+      {x:-.30,y:-.02,id:'Eth1/7',to:'Host ens1f0',sp:'25G',role:'access',w:.1,h:.1,color:0x5b9dff},
+      {x:-.08,y:-.02,id:'Eth1/49',to:'Spine-1 Et1/3',sp:'100G',role:'uplink',w:.14,h:.12,color:0xfbbf24},
+      {x:.10,y:-.02,id:'Eth1/50',to:'Spine-2 Et1/3',sp:'100G',role:'uplink',w:.14,h:.12,color:0xf59e0b},
+      {x:.31,y:-.02,id:'Eth1/53',to:'MLAG peer-link',sp:'100G',role:'peer',w:.1,h:.1,color:0x34d399}
+    ]);
+    if(pid===1&&ri===0) label('LEAF / VTEP · 93180YC-FX',lp.clone().add(new THREE.Vector3(0,.38,0)),COL.leaf,true);
+
+    for(let s=0;s<4;s++){
+      const sp=rk.clone().add(new THREE.Vector3(0,.22+s*.34,-.02));
+      addDevice('server','Host-'+(s+1)+'.R'+(ri+1)+'.P'+pid,sp,.62,.24,.55,[
+        {x:.13,y:-.02,id:'ens1f0',to:'Leaf-1 Eth1/7',sp:'25G',role:'nic',w:.1,h:.09,color:0x22c55e},
+        {x:.24,y:-.02,id:'ens1f1',to:'Leaf-2 Eth1/7',sp:'25G',role:'nic',w:.1,h:.09,color:0xf59e0b}
+      ]);
+    }
+  });
+}));
+
+/* City ROADM + remote DCN-B boundary */
+const cityPos = new THREE.Vector3(0,8.4,0);
+const remotePos = new THREE.Vector3(0,8.4,6.2);
+
+addDevice('city','Metro-ROADM',cityPos,2.6,.7,.9,[
+  {x:-.7,y:-.02,id:'ch36',to:'SuperSpine-1 Et1/1',sp:'400ZR+ λ1550.12',role:'λ',w:.18,h:.16,color:0x22d3ee},
+  {x:-.3,y:-.02,id:'ch37',to:'SuperSpine-2 Et2/1',sp:'400ZR+ λ1550.92',role:'λ',w:.18,h:.16,color:0x22d3ee}
+]);
+label('CITY OPTICAL CORE · 12 km',cityPos.clone().add(new THREE.Vector3(0,.62,0)),COL.city,true);
+
+wire(2.4,1.2,1.0,remotePos,0x475569,'DCN-B boundary · SIM');
+
+/* Ground and subdued scenery; hidden by default in Quiet mode */
+const grid=new THREE.GridHelper(40,40,0x1e293b,0x0c1320);
+grid.position.y=-.02; scene.add(grid); extras.push(grid);
+
+for(let i=0;i<32;i++){
+  const x=(Math.random()-.5)*36, z=(Math.random()-.5)*36;
+  if(Math.hypot(x,z)<6) continue;
+  const h=Math.random()*1.6+.2;
+  const b=new THREE.Mesh(
+    new THREE.BoxGeometry(.6,h,.6),
+    new THREE.MeshStandardMaterial({color:0x0e1521,roughness:.9})
+  );
+  b.position.set(x,h/2,z); scene.add(b); extras.push(b);
+}
+
+/* Links: static, inspectable hops. No particles. */
+const A = n => devices.find(d=>d.userData.name===n).userData.pos;
+const H3  = A('Host-3.R1.P1');
+const L1  = A('Leaf-1.P1');
+const S1  = A('Spine-1.P1');
+const S2  = A('Spine-2.P1');
+const SS1 = A('SuperSpine-1');
+const SS2 = A('SuperSpine-2');
+
+link(H3,L1,COL.server,'srv_leaf',false);
+link(L1,S1,COL.leaf,'leaf_spine1',false);
+link(L1,S2,0xf59e0b,'leaf_spine2',false);
+link(S1,SS1,COL.spine,'spine_ss1',false);
+link(S2,SS1,COL.spine,'spine2_ss1',false);
+link(SS1,cityPos,COL.ss,'ss1_roadm',true);
+link(SS2,cityPos,COL.ss,'ss2_roadm',true);
+link(cityPos,remotePos,COL.city,'roadm_remote',true);
+
+/* Active-port ring + 3D-anchored caption */
+const activeDiv=document.createElement('div');
+activeDiv.id='activeDiv';
+activeDiv.innerHTML='ACTIVE PORT';
+const activeLabel=new THREE.CSS2DObject(activeDiv);
+activeLabel.position.set(0,-99,0);
+scene.add(activeLabel);
+
+const ring=new THREE.Mesh(
+  new THREE.RingGeometry(.09,.14,24),
+  new THREE.MeshBasicMaterial({color:0x3b82f6,side:THREE.DoubleSide,transparent:true,opacity:.85,depthTest:false})
+);
+ring.renderOrder=6; ring.visible=false; scene.add(ring);
+
+/* ============================================================
+   4b · REFERENCE COVERAGE EXTENSION
+   Adds interface terms, aliases, and canvas-silkscreen aliases.
+   Rebuilds the hover regex so every dynamic term is wrappable.
+   ============================================================ */
+
+GLOSSARY["PHY"] = g("PHY","Physical layer / PHY tab","The physical layer converts digital bits into electrical or optical signals.","It explains how a header byte becomes voltage, light, symbols, or wavelengths.","The PHY tab draws NRZ for 25G/100G lanes and DP-16QAM for 400ZR+.","IEEE 802.3; OIF-400ZR",["NRZ","DP-16QAM","Voltage","FEC"]);
+GLOSSARY["HEX"] = g("HEX","Hexadecimal dump","A hex dump shows packet bytes in base-16 notation.","It lets you inspect real header fields such as 0x45, UDP ports, and VNI values.","The HEX tab shows inner, outer, and optical reference byte views.","RFC 791; RFC 7348",["0x45","Byte","Binary"]);
+GLOSSARY["CONFIG"] = g("CONFIG","Running configuration","Running configuration is the active device configuration.","It maps logical concepts to real CLI or OS settings.","The CONFIG tab shows netplan, NX-OS, EOS, and ROADM-style configuration.","Vendor CLI; netplan; NX-OS; EOS",["NX-OS","EOS","netplan"]);
+GLOSSARY["GLOSSARY"] = g("GLOSSARY","Reference library tab","The glossary is a searchable list of reference blocks.","It provides definitions without leaving the current lab state.","The GLOSSARY tab filters all reference cards.","UDL; Mayer pre-training",["Reference library","Reference block","Hover term"]);
+GLOSSARY["SUMMARY"] = g("SUMMARY","Summary tab","The summary tab gives the current step, device note, references, fidelity labels, and reference blocks.","It reduces working-memory load by keeping the current state on screen.","SUMMARY is the default tab for each hop.","Cognitive Load Theory; Mayer signaling",["Summary block","Reference block"]);
+GLOSSARY["PORTS"] = g("PORTS","Ports tab","The ports tab lists physical and logical interfaces for the selected device.","It connects config names to real cages, optics, neighbors, and state.","PORTS highlights the selected port and links to Port references.","Vendor port maps",["Port","SFP28","QSFP28"]);
+
+GLOSSARY["Reference library"] = g("Reference library","Pinned reference index","A searchable index of every reference block.","It allows quick lookup without navigating away.","REFERENCE LIBRARY opens this index in a pinned card.","UDL; Mayer pre-training",["GLOSSARY","Reference block","Hover term"]);
+GLOSSARY["Reference block"] = g("Reference block","Structured definition card","A compact card with Summary, usefulness, lab context, need-to-know notes, references, and related terms.","It prevents unexplained vocabulary from accumulating.","Hover terms show a compact card; pinned cards show the same structure with an inspection tip.","Mayer; UDL; Fidelity Contract",["Summary block","Fidelity Contract","Hover term"]);
+GLOSSARY["Summary block"] = g("Summary block","Short orienting block","A short block that states the current step and why it matters.","It supports re-entry after attention drift.","The SUMMARY tab begins with a summary block.","Cognitive Load Theory; Mayer segmenting",["Reference block","Mayer","Cognitive Load Theory"]);
+GLOSSARY["Hover term"] = g("Hover term","Dotted inline term","A dotted-underlined term that opens a reference card on hover.","It provides definitions exactly where the word appears.","Clicking pins the reference card.","UDL; Mayer contiguity",["Reference block","Pinned reference","UDL"]);
+GLOSSARY["Pinned reference"] = g("Pinned reference","Persistent reference card","A reference card that stays open until closed.","It supports longer inspection without holding the mouse still.","Click a term to pin; press Esc to close.","UDL",["Hover term","Reference block","UDL"]);
+
+GLOSSARY["Path"] = g("Path","Lesson sequence","A path is an ordered set of hops.","It segments a complex system into inspectable states.","Normal path has 5 hops; failure path has 3 hops.","Mayer segmenting; UDL",["Hop","Step","Active hop"]);
+GLOSSARY["Hop"] = g("Hop","One forwarding step","A hop is one receive/send state between two named ports.","It makes data movement concrete without decorative particles.","HOP 1 / 5 is shown in the dock.","Lesson design; RFC 791 forwarding",["Active hop","Path","Step"]);
+GLOSSARY["Step"] = g("Step","Lesson state","A step is one selected hop plus its summary, frame, hex, PHY, config, and check.","It keeps the interface predictable.","Mission strip nodes jump directly to steps.","Mayer segmenting; UDL",["Hop","Mission strip","Path"]);
+GLOSSARY["Active hop"] = Object.assign({}, GLOSSARY["Active hop"], {
+  detail:"The active hop is shown by one highlighted 3D link, one active port ring, one anchored caption, and one FRAME receive/send pair."
+});
+GLOSSARY["Next action"] = g("Next action","Single highlighted instruction","One visible instruction that says what to do next.","It reduces choice time and re-entry cost.","The rail shows one next action at all times.","Hick's law; UDL",["Hick's law","UDL","Next hop"]);
+GLOSSARY["Next hop"] = g("Next hop","Forward path control","NEXT moves to the following hop.","It advances the lesson without resetting progress.","NEXT is disabled at the final hop.","UDL; Mayer segmenting",["Next action","Hop","Path"]);
+GLOSSARY["Previous hop"] = g("Previous hop","Backward path control","PREV moves to the preceding hop.","It allows free re-entry and review.","PREV is disabled at the first hop.","UDL",["Hop","Path","Replay"]);
+GLOSSARY["Play path"] = g("Play path","Optional deterministic playback","PLAY PATH advances hops on a fixed interval.","It provides passive observation without particle effects.","It can be paused at any time; manual controls stop it.","UDL; Mayer segmenting",["Active hop","Step","UDL"]);
+GLOSSARY["Pause path"] = g("Pause path","Playback stop","PAUSE PATH stops deterministic playback.","It returns full manual control.","Appears while PLAY PATH is active.","UDL",["Play path","UDL"]);
+GLOSSARY["Replay"] = g("Replay","Re-entry control","REPLAY returns to hop 1 and keeps completed checks.","It allows review without penalty.","REPLAY does not remove completed checks.","UDL; delay aversion",["Path","Step","UDL"]);
+GLOSSARY["Overview"] = g("Overview","Whole-scene camera state","Overview returns the camera to the full fabric view.","It restores spatial context.","OVERVIEW keeps the current hop highlighted.","UDL; distributed cognition",["Path","Hop","Active hop"]);
+GLOSSARY["Breadcrumb"] = g("Breadcrumb","Persistent location line","A breadcrumb shows where the student is in the hierarchy.","It offloads location from working memory.","The rail shows DCN-A, current path, device, and port.","Distributed cognition; UDL",["Next action","UDL","Active hop"]);
+GLOSSARY["Mission strip"] = g("Mission strip","Jumpable step list","A horizontal list of path steps.","It allows direct re-entry to any hop.","Completed checks are marked; the current step is highlighted.","Mayer segmenting; UDL",["Step","Path","UDL"]);
+
+GLOSSARY["QUIET"] = g("QUIET","Quiet mode toggle","QUIET hides scenery and idle labels.","It lowers extraneous visual load.","All technical tabs and references remain available.","Cognitive Load Theory; Mayer coherence",["Quiet mode"]);
+GLOSSARY["NEXT"] = g("NEXT","Forward label","Short label for the next-hop control.","It identifies the forward control in the dock.","See Next hop.","Interface label",["Next action","Next hop"]);
+GLOSSARY["PREV"] = g("PREV","Backward label","Short label for the previous-hop control.","It identifies the backward control in the dock.","See Previous hop.","Interface label",["Previous hop"]);
+
+/* Hardware / CLI / canvas aliases */
+GLOSSARY["SPINES"] = g("SPINES","Plural Spine label","Uppercase plural label for Spine switches.","It identifies the Spine tier in the 3D scene.","Used on the SPINES (RR) world label.","Clos fabric design",["Spine","Route Reflector"]);
+GLOSSARY["RR"] = g("RR","Route Reflector abbreviation","Short form of Route Reflector.","It marks the BGP route-reflector role.","Used on the SPINES (RR) world label.","RFC 4456",["Route Reflector","BGP"]);
+GLOSSARY["93180YC-FX"] = g("93180YC-FX","Switch model shorthand","Short form of Nexus 93180YC-FX.","It identifies the Leaf hardware family.","Used on the LEAF / VTEP world label.","Cisco Nexus 93180YC-FX datasheet",["Nexus 93180YC-FX","Leaf","VTEP"]);
+GLOSSARY["City optical core"] = g("City optical core","Metro optical core label","A city-scale optical transport core connecting data centers.","It carries wavelengths between sites.","Used on the CITY OPTICAL CORE world label.","ITU-T G.709; metro optical design",["City-wide network","ROADM","Metro network"]);
+GLOSSARY["Metro-ROADM"] = g("Metro-ROADM","Metro ROADM label variant","Hyphenated label variant for a metro ROADM shelf.","It identifies the optical transport device.","Equivalent to Metro ROADM in the reference table.","ITU-T G.709",["Metro ROADM","ROADM"]);
+GLOSSARY["400ZR"] = g("400ZR","400ZR label shorthand","Short label for the OIF 400ZR coherent optic family.","It appears on faceplate silkscreen.","See 400ZR+ for the lab optic.","OIF-400ZR",["400ZR+","OIF-400ZR"]);
+GLOSSARY["400G ZR+"] = g("400G ZR+","400ZR+ label variant","Spaced label variant for a 400G coherent ZR+ optic.","It appears in hardware descriptions.","Equivalent to 400ZR+ in this lab.","OIF-400ZR",["400ZR+","400G"]);
+GLOSSARY["400zr-plus"] = g("400zr-plus","EOS CLI optic value","Lowercase CLI-style value for a 400ZR+ optic.","It appears in Arista EOS-style configuration.","CONFIG uses optic 400zr-plus on Et1/1.","Arista EOS documentation",["400ZR+","EOS"]);
+GLOSSARY["coherent"] = g("coherent","Coherent modulation adjective","Coherent optics encode data in amplitude, phase, and polarization.","It enables high-capacity metro and long-haul links.","Used in '400G ZR+ coherent'.","OIF-400ZR",["Coherent optic","DP-16QAM","I/Q"]);
+GLOSSARY["optics"] = g("optics","Plural optic modules","Optical transceiver modules.","They convert electrical lanes to light and back.","Used in 'drives coherent optics'.","MSA / OIF documents",["Optic","Transceiver","400ZR+"]);
+GLOSSARY["optical"] = g("optical","Optical-layer adjective","Relating to light-based transport.","It distinguishes Layer 0 wavelength switching from IP routing.","Used in 'optical conversion' and 'optical transport'.","ITU-T G.694.1; ITU-T G.709",["Wavelength","ROADM","L0"]);
+GLOSSARY["L0"] = g("L0","Layer 0 optical layer","Layer 0 is the optical fiber and wavelength layer.","It carries client signals without IP or MAC awareness.","The ROADM operates at L0.","ITU-T optical transport practice",["ROADM","Wavelength","City-wide network"]);
+GLOSSARY["Layer 0"] = g("Layer 0","Optical layer label","Spelled-out form of L0.","It identifies the optical transport layer.","Used in 'Layer 0 optical transport'.","ITU-T optical transport practice",["L0","ROADM","Wavelength"]);
+GLOSSARY["λ"] = g("λ","Lambda symbol","Symbol for an optical wavelength.","It is shorthand for a DWDM channel.","Used in λ1550.12 nm labels.","ITU-T G.694.1",["Lambda","Wavelength"]);
+GLOSSARY["1550.12nm"] = g("1550.12nm","Compact wavelength label","No-space variant of 1550.12 nm.","It appears in port tables and optical labels.","Equivalent to 1550.12 nm.","ITU-T G.694.1",["1550.12 nm","C-band","ch36"]);
+GLOSSARY["1550.92nm"] = g("1550.92nm","Compact wavelength label","No-space variant of a second C-band channel.","It appears in port tables.","Maps to ch37 in the lab reference.","ITU-T G.694.1",["ch37","C-band","Wavelength"]);
+GLOSSARY["express"] = g("express","Optical pass-through shorthand","Short form of express path.","It means a wavelength passes through without local termination.","Used in '400ZR+ express'.","ITU-T G.709",["Express path","ROADM"]);
+GLOSSARY["dB"] = g("dB","Decibel","A logarithmic ratio unit.","It is used for OSNR and optical power ratios.","Appears in 'OSNR 21.4 dB'.","Optical engineering",["OSNR","dBm"]);
+GLOSSARY["dBm"] = g("dBm","Decibel-milliwatt","Optical or RF power referenced to 1 milliwatt.","It describes transmitter power.","CONFIG shows tx-power -2.1 dBm.","Optical engineering",["OSNR","400ZR+","dB"]);
+GLOSSARY["tx-power"] = g("tx-power","Transmit power","Transmit optical power from a laser or optic.","It is checked against link budget and receiver limits.","CONFIG shows tx-power -2.1 dBm.","OIF-400ZR; vendor optics CLI",["dBm","Laser","OSNR"]);
+GLOSSARY["node-sid"] = g("node-sid","Segment Routing node SID","A Segment Routing identifier for a node.","It supports source-routed traffic engineering.","CONFIG shows node-sid index 100.","RFC 8402; Arista EOS",["Segment Routing","SR-TE"]);
+GLOSSARY["node-SID"] = g("node-SID","Segment Routing node SID","Capitalized variant of node-sid.","It appears in port state text.","See node-sid.","RFC 8402",["node-sid","Segment Routing"]);
+GLOSSARY["segment-routing"] = g("segment-routing","CLI hyphenated form","Hyphenated CLI form of Segment Routing.","It appears in EOS-style configuration.","CONFIG uses traffic-engineering segment-routing.","Arista EOS; RFC 8402",["Segment Routing","SR-TE"]);
+GLOSSARY["traffic-engineering"] = g("traffic-engineering","Traffic engineering CLI form","Configuration mode for engineered paths.","It enables SR-TE policy.","CONFIG uses traffic-engineering segment-routing.","RFC 8402; Arista EOS",["SR-TE","Segment Routing"]);
+GLOSSARY["OAM"] = g("OAM","Operations, Administration, Maintenance","Management and monitoring functions.","It monitors a system without carrying client payload.","ROADM OSC is OAM only.","ITU-T optical supervision practice",["OSC","ROADM"]);
+GLOSSARY["OSC"] = Object.assign({}, GLOSSARY["OSC"], {detail:"OSC is separate from payload wavelengths. It does not inspect IP, MAC, VXLAN, or TCP."});
+
+GLOSSARY["NVMe"] = g("NVMe","Non-Volatile Memory Express","A storage interface for solid-state drives.","It identifies server drive bays on the faceplate.","The R750-style bezel shows NVMe bays.","NVMe specification; Dell PowerEdge R750",["Server","PowerEdge R750"]);
+GLOSSARY["R750-style"] = g("R750-style","Server model adjective","Indicates a Dell PowerEdge R750-like server.","It ties the drawn bezel to a real hardware class.","Used in fidelity notes.","Dell PowerEdge R750 datasheet",["PowerEdge R750","Server"]);
+GLOSSARY["BCM57504-style"] = g("BCM57504-style","NIC controller adjective","Indicates a Broadcom BCM57504-like adapter.","It ties ens1f0/ens1f1 to a real controller class.","Used in fidelity notes.","Broadcom adapter documentation",["BCM57504","NIC"]);
+GLOSSARY["ens1f1"] = g("ens1f1","Second Linux NIC name","The second physical NIC interface in the bond.","It provides the LACP partner link.","ens1f1 connects to Leaf-2 Eth1/7.","Linux predictable interface names",["ens1f0","NIC","bond0"]);
+GLOSSARY["802.3ad"] = g("802.3ad","LACP standard","IEEE standard for link aggregation control.","It defines LACP behavior.","netplan comment references 802.3ad.","IEEE 802.3ad / 802.1AX",["LACP","bond0","MLAG"]);
+GLOSSARY["25000Mb/s"] = g("25000Mb/s","25G line rate display","ethtool-style display for a 25 Gb/s NIC.","It confirms the NIC speed.","CONFIG comment shows 25000Mb/s.","IEEE 802.3by; Linux ethtool",["25G","SFP28"]);
+GLOSSARY["rs"] = g("rs","Reed-Solomon FEC shorthand","Short ethtool-style label for RS-FEC.","It identifies the FEC mode.","CONFIG comment shows FEC rs.","IEEE 802.3by",["RS-FEC","FEC"]);
+GLOSSARY["ethtool"] = g("ethtool","Linux NIC inspection tool","A Linux utility that reports and configures NIC settings.","It confirms speed, FEC, and link state.","CONFIG references ethtool ens1f0.","Linux ethtool documentation",["NIC","25G","ens1f0"]);
+GLOSSARY["Linux bonding"] = g("Linux bonding","Linux link aggregation","Linux kernel support for bonded interfaces.","It implements bond0 with LACP.","CONFIG references netplan / Linux bonding.","Linux bonding documentation",["bond0","LACP","netplan"]);
+
+GLOSSARY["nv overlay evpn"] = g("nv overlay evpn","NX-OS feature command","NX-OS command that enables VXLAN EVPN overlay operation.","It activates the control/data-plane features used by the Leaf.","CONFIG begins with nv overlay evpn.","Cisco NX-OS VXLAN EVPN guide",["VXLAN EVPN","EVPN","NX-OS"]);
+GLOSSARY["vn-segment-vlan-based"] = g("vn-segment-vlan-based","NX-OS VLAN-to-VNI feature","NX-OS feature that maps VLANs to VNIs.","It enables VLAN 120 → VNI 10200.","CONFIG uses feature vn-segment-vlan-based.","Cisco NX-OS",["VNI 10200","VLAN 120","VXLAN"]);
+GLOSSARY["vn-segment"] = g("vn-segment","NX-OS VNI mapping command","Command that maps a VLAN to a VXLAN segment.","It creates the local VLAN-to-VNI binding.","CONFIG uses vn-segment 10200.","Cisco NX-OS",["VNI 10200","VLAN 120"]);
+GLOSSARY["ingress-replication"] = g("ingress-replication","BUM replication method","A method where the ingress VTEP replicates BUM traffic to remote VTEPs.","It replaces multicast flood-and-learn in many EVPN designs.","CONFIG shows ingress-replication protocol bgp.","RFC 8365; Cisco NX-OS",["EVPN","VXLAN","VTEP","BUM"]);
+GLOSSARY["Ingress replication"] = g("Ingress replication","Capitalized ingress-replication","Capitalized form of ingress-replication.","It appears in fidelity notes.","See ingress-replication.","RFC 8365",["ingress-replication","EVPN"]);
+GLOSSARY["BUM"] = g("BUM","Broadcast, Unknown-unicast, Multicast","Traffic that must be delivered to multiple endpoints in a Layer-2 segment.","EVPN controls how BUM traffic is replicated.","Fidelity note mentions a BUM/head-end replication list.","RFC 8365",["EVPN","VXLAN","ingress-replication"]);
+GLOSSARY["head-end replication"] = g("head-end replication","Ingress VTEP replication","Replication performed by the source VTEP.","It avoids requiring multicast in the underlay.","Fidelity note uses this term.","RFC 8365",["ingress-replication","VTEP"]);
+GLOSSARY["spanning-tree portfast"] = g("spanning-tree portfast","Access-port STP setting","A switch setting that brings an access port to forwarding quickly.","It is used on host-facing ports.","CONFIG uses spanning-tree portfast on Eth1/7.","IEEE 802.1D; Cisco NX-OS",["Access port","switchport","Layer 2"]);
+GLOSSARY["remote-as"] = g("remote-as","BGP neighbor AS command","CLI phrase that sets a BGP peer's autonomous system.","It defines the BGP session identity.","CONFIG uses remote-as 65000 and 65001.","RFC 4271; Cisco NX-OS",["BGP","AS"]);
+GLOSSARY["AS 65000"] = g("AS 65000","Core private AS","Lab autonomous system for Spine / Super-Spine core.","It identifies the underlay/core BGP domain.","CONFIG uses remote-as 65000.","RFC 6996; RFC 4271",["AS","BGP","Underlay"]);
+GLOSSARY["AS 65001"] = g("AS 65001","Leaf private AS","Lab autonomous system for Leaf VTEPs.","It identifies the Leaf overlay edge domain.","CONFIG uses router bgp 65001.","RFC 6996; RFC 4271",["AS","BGP","Leaf"]);
+GLOSSARY["l2vpn"] = g("l2vpn","BGP address family keyword","BGP address family used for Layer-2 VPN reachability.","EVPN routes are carried under l2vpn evpn.","CONFIG uses address-family l2vpn evpn.","RFC 8365; RFC 4271",["EVPN","BGP"]);
+GLOSSARY["send-community"] = g("send-community","BGP community export","BGP setting that sends community attributes to a peer.","EVPN route targets rely on communities.","CONFIG uses send-community both.","RFC 4360; RFC 8365",["BGP","EVPN"]);
+GLOSSARY["route-reflector-client"] = g("route-reflector-client","BGP RR client command","NX-OS-style command marking a neighbor as a route-reflector client.","It reduces iBGP full-mesh requirements.","CONFIG uses route-reflector-client.","RFC 4456; Cisco NX-OS",["Route Reflector","BGP"]);
+GLOSSARY["NEVER decapsulates"] = g("NEVER decapsulates","No-decap emphasis","Emphatic statement that the Spine does not remove VXLAN headers.","It reinforces the underlay-only role.","CONFIG comment uses this phrase.","RFC 8365",["No decap","Decapsulation","Spine"]);
+GLOSSARY["decapsulate"] = g("decapsulate","Remove encapsulation","To remove an outer header and expose the original payload.","It occurs at a tunnel endpoint.","SUMMARY says the Spine does not decapsulate.","RFC 7348",["Decapsulation","VTEP"]);
+GLOSSARY["encapsulates"] = g("encapsulates","Adds encapsulation","To wrap a frame or packet inside another header.","The Leaf encapsulates before sending to the underlay.","Step title uses 'Leaf encapsulates into VXLAN'.","RFC 7348",["Encapsulation","VTEP"]);
+
+GLOSSARY["IP"] = g("IP","Internet Protocol shorthand","Short form for Internet Protocol.","It refers to Layer-3 addressing and routing.","Used in 'IP underlay' and 'outer IP'.","RFC 791",["IPv4","Outer IP","Layer 3"]);
+GLOSSARY["header"] = g("header","Protocol control field","A structured field at the start of a frame or packet.","Routers and switches read headers to forward data.","SUMMARY says the Spine reads only the outer IP header.","RFC 791; RFC 7348",["Outer IP","IPv4","Frame"]);
+GLOSSARY["OUTER IPv4"] = g("OUTER IPv4","Outer IPv4 header label","Uppercase label for the VTEP-to-VTEP IPv4 header.","Underlay routers read it.","HEX annotation uses OUTER IPv4.","RFC 791; RFC 7348",["Outer IP","IPv4"]);
+GLOSSARY["OUTER header"] = g("OUTER header","Outer header label","Uppercase label for the encapsulation header.","TTL is decremented here, not on the inner frame.","HEX annotation uses OUTER header.","RFC 791; RFC 7348",["Outer IP","TTL"]);
+GLOSSARY["INNER frame"] = g("INNER frame","Inner frame label","Uppercase label for the unchanged tenant frame.","It is cargo inside VXLAN.","HEX annotation uses INNER frame.","RFC 7348",["Inner frame","VXLAN"]);
+GLOSSARY["VXLAN-encapsulated"] = g("VXLAN-encapsulated","Encapsulated adjective","Describes a frame carrying VXLAN encapsulation.","It distinguishes overlay cargo from the original frame.","FRAME uses VXLAN-encapsulated frame.","RFC 7348",["VXLAN","Encapsulation"]);
+GLOSSARY["VXLAN headers"] = g("VXLAN headers","Plural VXLAN header label","Plural form referring to outer encapsulation headers.","It appears in SUMMARY.","See VXLAN header.","RFC 7348",["VXLAN header","Outer IP","UDP"]);
+GLOSSARY["outer IPv4"] = g("outer IPv4","Lowercase outer IPv4 label","Lowercase form of OUTER IPv4.","It appears in FRAME messages.","See OUTER IPv4.","RFC 791; RFC 7348",["OUTER IPv4","Outer IP"]);
+GLOSSARY["UDP/4789"] = g("UDP/4789","VXLAN UDP port","VXLAN uses UDP destination port 4789.","It is part of the outer delivery header.","FRAME and HEX use UDP/4789.","RFC 7348",["UDP","VXLAN"]);
+GLOSSARY["0x0027D8"] = g("0x0027D8","VNI 10200 hex value","Hexadecimal encoding of VNI 10200.","It appears in the VXLAN header.","HEX shows VNI 10200 = 0x0027D8.","RFC 7348",["VNI 10200","VXLAN header"]);
+GLOSSARY["0x11"] = g("0x11","IPv4 protocol number for UDP","Hex 0x11 is IPv4 protocol 17, UDP.","It identifies UDP in the outer IPv4 header.","HEX annotation uses proto 0x11 = UDP.","RFC 791; RFC 768",["UDP","IPv4"]);
+GLOSSARY["0x06"] = g("0x06","IPv4 protocol number for TCP","Hex 0x06 is IPv4 protocol 6, TCP.","It identifies TCP in the inner IPv4 header.","HEX annotation uses proto 0x06 = TCP.","RFC 791; RFC 793",["TCP","TCP SYN"]);
+GLOSSARY["TCP"] = g("TCP","Transmission Control Protocol","A reliable transport protocol.","It carries the SYN used in this lab.","HEX and FRAME reference TCP.","RFC 793",["TCP SYN","Port","IPv4"]);
+GLOSSARY["SYN"] = g("SYN","TCP synchronize flag","The TCP flag that starts a connection handshake.","It is the message followed by this lesson.","HEX annotation uses SYN.","RFC 793",["TCP SYN","TCP"]);
+GLOSSARY["dport"] = g("dport","Destination port","Short form for destination transport port.","It identifies the target application.","HEX uses TCP dport 443.","RFC 793; RFC 768",["Port","TCP SYN"]);
+GLOSSARY["443"] = g("443","HTTPS TCP port","Well-known TCP port for HTTPS.","The lab SYN targets port 443.","HEX shows dport 443 = 0x01bb.","RFC 793; IANA service names",["TCP SYN","dport"]);
+GLOSSARY["0x01bb"] = g("0x01bb","Hex for TCP port 443","Hexadecimal 443.","It appears in the TCP header.","HEX shows dport 443 = 0x01bb.","RFC 793",["443","dport"]);
+GLOSSARY["0x08"] = g("0x08","VXLAN flags value","VXLAN flags byte with the I bit set.","It marks a valid VNI in the VXLAN header.","HEX shows VXLAN flags 0x08.","RFC 7348 §4",["VXLAN header","VNI"]);
+
+GLOSSARY["Untagged"] = g("Untagged","No VLAN tag present","An Ethernet frame without an 802.1Q VLAN tag.","Host access ports commonly receive untagged frames.","FRAME says untagged Ethernet frame.","IEEE 802.1Q",["Access port","VLAN 120","Ethernet"]);
+GLOSSARY["ingress"] = g("ingress","Incoming direction","A frame or packet entering a port.","It is paired with egress in the FRAME tab.","SUMMARY says VLAN 120 is assigned on ingress.","Vendor CLI; RFC 1122",["Port","Frame","egress"]);
+GLOSSARY["egress"] = g("egress","Outgoing direction","A frame or packet leaving a port.","It is paired with ingress in the FRAME tab.","FRAME shows send state on egress ports.","Vendor CLI; RFC 1122",["Port","Frame","ingress"]);
+GLOSSARY["bond"] = g("bond","Aggregated link shorthand","Short form of bond interface.","It refers to bond0 in this lab.","SUMMARY mentions a bond.","Linux bonding",["bond0","LACP"]);
+GLOSSARY["cable"] = g("cable","Physical medium","A copper or fiber cable connecting ports.","It carries electrical or optical signals.","SUMMARY mentions a cable.","IEEE 802.3; fiber optics",["Transceiver","SFP28","NRZ"]);
+GLOSSARY["Leafs"] = g("Leafs","Plural Leaf switches","Informal plural of Leaf switches.","It refers to multiple VTEPs.","WHY text uses Leafs.","Clos fabric design",["Leaf","VTEP"]);
+GLOSSARY["Leafs hold overlay state"] = g("Leafs hold overlay state","Design statement","A phrase describing that VTEP state lives on Leafs, not Spines.","It explains the scalable split.","WHY text uses this phrase.","RFC 8365",["Leaf","Overlay","Spine"]);
+GLOSSARY["Spine-1"] = g("Spine-1","Named Spine device","First Spine in POD 1.","It is a concrete lab device.","FRAME and CONFIG reference Spine-1.","Lab model; Cisco Nexus 9364C",["Spine","Et1/3","Et1/49"]);
+GLOSSARY["Spine-2"] = g("Spine-2","Named Spine device","Second Spine in POD 1.","It is the ECMP backup path.","Failure path references Spine-2.","Lab model; Cisco Nexus 9364C",["Spine","ECMP","Rehash"]);
+GLOSSARY["fabric"] = g("fabric","Network fabric","The complete switch/routing topology.","It provides predictable any-to-any connectivity.","SUMMARY references the fabric.","Clos / fat-tree design; RFC 8365",["DCN","Underlay","Spine"]);
+GLOSSARY["electrical"] = g("electrical","Electrical domain","Signals represented by voltage and current before optical conversion.","It is the substrate for NRZ/PAM2 lanes.","FRAME says 100G electrical fabric packet.","IEEE 802.3 PHY",["Voltage","SerDes","NRZ"]);
+GLOSSARY["Core"] = g("Core","Core tier","Aggregation/core layer of a network.","It connects pods or data centers.","LAYER text says Core / optical conversion.","Clos fabric design",["Super-Spine","DCN"]);
+GLOSSARY["conversion"] = g("conversion","Electrical-to-optical conversion","The process of mapping electrical bits to modulated light.","It connects packet hardware to fiber transport.","LAYER text says optical conversion.","OIF-400ZR",["Laser driver","Coherent optic","DP-16QAM"]);
+GLOSSARY["DSP"] = g("DSP","Digital Signal Processor","A processor that compensates, modulates, and demodulates high-speed signals.","Coherent optics include a DSP.","SUMMARY mentions coherent DSP.","OIF-400ZR; coherent optics",["Coherent optic","DP-16QAM","oFEC"]);
+GLOSSARY["pluggable"] = g("pluggable","Pluggable module","A module inserted into a front-panel cage.","It allows optics to be replaced without replacing the chassis.","SUMMARY says pluggable optic.","QSFP-DD MSA; SFP28 MSA",["QSFP-DD","Transceiver","Optic"]);
+GLOSSARY["modulated light"] = g("modulated light","Encoded optical carrier","Light whose amplitude, phase, or polarization carries data.","It is the physical form of bits on fiber.","WHY text uses modulated light.","Coherent communications",["DP-16QAM","Laser","Wavelength"]);
+GLOSSARY["16-QAM"] = g("16-QAM","16-point quadrature amplitude modulation","A modulation format with 16 constellation points.","It carries 4 bits per symbol per polarization before overhead.","Fidelity note mentions a 16-QAM grid.","Digital communications",["DP-16QAM","Constellation","I/Q"]);
+GLOSSARY["framing"] = g("framing","Protocol framing","Wrapping bits into defined frames with alignment and overhead.","It allows receivers to locate payload and FEC.","Fidelity note mentions framing.","ITU-T G.709; IEEE 802.3",["OTN","FEC","Frame"]);
+GLOSSARY["training"] = g("training","Link training","Receiver calibration for equalization, timing, and modulation.","It stabilizes high-speed links.","Fidelity note mentions training.","IEEE 802.3; OIF-400ZR",["Coherent optic","SerDes"]);
+GLOSSARY["impairment compensation"] = g("impairment compensation","Coherent DSP correction","DSP correction of dispersion, noise, and phase impairment.","It makes coherent metro links practical.","Fidelity note mentions impairment compensation.","OIF-400ZR; coherent optics",["Coherent optic","oFEC","OSNR"]);
+
+GLOSSARY["expresses"] = g("expresses","ROADM pass-through verb","To pass a wavelength through without local electrical termination.","It is the ROADM express action.","Step title uses 'ROADM expresses the wavelength'.","ITU-T G.709",["Express path","ROADM"]);
+GLOSSARY["metro optical core"] = g("metro optical core","City optical core variant","A metro-scale optical transport core.","It connects data centers with wavelengths.","FRAME uses metro optical core.","ITU-T G.709",["City optical core","Metro network","City-wide network"]);
+GLOSSARY["IP lookup"] = g("IP lookup","Routing table lookup","A router decision based on an IP destination.","The ROADM does not perform it.","FRAME says no IP lookup.","RFC 791",["Router","Outer IP"]);
+GLOSSARY["MAC lookup"] = g("MAC lookup","Layer-2 forwarding lookup","A switch decision based on a destination MAC address.","The ROADM does not perform it.","FRAME says no MAC lookup.","IEEE 802.1D",["MAC","Switch"]);
+GLOSSARY["optical transport"] = g("optical transport","Wavelength transport layer","Transport of client signals as optical channels.","It operates below IP and Ethernet.","LAYER text says optical transport.","ITU-T G.709; ITU-T G.694.1",["OTN","ROADM","L0"]);
+GLOSSARY["VTEPs"] = g("VTEPs","Plural VTEP","Multiple VXLAN tunnel endpoints.","They hold overlay state.","SUMMARY says ROADM does not know VTEPs.","RFC 7348",["VTEP","Overlay"]);
+GLOSSARY["VNIs"] = g("VNIs","Plural VNI","Multiple VXLAN segment identifiers.","They label overlay segments.","SUMMARY says ROADM does not know VNIs.","RFC 7348",["VNI","VNI 10200"]);
+GLOSSARY["tenant MACs"] = g("tenant MACs","Tenant Layer-2 addresses","MAC addresses belonging to tenant hosts.","EVPN distributes them; ROADMs do not.","SUMMARY says ROADM does not know tenant MACs.","RFC 8365",["MAC","EVPN","Type-2"]);
+GLOSSARY["data-center network"] = g("data-center network","DCN spelled out","The internal network of a data center.","It connects racks, pods, and core layers.","WHY text uses data-center network.","RFC 8365",["DCN","Pod","DCN-A"]);
+GLOSSARY["city-wide optical transport layer"] = g("city-wide optical transport layer","Metro optical layer phrase","The optical layer connecting sites across a city.","It carries wavelengths, not IP packets.","WHY text uses this phrase.","ITU-T G.709",["City-wide network","Metro network","ROADM"]);
+GLOSSARY["boundary marker"] = g("boundary marker","Simplified remote boundary","A visual marker for a remote site not fully modeled.","It keeps scope clear without pretending to simulate every device.","Fidelity note mentions a boundary marker.","Lab simplification",["SIM","DCN-B","Fidelity Contract"]);
+
+GLOSSARY["Link down"] = g("Link down","Physical link state","A port state with no valid carrier.","It triggers control-plane reconvergence.","Failure path step 1 short label.","IEEE 802.3; vendor CLI",["Carrier","Link flap","BGP withdraw"]);
+GLOSSARY["No carrier"] = g("No carrier","Loss of physical signal","The PHY reports no valid incoming signal.","It brings the routed port down.","FRAME says No carrier.","IEEE 802.3 PHY",["Carrier","Link flap","Transceiver"]);
+GLOSSARY["QSFP28 receive loss"] = g("QSFP28 receive loss","Optic receive loss","Loss of optical receive signal on a QSFP28 module.","It is a concrete physical failure.","FRAME mentions QSFP28 receive loss.","QSFP28 MSA; IEEE 802.3bj",["QSFP28","Carrier","Transceiver"]);
+GLOSSARY["control plane starts"] = g("control plane starts","Control-plane trigger phrase","A phrase indicating routing state begins to change.","It separates detection from forwarding recovery.","FRAME uses control plane starts BGP withdraw.","RFC 4271",["Control plane","BGP withdraw","Reconvergence"]);
+GLOSSARY["next hop"] = Object.assign({}, GLOSSARY["Next hop"], {title:"next hop",kind:"Lowercase next-hop phrase"});
+GLOSSARY["failed next hop"] = g("failed next hop","Removed ECMP path","An equal-cost next hop that is no longer usable.","It is removed from the forwarding table.","FRAME mentions removal of the failed next hop.","RFC 2991; RFC 4271",["ECMP","BGP withdraw","Rehash"]);
+GLOSSARY["forwarding table"] = g("forwarding table","FIB","The table used by hardware to choose an egress port.","It is programmed from control-plane state.","WHY mentions the forwarding table.","Switch ASIC design",["ASIC","Data plane","ECMP"]);
+GLOSSARY["same flow"] = g("same flow","Same hashed flow","A flow whose header hash remains unchanged.","It can be rehashed to a different ECMP member after failure.","SUMMARY mentions the same inner TCP SYN frame.","RFC 2991",["ECMP","Rehash","TCP SYN"]);
+GLOSSARY["flow"] = Object.assign({}, GLOSSARY["same flow"], {title:"flow",kind:"Packet sequence"});
+GLOSSARY["unchanged"] = g("unchanged","Not modified","A field or payload that is not rewritten.","It shows what a device does not inspect.","FRAME says outer VTEP source/destination remain unchanged.","RFC 7348",["Inner frame","Outer IP"]);
+GLOSSARY["stale state"] = g("stale state","Old control-plane state","Reachability state that no longer matches the topology.","It must be purged after failure.","FRAME mentions EVPN purge removed stale state.","RFC 8365",["EVPN purge","Reconvergence"]);
+GLOSSARY["tenant state"] = g("tenant state","Overlay endpoint state","MAC, IP, VNI, and VTEP bindings for tenant workloads.","It lives on Leaf VTEPs, not Spines.","WHY says Spine-2 does not need tenant state.","RFC 8365",["VTEP","EVPN","Type-2"]);
+GLOSSARY["timer sequence"] = g("timer sequence","Convergence timing simplification","A compressed representation of detection, withdrawal, and programming timers.","It avoids pretending all vendors converge identically.","Fidelity note mentions timer sequence.","Lab simplification; RFC 5880; RFC 4271",["SIM","BFD","Reconvergence"]);
+
+GLOSSARY["client Ethernet"] = g("client Ethernet","Client-side Ethernet signal","The Ethernet signal presented to an optical transport system.","It is mapped into an optical channel.","Optical HEX uses client Ethernet.","IEEE 802.3; ITU-T G.709",["Ethernet","OTN","400ZR+"]);
+GLOSSARY["mapper"] = g("mapper","Optical mapper","A block that maps client bits into framed optical payload.","It prepares data for FEC and modulation.","Optical HEX uses 400ZR+ mapper.","OIF-400ZR; ITU-T G.709",["400ZR+","OTN","oFEC"]);
+GLOSSARY["symbols"] = g("symbols","Plural modulation symbol","Multiple modulation states carrying bits.","DP-16QAM uses I/Q symbols.","Optical HEX uses I/Q symbols.","Digital communications",["Symbol","I/Q","DP-16QAM"]);
+GLOSSARY["west"] = g("west","ROADM direction label","One optical direction or degree.","It identifies the ingress side of an express path.","CONFIG and FRAME use west/east.","ITU-T G.709 ROADM topology",["Degree-2","Express path","east"]);
+GLOSSARY["east"] = g("east","ROADM direction label","The opposite optical direction or degree.","It identifies the egress side of an express path.","CONFIG and FRAME use west/east.","ITU-T G.709 ROADM topology",["Degree-2","Express path","west"]);
+GLOSSARY["degree 2"] = g("degree 2","Spaced Degree-2 form","Spaced form of ROADM Degree-2.","It appears in CONFIG.","CONFIG uses degree 2 west/east.","ITU-T G.709",["Degree-2","ROADM"]);
+GLOSSARY["add/drop"] = g("add/drop","ROADM local add or drop","A ROADM action that terminates or inserts a wavelength locally.","It contrasts with express pass-through.","CONFIG says add/drop: express path.","ITU-T G.709",["ROADM","Express path"]);
+GLOSSARY["no IP config"] = g("no IP config","No IP configuration","A device has no IP address or routing configuration.","It confirms Layer-0 operation.","CONFIG comment says no IP config on this shelf.","ITU-T G.709",["ROADM","L0","Wavelength"]);
+GLOSSARY["post 0"] = g("post 0","Post-FEC error count","A simplified notation for zero errors after FEC.","It shows FEC corrected the pre-FEC errors.","CONFIG shows post 0.","OIF-400ZR; oFEC",["pre-FEC BER","oFEC","FEC"]);
+
+GLOSSARY["Leaf–Spine"] = g("Leaf–Spine","Clos fabric pair","The Leaf and Spine tiers together.","It describes the two-tier fabric used in this lesson.","WHY text uses Leaf–Spine concept.","Clos / fat-tree design; RFC 8365",["Leaf","Spine","Underlay"]);
+GLOSSARY["access-layer"] = g("access-layer","Access layer adjective","Relating to the server-facing switch tier.","The Leaf performs access-layer encapsulation.","WHY text uses access-layer.","Data-center design",["Access port","Leaf","Layer 2"]);
+GLOSSARY["ECMP-load-shares"] = g("ECMP-load-shares","ECMP distribution verb","To distribute flows across equal-cost paths.","It uses a hash of packet headers.","SUMMARY uses ECMP-load-shares.","RFC 2991",["ECMP","Rehash","maximum-paths 2"]);
+GLOSSARY["scalable design choice"] = g("scalable design choice","Architecture rationale","A design decision that keeps core devices simple.","It allows growth without putting tenant state everywhere.","WHY text uses this phrase.","RFC 8365; Clos fabric design",["Spine","Underlay","No decap"]);
+GLOSSARY["Spines stay simple"] = g("Spines stay simple","Design phrase","A phrase describing why Spines do not decapsulate VXLAN.","It supports scale and predictable forwarding.","WHY text uses this phrase.","RFC 8365",["Spine","No decap","Underlay"]);
+
+/* Rebuild lookup + regex, then replace decorate() and refBlock(). */
+Object.keys(GLOSSARY).forEach(k => LOWER2KEY[k.toLowerCase()] = k);
+TERM_KEYS.length = 0;
+Object.keys(GLOSSARY).sort((a,b)=>b.length-a.length).forEach(k => TERM_KEYS.push(k));
+
+const TERM_RE2 = new RegExp(
+  '(?<![A-Za-z0-9_])(' + TERM_KEYS.map(escapeRE).join('|') + ')(?![A-Za-z0-9_])',
+  'gi'
+);
+
+decorate = function(root){
+  if(!root) return;
+  const SKIP = new Set(['SCRIPT','STYLE','TEXTAREA','INPUT','SELECT','OPTION','CANVAS']);
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+    acceptNode(n){
+      if(!n.nodeValue || !n.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+      const p = n.parentElement;
+      if(!p || SKIP.has(p.tagName)) return NodeFilter.FILTER_REJECT;
+      if(p.closest('.term') || p.closest('[data-nodeco]')) return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_ACCEPT;
+    }
+  });
+  const nodes=[];
+  while(walker.nextNode()) nodes.push(walker.currentNode);
+
+  nodes.forEach(n=>{
+    const s=n.nodeValue;
+    TERM_RE2.lastIndex=0;
+    if(!TERM_RE2.test(s)) return;
+    TERM_RE2.lastIndex=0;
+    const frag=document.createDocumentFragment();
+    let last=0,m;
+    while((m=TERM_RE2.exec(s))){
+      frag.append(document.createTextNode(s.slice(last,m.index)));
+      const key=LOWER2KEY[m[0].toLowerCase()] || m[0];
+      const sp=document.createElement('span');
+      sp.className='term'; sp.dataset.g=key; sp.tabIndex=0; sp.textContent=m[0];
+      frag.appendChild(sp);
+      last=m.index+m[0].length;
+    }
+    frag.append(document.createTextNode(s.slice(last)));
+    TERM_RE2.lastIndex=0;
+    n.parentNode.replaceChild(frag,n);
+  });
+};
+
+refBlock = function(key, full){
+  const e=GLOSSARY[key];
+  if(!e) return '';
+  const blob=(e.kind+' '+e.title+' '+e.refs.join(' ')+' '+e.summary).toLowerCase();
+  let tags = /lab simplification|lab model|lab value|sim timing|lesson state|interface setting|lab design|boundary marker|timer sequence/i.test(blob)
+    ? '<span class="chip s">SIM</span>'
+    : '<span class="chip r">REAL</span>';
+  if(/analogy/i.test(blob) || key==='ANALOGY') tags += '<span class="chip a">ANALOGY</span>';
+
+  const related=e.see.filter(k=>GLOSSARY[k]).map(k=>
+    `<span class="rel"><span class="term" data-g="${esc(k)}">${esc(k)}</span></span>`
+  ).join('');
+
+  const inspect = full
+    ? `<div><b>Inspection tip</b><p>Use the related terms to move between the physical port, the protocol field, and the configuration line. Press Esc to close this pinned card.</p></div>`
+    : `<div><b>Inspection tip</b><p>Click this term to pin the reference card. Hover related terms to continue.</p></div>`;
+
+  return `<div class="ref">
+    <h3>${esc(e.title)}</h3>
+    <div class="kind">${esc(e.kind)} · ${tags}</div>
+    <div><b>Summary</b><p>${esc(e.summary)}</p></div>
+    <div><b>What it is useful for</b><p>${esc(e.useful)}</p></div>
+    <div class="lab">In this lab: ${esc(e.lab)}</div>
+    <div><b>Need to know</b><p>${esc(e.detail)}</p></div>
+    <div><b>References</b><ul>${e.refs.map(r=>`<li>${esc(r)}</li>`).join('')}</ul></div>
+    ${related ? `<div><b>Related terms</b><div>${related}</div></div>` : ''}
+    ${inspect}
+  </div>`;
+};
+
+/* Extend decorateAll so 3D world labels also become hoverable terms. */
+const _decorateAll = decorateAll;
+decorateAll = function(){
+  _decorateAll();
+  document.querySelectorAll('.lbl').forEach(el=>{
+    el.style.pointerEvents='auto';
+    decorate(el);
+  });
+  const tipEl=document.getElementById('tip');
+  if(tipEl && tipEl.style.display==='block') decorate(tipEl);
+};
+
+/* ============================================================
+   5 · STATE
+   ============================================================ */
+const $ = s => document.querySelector(s);
+const tip = $('#tip');
+const ACTIVE_COLOR = 0x3b82f6;
+
+let pathMode='normal';
+let step=0;
+let tab='summary';
+let selected=null;
+let selectedPort=null;
+let quiet=true;
+let completed=new Set();
+let answered={};
+let glossaryQuery='';
+let tween=null;
+let playing=false;
+let playTimer=null;
+
+controls.autoRotate=false;
+
+/* ============================================================
+   6 · SMALL HELPERS
+   ============================================================ */
+function currentPath(){ return PATHS[pathMode]; }
+function cur(){ return currentPath()[step]; }
+function setTab(t){
+  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x.dataset.t===t));
+}
+function isCurrentSelection(){
+  return selected===cur().device && selectedPort===cur().focusPort;
+}
+function findPortMesh(dev,port){
+  return portMeshes.find(p=>p.userData.dev===dev && p.userData.port===port);
+}
+function escSafe(s){ return esc(s); }
+
+function refsList(c){
+  return `<ul>${c.refs.map(r=>`<li>${esc(r)}</li>`).join('')}</ul>`;
+}
+function fidelityChips(c){
+  return c.fidelity.map(([k,v])=>{
+    const cls=k==='REAL'?'r':k==='SIM'?'s':'a';
+    return `<div><span class="chip ${cls}">${esc(k)}</span>${esc(v)}</div>`;
+  }).join('');
+}
+function goActiveButton(){
+  return `<button class="checkBtn" data-goactive>Go to active hop</button>`;
+}
+function mismatchNotice(){
+  return `<div class="block">
+    <h4>Selection notice</h4>
+    <p>This device or port is not the active hop. FRAME, HEX, PHY, and the check describe the active hop.</p>
+    ${goActiveButton()}
+  </div>`;
+}
+function checkBlock(i){
+  const c=cur().check;
+  const ans=answered[i];
+  const ok=ans===c.answer;
+  const done=completed.has(i);
+  const status=done?' <span class="chip r">COMPLETED</span>':'';
+  let fb='';
+  if(ans!==undefined){
+    const cls=ok?'good':'review';
+    const msg=ok?c.explain:(done?'Previously completed. '+c.review:c.review);
+    fb=`<div id="feedback" class="${cls}">${esc(msg)}</div>`;
+  }
+  return `<div class="block">
+    <h4>Check understanding</h4>
+    <p>${esc(c.q)}${status}</p>
+    <button class="checkBtn" data-check="0">A. ${esc(c.options[0])}</button>
+    <button class="checkBtn" data-check="1">B. ${esc(c.options[1])}</button>
+    ${fb}
+  </div>`;
+}
+function keyRefs(i){
+  const maps={
+    normal:[
+      ['NIC','bond0','Access port','TCP SYN'],
+      ['VTEP','VXLAN','VNI 10200','ECMP'],
+      ['Spine','Underlay','Outer IP','No decap'],
+      ['400ZR+','DP-16QAM','oFEC','C-band'],
+      ['ROADM','Wavelength','Express path','City-wide network']
+    ],
+    failure:[
+      ['Link flap','BGP withdraw','ECMP','maximum-paths 2'],
+      ['Rehash','Eth1/50','Outer IP','VNI 10200'],
+      ['Spine','Underlay','EVPN purge','Reconvergence']
+    ]
+  };
+  return (maps[pathMode][i]||[]).filter(k=>GLOSSARY[k]).map(k=>refBlock(k,false)).join('');
+}
+function configRefs(type){
+  const map={
+    server:['netplan','bond0','LACP','MTU 9216'],
+    leaf:['NX-OS','nve1','VNI 10200','maximum-paths 2'],
+    spine:['NX-OS','Route Reflector','/31','No decap'],
+    ss:['EOS','400ZR+','Segment Routing','oFEC'],
+    city:['ROADM','G.709','Express path','OSC']
+  };
+  return (map[type]||[]).filter(k=>GLOSSARY[k]).map(k=>refBlock(k,false)).join('');
+}
+function portRefFor(type){
+  if(type==='server') return 'SFP28';
+  if(type==='leaf'||type==='spine') return 'QSFP28';
+  if(type==='ss') return '400ZR+';
+  return 'Wavelength';
+}
+function glossaryListHTML(q){
+  const needle=(q||'').toLowerCase();
+  const keys=Object.keys(GLOSSARY).filter(k=>{
+    if(!needle) return true;
+    const e=GLOSSARY[k];
+    return (k+' '+e.kind+' '+e.summary+' '+e.useful+' '+e.lab).toLowerCase().includes(needle);
+  }).sort();
+  const shown=keys.slice(0,50);
+  return `<div class="block"><h4>Reference library</h4>
+      <p>${keys.length} reference entries. Search by term, summary, or use.</p></div>
+    ${shown.map(k=>refBlock(k,false)).join('')}
+    ${keys.length>shown.length?`<p style="opacity:.6">Showing ${shown.length} of ${keys.length}. Refine the filter for more.</p>`:''}`;
+}
+
+/* ============================================================
+   7 · 3D FOCUS / ACTIVE HOP
+   ============================================================ */
+function focusDev(name){
+  const m=devices.find(d=>d.userData.name===name);
+  if(!m) return;
+  const u=m.userData;
+  const dir=camera.position.clone().sub(controls.target).normalize();
+  const dist=Math.max(1.5,Math.max(u.w,u.d)*2.7);
+  tween={
+    from:camera.position.clone(),
+    to:u.pos.clone().add(dir.multiplyScalar(dist)).add(new THREE.Vector3(0,.15,0)),
+    tf:controls.target.clone(),
+    tt:u.pos.clone(),
+    k:0
+  };
+  controls.autoRotate=false;
+}
+function focusOverview(){
+  tween={
+    from:camera.position.clone(),
+    to:new THREE.Vector3(11,8.5,15),
+    tf:controls.target.clone(),
+    tt:new THREE.Vector3(0,2.6,0),
+    k:0
+  };
+  controls.autoRotate=false;
+}
+function setAnchor(pm){
+  const c=cur();
+  const col=c.linkColor||ACTIVE_COLOR;
+  ring.visible=true;
+  ring.position.copy(pm.position).add(new THREE.Vector3(0,0,.012));
+  ring.material.color.setHex(col);
+  activeLabel.position.copy(pm.position).add(new THREE.Vector3(0,.30,.03));
+  activeDiv.innerHTML=`ACTIVE PORT · ${esc(selectedPort)}<br>${esc(c.title)}<br><span style="opacity:.65">${esc(c.layer)}</span>`;
+  decorate(activeDiv);
+}
+function setActiveHop(){
+  Object.values(links).forEach(l=>{
+    l.line.material.opacity=.13;
+    l.line.material.color.setHex(l.base);
+    l.tube.material.opacity=0;
+    l.tube.material.color.setHex(l.base);
+  });
+  const c=cur(), L=links[c.link];
+  if(L){
+    const col=c.linkColor||L.base;
+    L.line.material.opacity=.72;
+    L.line.material.color.setHex(col);
+    L.tube.material.opacity=.28;
+    L.tube.material.color.setHex(col);
+  }
+  if(ring.visible) ring.material.color.setHex(cur().linkColor||ACTIVE_COLOR);
+}
+
+/* ============================================================
+   8 · RENDER TABS
+   ============================================================ */
+function drawPHY(){
+  const cvs=document.getElementById('phyc');
+  if(!cvs) return;
+  const x=cvs.getContext('2d'), W=cvs.width, H=cvs.height;
+  const c=cur(), coherent=c.phy==='coherent';
+  const bits='01000101';
+  const activeBit=(step*2)%8;
+
+  x.fillStyle='#060a12'; x.fillRect(0,0,W,H);
+
+  if(!coherent){
+    x.fillStyle='#a3e635'; x.font='bold 11px monospace';
+    x.fillText('BYTE 0x45 = 0100 0101 → IPv4, IHL=5 (20 B)',8,16);
+    x.fillStyle='#64748b'; x.font='10px monospace';
+    x.fillText('25G SFP28 · NRZ (PAM2) · 25.78125 GBd · 38.8 ps / UI · RS(528,514) FEC',8,34);
+
+    const x0=8,bw=(W-16)/8,hi=62,lo=118;
+    x.strokeStyle='#1f2b3d'; x.beginPath();
+    x.moveTo(0,hi); x.lineTo(W,hi); x.moveTo(0,lo); x.lineTo(W,lo); x.stroke();
+
+    x.strokeStyle='#a3e635'; x.lineWidth=2.5; x.beginPath();
+    let cx=x0;
+    for(let i=0;i<8;i++){
+      const y=bits[i]==='1'?hi:lo;
+      if(i===0)x.moveTo(cx,y); else x.lineTo(cx,y);
+      x.lineTo(cx+bw,y); cx+=bw;
+    }
+    x.stroke(); x.lineWidth=1;
+
+    for(let i=0;i<8;i++){
+      x.fillStyle=bits[i]==='1'?'rgba(163,230,53,.16)':'rgba(100,116,139,.07)';
+      x.fillRect(x0+i*bw,48,bw,80);
+      x.fillStyle=bits[i]==='1'?'#ecfccb':'#475569';
+      x.font='bold 12px monospace'; x.fillText(bits[i],x0+i*bw+bw/2-4,142);
+    }
+    x.fillStyle='#38bdf8'; x.fillRect(x0+activeBit*bw,44,2,92);
+    x.fillStyle='#38bdf8'; x.font='10px monospace';
+    x.fillText(`STATIC UI ${activeBit} · ${(activeBit*38.8).toFixed(1)} ps · electrical ${bits[activeBit]==='1'?'HIGH':'LOW'} → optical power ${bits[activeBit]==='1'?'HIGH':'LOW'}`,8,162);
+    x.fillStyle='#5b6b82';
+    x.fillText('One bit = one 38.8 ps UI. SIM: one lane; no pre-emphasis, CDR, or FEC parity shown.',8,180);
+  } else {
+    x.fillStyle='#f9a8d4'; x.font='bold 11px monospace';
+    x.fillText('SAME BYTE 0x45 ON A COHERENT 400ZR+ OPTICAL CARRIER',8,16);
+    x.fillStyle='#64748b'; x.font='10px monospace';
+    x.fillText('400ZR+ · DP-16QAM · ~59.84 GBd · oFEC · 2 pol × 4 I × 4 Q = 8 bits/sym',8,34);
+
+    const cxp=W/2,cyp=112,R=62;
+    x.strokeStyle='#1f2b3d'; x.strokeRect(cxp-R,cyp-R,R*2,R*2);
+    x.strokeStyle='#233044'; x.beginPath();
+    x.moveTo(cxp,cyp-R); x.lineTo(cxp,cyp+R);
+    x.moveTo(cxp-R,cyp); x.lineTo(cxp+R,cyp); x.stroke();
+
+    for(let i=0;i<4;i++)for(let j=0;j<4;j++){
+      const px=cxp-48+i*32,py=cyp-48+j*32;
+      x.fillStyle=(i+j)%2?'#e879f9':'#c084fc';
+      x.shadowColor='#e879f9'; x.shadowBlur=6;
+      x.beginPath(); x.arc(px,py,3.2,0,7); x.fill(); x.shadowBlur=0;
+    }
+    x.fillStyle='#f9a8d4'; x.font='10px monospace';
+    x.fillText('I →',cxp+70,cyp-4); x.fillText('Q ↑',cxp+6,cyp-R-8);
+    x.fillStyle='#5b6b82';
+    x.fillText('ROADM switches λ1550.12 nm, not the byte. SIM: clean grid; real DSP adds framing/training.',8,190);
+  }
+}
+
+function renderOverview(){
+  $('#ins-t').textContent='— overview —';
+  $('#ins-s').textContent='Click a device, then a port cage. Zoom with scroll.';
+  $('#body').innerHTML=`
+    <div class="block">
+      <h4>Overview</h4>
+      <p>This lab follows one message through a Leaf–Spine fabric and a city optical core. No Particle system is used. Movement is represented by one Active hop, one active port ring, and one FRAME receive/send pair.</p>
+      ${goActiveButton()}
+    </div>
+    <div class="block"><h4>Reference blocks</h4>
+      ${refBlock('Active hop',false)}
+      ${refBlock('Reference block',false)}
+      ${refBlock('Fidelity Contract',false)}
+      ${refBlock('Quiet mode',false)}
+      ${refBlock('Particle system',false)}
+    </div>
+    <div class="block"><h4>Path</h4>
+      <pre><span class="cm">── NORMAL PATH ──</span>
+ens1f0 → Eth1/7 → nve1 → Eth1/49
+→ Et1/3 → Et1/49 → Et1/1 (λ) → ch36
+
+<span class="cm">── FAILURE PATH ──</span>
+Eth1/49 Link flap → BGP withdraw
+→ Rehash → Eth1/50 → Spine-2</pre>
+    </div>`;
+}
+
+function render(){
+  if(!selected){ renderOverview(); attachBodyHandlers(); return; }
+
+  const dev=devices.find(d=>d.userData.name===selected);
+  if(!dev){ renderOverview(); attachBodyHandlers(); return; }
+  const type=dev.userData.type;
+  const c=cur();
+  const current=isCurrentSelection();
+
+  $('#ins-t').innerHTML=`${esc(selected)}${selectedPort?` · <span style="color:#a3e635">${esc(selectedPort)}</span>`:''}`;
+  $('#ins-s').innerHTML=esc(HW[type].sku);
+
+  if(tab==='summary'){
+    $('#body').innerHTML=`
+      ${current?'':mismatchNotice()}
+      <div class="block">
+        <h4>Current step</h4>
+        <p><b>${esc(c.title)}</b></p>
+        <p>${esc(c.summary)}</p>
+        <p><b>Why this matters</b><br>${esc(c.why)}</p>
+      </div>
+      <div class="block"><h4>Hardware / selected device</h4><p>${esc(HW[type].note)}</p></div>
+      <div class="block"><h4>References</h4>${refsList(c)}</div>
+      <div class="block"><h4>Fidelity</h4>${fidelityChips(c)}</div>
+      <div class="block"><h4>Reference blocks</h4>${keyRefs(step)}</div>
+      ${current?checkBlock(step):goActiveButton()}
+    `;
+  }
+
+  if(tab==='ports'){
+    $('#body').innerHTML=`
+      <div class="block"><h4>Ports for ${esc(selected)}</h4>
+        <table><tr><th>PORT</th><th>optic</th><th>neighbor</th><th>state</th></tr>
+        ${HW[type].ports.map(p=>`<tr class="${selectedPort===p[0]?'hot':''}">
+          <td><span class="port" data-p="${esc(p[0])}">${esc(p[0])}</span></td>
+          <td>${esc(p[1])}</td><td>${esc(p[2])}</td>
+          <td><span class="led ${/⚠|flap|down/i.test(p[3])?'a':''}"></span>${esc(p[3])}</td>
+        </tr>`).join('')}
+        </table>
+      </div>
+      ${refBlock('Port',false)}
+      ${refBlock(portRefFor(type),false)}
+    `;
+  }
+
+  if(tab==='frame'){
+    $('#body').innerHTML=`
+      ${current?'':mismatchNotice()}
+      <div class="block"><h4>Receive</h4>
+        <table class="kv">
+          <tr><th>Port</th><td>${esc(c.rxPort)}</td></tr>
+          <tr><th>Message</th><td>${esc(c.rxMsg)}</td></tr>
+          <tr><th>Layer</th><td>${esc(c.layer)}</td></tr>
+        </table>
+      </div>
+      <div class="block"><h4>Send</h4>
+        <table class="kv">
+          <tr><th>Port</th><td>${esc(c.txPort)}</td></tr>
+          <tr><th>Message</th><td>${esc(c.txMsg)}</td></tr>
+          <tr><th>Layer</th><td>${esc(c.layer)}</td></tr>
+        </table>
+      </div>
+      <div class="block"><h4>References</h4>${refsList(c)}</div>
+      <div class="block"><h4>Fidelity</h4>${fidelityChips(c)}</div>
+      ${refBlock('Frame',false)}
+      ${refBlock('Message',false)}
+      ${current?checkBlock(step):goActiveButton()}
+    `;
+  }
+
+  if(tab==='hex'){
+    const hx=HEX[c.hex];
+    $('#body').innerHTML=`
+      <div class="block"><h4>${esc(hx.title)}</h4><p>${esc(hx.note)}</p>
+        <pre>${hx.lines.map((l,i)=>`<span class="hexrow ${i%2===0?'on':''}">${esc(l)}</span>`).join('\n')}</pre>
+      </div>
+      <div class="block"><h4>Fidelity</h4>${fidelityChips(c)}</div>
+      ${refBlock('0x45',false)}
+      ${refBlock(c.hex==='outer'?'VXLAN header':c.hex==='optical'?'Wavelength':'IPv4',false)}
+      ${refBlock('FCS',false)}
+    `;
+  }
+
+  if(tab==='phy'){
+    $('#body').innerHTML=`
+      <div class="block"><h4>PHY</h4>
+        <canvas id="phyc" width="380" height="200" style="width:100%;border:1px solid var(--line);border-radius:6px"></canvas>
+        <p><span class="chip r">REAL</span>${esc(CITE.phy)}</p>
+      </div>
+      ${refBlock(c.phy==='coherent'?'DP-16QAM':'NRZ',false)}
+      ${refBlock('Voltage',false)}
+      ${refBlock('FEC',false)}
+      ${refBlock('Binary',false)}
+    `;
+    drawPHY();
+  }
+
+  if(tab==='config'){
+    $('#body').innerHTML=`
+      <div class="block"><h4>CONFIG</h4><pre>${CFG[type]}</pre>
+        <p><span class="chip r">REAL</span>Vendor-flavoured syntax, trimmed to the lines used by this path.</p>
+      </div>
+      <div class="block"><h4>Reference blocks</h4>${configRefs(type)}</div>
+    `;
+  }
+
+  if(tab==='glossary'){
+    $('#body').innerHTML=`
+      <input id="glossarySearch" value="${esc(glossaryQuery)}" placeholder="Filter references…">
+      <div id="glossaryList">${glossaryListHTML(glossaryQuery)}</div>
+    `;
+    const inp=$('#glossarySearch');
+    inp.oninput=e=>{
+      glossaryQuery=e.target.value;
+      const list=$('#glossaryList');
+      list.innerHTML=glossaryListHTML(glossaryQuery);
+      decorate(list);
+    };
+  }
+
+  attachBodyHandlers();
+}
+
+function attachBodyHandlers(){
+  document.querySelectorAll('[data-goactive]').forEach(el=>el.onclick=()=>jump(step));
+  document.querySelectorAll('.checkBtn[data-check]').forEach(el=>el.onclick=()=>answerCheck(step,+el.dataset.check));
+  document.querySelectorAll('.port').forEach(el=>el.onclick=()=>selectPort(selected,el.dataset.p));
+}
+
+/* ============================================================
+   9 · UI STATE / RAIL / MISSION / GUIDE
+   ============================================================ */
+function buildMission(){
+  const m=$('#mission');
+  m.innerHTML='';
+  currentPath().forEach((x,i)=>{
+    const d=document.createElement('div');
+    d.className='node'+(i===step?' on':'')+(completed.has(i)?' done':'');
+    d.innerHTML=`<b>${i+1}</b>${esc(x.short)}`;
+    d.onclick=()=>jump(i);
+    m.appendChild(d);
+  });
+}
+function rail(){
+  const p=currentPath(), c=cur();
+  const dev=selected?esc(selected):'OVERVIEW';
+  const prt=selectedPort?` <i>›</i> <b style="color:#a3e635">${esc(selectedPort)}</b>`:'';
+  $('#crumb').innerHTML=`DCN-A <i>›</i> ${esc(c.short)} <i>›</i> ${dev}${prt}`;
+
+  const need=!completed.has(step);
+  let nextText;
+  if(step>=p.length-1) nextText='Next action: REPLAY, or switch path.';
+  else if(need) nextText='Next action: answer the check in SUMMARY or FRAME, then NEXT.';
+  else nextText='Next action: NEXT.';
+  $('#next').textContent=nextText;
+
+  $('#progressLine').textContent=`Checks completed: ${completed.size} / ${p.length} · Path: ${pathMode==='normal'?'Normal':'Failure'} · Quiet: ${quiet?'ON':'OFF'}`;
+  $('#hopLabel').textContent=`HOP ${step+1} / ${p.length}`;
+  $('#progressFill').style.width=`${((step+1)/p.length)*100}%`;
+  $('#prev').disabled=step<=0;
+  $('#nextHop').disabled=step>=p.length-1;
+  $('#play').textContent=playing?'PAUSE PATH':'PLAY PATH';
+}
+function setGuide(custom){
+  const p=currentPath(), c=cur();
+  $('#guideText').innerHTML = custom || `Step ${step+1} / ${p.length}. ${esc(c.title)}. Read SUMMARY. Hover dotted terms for references. Click a term to pin it. Use NEXT for the next hop.`;
+}
+function refresh(opts={}){
+  setTab(tab);
+  buildMission();
+  rail();
+  setGuide(opts.guide);
+  setActiveHop();
+  render();
+  decorateAll();
+}
+
+/* ============================================================
+   10 · SELECTION / CHECKS / NAVIGATION
+   ============================================================ */
+function stopPlay(){
+  if(playTimer){ clearInterval(playTimer); playTimer=null; }
+  playing=false;
+  const b=$('#play'); if(b) b.textContent='PLAY PATH';
+}
+function togglePlay(){
+  if(playing){ stopPlay(); refresh(); return; }
+  const p=currentPath();
+  if(step>=p.length-1) jump(0);
+  playing=true;
+  $('#play').textContent='PAUSE PATH';
+  playTimer=setInterval(()=>{
+    if(!playing) return;
+    const p2=currentPath();
+    if(step>=p2.length-1){ stopPlay(); refresh(); return; }
+    jump(step+1,true,true);
+  },3200);
+  refresh();
+}
+function jump(i,keepTab=false,fromPlay=false){
+  if(!fromPlay) stopPlay();
+  const p=currentPath();
+  step=Math.max(0,Math.min(i,p.length-1));
+  const c=cur();
+  selected=c.device;
+  selectedPort=c.focusPort;
+  if(!keepTab) tab='summary';
+  focusDev(c.device);
+  const pm=findPortMesh(selected,selectedPort);
+  if(pm) setAnchor(pm);
+  else { ring.visible=false; activeLabel.position.set(0,-99,0); }
+  refresh();
+}
+function selectDevice(name){
+  stopPlay();
+  selected=name; selectedPort=null;
+  ring.visible=false; activeLabel.position.set(0,-99,0);
+  focusDev(name);
+  tab='summary';
+  refresh({guide:`Selected ${esc(name)}. Read SUMMARY. Hover dotted terms for references. Use Go to active hop when ready.`});
+}
+function selectPort(dev,port){
+  stopPlay();
+  selected=dev; selectedPort=port;
+  const pm=findPortMesh(dev,port);
+  if(pm) setAnchor(pm);
+  else { ring.visible=false; activeLabel.position.set(0,-99,0); 
+      }
+  focusDev(dev);
+
+  const active = isCurrentSelection();
+  tab = active ? 'frame' : 'ports';
+
+  const msg = active
+    ? `Selected active port ${esc(port)} on ${esc(dev)}. FRAME shows the receive and send messages for this hop. Hover dotted terms for references.`
+    : `Selected ${esc(port)} on ${esc(dev)}. PORTS shows this device's interface table. Use Go to active hop to return to the current path state.`;
+
+  refresh({guide:msg});
+}
+
+/* ============================================================
+   10b · PER-PATH PROGRESS
+   Completed checks are kept separately for each path.
+   Switching paths never deletes progress.
+   ============================================================ */
+const progress = {
+  normal:  {completed:new Set(), answered:{}},
+  failure: {completed:new Set(), answered:{}}
+};
+
+function adoptProgress(){
+  completed = progress[pathMode].completed;
+  answered  = progress[pathMode].answered;
+}
+
+/* ============================================================
+   10c · CHECKS / PATH / REPLAY / OVERVIEW / QUIET
+   ============================================================ */
+function answerCheck(i,j){
+  if(i !== step) return;
+  adoptProgress();
+
+  answered[i] = j;
+  const c = currentPath()[i].check;
+
+  let msg;
+  if(j === c.answer){
+    completed.add(i);
+    msg = `Check ${i+1} completed. ${esc(c.explain)} Next action: NEXT.`;
+  } else {
+    msg = `Review selected. ${esc(c.review)} You can answer again; no progress is lost.`;
+  }
+  refresh({guide:msg});
+}
+
+function setPath(mode){
+  stopPlay();
+  pathMode = (mode === 'failure') ? 'failure' : 'normal';
+  adoptProgress();
+
+  step = 0;
+  tab = 'summary';
+  closeRef();
+
+  $('#path').value = pathMode;
+  jump(0);
+
+  const p = currentPath();
+  refresh({
+    guide:`Path changed to ${pathMode==='normal'?'Normal path':'Failure path'}. ${p.length} hops. Completed checks for this path are kept separately. Step 1: ${esc(cur().title)}.`
+  });
+}
+
+function replay(){
+  stopPlay();
+  step = 0;
+  jump(0);
+  refresh({guide:'REPLAY returned to hop 1. Completed checks are kept. Use NEXT to advance.'});
+}
+
+function goOverview(){
+  stopPlay();
+  selected = null;
+  selectedPort = null;
+  ring.visible = false;
+  activeLabel.position.set(0,-99,0);
+  focusOverview();
+  tab = 'summary';
+  closeRef();
+  refresh({guide:'Overview. The active hop remains selected in the path. Use Go to active hop or NEXT to continue.'});
+}
+
+/* Structural wireframes remain visible.
+   Scenery, grid, and idle world labels are hidden in Quiet mode. */
+function isScenery(o){
+  if(o.type === 'GridHelper') return true;
+  const m = Array.isArray(o.material) ? o.material[0] : o.material;
+  return !!(
+    o.isMesh &&
+    o.geometry &&
+    o.geometry.type === 'BoxGeometry' &&
+    m && m.color && m.color.getHex() === 0x0e1521
+  );
+}
+function isIdleLabel(o){
+  return !!(o.element && o.element.classList && o.element.classList.contains('lbl'));
+}
+function applyQuiet(){
+  extras.forEach(o=>{
+    if(isScenery(o) || isIdleLabel(o)){
+      if(o.visible !== undefined) o.visible = !quiet;
+    } else {
+      if(o.visible !== undefined) o.visible = true;
+    }
+  });
+  const label = quiet ? 'SHOW SCENE' : 'QUIET';
+  $('#quiet').textContent = label;
+  $('#quietTop').textContent = label;
+}
+function toggleQuiet(){
+  quiet = !quiet;
+  applyQuiet();
+  refresh({
+    guide: quiet
+      ? 'Quiet mode ON. Scenery and idle world labels are hidden. Rack, Pod, and DCN boundaries remain. Technical tabs, active hop, and references remain available.'
+      : 'Quiet mode OFF. Scenery and idle world labels are visible.'
+  });
+}
+
+function openReferenceLibrary(e){
+  stopPlay();
+  closeRef();
+
+  if(!selected){
+    selected = cur().device;
+    selectedPort = cur().focusPort;
+    focusDev(selected);
+    const pm = findPortMesh(selected,selectedPort);
+    if(pm) setAnchor(pm);
+  }
+
+  tab = 'glossary';
+  refresh({guide:'Reference library. Search by term, summary, or use. Click a dotted term to pin a reference card. Press Esc to close a pinned card.'});
+  showRef('Reference library', e.currentTarget, true);
+}
+
+function showHelp(){
+  const p = currentPath(), c = cur();
+  const msg =
+    `<b>Current state</b><br>` +
+    `Path: ${esc(pathMode==='normal'?'Normal':'Failure')} · Hop ${step+1} / ${p.length} · ${esc(c.title)}<br>` +
+    `Selected: ${esc(selected || 'overview')}${selectedPort ? ' · ' + esc(selectedPort) : ''}<br>` +
+    `${esc($('#next').textContent)}<br>` +
+    `Completed: ${completed.size} / ${p.length}<br><br>` +
+    `<b>Controls</b><br>` +
+    `1–9 jump · R Replay · Q Quiet · Space Play path / Pause path · ← → Previous hop / Next hop · G Reference library · ? this help · Esc close Pinned reference.<br><br>` +
+    `Hover any Hover term for a Reference block. Click it to pin.`;
+
+  refresh({guide:msg});
+}
+
+/* ============================================================
+   10d · ONE PRIMARY NEXT ACTION
+   Highlight NEXT only when the current check is complete.
+   ============================================================ */
+const _railBase = rail;
+rail = function(){
+  _railBase();
+
+  const p = currentPath();
+  const ready = completed.has(step) && step < p.length - 1;
+  const b = $('#nextHop');
+
+  if(ready){
+    b.style.borderColor = '#3b82f6';
+    b.style.background  = '#13233b';
+    b.style.color       = '#bfdbfe';
+    b.style.boxShadow   = '0 0 12px rgba(59,130,246,.35)';
+  } else {
+    b.style.borderColor = '';
+    b.style.background  = '';
+    b.style.color       = '';
+    b.style.boxShadow   = '';
+  }
+
+  $('#play').style.borderColor = playing ? '#f59e0b' : '';
+};
+
+/* ============================================================
+   10e · FIDELITY TAG CORRECTION + LABEL CURSOR
+   ============================================================ */
+const _refBlockTagged = refBlock;
+refBlock = function(key,full){
+  let html = _refBlockTagged(key,full);
+
+  if(key === 'SIM'){
+    html = html.replace(/<span class="chip [rsa]">[^<]*<\/span>/g,'');
+    html = html.replace('</div>','<span class="chip s">SIM</span></div>');
+  }
+  if(key === 'ANALOGY'){
+    html = html.replace(/<span class="chip [rsa]">[^<]*<\/span>/g,'');
+    html = html.replace('</div>','<span class="chip a">ANALOGY</span></div>');
+  }
+  if(key === 'REAL'){
+    html = html.replace(/<span class="chip [sa]">[^<]*<\/span>/g,'');
+    if(!html.includes('chip r')){
+      html = html.replace('</div>','<span class="chip r">REAL</span></div>');
+    }
+  }
+  return html;
+};
+
+const _decorateAllCursor = decorateAll;
+decorateAll = function(){
+  _decorateAllCursor();
+  document.querySelectorAll('.lbl').forEach(el=>{ el.style.cursor = 'help'; });
+};
+
+/* ============================================================
+   11 · RAYCAST / HOVER TOOLTIP / CLICK SELECTION
+   The tooltip is hoverable so its own terms can open references.
+   ============================================================ */
+const ray = new THREE.Raycaster();
+const mouse = new THREE.Vector2();
+let tipHideTimer = null;
+
+function hideTipSoon(delay=180){
+  clearTimeout(tipHideTimer);
+  tipHideTimer = setTimeout(()=>{
+    if(!tip.matches(':hover')) tip.style.display = 'none';
+  }, delay);
+}
+
+function pick(ev,click){
+  mouse.x = (ev.clientX / innerWidth) * 2 - 1;
+  mouse.y = -(ev.clientY / innerHeight) * 2 + 1;
+  ray.setFromCamera(mouse,camera);
+
+  const hp = ray.intersectObjects(portMeshes,false);
+  if(hp.length){
+    clearTimeout(tipHideTimer);
+
+    const u = hp[0].object.userData;
+    tip.style.display = 'block';
+    tip.style.left = (ev.clientX + 12) + 'px';
+    tip.style.top  = (ev.clientY + 12) + 'px';
+    tip.innerHTML =
+      `${esc(u.dev)} <b>${esc(u.port)}</b> · ${esc(u.speed)}<br>` +
+      `↔ ${esc(u.neighbor)} <span style="opacity:.6">[${esc(u.role)}]</span>`;
+    decorate(tip);
+
+    if(click) selectPort(u.dev,u.port);
+    return;
+  }
+
+  hideTipSoon(180);
+  if(!click) return;
+
+  const hd = ray.intersectObjects(devices,false);
+  if(hd.length) selectDevice(hd[0].object.userData.name);
+}
+
+renderer.domElement.addEventListener('mousemove', e=>pick(e,false));
+renderer.domElement.addEventListener('click',     e=>pick(e,true));
+renderer.domElement.addEventListener('mouseleave',()=>hideTipSoon(350));
+
+tip.addEventListener('mouseenter',()=>clearTimeout(tipHideTimer));
+tip.addEventListener('mouseleave',()=>{ tip.style.display = 'none'; });
+tip.addEventListener('click', e=>{
+  if(!e.target.closest('.term')) tip.style.display = 'none';
+});
+
+/* ============================================================
+   12 · EVENT WIRING
+   ============================================================ */
+$('#path').onchange        = e => setPath(e.target.value);
+$('#glossaryBtn').onclick  = e => openReferenceLibrary(e);
+$('#overview').onclick     = () => goOverview();
+$('#quietTop').onclick     = () => toggleQuiet();
+$('#quiet').onclick        = () => toggleQuiet();
+$('#play').onclick         = () => togglePlay();
+$('#prev').onclick         = () => { stopPlay(); jump(step-1); };
+$('#nextHop').onclick      = () => { stopPlay(); jump(step+1); };
+$('#replay').onclick       = () => replay();
+
+document.querySelectorAll('.tab').forEach(t=>{
+  t.onclick = () => {
+    stopPlay();
+    tab = t.dataset.t;
+    refresh();
+  };
+});
+
+addEventListener('keydown', e=>{
+  const tag = (e.target && e.target.tagName) || '';
+  if(/INPUT|SELECT|TEXTAREA/.test(tag)) return;
+
+  if(e.key === 'Escape'){
+    closeRef();
+    tip.style.display = 'none';
+    return;
+  }
+
+  if(e.key === '?' || e.key.toLowerCase() === 'h'){
+    e.preventDefault();
+    showHelp();
+    return;
+  }
+
+  if(/^[1-9]$/.test(e.key)){
+    const i = +e.key - 1;
+    if(i < currentPath().length){
+      stopPlay();
+      jump(i);
+    }
+    return;
+  }
+
+  const k = e.key.toLowerCase();
+
+  if(k === 'r'){ e.preventDefault(); replay(); return; }
+  if(k === 'q'){ e.preventDefault(); toggleQuiet(); return; }
+  if(k === 'g'){
+    e.preventDefault();
+    stopPlay();
+    tab = 'glossary';
+    refresh({guide:'Reference library. Search by term, summary, or use. Click a dotted term to pin a reference card.'});
+    return;
+  }
+
+  if(e.code === 'Space'){
+    e.preventDefault();
+    togglePlay();
+    return;
+  }
+
+  if(e.key === 'ArrowRight'){
+    e.preventDefault();
+    stopPlay();
+    if(step < currentPath().length - 1) jump(step+1);
+    return;
+  }
+  if(e.key === 'ArrowLeft'){
+    e.preventDefault();
+    stopPlay();
+    if(step > 0) jump(step-1);
+    return;
+  }
+});
+
+addEventListener('resize',()=>{
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth,innerHeight);
+  labelR.setSize(innerWidth,innerHeight);
+});
+
+/* ============================================================
+   13 · RENDER LOOP
+   No particles. Only camera tween, subtle active-ring pulse,
+   OrbitControls damping, and the highlighted static hop.
+   ============================================================ */
+const clock = new THREE.Clock();
+
+function animate(){
+  requestAnimationFrame(animate);
+  const dt = Math.min(clock.getDelta(), .05);
+
+  if(tween){
+    tween.k = Math.min(1, tween.k + dt * 2.2);
+    const e = 1 - Math.pow(1 - tween.k, 3);
+    camera.position.lerpVectors(tween.from,tween.to,e);
+    controls.target.lerpVectors(tween.tf,tween.tt,e);
+    if(tween.k >= 1) tween = null;
+  }
+
+  if(ring.visible){
+    const s = 1 + .05 * Math.sin(clock.elapsedTime * 2);
+    ring.scale.setScalar(s);
+    ring.material.opacity = .65 + .20 * Math.sin(clock.elapsedTime * 2);
+  }
+
+  controls.update();
+  renderer.render(scene,camera);
+  labelR.render(scene,camera);
+}
+
+/* ============================================================
+   14 · INIT
+   ============================================================ */
+tip.style.pointerEvents = 'auto';
+tip.style.cursor = 'help';
+
+applyQuiet();
+adoptProgress();
+closeRef();
+
+$('#path').value = pathMode;
+
+jump(0);
+refresh({
+  guide:`Step 1 / ${currentPath().length}. ${esc(cur().title)}. Read SUMMARY. Hover dotted terms for references. Click a term to pin it. Use NEXT for the next hop.`
+});
+
+animate();
+</script>
+</body>
+</html>
