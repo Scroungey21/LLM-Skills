@@ -2,7 +2,7 @@
 
 Skills for Claude Code, Claude.ai and other agent harnesses. Each skill is a folder of instructions, and sometimes scripts, that makes an agent follow a fixed method for a long job: research a topic, turn course files into study material, build a game, QA a project, hand work to another chat, make a repo page.
 
-29 skills. Twelve are a single `SKILL.md`, thirteen ship scripts, and four ship reference files only. The long description of each one is in [docs/skills.md](docs/skills.md). This page is the short version.
+30 skills. Twelve are a single `SKILL.md`, fourteen ship scripts, and four ship reference files only. The long description of each one is in [docs/skills.md](docs/skills.md). This page is the short version.
 
 ## Pick a skill
 
@@ -54,10 +54,11 @@ Skills for Claude Code, Claude.ai and other agent harnesses. Each skill is a fol
 | `model-routing` | Picks the model and effort for each sub-agent | You launch several sub-agents and want to spend tokens where they pay off |
 | `download-drive` | Sends downloads and caches to the project drive, never C: | Any session that downloads or installs something heavy (Windows) |
 
-### Publish
+### Design and publish
 
 | Skill | What it makes | Use it when |
 |---|---|---|
+| `good-design` | A UI built from one dealt direction and a token set, checked by a linter and screenshots at three widths; routes detail to the installed typography, colour, layout, motion and accessibility skills | You design or mock up a page, app screen or launcher and want it to look made, not generated |
 | `github-expressive-page` | A repo page: README, real screenshots, demo GIFs, About text, topics, legal note | You want a repo that explains itself and does not read like generated text |
 
 ## Skill in use: this page
