@@ -1,0 +1,115 @@
+{
+  "_note": "Deck of directions for good-design. Each entry is a complete, distinct look. `python scripts/deal.py --check` verifies every contrast pair. Fonts are free (Google Fonts or Fontshare) or system fallbacks.",
+  "directions": [
+    {
+      "id": "ledger",
+      "name": "Ledger",
+      "tone": "editorial, warm, printed",
+      "tags": ["editorial", "content", "light", "reading", "portfolio", "docs", "tool"],
+      "palette": {"bg": "#F4EFE6", "surface": "#FBF8F2", "ink": "#1B1A17", "muted": "#5E594F", "accent": "#A8381F", "accent_ink": "#FFFFFF", "line": "#D9D1C2"},
+      "fonts": {"display": "Fraunces", "body": "Instrument Sans", "mono": "JetBrains Mono"},
+      "radius": 2, "density": "comfortable", "motion": "slow fades, 180-240 ms, no bounce",
+      "signature": "A big serif headline set against ruled lines like a ledger; numbers in the mono face.",
+      "avoid": "Rounded pill buttons, gradients, shadows deeper than 1 px."
+    },
+    {
+      "id": "signal",
+      "name": "Signal",
+      "tone": "utilitarian, technical, dark",
+      "tags": ["technical", "dark", "dashboard", "developer", "tool", "launcher", "app", "monitoring"],
+      "palette": {"bg": "#0D0F12", "surface": "#151920", "ink": "#E8ECF1", "muted": "#9099A6", "accent": "#3DDC97", "accent_ink": "#04140C", "line": "#262C36"},
+      "fonts": {"display": "Inter Tight", "body": "Inter Tight", "mono": "JetBrains Mono"},
+      "radius": 6, "density": "dense", "motion": "instant state changes, 120 ms ease-out, no entrance animations",
+      "signature": "Status shown as small mono readouts with a coloured tick, never a decorative dot.",
+      "avoid": "Glow effects, glass blur, gradient text."
+    },
+    {
+      "id": "harbor",
+      "name": "Harbor",
+      "tone": "calm, soft, trustworthy",
+      "tags": ["calm", "light", "service", "health", "finance", "saas", "app", "settings"],
+      "palette": {"bg": "#EEF3F5", "surface": "#FFFFFF", "ink": "#12232B", "muted": "#51666F", "accent": "#0B6F78", "accent_ink": "#FFFFFF", "line": "#D3DEE2"},
+      "fonts": {"display": "Figtree", "body": "Figtree", "mono": "IBM Plex Mono"},
+      "radius": 14, "density": "comfortable", "motion": "200 ms ease, 2 px lifts, soft fades",
+      "signature": "One large soft panel per screen with a single teal action; generous space.",
+      "avoid": "Second accent colour, harsh borders, dark footers."
+    },
+    {
+      "id": "ember",
+      "name": "Ember",
+      "tone": "warm game launcher, epic, grounded",
+      "tags": ["game", "launcher", "dark", "fantasy", "app", "epic", "mod"],
+      "palette": {"bg": "#14100D", "surface": "#1F1915", "ink": "#F3E9DD", "muted": "#A89886", "accent": "#E8962E", "accent_ink": "#1A1006", "line": "#3A2F27"},
+      "fonts": {"display": "Marcellus", "body": "Karla", "mono": "JetBrains Mono"},
+      "radius": 4, "density": "comfortable", "motion": "180 ms ease-out, warm highlight sweep on the primary action only",
+      "signature": "The game's own key art as a full-height backdrop, one brass-amber Play button, quiet panels.",
+      "avoid": "Neon, glass blur, fake fantasy frames and ornaments, parchment textures."
+    },
+    {
+      "id": "brutal",
+      "name": "Brutal",
+      "tone": "brutalist, blunt, loud",
+      "tags": ["brutalist", "bold", "light", "portfolio", "studio", "playful", "editorial"],
+      "palette": {"bg": "#F2F2EE", "surface": "#FFFFFF", "ink": "#000000", "muted": "#3B3B3B", "accent": "#FF3B00", "accent_ink": "#000000", "line": "#000000"},
+      "fonts": {"display": "Space Grotesk", "body": "Space Grotesk", "mono": "Space Mono"},
+      "radius": 0, "density": "comfortable", "motion": "no easing curves: 80 ms steps, hard offset shadows that move on press",
+      "signature": "2 px black borders and a hard 4 px offset shadow on every actionable surface.",
+      "avoid": "Soft shadows, rounded corners, pastel colours."
+    },
+    {
+      "id": "orchard",
+      "name": "Orchard",
+      "tone": "playful, friendly, bright",
+      "tags": ["playful", "kids", "light", "community", "consumer", "app", "learning"],
+      "palette": {"bg": "#FFF6E5", "surface": "#FFFFFF", "ink": "#1F2A1F", "muted": "#566256", "accent": "#C8401C", "accent_ink": "#FFFFFF", "line": "#EBD9B8"},
+      "fonts": {"display": "Baloo 2", "body": "Nunito", "mono": "Nunito"},
+      "radius": 20, "density": "comfortable", "motion": "springy 220 ms, small scale-ups on press, one celebratory moment per flow",
+      "signature": "Big rounded shapes and one mascot-like icon set drawn on a single grid.",
+      "avoid": "Dark mode as the default, thin grey text, corporate blue."
+    },
+    {
+      "id": "monolith",
+      "name": "Monolith",
+      "tone": "luxury, austere, dark",
+      "tags": ["luxury", "dark", "product", "brand", "hardware", "editorial", "studio"],
+      "palette": {"bg": "#0B0B0C", "surface": "#141415", "ink": "#EDEAE4", "muted": "#9A958B", "accent": "#C9A66B", "accent_ink": "#17120A", "line": "#2A2A2B"},
+      "fonts": {"display": "Cormorant Garamond", "body": "Manrope", "mono": "Manrope"},
+      "radius": 0, "density": "spacious", "motion": "slow 400 ms fades, nothing moves unless the user acts",
+      "signature": "One object, very large, lit from one side; hairline rules; almost no text.",
+      "avoid": "More than one accent, icons in circles, stock photography."
+    },
+    {
+      "id": "paperlab",
+      "name": "Paperlab",
+      "tone": "technical-scientific, precise, light",
+      "tags": ["technical", "light", "docs", "research", "developer", "data", "tool", "education"],
+      "palette": {"bg": "#FAFAF7", "surface": "#FFFFFF", "ink": "#16181D", "muted": "#555C69", "accent": "#2751D6", "accent_ink": "#FFFFFF", "line": "#DEDFE3"},
+      "fonts": {"display": "IBM Plex Sans", "body": "IBM Plex Sans", "mono": "IBM Plex Mono"},
+      "radius": 4, "density": "dense", "motion": "120 ms, opacity only",
+      "signature": "Figures with numbered captions in the mono face; tables as the main component.",
+      "avoid": "Hero illustrations, gradients, rounded cards over 8 px."
+    },
+    {
+      "id": "moss",
+      "name": "Moss",
+      "tone": "organic, grounded, quiet",
+      "tags": ["organic", "light", "nature", "wellness", "food", "place", "craft", "settings"],
+      "palette": {"bg": "#E9EDE3", "surface": "#F6F8F1", "ink": "#1E2A1C", "muted": "#566350", "accent": "#3F6B2C", "accent_ink": "#FFFFFF", "line": "#CBD3C1"},
+      "fonts": {"display": "Newsreader", "body": "Hanken Grotesk", "mono": "Hanken Grotesk"},
+      "radius": 10, "density": "comfortable", "motion": "240 ms ease, images zoom 1.02 inside their frame",
+      "signature": "Real photographs with a muted green wash only on the page ground, serif headlines in sentence case.",
+      "avoid": "Neon green, stock leaf icons, drop shadows."
+    },
+    {
+      "id": "arcade",
+      "name": "Arcade",
+      "tone": "atmospheric, electric, dark",
+      "tags": ["game", "dark", "tech", "ai", "music", "video", "atmospheric", "launcher"],
+      "palette": {"bg": "#07131A", "surface": "#0E2330", "ink": "#E6F6FF", "muted": "#86A9BA", "accent": "#00C8F5", "accent_ink": "#00131A", "line": "#173646"},
+      "fonts": {"display": "Rajdhani", "body": "Barlow", "mono": "Share Tech Mono"},
+      "radius": 8, "density": "comfortable", "motion": "160 ms ease-out, one scanline or glow on the hero only",
+      "signature": "A single cyan light source across the hero; condensed uppercase-free display type.",
+      "avoid": "Purple, pink gradients, rainbow accents, many glows."
+    }
+  ]
+}

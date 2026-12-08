@@ -219,3 +219,14 @@ A standing rule for any session on a Windows machine: downloads and heavy resour
 - **Redirects caches** (`TEMP`, `HF_HOME`, pip, uv and npm caches) so tools do not write to C: behind your back.
 - **Cleans up** the temp folder when done, adds `temp/` to `.gitignore`, and checks a published checksum before running a downloaded executable.
 *It decides where a download goes. Whether to download at all is still your call.*
+
+### 30. `good-design`
+**One Direction, A Hard Floor, Checked In A Browser**
+A method for UI that looks designed, built as a thin layer over the specialist design skills installed on the machine.
+- **A dealt direction:** ten complete looks (palette, fonts, radius, motion, density, signature, what to avoid) in `references/directions.json`. `scripts/deal.py` picks one for the brief and skips the last three used, so consecutive builds do not converge. `--check` verifies the contrast of every entry.
+- **A floor that does not bend:** tokens only, contrast, focus, 44 px targets, transform and opacity only, reduced-motion fallbacks, no invented metrics, no purple-blue gradient.
+- **Checks:** `scripts/lint.py` finds floor violations in the source, and for concept GUIs also missing ids, undefined handlers and script syntax errors. `scripts/shoot.py` takes headless screenshots at 1440, 768 and 390 px.
+- **Concept-GUI standards** adapted from `app-idea-to-build-prompt`: interactive the first time, one token set, verified before shown, the GUI is the literal implementation reference.
+- **A router** that says which installed skill owns typography, colour, layout, motion, accessibility, writing, charts, Figma builds and reviews.
+- Informed by Hallmark, Taste Skill, UI/UX Pro Max and Jakub Krehel's skills (all MIT). Nothing from them is bundled; `references/sources.md` lists what shaped it.
+*Use this when you design, mock up, restyle or review any UI and want it to look made, not generated.*
