@@ -1,4 +1,4 @@
-﻿---
+---
 name: github-expressive-page
 description: Build or rebuild a GitHub repository page (README, screenshots, demo GIFs, About text, topics, social preview, legal note) that is clear, good-looking and written in plain human language. Covers games, game mods, patches and launchers, desktop apps, CLI and developer tools, libraries, reverse-engineering and preservation tools, web apps, data projects, and AI skill or prompt repos. Use whenever the user wants a README, a "good looking" or "intuitive" repo page, screenshots or GIFs for a repo, a repo made public, or says the README feels generic or AI-written. Also use to publish a new project to GitHub with a proper page.
 ---
