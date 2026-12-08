@@ -61,7 +61,7 @@ python scripts/lint.py path/to/page.html            # floor rules on the source
 python scripts/shoot.py path/to/page.html --out shots   # 1440, 768 and 390 px screenshots
 ```
 
-Look at all three screenshots. Run the critique in `references/review.md`: list concrete findings (a measurement, not "feels tight"), fix them in one batch, shoot again. Two rounds at most; then report what is still open. Hand accessibility, type and layout findings you cannot judge to the matching specialist skill.
+Look at all three screenshots. The 390 px shot from `shoot.py` is not a true phone layout (headless Chrome will not go below about 500 px): check phone width in a real browser tab with the viewport emulated at 390 px, and read `scrollWidth` and the bounding boxes of anything near the edge. Run the critique in `references/review.md`: list concrete findings (a measurement, not "feels tight"), fix them in one batch, shoot again. Two rounds at most; then report what is still open. Hand accessibility, type and layout findings you cannot judge to the matching specialist skill.
 
 ## 7. Which skill owns which detail
 

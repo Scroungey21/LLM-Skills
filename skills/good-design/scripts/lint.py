@@ -45,6 +45,7 @@ def check_css(css, html):
     lits = [l for l in lits if not re.fullmatch(r"#(fff|000|ffffff|000000)", l, re.I) and not l.lower().startswith(("rgba(0,0,0", "rgba(0, 0, 0", "rgba(255,255,255", "rgba(255, 255, 255"))]
     if lits:
         FAIL(f"{len(lits)} literal colour(s) outside the token block, e.g. {lits[0]} (route every colour through a :root token)")
+    outside = re.sub(r"@font-face\s*\{[^}]*\}", "", outside)   # declaring a face is not using one
     fam = re.findall(r"font-family\s*:\s*([^;}]+)", outside)
     fam = [f for f in fam if "var(" not in f]
     if fam:
@@ -54,11 +55,16 @@ def check_css(css, html):
     for m in re.finditer(r"transition(?:-property)?\s*:\s*([^;}]+)", nocomment):
         if re.search(r"\b(width|height|top|left|right|bottom|margin[\w-]*|padding[\w-]*)\b", m.group(1)):
             FAIL(f"transition on a layout property: {m.group(1).strip()[:50]}"); break
-    for m in re.finditer(r"@keyframes\s+[\w-]+\s*\{(.*?)\n\}", nocomment, flags=re.S):
-        if re.search(r"\b(width|height|top|left|margin)\s*:", m.group(1)):
+    for m in re.finditer(r"@keyframes\s+[\w-]+\s*\{", nocomment):
+        depth, j = 1, m.end()
+        while j < len(nocomment) and depth:
+            depth += {"{": 1, "}": -1}.get(nocomment[j], 0); j += 1
+        if re.search(r"\b(width|height|top|left|margin[\w-]*)\s*:", nocomment[m.end():j]):
             FAIL("a @keyframes animates a layout property (use transform/opacity)"); break
-    if re.search(r"overflow-x\s*:\s*hidden|100vw", nocomment):
-        FAIL("overflow-x: hidden or 100vw (fix the layout, use overflow-x: clip)")
+    if re.search(r"overflow-x\s*:\s*hidden|(?<![\w-])width\s*:\s*100vw", nocomment):
+        FAIL("overflow-x: hidden or width: 100vw (fix the layout, use overflow-x: clip)")
+    elif "100vw" in nocomment:
+        WARN("100vw used (it includes the scrollbar; prefer 100% or dvw where it can overflow)")
     uses_motion = re.search(r"transition\s*:|animation\s*:|@keyframes", nocomment)
     if uses_motion and "prefers-reduced-motion" not in nocomment:
         FAIL("motion without a prefers-reduced-motion fallback")

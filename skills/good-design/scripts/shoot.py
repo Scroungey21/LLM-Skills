@@ -5,6 +5,11 @@
   python shoot.py http://localhost:5173/ --out shots
 
 Writes shots/<name>-<width>.png. Look at every one before calling the page done.
+
+Limit: headless Chrome will not lay a page out narrower than about 500 px; a 390 px shot is then a
+crop of a wider layout and can hide (or invent) overflow. For phone widths, emulate the viewport in
+a real browser tab instead (the Claude browser pane's resize_window at 390x844, then read
+getBoundingClientRect / scrollWidth) and treat the 390 shot from this script as unverified.
 """
 import argparse, os, shutil, subprocess, sys, tempfile, pathlib
 
