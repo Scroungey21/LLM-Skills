@@ -1,6 +1,6 @@
 ---
 name: "anything-tplab"
-description: "Turns any subject into a university-style series of practical labs (TPs/labs): a researched knowledge tree with beginner, career-capable and expert expectations; a syllabus with an alignment matrix; then incremental TP sheets. Each sheet has expected outputs at every step, predict-and-explain checks, planned debugging moments, per-learner variants that resist copying, and separate answer keys whose reference solutions were actually run. Delivered as one Markdown source rendered two ways: an offline interactive HTML page (the learner's default face) and a printable PDF twin. Works from the learner's own course files, or from just the subject's name (it researches and downloads consistent, version-pinned sources). Use for TPs, labs, practical work, travaux pratiques, a hands-on learning path, \"teach me X by doing\", lab sheets or exercises for a tool, language, engine, instrument, craft or skill. Not for revision guides, mock exams, cheat sheets or summaries."
+description: "Turns any subject into a university-style series of practical labs (TPs): researched knowledge tree, syllabus, TP sheets with checks, debugging moments, per-learner seeds, LaTeX PDFs, Three.js 3D demos, and learner-built (not zipped) code."
 ---
 
 # anything-tplab: learn anything through a designed series of labs
@@ -24,8 +24,31 @@ The design knowledge is in `references/`. It was distilled from a real archive o
 | `references/tp-template.md` | Skeletons for the syllabus, a TP sheet, an answer key, the HTML page (default face) and the instructor note |
 | `references/anti-patterns.md` | Defects found in real material, each with a mechanical check |
 | `references/critic-rubric.md` | The /100 rubric and the blocking defects used in the critic pass |
-| `scripts/md2pdf.py` | Markdown → A4 PDF (`pip install markdown pymupdf`) |
+| `scripts/md2pdf.py` | Markdown → A4 PDF (`pip install markdown pymupdf`). **Fallback only**: the PDF is normally typeset with LaTeX (see "Series-wide overrides") |
 | `scripts/md2html.py` | Markdown → one offline HTML page (template D): hints, seed field, hashed self-checks, `--check`, `--test-seed` |
+
+## Series-wide overrides (these win over `references/` wherever they conflict)
+
+Three rules shape every series. Where a reference rule or template (SCAFF-*, DELIV-*, THREAD-2, templates A to E, any mention of starter files, baselines, zips or `md2pdf.py`) says otherwise, follow this section, and note the departure in `INSTRUCTOR.md`.
+
+### 1. PDFs are designed and generated with LaTeX
+- The printable twin of every syllabus, TP sheet and answer key is typeset with LaTeX (`xelatex` or `latexmk`; a KOMA or `article` class; `tcolorbox` for the hero, concept and step cards; `listings` or `minted` for code; TikZ and `pgfplots` for diagrams and plots; `siunitx` for units; `hyperref`). Build the `.tex` from the same Markdown source (with `pandoc` and a house template if it is installed, otherwise write the `.tex` directly), so the HTML face and the PDF face never drift apart. Keep the same budgets, step-card shape, orange/cyan marks and theme as the HTML face.
+- Check for TeX at intake (`which xelatex latexmk pandoc`) and install it if the environment allows. Compile with zero errors and open one page image of each PDF.
+- **Exception, and only for a stated reason:** use `scripts/md2pdf.py` (or another renderer) for a sheet when LaTeX would halt or limit what the sheet must show, for example screenshot-dense annotated figures that LaTeX cannot place well, a layout that depends on colour-coded callouts LaTeX cannot give, or no TeX available and none installable. The reason must be artistic or educational (or a real tooling block), written in one line in `INSTRUCTOR.md` per sheet. "It is quicker" is not a reason.
+
+### 2. Three.js demos for 3D work and phenomena
+- When the subject or a step involves 3D (game engines, geometry, vectors and rotations, lighting and shadows, shaders, physics, optics, mechanics, anatomy, CAD, graphics maths), add an interactive Three.js demo or simulation to the HTML face wherever it explains better than a still picture: a concept card, a prediction step, a measurement. One focused demo per idea, not a showcase.
+- Keep the page offline: inline the library (the `three` package's `build/three.module.min.js` from npm, or a pinned cdnjs or jsdelivr copy embedded into the page). If the library cannot be inlined, say so in `INSTRUCTOR.md`.
+- A demo shows the phenomenon, never the tool's UI (never invent a UI). It takes the learner's seed where the nature allows, has orbit controls and labelled sliders, and displays the numbers the learner is asked to predict only after their guess. It must not leak a graded answer or a planted bug's fix.
+- Give every demo a static fallback figure for the PDF (a render captured in a headless browser, or a TikZ drawing) and a caption saying it is the static view of an interactive demo.
+- Verify by loading the page in a headless browser: no console errors, canvas non-blank, controls change the numbers.
+
+### 3. The learner builds it; ready-made files are the exception
+- Explain, then guide the learner to **set up the project, write the scripts and configure the tools themselves**. The sheet gives the reasoning, the exact set-up steps (create, install, folder layout, settings) and, for first-time syntax, a small worked pattern **on a different example than the graded task**, then fades per the fading plan until the later TPs give goals only.
+- Do not ship a zip of a finished project or finished scripts, and do not start a TP from a pre-made project. The learner carries their own project from TP to TP. If their own work fails a check, the sheet gives a repair path for their code; the key opens after hand-in.
+- **Ready-made items are allowed only for what is too advanced for the learner at that exact point of the syllabus**: not taught in any earlier TP and not an objective of this TP (use the knowledge tree and the alignment matrix to decide). Typical cases: check and test harnesses, seed hashing, build or export scripts, licensed third-party assets, boilerplate the course will teach only later. List every given item in a `Given files` table in the sheet with the reason and the TP where the learner will learn to write it ("you write this in TP12"). The given set shrinks as the series advances, and anything taught earlier is never given again.
+- Everything a TP's objectives train is written or configured by the learner. A **planted-bug file** may be given when debugging is the objective (an educational reason), but never its fix.
+- The baseline copy rule and delivery rule in the syllabus therefore cover only given items and the key-after-hand-in policy.
 
 ## Step 0: Intake (one batch of questions, each with a default)
 
@@ -44,8 +67,8 @@ Ask once about whatever the request has not settled. Use the environment's quest
    - Operating system, installed tools and their versions, hardware and materials budget, internet access.
    - Default: inspect the machine if you can; otherwise assume a free toolchain and no purchases.
 5. **Format.**
-   - Default: **one Markdown source, rendered as an offline HTML page (the learner's default face) and a PDF (the printable twin)**.
-   - Ask only if the learner wants one face dropped (for example PDF only, for a printer or an e-reader).
+   - Default: **one Markdown source, rendered as an offline HTML page (the learner's default face, with Three.js demos for 3D content) and a LaTeX-typeset PDF (the printable twin)**.
+   - Ask only if the learner wants one face dropped (for example PDF only, for a printer or an e-reader), or does not want the learner-builds-it approach (default: they build everything that is not too advanced yet).
    - Also ask the language. Default: the learner's language.
 6. **Personalisation and assessment.**
    - The learner key used for seeds (default: the first name) and whether to add a final graded capstone (default: yes).
@@ -98,7 +121,7 @@ Fill template A of `tp-template.md`.
 - **Thread and capstone:** one dataset, project, board or scene grows across the TPs. The capstone runs the whole system end to end [THREAD-*].
 - **Debugging plan:** one labelled debugging moment per TP, drawn from the nature's typical failures and the research's version traps [DEBUG-*].
 - **Personalisation plan:** what the learner's seed changes (data, parameters, constants, target values, and from TP01 the structural variants), and the explain-back each TP asks for [COPY-*]. Ship an empty key; refuse the example keys. Use only visible devices; never hidden instructions.
-- **Learner package:** the manifest, the delivery rule, and one baseline copy rule for every TP [DELIV-7, THREAD-2]. Author tools go in an instructor note (template E).
+- **Learner package:** the manifest, the delivery rule, and the `Given files` policy of override 3 (given items only where too advanced, each with the TP where it is learned) [DELIV-7, THREAD-2]. No zip of finished work. Author tools go in an instructor note (template E).
 - **Safety gate** first, for physical, electrical, chemical or offensive-security subjects [SAFE-*].
 
 Show the syllabus to the learner before writing every TP, unless the run is unattended.
@@ -118,7 +141,8 @@ Fill template B of `tp-template.md`, applying `design-rules.md` section by secti
 
   Never invent a UI. When none of these is possible, write a precise description and mark it as one.
 - **Measurement and plots** when the nature calls for them: the axes, units, expected shape and tolerance, and the interpretation [MEASURE-*].
-- **Starter files that run as given and leak no answer** through any channel (objectives, cards, hints, figures, check scripts), and cards that meet no graded criterion of the open task [SCAFF-2, SCAFF-8].
+- **Teach the learner to build it** (override 3): explained set-up steps and worked patterns on a different example, not finished files. Any given file (only what is too advanced yet) runs as given, is listed in the `Given files` table, and leaks no answer through any channel (objectives, cards, hints, figures, demos, check scripts); cards meet no graded criterion of the open task [SCAFF-2, SCAFF-8].
+- **Three.js demo** for each 3D idea that a picture explains poorly (override 2).
 - **The setup gate in TP01** and whenever the environment changes [ENV-*].
 - **Objective lines re-derived** from the finished sheet [ALIGN-1].
 
@@ -140,7 +164,8 @@ Then write the answer key (template C) in `answers/`, never beside the sheet.
    - Give the photo or measurement protocol the learner uses to check themselves.
 3. Run the mechanical checks of `anti-patterns.md` across the series:
    - versions consistent between files;
-   - starter files load;
+   - given files load, and the sheet's own set-up steps, followed literally, produce a project that passes the checks;
+   - every Three.js demo loads headless with no console errors and its static fallback exists;
    - no answers in the sheets or the HTML pages, no path into `answers/`, no planted bug's fix anywhere in its TP's learner material (`md2html.py --check` with a deny list covers the pages);
    - no learner file cites author tools or reviews, and the syllabus has its manifest [DELIV-7];
    - every assessed item trained;
@@ -148,7 +173,7 @@ Then write the answer key (template C) in `answers/`, never beside the sheet.
    - `md2html.py --budget` passes on every sheet [PAGE-3].
 
    Make the series check script **compare things, not only confirm that files exist**: Expected blocks against real outputs, printed code against run files, matrix references against the items they name. Prove it by mutation: each known defect put back into a copy must make a named check fail [CONSIST-11].
-4. Render both faces of every sheet from its one source (template D). The HTML page is the learner's default face: `python scripts/md2html.py TPnn/TPnn.md html/TPnn.html --theme <series theme> --seed html/seed.js --checks html/checks.json --deny <deny list> --enforce-budget`, after `--test-seed` has passed. The PDF is the printable twin: `python scripts/md2pdf.py TPnn/TPnn.md TPnn/TPnn.pdf`, also for the syllabus and the keys. Open one page image of each PDF to check the layout.
+4. Render both faces of every sheet from its one source (template D). The HTML page is the learner's default face: `python scripts/md2html.py TPnn/TPnn.md html/TPnn.html --theme <series theme> --seed html/seed.js --checks html/checks.json --deny <deny list> --enforce-budget`, after `--test-seed` has passed. The PDF is the printable twin, typeset with LaTeX (override 1): build `TPnn.tex` from the same source and compile it with `latexmk -xelatex TPnn.tex`, also for the syllabus and the keys; fall back to `python scripts/md2pdf.py TPnn/TPnn.md TPnn/TPnn.pdf` only for a sheet with a stated reason in `INSTRUCTOR.md`. Open one page image of each PDF to check the layout.
 
 ## Step 6: Critic pass
 
@@ -167,7 +192,7 @@ tplab-<subject>/
   00-syllabus.md / .pdf
   INSTRUCTOR.md        author tools, what each writes, click-through log (never handed out)
   research/            (mode R) knowledge-tree.md, levels.md, resources.md, notes.md, sources/
-  TP01-<slug>/         TP01.md, TP01.pdf, starter/, data/, figures/
+  TP01-<slug>/         TP01.md, TP01.tex, TP01.pdf, given/ (only too-advanced items), demos/ (Three.js), data/, figures/
   ...
   answers/             TP01-key.md / .pdf ...   (kept apart)
   critic/              scores.md (both rounds)
@@ -193,6 +218,6 @@ tplab-<subject>/
 - **In a chat with no tools:**
   - Deliver the syllabus and the TPs as Markdown in the reply.
   - Say which reference solutions could not be run and mark their expected outputs "computed by hand, not run".
-  - Give the learner the one command that renders the PDFs on their own machine.
+  - Give the learner the one command that compiles the LaTeX PDFs on their own machine (`latexmk -xelatex`).
   - Research from search results if available; otherwise from knowledge, flagged as unverified.
 - **Long series:** write the syllabus first, then one TP and its key at a time. Run each before moving on, so a broken TP01 cannot poison the rest.
