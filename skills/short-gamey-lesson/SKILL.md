@@ -1,6 +1,6 @@
 ---
 name: "short-gamey-lesson"
-description: "Turn study material (code, reports, course notes) into an ADHD-friendly interactive lesson page with short chunks, step-through 'machines', games and instant feedback."
+description: "Turn study material (code, reports, course notes) into an ADHD-friendly interactive lesson page with short chunks, step-through 'machines', Blip-style drag-and-drop quests and instant feedback."
 ---
 
 # Short, gamey lesson
@@ -48,9 +48,21 @@ A machine is a small simulation of what the algorithm or code does, drawn as a g
 - A "Hide / show notes" toggle so the person can test themselves by covering the explanations.
 - Notes explain WHY, not just WHAT: what each argument means, what waits for what, what would break without the line. Skip boilerplate with one summarising line.
 
-## 5. The game (gamify the hands-on skill)
+## 5. Games: the Blip's IoT Quest format
 
-When the person must perform something by hand (fill a table, trace an algorithm, compute a value):
+Games follow the Blip's IoT Quest format (the reference build in the IoT course). Use it whenever the lesson has something to build, sort, wire or fix:
+- **Quests from the course's own examples:** one scenario per quest, with a source tag, 6 to 10 at most.
+- **Stages in order:** SORT (drag each piece to where it belongs), BUILD (place and link pieces on a board; a wrong link says why), FIX (a symptom appears; the learner replaces the one broken piece), ANSWER (the learner builds the output the system produces).
+- **Few elements:** 3 to 6 draggable pieces per board, one goal per screen.
+- **Visuals first:** big coloured icons, bouncy buttons, a reacting mascot, short text under each picture, stars for quality.
+- **Examples first:** each quest opens on a worked example labelled 'example'.
+- **Feedback that teaches:** every wrong drop or link names the rule it broke.
+- **Flip cards and a playbook** cover the facts that drag and drop cannot test.
+- **Touch works:** drag, or tap to select then tap the target; no sideways scroll at 390 px.
+
+### Hand-work rounds inside a quest
+
+When the person must perform something by hand (fill a table, trace an algorithm, compute a value), run it as the quest's BUILD stage, in the same format:
 
 - Generate random rounds with difficulty levels ("Warm-up", "Medium", "Exam size", "Hard"), plus "use my own input".
 - Input cells give **instant feedback**: green when right (auto-advance focus), red when wrong **with the rule that applies**, never just "wrong".
