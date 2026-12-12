@@ -1,0 +1,2336 @@
+Cinema prompt library
+45 prompts for cinematic 4K animated shots, built in Blender from a
+reference frame. Each entry says what the finished shot looks like, then
+gives the prompt.
+
+
+H O W TO U S E I T
+
+   Open the entry closest to your idea.
+   Copy the prompt and swap in your own subject, text and files. File names such as Shark.blend are
+   placeholders for your own models.
+   Or type /finn-x-blender-mcp with a short idea and a reference image, and the skill picks the closest prompt
+   for you.
+
+
+T H E O R D E R E V E RY P R O M P T F O L L O W S
+
+   Approve a reference frame before anything is                             Check one 4K test frame against the reference.
+   built.                                                                   Render the full clip.
+   Build the shot in Blender.
+
+Tabs 01 to 21 are original prompts; 16 is a title-card still and 20 is the render step. 22 to 45 add maps and data, products, archive and
+worlds.
+
+
+
+
+                                                                   1 / 48
+01 Station Nine: The Sky                24 Line Graph Draw
+02 Station Nine: The Chronometer        25 Timeline Rail
+03 Station Nine: The Valve              26 Crowd Statistic
+04 Station Nine: The Fragment           27 Versus Comparison
+05 Station Nine: The Chair              28 Product Turntable
+06 Shark X-Ray                          29 Exploded View
+07 Globe, North America                 30 Logo Reveal
+08 Case File                            31 Kinetic Quote
+09 Detective HUD                        32 Lower Third Overlay
+10 Maze Searchers                       33 Phone Screen Mockup
+11 Statue Price Band                    34 Photo Parallax
+12 Pulp Magazines                       35 Newspaper Headline
+13 Light Table                          36 Retro TV with Footage
+14 Astronaut, Game Over                 37 War Room Table
+15 Astronaut Card                       38 Terrain Flyover
+16 Shattered Glass Title Card           39 City at Night
+17 Fingerprint Scan Widget              40 Neural Network
+18 Map Scan Widget                      41 DNA Helix
+19 Six-Digit Code Widget                42 Domino Chain
+20 Rendering the Three Widgets          43 Money Stacks
+21 Puppet Master                        44 Miniature Room
+22 Map Route Trace                      45 Abstract Loop Background
+23 Bar Chart Rise
+
+
+
+
+                                   2 / 48
+01 Station Nine: The Sky
+A star field where a dark, unlit body drifts across and blots out the stars, with first light burning along its far
+edge. Thin white callout lines name its parts, and a chapter title sits low in the frame.
+
+Best for      A documentary chapter built from single hero objects with callout lines and labels: mysteries, museum
+              exhibits, evidence, 'five objects that tell the story'.
+
+You need      A topic, the object, and the on-screen text (labels, title, narration lines, footer). No footage or models
+              needed.
+Length        Not recorded. A slow push-in or drift of 4 to 6 seconds fits the rest of the library.
+
+
+  A cinematic documentary about a remote mountain listening station in 1961 where the keeper
+  vanished. Each shot is one hero object in a dark, moody setting with movie-quality
+  materials and lighting. Thin white leader lines run from points on the object to small
+  labels (a bold label with a lighter sub-line). A chapter title sits low in the frame: a
+  Roman numeral, the shot name, and two lines of narration. A small footer line names the
+  location. Slow, immersive camera move on every shot (gentle push-in or drift with
+  parallax). Very little grain; the first version had far too much.
+
+  A star field with a dark, uncatalogued body crossing it, visible only by the stars it
+  hides, with first light burning along its far edge. Labels: "Limb, first light / 01:41, the
+  far edge begins to burn"; "Uncatalogued Body / no light of its own, seen only by what it
+  hides"; "Terminator / the line where its night ends". Title: I, The Sky, "On the first
+  night, something dark crossed the field, and began to answer."
+
+
+
+
+                                                               3 / 48
+02 Station Nine: The Chronometer
+A close-up of a stopped pocket chronometer with a cracked crystal, lit so the dial reads through the glass.
+Callout lines point to the stopped hands, the crown and the fracture.
+
+Best for     A documentary chapter built from single hero objects with callout lines and labels: mysteries, museum
+             exhibits, evidence, 'five objects that tell the story'.
+
+You need     A topic, the object, and the on-screen text (labels, title, narration lines, footer). No footage or models
+             needed.
+Length       Not recorded. A slow push-in or drift of 4 to 6 seconds fits the rest of the library.
+
+
+ A cinematic documentary about a remote mountain listening station in 1961 where the keeper
+ vanished. Each shot is one hero object in a dark, moody setting with movie-quality
+ materials and lighting. Thin white leader lines run from points on the object to small
+ labels (a bold label with a lighter sub-line). A chapter title sits low in the frame: a
+ Roman numeral, the shot name, and two lines of narration. A small footer line names the
+ location. Slow, immersive camera move on every shot (gentle push-in or drift with
+ parallax). Very little grain; the first version had far too much.
+
+ A keeper's pocket chronometer in close-up, stopped, with a fractured crystal. Labels:
+ "Stopped 01:52 / the minute the signal went quiet"; "Crown, unwound / no hand had touched
+ it in days"; "Crystal, fractured / struck from the inside"; "Seconds / arrested at thirty-
+ seven". Title: II, The Chronometer, "Every clock on the mountain stopped at the same
+ minute." Footer: "STATION NINE · KEEPER'S EFFECTS". Make sure light reaches the dial
+ through the glass; my first render left the dial too dark.
+
+
+
+
+                                                              4 / 48
+03 Station Nine: The Valve
+A radio valve glowing in a dark receiver hall, its anode running red. Labels name the filament, the getter flash
+and the anode, with the chapter title on the right.
+
+Best for      A documentary chapter built from single hero objects with callout lines and labels: mysteries, museum
+              exhibits, evidence, 'five objects that tell the story'.
+
+You need      A topic, the object, and the on-screen text (labels, title, narration lines, footer). No footage or models
+              needed.
+Length        Not recorded. A slow push-in or drift of 4 to 6 seconds fits the rest of the library.
+
+
+ A cinematic documentary about a remote mountain listening station in 1961 where the keeper
+ vanished. Each shot is one hero object in a dark, moody setting with movie-quality
+ materials and lighting. Thin white leader lines run from points on the object to small
+ labels (a bold label with a lighter sub-line). A chapter title sits low in the frame: a
+ Roman numeral, the shot name, and two lines of narration. A small footer line names the
+ location. Slow, immersive camera move on every shot (gentle push-in or drift with
+ parallax). Very little grain; the first version had far too much.
+
+ A glowing radio receiver valve (vacuum tube) in the dark receiver hall, its anode running
+ red. Labels: "Getter Flash / mirror of spent barium"; "Filament / 1,900 K, and holding";
+ "Anode / running red, driven far past its rating"; "Type 314 / receiver valve, three of
+ nine". Title (right side): III, The Valve, "Eight had burned out by the ninth night. One
+ was still listening." Footer: "STATION NINE · RECEIVER HALL".
+
+
+
+
+                                                               5 / 48
+04 Station Nine: The Fragment
+A meteorite fragment on a dark surface, with a burnt crust and a broken face that still glows faintly inside.
+Three callouts give its crust, interior and mass.
+
+Best for     A documentary chapter built from single hero objects with callout lines and labels: mysteries, museum
+             exhibits, evidence, 'five objects that tell the story'.
+
+You need     A topic, the object, and the on-screen text (labels, title, narration lines, footer). No footage or models
+             needed.
+Length       Not recorded. A slow push-in or drift of 4 to 6 seconds fits the rest of the library.
+
+
+ A cinematic documentary about a remote mountain listening station in 1961 where the keeper
+ vanished. Each shot is one hero object in a dark, moody setting with movie-quality
+ materials and lighting. Thin white leader lines run from points on the object to small
+ labels (a bold label with a lighter sub-line). A chapter title sits low in the frame: a
+ Roman numeral, the shot name, and two lines of narration. A small footer line names the
+ location. Slow, immersive camera move on every shot (gentle push-in or drift with
+ parallax). Very little grain; the first version had far too much.
+
+ A recovered meteorite fragment on a dark surface: a burnt outer crust with a broken face
+ that still glows faintly inside. Labels: "Fusion Crust / ablated on entry, 1,600 °C";
+ "Interior / still emitting, nine days after recovery"; "Mass 412 g / denser than any
+ catalogued iron". Title: IV, The Fragment, "Recovered forty metres from the dome, on the
+ morning the signal stopped." Footer: "STATION NINE · EXHIBIT B".
+
+
+
+
+                                                              6 / 48
+05 Station Nine: The Chair
+An empty chair at a receiver desk, with a lamp left burning, a headset still plugged in and an open logbook. A
+callout marks each object, and the title sits on the right.
+
+Best for      A documentary chapter built from single hero objects with callout lines and labels: mysteries, museum
+              exhibits, evidence, 'five objects that tell the story'.
+
+You need      A topic, the object, and the on-screen text (labels, title, narration lines, footer). No footage or models
+              needed.
+Length        Not recorded. A slow push-in or drift of 4 to 6 seconds fits the rest of the library.
+
+
+  A cinematic documentary about a remote mountain listening station in 1961 where the keeper
+  vanished. Each shot is one hero object in a dark, moody setting with movie-quality
+  materials and lighting. Thin white leader lines run from points on the object to small
+  labels (a bold label with a lighter sub-line). A chapter title sits low in the frame: a
+  Roman numeral, the shot name, and two lines of narration. A small footer line names the
+  location. Slow, immersive camera move on every shot (gentle push-in or drift with
+  parallax). Very little grain; the first version had far too much.
+
+
+  The keeper's empty chair at the receiver desk: a lamp left burning, a headset still plugged
+  in, an open logbook. Labels: "Lamp, left burning / forty watts, eleven nights"; "Headset /
+  still plugged in, still carrying a tone"; "Logbook / last entry, 01:52, 'It is answering.'"
+  Title (right side): V, The Chair, "No one came down the mountain. The line is still open."
+  Footer: "STATION NINE · RECEIVER HALL, 12 NOV 1961".
+
+
+
+
+                                                               7 / 48
+06 Shark X-Ray
+A shark swimming in deep blue water with a see-through body, its skeleton and organs visible inside. The
+camera pans around it, and halfway through the liver lights up red with its label.
+
+Best for     A living x-ray of an animal, body, machine or product: a transparent outer shell with the inside visible,
+             labels, and one part that lights up on cue.
+
+You need     A 3D model of the subject to use as the outer shell. Which part should light up, and when.
+
+Length       6 seconds (180 frames).
+
+
+ Make a 6-second underwater shot of a shark seen like a living x-ray. Use my Shark.blend as
+ the outer body and make it transparent, like tinted glass, so the inside shows through.
+ Build a skeleton inside it (a clear spine, ribs, skull and jaw) and a set of organs. Do not
+ model the shark's outside from scratch; an earlier hand-built shark looked childish.
+
+ Setting: deep blue water with soft light from above, a sandy sea floor with real texture
+ (ripples, grain, small stones), and seaweed swaying in the background. Add thin label lines
+ and small text naming parts of the shark, in a clean documentary style.
+
+
+ Animation:
+
+ * The camera slowly pans around the shark for the whole shot.
+
+
+ * About halfway through, the liver lights up red and stays glowing, with its label
+ highlighted.
+
+ Make it look like a million-dollar nature documentary: rich texture on the sand, depth in
+ the water, and very little grain. Render a few frames for me to approve first, and put the
+ move on the Blender timeline.
+
+
+
+
+                                                           8 / 48
+07 Globe, North America
+A polished glass globe turning in space, lit by one sun, with North America warming from white to gold. Clear
+glass oceans, raised matte land, a thin atmosphere line and a teal backdrop.
+
+Best for     Geography beats: a continent, country or region highlighted on a glass globe in space. Works for 'where
+             this happened', markets, empires, routes.
+
+You need     Which region to highlight and its colour. Any labels. No models needed.
+
+Length       About 8 seconds (240 frames).
+
+
+ Make a shot of a polished, highly detailed glass globe floating in outer space. The oceans
+ are clear glass; the land is matte and raised slightly, with small labels on it. One
+ continent, North America, is highlighted in a different colour and its edges glow softly.
+
+
+ It must look real, not like a 3D demo on a black background. Light it with a single sun so
+ there is a clear day side and night side with a soft line between them. Put a lit, deep
+ teal backdrop behind it (not pure black), add a thin bright atmosphere line on the sunlit
+ edge with layered haze fading outward, and add a faint mist so the globe blends into the
+ space around it. No flat, uniform outer glow; that looked cheap.
+
+
+ Animation:
+
+ * The globe rotates slowly throughout.
+
+
+ * The camera slowly pushes forward and drifts around it at the same time.
+
+ * North America starts white and warms to a gold-yellow, reaching full gold within the
+ first 2 to 3 seconds.
+
+ Keep text positions steady and readable. Render a test frame first; keep the full render
+ under three hours.
+
+
+
+
+                                                         9 / 48
+08 Case File
+A top-down view of a detective's desk in warm sepia light, with a case page of pinned photos, red string and
+ink notes. The top page slides away to reveal a technical diagram beneath.
+
+Best for     A top-down desk covered in evidence, where one page slides away to reveal the next. Good for
+             investigations, research, history, 'here is the paper trail'.
+
+You need     The case or topic, what is on page one and page two, and the title text. Photos on the pages can be
+             generated or supplied.
+Length       8 seconds (240 frames).
+
+
+ Make an 8-second top-down shot of a vintage detective's desk in warm sepia light. On the
+ dark wooden desk lies an aged paper case page laid out like an evidence board: pinned
+ photographs of a lighthouse, a house and a pier, a newspaper clipping, a small survey map
+ and a fingerprint card, joined by red string between pins, with handwritten ink notes.
+ Objects rest on and around the pages: a brass magnifier, an old skeleton key, a fountain
+ pen and an ink bottle.
+
+
+ The case is "The Point Light, Case 0152": a lighthouse lamp, dark for nine years, that lit
+ itself one night.
+
+
+ Spend the time on texture and light: paper fibres, creases, stains and curled corners, wood
+ grain, worn brass, soft lamp shadows. Very light grain, a gentle vignette, and no heavy
+ specks.
+
+
+ Animation:
+
+ * Because objects sit on the pages, do not flip the page. The top page slides smoothly off
+ the desk and reveals a second page beneath it.
+
+ * The second page is similar in style but different: an ink technical diagram of the
+ lighthouse lantern with notes.
+
+
+ * The camera drifts very slightly, and a title fades across as the new page settles.
+
+
+ Show me still frames of both pages for approval, then set the slide up on the Blender
+ timeline before rendering.
+
+
+
+
+                                                             10 / 48
+09 Detective HUD
+A detective in dark, moody light, studied through floating interface panels at different depths. Brackets snap
+onto his face, a beam scans it, and a fingerprint panel blinks 'No Match' in amber.
+
+Best for     A person studied through floating interface panels: scans, ID tags, match results. Good for 'analysing the
+             suspect', profiles, tech and sci-fi beats.
+
+You need     A rigged character model with textures. The text for each panel.
+
+Length       4 seconds (120 frames).
+
+
+ Make a 4-second shot of a detective in the future studying a crime scene through floating
+ interface displays. Use my Survival_Character.blend (load its textures from Textures.zip).
+ Frame him chest-up, right of centre, turned three-quarters toward the displays on the left
+ and leaning slightly forward. Lower his arms from the default pose and give him a focused
+ expression: brows down, slight squint, mouth set. Super cinematic dark lighting: a cool rim
+ light from behind, dim face, out-of-focus lights in a dark room behind him. Grungy, high-
+ budget feel.
+
+
+ The displays must be real objects fixed in the room at different distances, not a flat
+ overlay, so they shift against him when the camera moves:
+
+ * A "Scene Reconstruction" text block with a progress bar and a button (Case 0152, The
+ Point Light).
+
+ * A nine-tile evidence grid, with a curved line running from its fingerprint tile over his
+ head to a fingerprint panel that reads "No Match" in amber.
+
+ * A small live-feed window, a radar ring behind the text, and a title low in frame: "The
+ Point Light".
+
+
+ * Tracking brackets around his whole face with an ID tag.
+
+
+ * About 40 thin horizontal scan lines that follow the surface of his face, like a 3D
+ scanner. No diagonal wireframe mesh on the face.
+
+ * Two crosshair markers pinned to his jacket chest and shoulder strap, each with a leader
+ line to a small readout.
+
+ Animation:
+
+
+ * The camera arcs about 11 degrees around his head and pushes in slightly.
+
+ * He starts as a dark silhouette. The face brackets snap on, then a thin beam of light
+ sweeps down his face while the scan lines appear from the forehead down, in step with the
+ beam.
+
+ * The text prints top to bottom, the grid and title wipe on, the line draws to the match
+ panel, and "No Match" blinks amber three times as the last readouts appear.
+
+ * The light on his face steps up as each panel switches on.
+
+
+ Finish with a cold, desaturated grade, faint scan lines and a dot grid, and black glitch
+ bars that jump around at the frame edges only.
+
+
+
+
+                                                          11 / 48
+10 Maze Searchers
+A huge concrete maze seen straight on, its rooms holding pieces of a case, with nine tiny searchers sweeping
+flashlights through the haze. The camera pans across and pushes in.
+
+Best for     A big idea shown as a giant physical set with small people searching it. Good for 'lost in the problem',
+             investigations, complexity, scale.
+
+You need     What the rooms hold (the story pieces), any wall text, and a character model for the tiny figures.
+
+Length       4 seconds (120 frames).
+
+
+ Make a 4-second shot of the lighthouse case shown as a huge concrete maze seen straight on,
+ like a wall of thick grey channels (about 10 m wide, walls about 0.6 m deep). The walls are
+ rough, stained concrete with lighter worn edges and a bolt at every junction; the back wall
+ is dark, grimy plaster. Grungy, extremely high-budget movie look with a lot of detail.
+
+ Set eight rooms into the maze, each holding a piece of the case: a centre room with a
+ rusted clockwork lamp mechanism (layered gears, bridge bars, bright steel levers, copper
+ wires); the detective's jacket on a hook; a clippings wall of pinned photos joined by red
+ string; a wooden chair; a lit lantern on crates; a stack of books; a brass key on a string;
+ and a wall lamp raking light down a corridor. Add warm bare bulbs on wires in the rooms and
+ corridors, tiny white pin lights, pipes along the floor, sagging cables, stencilled marks
+ on the back wall ("0152", "LAMP ROOM", "KEEPER", "NO EXIT", arrows), and a little rubble.
+
+ Put nine tiny searchers in the corridors, seen from above, each holding a flashlight. Use a
+ low-detail faceted copy of my Survival_Character.blend. Add a thin haze so every beam shows
+ as a cone in the air and lands on the walls and floor.
+
+ Animation:
+
+
+ * A slow pan across while the camera pushes forward about a quarter closer.
+
+ * The searchers are not walking; they look around. Each flashlight sweeps back and forth
+ with human movement: slow drifts, small jitters, and one quick glance to the side at a
+ different moment for each, with the body turning a little after the light.
+
+
+ Lighting: one cool key light raking from the upper left, warm bulbs in the rooms, cool-
+ white flashlights. Finish with a slightly desaturated warm grade, soft blur toward the
+ corners, bloom on the bulbs and a vignette. This is the heaviest shot to render (about 51
+ seconds a frame at reduced samples).
+
+
+
+
+                                                          12 / 48
+11 Statue Price Band
+A mirror-bright, faceted silver statue on a black pedestal, in black and white except for red. A red LED band
+showing a price circles its chest, and a callout card lists the lot details.
+
+Best for      A subject on a pedestal with a glowing price band and a callout card. Good for value, price, auctions, 'what
+              this is worth', product hero shots.
+
+You need      A model of the subject, the price text, and the card fields.
+
+Length        4 seconds (120 frames).
+
+
+  Make a 4-second shot of a polished silver, faceted (low-polygon) statue of a detective
+  standing on a pedestal, as if he is a lot for sale in the future. Build the statue from my
+  Survival_Character.blend: raise his right forearm so he holds a small faceted lantern at
+  chest height, then turn the whole figure into a flat-faceted statue of about 2,000 faces in
+  mirror-bright steel.
+
+  The pedestal is a glossy black drum with chrome hoops and lugs, a thin white ring on its
+  top and a larger white ring on the glossy dark floor around it. Place two more pedestals
+  out of focus: one behind with a faceted lighthouse, one in front with a faceted gear. The
+  whole image is black and white except for red.
+
+
+  Around him:
+
+  * A red LED dot-matrix band circling his chest, tilted slightly, reading "$2600 · LOT 07"
+  repeated around the ring. The far side shows through dimmer.
+
+
+  * A smaller red band at his knees and two thin red rings, one at head height and one wide.
+
+  * A callout card to his right, always square to the camera, with a thin line to his
+  shoulder: "LOT 07 / SILVER", "THE INVESTIGATOR", material "Faceted steel, polished", origin
+  "Harbour Div. Case 0152", and "Reserve $2600" in red.
+
+
+  Animation:
+
+  * The camera circles the statue about 40 degrees.
+
+  * The main band lights up progressively around the ring, then spins slowly; the lower band
+  lights a moment later and spins the other way.
+
+  * The thin rings flicker on and grow to size, the line draws out to the card, and the card
+  wipes on.
+
+  Lighting is the point of this shot: one large soft source from above, a hard rim from
+  behind, a low kicker, a shallow depth of field, and red reflections sliding over the facets
+  and the floor. Keep the callout fully inside the frame for the whole orbit; in my render it
+  drifted partly off the right edge.
+
+
+
+
+                                                            13 / 48
+12 Pulp Magazines
+Old pulp magazines pegged to a line of twine in a warm back room. The camera pushes toward the centre
+issue as its cover swings open to reveal a two-page comic.
+
+Best for     Magazines on a line where one opens to reveal a comic spread. Good for telling a story as headlines,
+             covers, or a comic; retro and newsstand looks.
+
+You need     The story, cover titles and lines, and the comic panels' captions. A character model if a cover should show
+             your own character.
+Length       4 seconds (120 frames).
+
+
+ Make a 4-second shot of old pulp magazines pegged to a sagging line of twine in a warm back
+ room, as if a newsstand is telling the story of the lighthouse case. The look is slightly
+ illustrated but still realistic, with a warm orange hue: one warm spotlight from the upper
+ left with deep falloff, a dark plank wall, a faded lamp-oil advertising poster behind
+ ("Keeper's Lamp Oil: a steady light in every storm!"), a hanging "All issues 10c" tag, a
+ second row of magazines on a lower line, more leaning along a shelf at the bottom, wooden
+ clothes pegs with springs, warm haze in the light and floating dust.
+
+
+ Draw original pulp covers with aged paper, creases, halftone dots and worn edges. No real
+ magazine titles or artwork. The four hanging covers:
+
+
+ * "True HARBOUR Stories": a painted, posterised portrait of my detective (render a lit bust
+ of Survival_Character.blend and paint over it), with "The lamp that lit itself" and "25c".
+
+
+ * "Today's KEEPER": a lighthouse with beams, "Who wound the clockwork?"
+
+ * "FIXING Things": flat-colour gears and a wrench.
+
+ * "NIGHT WATCH": a moonlit pier, "No boat was missing".
+
+ The back rows are simpler covers: "Salt & Steel Weekly", "Lantern Fiction", "The Fog
+ Review", "Tide Tables", "Signal! Monthly", "Wreckers Stories".
+
+ Animation:
+
+
+ * The camera slowly pushes forward toward the centre issue.
+
+ * The centre issue ("True Harbour Stories") opens: its cover swings out toward the camera
+ and over to the left, revealing a two-page comic about the case with seven panels, yellow
+ caption boxes, speech balloons ("Somebody wound the clockwork.", "One print. No match.")
+ and sound effects ("CLICK!", "TICK", "KA-CHUNK").
+
+ * Focus follows the open spread.
+
+ Make sure nothing casts a shadow over the opened pages, and keep the page edges clean; my
+ render had a thin pale strip over the right-hand page.
+
+
+
+
+                                                         14 / 48
+13 Light Table
+A black-and-white look down at films, negatives, cards and small objects spread over a glowing light table.
+The camera spirals in while the layers slide slightly and a loupe magnifies what is under it.
+
+Best for     Black-and-white films, cards and objects on a glowing light table. Good for archives, evidence, research
+             montages, 'piecing it together'.
+
+You need     The case or topic and the text printed on the films and cards. No models needed.
+
+Length       4 seconds (120 frames).
+
+
+ Make a 4-second black-and-white, photoreal shot looking down at evidence spread over a lit
+ light table. The table itself is the light source, glowing up through overlapping see-
+ through films, so stacked layers get darker where they overlap.
+
+ Layers and objects:
+
+ * A large clear sheet printed as an "Exhibit Index, Case 0152": columns of codes with small
+ black tags and grids of punched blocks.
+
+ * A dark film negative of the lighthouse with a big "C0152" and a dot matrix.
+
+ * Two or three smoked acetate sheets with grids and perforations, laid at angles.
+
+
+ * A fingerprint film, an "ARCHIVE" pass card with hazard stripes, an "EVIDENCE KEY" label,
+ two strips of 35mm negatives with sprocket holes, and a clear sheet of grease-pencil
+ circles, arrows and a question mark.
+
+ * Pieces of tape, a dark optical disc in a translucent sleeve, a black tablet, a film
+ canister on its side, a small black drive, a glass tumbler with dark liquid, wire paper
+ clips, and a magnifying loupe with a real glass lens that enlarges what is under it.
+
+
+ * Dust specks and stray fibres on the glass, plus fine dust hanging in the air.
+
+ It must not look fake: add a soft glow where the table shines through the films (halation),
+ a faint sheen on the films from a low side light, shallow depth of field so tall objects
+ blur, and a light vignette.
+
+
+ Animation:
+
+ * A spiral zoom: the camera rotates about 38 degrees around the centre while pushing about
+ a third closer.
+
+
+ * The films slide and turn very slightly, each in its own direction, and the disc rotates
+ slowly.
+
+
+ If any note is meant to be handwritten, draw it as real handwriting; mine came out in a
+ typed font.
+
+
+
+
+                                                        15 / 48
+14 Astronaut, Game Over
+An orange-suited astronaut seen from behind, sinking through dark teal haze above a small rocky planet. A
+glowing pixel-font menu flickers on above him: 'GAME OVER', 'CONTINUE?', 'YES', 'NO'.
+
+Best for     A lone figure sinking under a glowing retro game menu. Good for failure, endings, 'try again', burnout,
+             choices.
+
+You need     A model of the figure and the menu text.
+
+Length       5 seconds (150 frames).
+
+
+ Make a 5-second shot of an astronaut adrift, seen from behind, as if sinking underwater,
+ with a glowing retro game menu hanging above him. Use my astronaut_3d_model.blend, tinted
+ so the suit is orange. The model has no skeleton, so tilt and rotate him as one piece.
+
+
+ Composition: astronaut in the lower centre, about half the frame height; pixel-font text in
+ the upper centre, set back in the haze: "GAME OVER" large, then "CONTINUE?", then "YES" and
+ "NO" with a ">" cursor. Cyan-white, glowing.
+
+ Lighting: world-class and balanced, not harsh. A wide, soft glow falls from above through
+ dark teal haze and fades out gradually, catching his helmet and shoulders; a little cool
+ fill keeps his underside from going black. The sides of the frame are very dark for high
+ contrast. Fine dust drifts in the light.
+
+
+ Beneath him, a small rocky planet: clearly curved, with raised ridges and craters lit from
+ behind so the relief reads. Do not let it look cut off like a 3D object: wrap its edge in a
+ soft glowing mist that is densest at the surface and fades with height. Keep the mist light
+ enough that the curved horizon stays visible; in my final render the mist hid the horizon.
+
+
+ Animation:
+
+ * He rotates slowly and sinks a little over the whole shot.
+
+ * "GAME OVER" flickers on at about 0.6 s, "CONTINUE?" at about 1.9 s, "YES" and "NO" at
+ about 2.7 s, then the cursor at about 2.9 s.
+
+ * The cursor moves Yes, No, Yes, No every half second, and the selected option is brighter.
+
+ * The dust floats upward in two layers at different speeds, and the light shimmers gently.
+
+
+ * The camera drifts in very slightly.
+
+ Finish with a teal grade, strong soft bloom on the text and a deep vignette.
+
+
+
+
+                                                         16 / 48
+15 Astronaut Card
+A sci-fi collectible card rising and spinning among violet glass ribbons and crystal shards, then settling to face
+the camera as its cyan edge lights flicker on.
+
+Best for      A collectible card that rises, spins and settles among ribbons and crystals. Good for reveals, rankings,
+              'unlocked', character or product cards.
+
+You need      The artwork for the card face and the name plate text.
+
+Length        5 seconds (150 frames).
+
+
+ Make a 5-second shot of a sci-fi collectible card floating in dark violet-blue space,
+ surrounded by swirling glass ribbons and crystal shards. The card's artwork is a still from
+ my astronaut "Game Over" shot, cropped tall.
+
+
+ The card: a blue-steel metal frame with corner brackets, the astronaut art in the upper
+ part, a dark name plate below reading "ADRIFT", "GAME OVER / CONTINUE?" and "NO.000152",
+ three small white lights at the top, thin glowing cyan rails along the edges, and a thin
+ cyan light frame hovering just in front of it. Give the back of the card a proper design
+ too; mine was a plain dark slab.
+
+
+ Around it:
+
+ * Four or five long glossy ribbons in violet and blue, of different widths, swirling around
+ and behind the card, with one sweeping in front below the card. They must never cross the
+ artwork.
+
+ * About 70 small violet crystal shards drifting in the air, and a cluster of larger
+ crystals rising from the bottom of frame.
+
+ * A dark backdrop with a few small red marker crosses and a thin haze.
+
+
+ Lighting: a cool key from the front, violet and blue rim lights from the sides, a low
+ violet fill, and a bright light burst above and behind the card with rays in the haze. My
+ render was missing that burst.
+
+ Animation, as one cohesive movement:
+
+ * The card starts lying flat, low among the crystals. It rises while spinning about one and
+ a half turns, settles facing the camera at around 2.8 s, then hovers with a slow bob and
+ sway.
+
+ * As the face is revealed, the cyan rails flicker on and the light above surges, then eases
+ back.
+
+ * The ribbons orbit the card at different speeds and in different directions; every shard
+ drifts and tumbles slowly.
+
+
+ * The camera pushes in slowly.
+
+ Finish with a violet-blue grade, strong bloom with a slight horizontal streak, and a
+ vignette.
+
+
+
+
+                                                          17 / 48
+16 Shattered Glass Title Card
+A title card: a pane of glass shattering in front of a rusted lamp mechanism of gears and levers, shards flying
+toward the lens, with the title in a light serif on the left.
+
+Best for       A title card with glass breaking in front of a detailed mechanism. Good for episode titles, part openers,
+               thumbnails.
+
+You need       The title lines and what sits behind the glass. No models needed.
+
+Length         Still only. Never animated; the suggested move is 4 seconds (120 frames).
+
+
+  Make a title-card shot of a glass pane shattering in front of a rusted lighthouse lamp
+  mechanism. The mechanism fills the right two-thirds of the frame: a rusty back plate with
+  layered gears in iron, steel and brass at several depths, bridge bars with screws, bright
+  curved steel levers, a spring coil, rivets and copper wires dropping in from the top,
+  framed by rough concrete above and to the left with a warm bare bulb hanging nearby.
+
+  The glass: an impact point right of centre with radial and ring cracks. Shards near the
+  impact are blown toward the camera and tumbling, some missing to reveal the gears; far
+  shards stay in place with long cracks. Small fragments fly toward the lens and blur out of
+  focus, and glittering dust hangs in the air. The glass has smudges and dust specks so it
+  reads as real.
+
+
+  Lighting: a cool key from the upper right on the mechanism, a teal rim from the left, soft
+  panels reflected in the glass, a dark teal haze. Shallow depth of field focused on the
+  mechanism.
+
+  Title on the left: "THE POINT LIGHT" in a light serif, "PART ONE" and "CASE 0152" in bold
+  sans beneath, with a soft glow. Finish with a desaturated green-teal grade, bloom with a
+  horizontal streak, dust specks and a vignette.
+
+  If you animate it, I suggest 4 seconds: the shards drift and tumble outward in slow motion
+  while the camera pushes in and the title fades up.
+
+
+
+
+                                                            18 / 48
+17 Fingerprint Scan Widget
+A dark glossy device card on a navy background, with a fingerprint of glowing blue ridges and a scan line
+sweeping over it. Three glass tags pop in, ending with 'Access Granted'.
+
+Best for     A 3-second UI card for identity, security, login, verification or 'access granted' moments.
+
+You need     A reference image of the widget to match, and the text for the tags.
+
+Length       3 seconds (90 frames).
+
+
+ Using my Blender, build a 3-second motion graphic at 3840x2160, 30 fps (90 frames),
+ rendered in Cycles. I've attached a reference image; match its look closely.
+
+ Design: a dark navy background with soft blue glows, faint binary code top right and
+ bracket glyphs bottom left, and a few out-of-focus blue light dots. In the centre, a dark
+ glossy rounded-square device card with a recessed screen. The screen glows deep blue,
+ brightest in the middle, with a faint grid. On it, a fingerprint made of glowing blue
+ ridges with small gaps, a bright horizontal scan line with tick marks at each end, and
+ three small white ring markers on the ridges. Three floating dark-glass tags with thin
+ light borders overlap the card edges: "Identity Check / Ridge match 99.8%", "Encrypted
+ Session / AES-256 active", "Access Granted / Level 4 clearance", each with a small arrow. A
+ thin line connects the first tag to a marker. Under the screen: "Scanning..." and
+ "Verifying your identity". Ridges above the scan line are bright, ridges below are dimmer.
+
+ Animation: the card pops in with a slight overshoot and tilt (first half second), the
+ screen powers on, the ridges grow outward from the centre, the scan line slides out from
+ under the top bezel and sweeps down then back to the middle, the markers pop as the line
+ passes, the tags pop in one after another ending with "Access Granted", and the whole card
+ shrinks away in the last quarter second.
+
+ Make it high quality 3D with soft bloom and premium lighting. Save the project and renders
+ in my Downloads folder. Render one 4K frame first, compare it with my reference, fix
+ anything that doesn't match, then show me before rendering the full clip.
+
+
+
+
+                                                          19 / 48
+18 Map Scan Widget
+A charcoal card with a dot-matrix world map. A white bar sweeps down, turning the dots cyan as it passes,
+and three location pins pop in.
+
+Best for     A 3-second UI card for global reach, locations, network scans, 'verified from anywhere'.
+
+You need     A reference image, the pin locations, and the title and subtitle.
+
+Length       3 seconds (90 frames).
+
+
+ Using my Blender, build a 3-second motion graphic at 3840x2160, 30 fps (90 frames),
+ rendered in Cycles, in the same style as the fingerprint widget. I've attached a reference
+ image; match it closely.
+
+ Design: a near-black background with a faint teal tint and a few soft teal light dots. A
+ dark charcoal rounded card with a fine diagonal texture, a thin light border and a soft
+ sheen in the top right. In the upper part, a dot-matrix world map made of small grey dots.
+ A translucent teal rectangle covers the scanned part of the map, ending in a solid white
+ horizontal bar; dots inside the rectangle are bright cyan, dots outside stay grey. Three
+ glowing location pins: north-east Canada, central China, and Peru (the Peru pin sits below
+ the bar and glows greener). Bottom left: the title "Global Network Scan" in a clean medium-
+ weight sans serif, and under it in grey "Sign-in location verified against trusted regions
+ in real time".
+
+ Animation: the card pops in with overshoot, the map dots ripple in from the centre, the
+ title and subtitle fade and slide up, the white bar appears at the top of the map and
+ sweeps down to about 60% of the map height turning dots cyan as it passes, the pins pop in
+ as the bar reaches them, then the card shrinks away in the last quarter second.
+
+
+ Save the project and renders in my Downloads folder. Render one 4K frame, compare it with
+ my reference, fix anything that doesn't match, then show me before rendering the full clip.
+
+
+
+
+                                                           20 / 48
+19 Six-Digit Code Widget
+A navy card with a 3D padlock that spins in and snaps shut, above six input boxes where a verification code
+types in digit by digit.
+
+Best for       A 3-second UI card for verification codes, two-factor login, passwords and locks.
+
+You need       A reference image, the digits, and the text lines.
+
+Length         3 seconds (90 frames).
+
+
+  Using my Blender, build a 3-second motion graphic at 3840x2160, 30 fps (90 frames),
+  rendered in Cycles, in the same style as the other two widgets. I've attached a reference
+  image; match it closely.
+
+  Design: a dark navy background with soft blue glows left and right. A dark navy rounded
+  card with fine horizontal lines and blue glow at its right edge and bottom. At the top, a
+  real 3D padlock: glossy black shackle with long light reflections, matte black textured
+  body with an embossed keyhole emblem (do not copy the logo in my reference), the bottom of
+  the body fading into the card. Below it, the bold white title "6 digit code", then in grey
+  "Please enter the 6 digit verification code sent to +1 (555) 123-4567". Then six rounded-
+  square dark glass input boxes in a row; the active box has a white border and a blue text
+  cursor. Below: "Having trouble? Resend code in 30 sec".
+
+
+  Animation: the card pops in, the padlock spins in and the shackle snaps shut, the title and
+  text fade up, the boxes pop in one by one, then the digits 6, 3, 1, 4, 8, 2 type in one at
+  a time with the white active border sliding from box to box. The frame at "6 3 1" should
+  match my reference. The lock gives a small pulse when the code is complete, then the card
+  shrinks away.
+
+  Save the project and renders in my Downloads folder. Render one 4K frame at the "6 3 1"
+  moment, compare it with my reference, fix anything that doesn't match, then show me before
+  rendering the full clip.
+
+
+
+
+                                                            21 / 48
+20 Rendering the Three Widgets
+Not a shot: the render step for a set of clips. It renders them in the background, checks the first frames, and
+delivers an MP4 of each plus one joined file.
+
+Best for     Rendering several finished clips in one go and joining them.
+
+You need     The finished Blender projects.
+
+Length       Not a shot. Applies to any batch.
+
+
+ Render all three widget clips at 3840x2160, 30 fps. Run the render in the background so
+ Blender stays usable, keep my Mac awake while it runs, and check the first few finished
+ frames before letting it continue. When done, put an MP4 of each clip and one joined MP4 of
+ all three in my Downloads folder, and tell me exactly where every file is.
+
+
+
+
+                                                        22 / 48
+21 Puppet Master
+A hand reaching down from the top of frame, red threads tied from each fingertip to a wooden mannequin in a
+dark study. The mannequin rises as the fingers lift, and a vintage ID card reading 'DEBT' pops in beside it.
+
+Best for     A hand controlling a mannequin on strings, with an ID card that pops in and follows it. Good for control,
+             manipulation, debt, influence, 'who is really in charge'.
+
+You need     A reference image for the hand pose, a detailed arm or hand model, a background room scene, and the
+             card text. An ID card style reference is optional.
+Length       4 seconds (120 frames).
+
+
+ Using my Blender, build a 4-second cinematic shot at 3840x2160, 30 fps (120 frames),
+ rendered in Cycles. I've attached a reference illustration of a hand controlling a wooden
+ mannequin with strings. Match the hand position in it: back of the hand to camera, fingers
+ spread and hanging down, thumb out to the side.
+
+
+ Assets in my Downloads folder: "Fps Arms Pack [Updated] Blend" (use the bare right arm,
+ high-detail version, with its skin and normal textures) and "Wooden_Scne" (a wooden study
+ to use as the background). Do not model the hand yourself.
+
+ Scene: the hand reaches down from the top of frame. A dark red thread is tied in a loop
+ with a small knot around each fingertip. Below hangs a wooden artist's mannequin with wood
+ grain, ball joints, steel pins and small brass screw eyes. Threads run from thumb and pinky
+ to its wrists, index and ring fingers to its shoulders, middle finger to the top of its
+ head. Add fine hair to the back of the hand and forearm and visible skin texture so nothing
+ looks like fake 3D. Put the study behind them, out of focus: desk, chair, carpet,
+ bookshelves, a warm lamp. If any room textures are missing, replace them with dark wood
+ finishes.
+
+
+ Lighting: very dark and cinematic. Cool blue light from the window side with light haze in
+ the air, a warm lamp glow in the background, a warm side light on the mannequin so half of
+ it falls into shadow, and a teal light on the top of the hand.
+
+
+ Animation: the mannequin starts slumped with its head bowed. The fingers lift one after
+ another and its head and arms rise as if it is being brought to life, then it sways gently.
+ The threads stay attached the whole time. The camera starts wide and low, showing the whole
+ mannequin and the room, and pushes slowly forward, holding focus on the mannequin.
+
+
+ ID card: after one second, a small target ring appears on the mannequin's chest, a thin
+ white line draws out from it, and a laminated vintage ID card pops in beside him and
+ follows him as he moves. Style it like the ID card reference I attached (mint green
+ security paper, clear plastic sleeve, typed fields, ink stamp) but do not copy any real
+ name, logo or details from it. The photo is an eerie flash portrait of the mannequin itself
+ with its strings attached. The card says "DEBT" in large letters at the top and "-$24,000"
+ typed in red underneath, with small supporting fields: holder "MANNEQUIN, A.", status
+ "OWNED", an account number, a signature scribble and a red "PAST DUE" stamp.
+
+ Quality: everything sharp and detailed, with the hand, mannequin and card all in focus and
+ only the room blurred.
+
+
+ Output: save renders to my Downloads folder, not Documents, and tell me exactly where every
+ file is. First render one 4K frame of the pushed-in view with the card and one of the wide
+ opening, check them yourself, and show me. Then render the full animation in the background
+
+
+
+
+                                                           23 / 48
+with settings chosen so it finishes in under three hours, keep my Mac awake while it runs,
+and deliver a 4K 30 fps MP4 plus the individual frames.
+
+
+
+
+                                           24 / 48
+22 Map Route Trace
+A thin glowing red line tracing a voyage across an old paper map by lamplight, with pins dropping at each
+stop. The camera follows the line, rising until the whole route is in view.
+
+Best for      Journeys, invasions, trade and supply routes, road trips, migrations, 'how it got from A to B'.
+
+You need      A map image of the area (so the geography is right), the stops in order, and the label text for each stop.
+
+Length        6 seconds (180 frames).
+
+
+ Make a 6-second shot of a route being traced across an old paper map lying on a dark wooden
+ table, as if someone is planning a voyage by lamplight. Use the map image I supply as the
+ surface of the map so the geography is correct; do not draw the coastlines yourself.
+
+ Give the paper real texture: visible fibres, fold creases that catch the light, slightly
+ curled corners and a few faint stains. Around the map, partly out of frame: a brass
+ compass, a pencil and a pair of dividers.
+
+
+ The route is a thin glowing red line from Lisbon, down the coast of Africa, around the Cape
+ of Good Hope and up to Calicut. A small pin stands at each stop with an ink-style label
+ beside it, a bold place name with a lighter line under it: "Lisbon / July 1497", "Cape of
+ Good Hope", "Malindi", "Calicut / May 1498". Labels sit clear of the line and of each
+ other.
+
+ Animation:
+
+
+ * The camera starts close and low over Lisbon and travels along the route, slowly rising
+ and widening so the whole voyage is in frame by the end.
+
+
+ * The red line draws on just ahead of the camera, never behind it, following the path
+ smoothly with no kinks.
+
+
+ * Each pin drops in with a tiny bounce as the line reaches it, and its label fades up a few
+ frames later.
+
+ * In the last second the line arrives at Calicut and the final pin gives one soft pulse.
+
+
+ Lighting: one warm lamp from the upper left raking across the paper so the creases and
+ fibres show, a faint cool fill, and shallow depth of field that follows the tip of the
+ line. Finish with a warm grade, very light grain and a gentle vignette.
+
+ Keep the line the same thickness from start to finish. Show me a still from the halfway
+ point before rendering.
+
+
+
+
+                                                           25 / 48
+23 Bar Chart Rise
+Five glass bars rising from a glossy black floor, each with its number counting up. The last and tallest is gold.
+
+Best for     Growth, revenue, subscribers, rankings by size, 'look how much bigger this one is'.
+
+You need     The exact numbers, their labels, the unit, and which bar is the point of the shot.
+
+Length       5 seconds (150 frames).
+
+
+ Make a 5-second shot of a bar chart built as real objects: five tall glass bars standing in
+ a row on a glossy black floor in a dark studio, like a product shot of a statistic.
+
+
+ The bars show yearly values, left to right: 2021 = 12, 2022 = 18, 2023 = 31, 2024 = 47,
+ 2025 = 82 (thousand subscribers). Each bar's height must be exactly proportional to its
+ number, measured from the floor. Under each bar, a small year label on the floor; above
+ each bar, its value in a clean medium-weight sans serif. The first four bars are smoked
+ grey glass with a faint inner glow. The 2025 bar is the point of the shot: warm gold,
+ brighter, with light spilling onto the floor around it.
+
+
+ A thin grid of faint lines on the back wall gives the heights something to read against.
+ Title low on the left: "Subscribers by year", with a lighter line under it: "thousands".
+
+ Animation:
+
+
+ * The bars rise from the floor one after another, left to right, each taking about half a
+ second and settling with a very slight overshoot.
+
+ * The number above each bar counts up as it rises and stops on the exact value.
+
+
+ * The gold bar rises last and tallest; as it settles, its glow surges once and then holds.
+
+
+ * The camera pushes in slowly and drifts a few degrees to the right, ending with the gold
+ bar slightly off centre.
+
+
+ Lighting: one large soft source from above, a cool rim from behind so the glass edges
+ catch, and soft reflections of the bars in the floor. Use a long lens so the bars do not
+ distort. Finish with a cool grade, soft bloom on the gold bar and a light vignette.
+
+ Check the heights against the numbers before you show me a still of the final frame.
+
+
+
+
+                                                          26 / 48
+24 Line Graph Draw
+A glowing cyan line graph drawing itself in dark space, slowing through a sharp drop and recovering to a new
+high, with two callouts.
+
+Best for      Stock prices, trends, crashes and recoveries, 'then this happened'.
+
+You need      The data points (or a file of them), the axis labels, and the moments to call out.
+
+Length        5 seconds (150 frames).
+
+
+ Make a 5-second shot of a line graph drawing itself in dark space, like a market chart
+ hanging in the air of a trading room at night. Use the data points I give you and plot them
+ exactly; do not invent or smooth the curve.
+
+ The chart: a faint grid of thin lines receding slightly into the dark, with small axis
+ labels in grey. The line itself is a thin, bright cyan stroke with a soft glow, and a faint
+ translucent fill beneath it that fades toward the floor. A small bright dot leads the tip
+ of the line. The data climbs steadily, drops sharply about two-thirds of the way across,
+ then recovers to a new high.
+
+
+ Two callouts only, each a thin leader line to a small label with a bold line and a lighter
+ line under it: at the bottom of the drop, "Low / -38% in six weeks"; at the final point,
+ "New high / +112% overall". Title top left: "Halden Index".
+
+ Out-of-focus points of light and a few dim screens sit far behind the chart so it does not
+ float on black.
+
+
+ Animation:
+
+ * The line draws left to right, led by the dot. It moves quickly through the steady climb,
+ slows as it reaches the drop so the fall can be felt, then speeds up again through the
+ recovery.
+
+
+ * The fill beneath follows a few frames behind the line.
+
+ * The "Low" callout snaps on as the dot reaches the bottom, and the line colour dips
+ briefly to red there before returning to cyan.
+
+
+ * The "New high" callout appears as the line finishes, and the dot pulses once.
+
+ * The camera drifts slightly to the right and pushes in a little, staying nearly square to
+ the chart.
+
+
+ Finish with a cool teal grade, soft bloom on the line only, and a gentle vignette. Keep the
+ glow light enough that the shape of the line stays crisp.
+
+
+
+
+                                                           27 / 48
+25 Timeline Rail
+A brushed-steel rail running through a dark room with four glowing milestone cards. The camera travels along
+it and each card lights as it arrives.
+
+Best for      Histories, company stories, 'how we got here', any sequence of dated events.
+
+You need      The dates and a short headline for each, plus an image per milestone if you have them.
+
+Length        6 seconds (180 frames) for four milestones. Add about a second per extra milestone.
+
+
+  Make a 6-second shot of a timeline built as a physical object: a long brushed-steel rail
+  running left to right through a dark room, with engraved tick marks along it and four
+  milestones standing on it. The camera travels along the rail from the first milestone to
+  the last.
+
+
+  Each milestone is a small upright card of frosted glass on a thin metal stem, lit from
+  within: a large year at the top, a bold headline under it and one lighter line beneath. The
+  four cards: "1969 / Founded in a garage / Two people, one workbench"; "1984 / First product
+  ships / 400 units, all by hand"; "2007 / Goes global / Offices in nine countries"; "2025 /
+  One million customers / And still counting". Space the cards evenly along the rail and turn
+  each one to face the camera as it passes.
+
+
+  Between the cards the rail carries small engraved year ticks. A thin line of light runs
+  inside the rail and fills from left to right as the camera moves, so the path already
+  travelled glows. The floor is dark and glossy and reflects the cards; a soft haze hangs in
+  the room.
+
+
+  Animation:
+
+  * The camera tracks sideways along the rail at an eased, steady pace, pausing very slightly
+  at each card so it can be read.
+
+
+  * Each card lights up as the camera arrives, its text fading up over a few frames, and dims
+  a little once passed.
+
+  * The light in the rail fills in step with the camera.
+
+
+  * The move ends on the last card, slightly closer, as it brightens fully.
+
+
+  Lighting: dark and moody, with the cards as the main light sources, a cool rim along the
+  top of the rail and a warm glow far behind. Shallow depth of field so the next card is soft
+  until the camera reaches it. Add light motion blur for the travel. Finish with a cool
+  grade, soft bloom on the cards and a gentle vignette.
+
+
+  Every card must be fully readable for about a second.
+
+
+
+
+                                                         28 / 48
+26 Crowd Statistic
+One hundred small grey figures in a grid, seen from above. Ten light up amber one by one as a big '1 in 10'
+counts up.
+
+Best for     'One in ten', percentages of people, survey results, population comparisons.
+
+You need     The exact statistic and its wording. A low-detail figure model is optional; simple faceted figures can be built.
+
+Length       5 seconds (150 frames).
+
+
+ Make a 5-second shot of a statistic shown as people: exactly 100 small figures standing in
+ a ten-by-ten grid on a dark floor, seen from a high three-quarter angle, where 10 of them
+ light up.
+
+
+ The figures are simple, faceted, matte grey statues, all the same model, each turned a few
+ degrees differently and varying slightly in height so the crowd does not look copied. They
+ cast soft shadows on a dark, slightly glossy floor that fades into black haze at the edges.
+
+ Ten figures, scattered across the grid and not grouped together, turn a warm glowing amber
+ and light the floor and their neighbours around them. Count the figures: there must be
+ exactly 100, and exactly 10 lit.
+
+
+ Text, upper left, in a clean sans serif: a very large "1 in 10", and under it a lighter
+ line, "people in this room".
+
+
+ Animation:
+
+
+ * The shot opens on the grey crowd in dim light.
+
+ * The ten amber figures switch on one after another over about a second and a half, each
+ with a quick flicker before holding.
+
+
+ * As each one lights, the big number counts: 1, 2, 3 up to 10, then the text settles to "1
+ in 10".
+
+ * The camera pushes in slowly and drifts a few degrees around the crowd.
+
+
+ Lighting: a large soft cool source from above, a faint rim from behind to separate the
+ heads from the floor, and the amber figures as real light sources. Shallow depth of field,
+ focused a third of the way into the crowd. Finish with a cool desaturated grade, soft bloom
+ on the amber and a vignette.
+
+
+
+
+                                                          29 / 48
+27 Versus Comparison
+Two phones on matching pedestals, split by a line of light, one lit blue and one orange. Three rows of stats
+grow outward from the centre.
+
+Best for     A versus B: two products, two options, two eras, before and after.
+
+You need     The two subjects (models, or simple objects that can be built), the stats to compare, and which side wins, if
+             either.
+
+Length       5 seconds (150 frames).
+
+
+ Make a 5-second shot comparing two phones side by side, like the title card of a head-to-
+ head review. Both are original designs with no real brand marks.
+
+ Layout: the frame is split down the middle by a thin vertical line of white light. On the
+ left, a phone on a low black pedestal, lit cool blue. On the right, a second phone on a
+ matching pedestal, lit warm orange. Both phones are the same size in frame, at the same
+ angle, mirrored toward the centre, with identical lighting setups apart from the colour.
+
+ Names above each: "AURA 5" on the left, "NOVA X" on the right, in a bold sans serif.
+ Between them, three rows of stats, each a label in the centre with a value and a thin
+ horizontal bar on each side, growing outward from the centre line: "Battery: 4,900 mAh /
+ 5,200 mAh", "Weight: 187 g / 201 g", "Price: $799 / $899". Each bar's length is
+ proportional to its value. In each row the better value is brighter.
+
+ The floor is dark and glossy with soft reflections; a faint haze carries the two colours
+ toward the middle where they meet.
+
+
+ Animation:
+
+ * The centre line draws from top to bottom, then the two phones rise into the light on
+ their pedestals at the same moment, each turning a few degrees.
+
+
+ * The names fade up, then the three stat rows appear one after another, bars growing
+ outward and numbers counting up to their exact values.
+
+ * As each row finishes, the better side's value brightens.
+
+
+ * The camera pushes in slowly, staying centred on the dividing line.
+
+
+ Finish with a clean, high-contrast grade, soft bloom on the centre line and a light
+ vignette. Keep both sides equally sharp and equally well lit.
+
+
+
+
+                                                         30 / 48
+28 Product Turntable
+A matte black bottle on wet dark stone, lit with long clean highlights down its edges. It turns slowly as a band
+of light sweeps across the label.
+
+Best for     A hero shot of a product: bottle, can, box, device, shoe, watch. Ads, launches, sponsor segments.
+
+You need     A 3D model of the product, or for simple shapes (bottle, can, box) the label artwork as an image plus the
+             dimensions. Brand colours if exact colour matters.
+
+Length       5 seconds (150 frames).
+
+
+ Make a 5-second hero shot of a product: a matte black glass bottle of cold brew coffee
+ standing on a dark wet stone surface in a studio. Use the label artwork I supply and wrap
+ it around the bottle exactly as designed, the right way round and not stretched. The brand
+ on the label is "NORTH".
+
+
+ Make it look like a high-end drinks commercial. The bottle has a brushed metal cap, fine
+ condensation on the glass with a few larger drops that have run down and left trails, and a
+ slightly rough matte finish that catches light along its edges. The stone beneath is dark
+ slate with a thin film of water, so the bottle reflects in it softly.
+
+
+ Lighting is the point of this shot: two tall, narrow soft lights, one each side and
+ slightly behind, to draw long clean highlights down the edges of the bottle; a large dim
+ soft source overhead for the cap and shoulders; a faint warm glow low in the background so
+ it is not black. Nothing in the frame is flatly lit.
+
+ Animation:
+
+
+ * The bottle turns slowly, about 30 degrees over the shot, while the camera drifts a few
+ degrees the other way and pushes in slightly.
+
+ * A narrow band of light sweeps once across the label from left to right, between about 1.5
+ and 3 seconds, making the print catch.
+
+
+ * One drop of condensation breaks free and runs down the glass.
+
+ * Focus stays on the label throughout.
+
+
+ Use a long lens, like a product photographer would, so the bottle does not distort. Shallow
+ depth of field with a soft, dark, out-of-focus background. Finish with a rich, slightly
+ warm grade, very little grain and a gentle vignette.
+
+ Show me a still with the label facing camera so I can check it reads correctly.
+
+
+
+
+                                                         31 / 48
+29 Exploded View
+A flashlight hovering over a workbench and sliding apart into its parts along one line, each part getting a label.
+
+Best for     Showing what something is made of: devices, tools, machines, layered materials, 'here is how it works
+             inside'.
+
+You need     A model with separate parts, or a simple hard-surface object that can be built part by part. The part names
+             for the labels.
+
+Length       6 seconds (180 frames).
+
+
+ Make a 6-second shot of a handheld flashlight separating into its parts in mid-air, like a
+ technical drawing brought to life. Build each part as a proper solid object with thickness,
+ so it holds up when seen from the inside.
+
+ The parts, front to back along one straight axis: a knurled lens ring, a glass lens, a
+ polished reflector cone, an LED module on a small circuit board, a spring, a battery, the
+ anodised aluminium body tube, and a tail cap with a rubber button. Materials should be
+ distinct and real: brushed and knurled metal, clear glass, mirror reflector, green circuit
+ board with tiny components, matte battery wrap.
+
+ Setting: a dark workshop, out of focus, with a soft pool of light on a workbench below so
+ the object is not floating on black. Fine dust hangs in the light.
+
+
+ Animation:
+
+ * The flashlight starts fully assembled, turned three-quarters to camera, hovering just
+ above the bench.
+
+
+ * Over about two seconds the parts slide apart along the axis, front parts first, each
+ easing to a stop with even gaps between them. Nothing passes through anything else.
+
+ * As each part settles, a thin white leader line draws out to a small label, a bold name
+ with a lighter line under it: "Lens ring / knurled aluminium", "Reflector / polished cone",
+ "LED module / 1,200 lumens", "Battery / rechargeable", "Body / anodised tube", "Tail cap /
+ switch".
+
+ * The whole exploded assembly rotates slowly, about 15 degrees, and the camera pushes in a
+ little.
+
+
+ * In the final half second the LED glows on and light passes through the lens.
+
+ Lighting: a soft key from the upper left, a cool rim from behind to outline every edge, a
+ low warm kicker. Labels stay square to the camera and never cross the parts. Finish with a
+ neutral, slightly cool grade, soft bloom on the LED and a light vignette.
+
+
+
+
+                                                         32 / 48
+30 Logo Reveal
+Your logo as a dark metal object in near darkness. A beam of light sweeps across, its edges catch, and its
+face warms to your brand colour.
+
+Best for     Channel intros, brand stings, sponsor cards, end cards.
+
+You need     The logo as a vector file (SVG) or a clean high-resolution image, your brand colours, and a tagline if
+             wanted.
+
+Length       4 seconds (120 frames).
+
+
+ Make a 4-second logo reveal. Import my logo from the file I supply and use its exact shape;
+ do not redraw or restyle it. Use my brand colours exactly as given.
+
+ The logo is built as a real object: extruded slightly, in brushed dark metal with thin
+ polished edges, standing upright in a dark space above a glossy black floor. Keep the bevel
+ small so thin lines and small details in the logo stay crisp.
+
+
+ Animation:
+
+ * The shot opens in near darkness with only faint haze visible.
+
+
+ * A narrow beam of light sweeps across from left to right, catching the polished edges of
+ the logo so its outline appears as a moving line of highlights before the face is seen.
+
+ * Behind the sweep, the face of the logo warms up to its brand colour, as if it were
+ powering on, and reflects in the floor.
+
+
+ * A handful of fine sparks or dust motes drift up past it and fade.
+
+ * The logo is fully revealed by 2.5 seconds and then holds, perfectly still and readable,
+ while the camera pushes in very slightly.
+
+
+ * The tagline fades up beneath it in a clean, light sans serif at about 2.8 seconds:
+ "Stories worth the watch".
+
+ Lighting: a cool rim from behind to separate the logo from the dark, the sweeping key
+ light, and a soft low fill so the face is never black. Keep the logo centred with generous
+ space on every side. Finish with soft bloom on the brightest edges, very little grain and a
+ gentle vignette.
+
+ Show me the final held frame first so I can check the logo is exact.
+
+
+
+
+                                                         33 / 48
+31 Kinetic Quote
+A sentence arriving word by word as large solid letters on a dark floor, with one key word in glowing amber.
+
+Best for     A quote, a hook line, a key sentence from the voiceover, chapter statements.
+
+You need     The exact words. A voiceover file or word timings if the words should land on the speech.
+
+Length       5 seconds (150 frames) for about ten words. Longer lines need longer shots.
+
+
+ Make a 5-second shot of a sentence arriving word by word as large, solid letters, like a
+ title sequence. The words are: "Nobody notices the edit. Everybody feels it."
+
+
+ Set the type in a heavy, clean sans serif as real objects with a little thickness, in a
+ matte off-white material, standing on a dark floor that picks up soft shadows and a faint
+ reflection. Lay it out on two lines, broken at the full stop: "Nobody notices the edit."
+ above, "Everybody feels it." below. The word "feels" is the point of the sentence: give it
+ a warm amber colour and a soft glow of its own.
+
+
+ Background: deep charcoal, with a soft pool of light behind the text and fine dust in the
+ air, so the words sit in a space and not on a flat colour.
+
+
+ Animation:
+
+
+ * The first line arrives word by word over about 1.4 seconds. Each word drops into place
+ from slightly above with a small settle, a few frames after the one before.
+
+
+ * A short beat of stillness, about a third of a second.
+
+
+ * The second line arrives the same way, and "feels" lands last with a slightly stronger
+ settle as its glow comes up.
+
+ * Everything then holds, fully readable, for the final second and a half.
+
+
+ * The camera pushes in slowly for the whole shot and drifts a few degrees, enough to feel
+ the depth of the letters.
+
+ If I give you a voiceover, land each word on the moment it is spoken instead of using these
+ timings.
+
+
+ Lighting: a soft key from the upper left so the letters cast gentle shadows, a cool rim on
+ their top edges, and the amber word lighting the floor around it. Keep every letter sharp:
+ no shallow focus across the text. Keep the text well inside the frame. Finish with a light
+ vignette and very little grain.
+
+
+
+
+                                                        34 / 48
+32 Lower Third Overlay
+A slim frosted-glass name tag that slides in at the lower left, holds and exits. Rendered with a transparent
+background so it sits over your footage.
+
+Best for     Name tags, location tags, subscribe prompts, source credits: anything laid over existing footage.
+
+You need     The text lines, the brand colour, and which corner it sits in.
+
+Length       4 seconds (120 frames).
+
+
+ Make a 4-second lower-third name tag that I can lay over my own footage. Render it with a
+ transparent background, with nothing behind the graphic at all: no backdrop, no floor, no
+ haze, no vignette and no grain.
+
+
+ Design: in the lower left of the frame, a slim horizontal bar of dark frosted glass with
+ softly rounded corners and a thin light edge. At its left end, a short vertical accent line
+ in my brand colour. On the bar, two lines of text in a clean sans serif: the name in bold
+ white, "Maya Okafor", and under it in lighter grey, "Marine Biologist". Keep it inside the
+ safe area, well away from the left and bottom edges, and large enough to read on a phone.
+
+
+ Give it real depth and light so it does not look like a flat sticker: a soft highlight
+ along the top edge of the glass, a faint glow from the accent line, and a gentle sheen that
+ moves across the bar once.
+
+
+ Animation:
+
+
+ * The accent line draws upward first, over a few frames.
+
+ * The glass bar slides out from behind it to the right, with a slight overshoot, and
+ settles.
+
+
+ * The name fades and slides up into place, then the title a few frames later.
+
+ * A soft sheen passes across the bar once at about 1.5 seconds.
+
+
+ * It holds until 3.3 seconds, then exits in reverse order, quicker than it arrived.
+
+
+ Deliver it as a PNG image sequence with an alpha channel, plus a video file with alpha if
+ you can make one. Do not deliver it as a normal MP4, because that cannot hold transparency.
+ Before the full render, show me one frame placed over a bright image and over a dark image
+ so I can check the edges are clean on both.
+
+
+
+
+                                                           35 / 48
+33 Phone Screen Mockup
+A phone floating in a dark room while a text conversation appears bubble by bubble. The camera pushes in
+until the screen nearly fills the frame.
+
+Best for      Text conversations, notifications, a post going viral, an app demo, vertical short-form hooks.
+
+You need      The messages or notifications in order, or a screen recording to play on the screen.
+
+Length        5 seconds (150 frames). Works in vertical (2160x3840) as well as horizontal.
+
+
+  Make a 5-second shot of a phone floating upright in a dark room while a text conversation
+  appears on its screen, one message at a time. The phone is an original, generic design with
+  no logos, and the messaging screen is an original, simple interface, not a copy of any real
+  app.
+
+
+  The phone: thin dark metal frame, glass front with a faint fingerprint smudge and a soft
+  reflection of a window, tilted a few degrees back and turned slightly so it has depth. The
+  screen is the brightest thing in the frame and lights the air around it.
+
+
+  On screen: a plain dark chat view with a contact name at the top, "Sam", and messages in
+  rounded bubbles, grey on the left for Sam and blue on the right for the reply. The
+  messages, in order: "you up?" (left), "barely. why" (right), "check the news" (left),
+  "which news" (right), "all of it." (left). Text is large enough to read easily.
+
+
+  Background: a dark bedroom, far out of focus, with one warm lamp and a cool glow from a
+  window, and a little dust in the air.
+
+  Animation:
+
+
+  * The screen wakes from black in the first few frames.
+
+
+  * Each message pops in from the bottom with a small bounce, pushing the earlier ones up,
+  about 0.7 seconds apart. Before each of Sam's messages, a typing indicator of three dots
+  shows for a moment.
+
+
+  * The phone drifts and sways very slightly, as if held by an unseen hand.
+
+
+  * The camera pushes in slowly; by the last message the screen fills most of the frame.
+
+  * On the final message the screen light flickers once.
+
+
+  Lighting: the screen as the key light, a cool rim along one edge of the phone, the warm
+  lamp as a soft background glow. Keep reflections on the glass faint so the text is never
+  hidden. Finish with a cool grade, soft bloom on the screen and a vignette.
+
+
+  If I give you a screen recording instead, play it on the screen at its real speed,
+  uncropped and unstretched.
+
+
+
+
+                                                           36 / 48
+34 Photo Parallax
+Your still photograph, separated into layers so the camera can push in with real depth, presented as a
+physical print with dust drifting in front.
+
+Best for       Bringing a still photograph to life: historical photos, portraits, family archives, any image you already have.
+
+You need       The photograph, at the highest resolution you have, which you own or which is free to use.
+
+Length         6 seconds (180 frames).
+
+
+  Make a 6-second shot that brings a still photograph to life with depth. Use the photograph
+  I supply exactly as it is; do not change what it shows, add people or objects, or alter
+  faces.
+
+
+  Separate the photo into three or four layers by distance: the main subject in front,
+  anything in the middle ground, and the background. Place them at slightly different depths
+  so they shift against each other when the camera moves. Where the subject has been lifted
+  off the background, fill in the hidden area behind it so no stretched or smeared edge
+  shows. Keep people as flat layers; do not push faces into relief.
+
+
+  Present it as a physical photographic print: a slightly glossy surface with fine paper
+  grain, a thin white border, soft edge wear and one small crease in a corner. The print sits
+  in dark space with a faint warm glow behind it.
+
+
+  Add life in front of the image, not in it: fine dust drifting slowly between the layers, a
+  soft flicker in the light as if from an old projector, and a very slight gate weave.
+
+  Animation:
+
+
+  * The camera pushes in slowly toward the subject's face or the centre of interest, and
+  drifts a small distance to one side, just enough for the layers to separate.
+
+  * Dust drifts across at two depths and speeds.
+
+
+  * The light breathes very gently.
+
+
+  * Focus starts soft on the border of the print and settles onto the subject in the first
+  second.
+
+  Keep the camera move small. If any edge stretches or doubles, reduce the move rather than
+  hiding it. Finish with a grade that respects the original photograph (leave black and white
+  as black and white), very light grain and a soft vignette.
+
+  Show me the first and last frames side by side so I can check the edges before rendering.
+
+
+
+
+                                                             37 / 48
+35 Newspaper Headline
+A freshly printed newspaper landing on a stack. The camera pushes in on the headline and a red pencil
+circles the key words.
+
+Best for     'It made the news', dated events, public reaction, turning points in a story.
+
+You need     The headline, the date, and a subheading. A photograph for the front page is optional.
+
+Length       4 seconds (120 frames).
+
+
+ Make a 4-second shot of a freshly printed newspaper landing on a stack, with the camera
+ pushing in on the headline. The newspaper is an original, generic design: do not use any
+ real newspaper's name or layout.
+
+
+ The front page: a masthead reading "THE HARBOUR COURIER" in a classic serif, a thin rule
+ beneath it with the date "MONDAY, 13 NOVEMBER 1961" and "PRICE 4d". A large bold headline
+ across the full width: "LIGHTHOUSE LAMP BURNS AGAIN AFTER NINE YEARS". A subheading
+ beneath: "Keeper's post empty since 1952; harbour board to investigate". One halftone
+ photograph of a lighthouse, and columns of small body text that are real, plain sentences,
+ small enough that they are texture and not the story.
+
+ Make it real newsprint: slightly grey, soft paper with visible fibres; ink that has bled a
+ little into the page; halftone dots in the photograph; a horizontal centre fold; corners
+ that lift slightly. The stack beneath is a dozen identical copies, slightly offset, tied
+ with twine, on a worn wooden counter.
+
+ Animation:
+
+
+ * The top copy drops onto the stack from just above frame, lands with a small slide and a
+ slight bounce of its corners, and settles in the first second.
+
+
+ * The camera starts wide enough to see the stack and counter, then pushes in and tilts down
+ until the headline fills the frame.
+
+
+ * Focus racks from the masthead to the headline as the camera arrives.
+
+
+ * In the last second, a red grease-pencil circle draws itself around the words "BURNS
+ AGAIN".
+
+
+ Lighting: one warm practical lamp from the upper right raking low across the paper so the
+ fold and fibres show, a cool dim fill from a window, and dust in the lamp beam. Shallow
+ depth of field. Finish with a warm, slightly faded grade, very light grain and a vignette.
+
+
+
+
+                                                           38 / 48
+36 Retro TV with Footage
+An old tube television in a dark living room playing your clip, its light flickering over the carpet. The camera
+pushes in until the screen fills the frame.
+
+Best for      Presenting your own clip or image as archive: news reports, old ads, memories, 'as seen on TV'. Also a
+              transition into footage.
+
+You need      The video clip or image to show on the screen.
+
+Length        5 seconds (150 frames).
+
+
+  Make a 5-second shot of an old cathode-ray television in a dark living room, playing the
+  clip I supply on its screen. The television is a generic 1980s design with no brand marks:
+  a wood-effect cabinet, a curved glass screen, two dials, a speaker grille and a telescopic
+  aerial.
+
+
+  Play my clip on the screen at its real speed. Crop it to fit the screen's shape; do not
+  stretch it. Treat the picture like a real tube: gently curved glass, fine horizontal scan
+  lines, slightly soft focus, a little colour fringing at the edges, and a faint reflection
+  of the room on the glass that never hides the picture.
+
+
+  The room: dark, lived-in, mostly out of focus. A patterned carpet, the corner of an
+  armchair, a side table with a lamp that is switched off. The television is the main light
+  source, and its changing picture throws shifting coloured light onto the carpet, the chair
+  and the dust in the air.
+
+
+  Animation:
+
+  * The shot opens wide and low, with the television small in the room.
+
+
+  * The camera pushes steadily toward the screen for the whole shot, until the screen nearly
+  fills the frame at the end, so I can cut straight into the footage.
+
+
+  * In the first half second the picture rolls once and steadies, as if the set had just been
+  switched on.
+
+
+  * The light the screen casts on the room changes in step with the clip.
+
+
+  * A very slight flicker runs through the picture throughout.
+
+  Lighting: the screen as key, a faint cool glow from a curtained window, deep shadows
+  elsewhere. Finish with a warm, slightly soft grade, bloom on the screen and a vignette.
+  Keep the scan lines and curvature subtle enough that the clip is clearly visible.
+
+
+  Check that the clip is actually playing, not frozen, in the first rendered frames.
+
+
+
+
+                                                         39 / 48
+37 War Room Table
+A planning table under a low hooded lamp, with wooden blocks sliding across a map and a grease-pencil
+arrow drawing the route.
+
+Best for     Battles, campaigns, strategy, competition between companies, any plan with moving pieces.
+
+You need     A map image of the area, the starting positions, and the moves in order. For real events, your own sourced
+             positions.
+
+Length       6 seconds (180 frames).
+
+
+ Make a 6-second shot of a planning table in a dim operations room, with a large map spread
+ across it and wooden blocks being moved to show a plan unfolding. Use the map image I
+ supply as the surface of the map, and place and move the pieces only as I describe; do not
+ invent positions.
+
+
+ The table: a large paper map under a sheet of scratched clear acetate, pinned at the
+ corners, with grease-pencil notes on the acetate in real handwriting. On it: a group of
+ blue wooden blocks in the south, a group of red wooden blocks along a ridge in the north,
+ small flag pins on key points, a wooden pointer stick, a ruler and a mug at the table's
+ edge. The blocks are painted wood with chipped edges and unit markings.
+
+ The plan: the blue blocks advance north in two groups. One group moves straight toward the
+ ridge and stops short of it. The other swings wide to the east, around the end of the
+ ridge, and arrives behind the red blocks.
+
+
+ Animation:
+
+ * The camera starts low at the southern edge of the table, looking across the map, and
+ glides forward and slightly upward.
+
+
+ * The first blue group slides north and stops, each block easing to rest, none touching
+ another.
+
+ * A thin blue grease-pencil arrow draws itself along the wide eastern route, and the second
+ blue group follows it around the ridge.
+
+
+ * As the second group arrives, the red blocks turn to face it and one small red flag pin
+ tips over.
+
+ * The pointer stick's shadow moves across the map as an overhead lamp sways very slightly.
+
+
+ Lighting: one hooded lamp hanging low over the table, warm and tight, with the room beyond
+ falling to black; faint cigarette-smoke haze in the beam; a cool dim fill from a doorway.
+ Shallow depth of field focused on the moving blocks. Finish with a warm, desaturated grade,
+ very light grain and a strong vignette.
+
+
+ Keep the arrow thin so the map stays readable.
+
+
+
+
+                                                        40 / 48
+38 Terrain Flyover
+A flight over a mountain ridge at dawn that reveals the valley beyond, with thin lines of light marking three
+locations.
+
+Best for     Landscapes, borders, expeditions, where something is, the scale of a place.
+
+You need     For a real place, elevation data or a height map of it, and the points to mark. For an invented place, just a
+             description.
+
+Length       6 seconds (180 frames).
+
+
+ Make a 6-second flight over a mountain landscape at dawn, ending on a marked location in
+ the valley beyond. If I give you elevation data for a real place, build the terrain from it
+ exactly. If I do not, build an invented range and do not label it as a real place.
+
+
+ The terrain must not look like smooth plastic. Give it fine detail on top of the large
+ shapes: rock faces on steep slopes, scree below them, snow on the highest ground and in
+ shaded gullies, dark forest in the lower valleys, and a pale river on the valley floor.
+ Colour and roughness change with height and with how steep the ground is.
+
+
+ Atmosphere gives it scale: thin mist lying in the valleys, haze that makes distant ridges
+ paler and bluer than near ones, and a few low clouds below the peaks. The sun is low and to
+ one side, so every ridge throws a long shadow and the slopes facing it glow warm.
+
+
+ Three location markers, each a thin vertical line of light rising from the ground with a
+ small label at its top, a bold name with a lighter line under it: "Base camp / 2,150 m",
+ "The col / 3,480 m", "Summit / 4,206 m". Labels always face the camera and stay clear of
+ the terrain.
+
+
+ Animation:
+
+
+ * The camera starts low behind a near ridge, with the valley hidden.
+
+ * It rises and flies forward over the ridge, and the valley and far peaks are revealed.
+
+
+ * It continues in a slow, gentle arc toward the summit marker, descending slightly.
+
+
+ * Each marker's line draws upward and its label fades on as it comes into clear view.
+
+ * Mist drifts very slowly along the valley.
+
+
+ Use a moderately wide lens for scale, light motion blur, and a steady, eased flight with no
+ sudden turns. Finish with a natural grade, cool shadows and warm highlights, very little
+ grain and a gentle vignette.
+
+
+
+
+                                                          41 / 48
+39 City at Night
+A glide over an invented city at night toward one tower, where a line of cyan light draws up its corner and a
+label appears.
+
+Best for     Economy, technology, scale, 'the city never sleeps', establishing shots, one company among many.
+
+You need     The mood, and the label for the highlighted building if there is one. No models needed.
+
+Length       5 seconds (150 frames).
+
+
+ Make a 5-second shot gliding over an invented city at night toward one tower that stands
+ out from the rest. Do not copy any real skyline or landmark.
+
+
+ Build the city so it does not look like boxes on a grid: buildings of many heights and
+ widths, some stepped back as they rise, with rooftop detail (water tanks, plant rooms,
+ aerials, parapets, a few red warning lights). Windows are lit at random, most dark, the lit
+ ones in a mix of warm white, cool white and a few amber, some with blinds half down. Far
+ below, streets carry soft streaks of white and red light. Thin low cloud drifts between the
+ taller buildings and catches the glow from below.
+
+ The sky is not black: a deep blue above, with a band of warm sodium glow at the horizon and
+ haze that makes distant buildings paler.
+
+
+ One tower near the centre is the subject: taller than its neighbours, darker glass, with a
+ thin vertical line of cyan light up one corner. A small label floats beside its top,
+ connected by a thin leader line, a bold name with a lighter line under it: "Halden Tower /
+ 61 floors, one tenant".
+
+
+ Animation:
+
+
+ * The camera glides forward over the rooftops, slightly descending, with near rooftops
+ passing close underneath for a strong sense of speed and depth.
+
+
+ * It curves gently so the tower moves to the centre of frame.
+
+
+ * The cyan line on the tower draws upward from street to roof between 1.5 and 3 seconds,
+ and the label fades on as it finishes.
+
+
+ * Red rooftop lights blink slowly, out of step with each other.
+
+
+ * Cloud drifts slowly across.
+
+ Use a moderately wide lens, light motion blur, and depth of field that keeps the tower
+ sharp. Finish with a cool blue and warm amber grade, soft bloom on the brightest lights,
+ very little grain and a vignette.
+
+
+
+
+                                                         42 / 48
+40 Neural Network
+A drift through hundreds of glowing nodes joined by fine threads. Pulses of light travel across until one cluster
+turns gold.
+
+Best for     Artificial intelligence, the brain, ideas connecting, the internet, how information spreads.
+
+You need     The idea to show, and one label if wanted. No models needed.
+
+Length       5 seconds (150 frames).
+
+
+ Make a 5-second shot drifting through a network of glowing points joined by fine threads,
+ like the inside of a thinking mind. It must feel like a real, deep space photographed with
+ a macro lens, not a flat screensaver.
+
+ The network: several hundred small nodes of different sizes scattered through deep space in
+ loose clusters, joined by very fine threads to their nearest neighbours. Most nodes are dim
+ blue-white beads of frosted glass. The threads are hair-thin and catch light only faintly.
+ Fine dust and a thin haze fill the space, so depth is visible: near nodes are large and
+ blurred, a middle band is sharp, far ones fade into the dark.
+
+ Pulses of brighter light travel along the threads from node to node, starting at the left
+ and spreading right, each node flaring briefly as a pulse arrives. Keep it readable: no
+ more than about four pulses moving at any moment, each one followable by eye.
+
+
+ One cluster right of centre is the destination. When the pulses reach it, the whole cluster
+ warms from blue-white to gold, and a small label appears beside it on a thin leader line, a
+ bold word with a lighter line under it: "Recognition / 0.3 seconds".
+
+
+ Animation:
+
+ * The camera drifts slowly forward and to the right through the network, with near nodes
+ sliding past out of focus.
+
+
+ * Pulses begin at the left edge in the first half second and work their way across.
+
+
+ * The gold cluster lights at about 3.2 seconds, in a quick ripple from its centre outward,
+ and holds.
+
+
+ * Focus eases from a near node to the gold cluster as it lights.
+
+
+ * Every node has a slow, slight breathing glow, out of step with its neighbours.
+
+ Lighting comes from the nodes themselves plus a faint cool backlight through the haze.
+ Finish with a deep blue grade, soft bloom on the brightest nodes only, very little grain
+ and a vignette.
+
+
+
+
+                                                           43 / 48
+41 DNA Helix
+A macro view of a DNA double helix turning in dark teal fluid, with one base pair brightening and a label
+drawing out.
+
+Best for       Genetics, biology, medicine, heredity, 'it is in our code'. The same approach suits molecules and cells.
+
+You need       What to highlight and the label wording, from your own source.
+
+Length         5 seconds (150 frames).
+
+
+ Make a 5-second macro shot of a strand of DNA turning slowly in dark fluid, as if seen
+ through an impossible microscope. Build it correctly: two strands winding around each other
+ in a right-handed double helix, joined by rungs of paired bases, about ten rungs for each
+ full turn.
+
+
+ Make it feel organic and tiny, not like a plastic model. The two backbones are smooth,
+ slightly translucent, pearly strands that glow softly from within where light passes
+ through them. The rungs are paired half-rods in two muted colour pairs (soft teal with
+ coral, pale gold with violet), meeting in the middle. Surfaces have a faint wet sheen.
+
+ The helix runs diagonally through the frame, from lower left in the foreground to upper
+ right in the distance, so it passes through the plane of focus: the near end is large and
+ blurred, the middle is sharp, the far end dissolves into the haze.
+
+
+ The fluid: deep teal-black, with a soft glow from behind, fine particles drifting slowly at
+ several depths, and a few larger out-of-focus specks close to the lens.
+
+
+ One rung in the sharp middle section is the subject. It brightens to a warm white, and a
+ thin leader line draws out to a small label, a bold line with a lighter line under it: "One
+ base pair / of three billion".
+
+ Animation:
+
+
+ * The helix rotates slowly about its own axis for the whole shot, about a third of a turn.
+
+
+ * The camera drifts very slightly along the strand toward the highlighted rung.
+
+ * The rung brightens at about 2 seconds and the label follows.
+
+
+ * Particles drift past at different speeds, the nearest ones fastest.
+
+ * The inner glow of the strands shimmers faintly.
+
+
+ Lighting: a soft backlight through the fluid so the strands glow at their edges, a gentle
+ cool key from the upper left, no hard shadows. Very shallow depth of field. Finish with a
+ teal grade, soft bloom on the highlighted rung and a vignette.
+
+
+
+
+                                                           44 / 48
+42 Domino Chain
+A long curved line of black dominoes falling in a chain across polished concrete, ending on one large gold
+domino engraved with a word.
+
+Best for     Cause and effect, one decision leading to another, collapse, momentum, 'it only took one'.
+
+You need     What the last domino stands for (a word or number), and how long the fall should take.
+
+Length       5 seconds (150 frames).
+
+
+ Make a 5-second shot of a line of dominoes falling in a chain along a dark surface, ending
+ on one large final domino. Use real physics for the fall, and bake the simulation before
+ rendering so the render matches exactly what I approve.
+
+
+ The dominoes: about sixty tall, thin tiles of matte black stone with slightly rounded edges
+ and fine surface scratches, standing in a line that curves in a long gentle S across a
+ dark, polished concrete floor. Space them evenly, close enough that each one reliably
+ knocks down the next. They must stand perfectly still until struck.
+
+
+ The final domino is three times the size of the others, in brushed gold, with one word
+ engraved on its face in a clean bold sans serif: "TRUST". It stands a little apart, at the
+ end of the line.
+
+
+ Animation:
+
+
+ * The first domino tips in the first few frames, pushed by nothing we see.
+
+ * The fall travels along the whole line at a steady, satisfying pace, timed so the last
+ small domino strikes the gold one at about 4 seconds.
+
+
+ * The gold domino rocks, hangs for a moment, and falls forward toward the camera in the
+ final second, landing with a small bounce.
+
+
+ * The camera travels low alongside the line, keeping pace with the falling front, and
+ swings around at the end to face the gold domino as it comes down.
+
+
+ * Fine dust lifts from the floor where the tiles land.
+
+
+ Lighting: one long soft light from the side, raking low so each tile throws a shadow and
+ the falling edge catches a highlight; a cool rim from behind; the gold domino lit a little
+ warmer than the rest. The floor reflects softly. Shallow depth of field following the
+ falling front, with light motion blur.
+
+
+ Finish with a dark, high-contrast grade, very little grain and a vignette. Show me the
+ simulation playing on the timeline before you render.
+
+
+
+
+                                                        45 / 48
+43 Money Stacks
+Three stacks of invented banknotes rising on a dark desk like a bar chart, each stopping at a height that
+matches its amount.
+
+Best for     Wealth, costs, budgets, debt, salaries, 'where the money went'.
+
+You need     The amounts and their labels.
+
+Length       5 seconds (150 frames).
+
+
+ Make a 5-second shot of stacks of banknotes rising on a dark desk, each stack a different
+ height, like a bar chart made of cash. The banknotes are an invented currency: an original
+ design with abstract patterns and a plain number, not a copy of any real country's notes,
+ with no real portraits, seals or symbols.
+
+
+ Three stacks stand in a row, and their heights are exactly proportional to three amounts:
+ "Rent: 14,400", "Food: 6,200", "Savings: 900". Each stack is built from individual notes,
+ not one stretched block. The notes are slightly uneven: a few turned a degree or two, some
+ corners lifted or worn, and a paper band around every hundredth note. The third stack is so
+ short it is only a few notes high, and that is the point of the shot.
+
+
+ Under each stack a small label lies on the desk like a typed card, with the name in bold
+ and the amount beneath. The desk is dark walnut with a visible grain and a soft reflection.
+ A brass desk lamp sits out of focus behind, and a pen and a pair of reading glasses lie at
+ the edge of frame.
+
+
+ Animation:
+
+
+ * The three stacks grow upward at the same time, note by note, each stopping at its own
+ height: the tall one keeps climbing after the others have stopped.
+
+
+ * As each stack stops, its amount counts up to the exact figure on its card.
+
+
+ * The camera starts level with the desk, looking along the row, and rises slowly so the
+ difference in heights becomes clear, then pushes gently toward the smallest stack.
+
+
+ * In the last second the light narrows slightly onto the smallest stack.
+
+
+ Lighting: one warm lamp from the upper left raking across the notes so their edges and
+ bands show, a cool dim fill, deep shadows behind. Shallow depth of field. Finish with a
+ warm, slightly muted grade, very little grain and a vignette.
+
+
+ Check the stack heights against the amounts before showing me the final frame.
+
+
+
+
+                                                        46 / 48
+44 Miniature Room
+A handmade-looking miniature studio with two walls cut away. Its lamps switch on one by one as the camera
+circles.
+
+Best for     A workspace, a studio tour, a 'day in the life', a story set in one room, a cosy establishing shot.
+
+You need     What kind of room, and the objects that matter in it.
+
+Length       6 seconds (180 frames).
+
+
+ Make a 6-second shot of a miniature room seen from outside, like a handmade model on a
+ table: a small creator's studio with two walls and the floor, the other two walls cut away
+ so we look in from a high corner.
+
+
+ The room is full of small, specific things: a desk with a monitor, keyboard and a tiny mug;
+ a microphone on an arm; a camera on a tripod; shelves with books, plants and a few figures;
+ a small sofa with a blanket; a rug; a pinboard with notes; cables along the skirting board;
+ a window with a blind and a street lamp outside. Everything is to the same scale.
+
+
+ Make it feel handmade, not like a video game. Every edge is very slightly rounded.
+ Materials have small imperfections: wood grain, fabric weave, a scuff on the floor, dust on
+ a shelf. The cut edges of the walls and floor are thick and painted, like a model base, and
+ the whole room sits on a plain dark surface that falls away into shadow.
+
+
+ Animation:
+
+
+ * The shot opens with the room in blue evening light from the window only.
+
+
+ * The lights come on one at a time, about half a second apart: the desk lamp, a strip of
+ warm light behind the monitor, the monitor itself, a small lamp by the sofa, a string of
+ tiny lights along the shelf.
+
+ * With each one, the room gets warmer and the shadows shift.
+
+
+ * The camera circles the room slowly, about 25 degrees, and pushes in slightly toward the
+ desk.
+
+
+ * The blind stirs very slightly, and the monitor's picture changes once.
+
+ Use a very long lens from far away so the room looks like a miniature with almost no
+ perspective distortion, and a shallow band of focus across the desk so the near and far
+ corners go soft, like a photograph of a small model.
+
+
+ Lighting: cool window light as the base, warm practical lamps as they switch on, a faint
+ rim on the cut edges. Finish with a warm, gentle grade, very little grain and a soft
+ vignette.
+
+
+
+
+                                                           47 / 48
+45 Abstract Loop Background
+Slow folds of dark, glossy material with soft light sliding over them. It loops with no visible join, as a
+background for text.
+
+Best for      A moving background behind titles, text, a talking head or a screen recording; intros, outros and waiting
+              screens.
+
+You need      The colour, and how busy or calm it should be.
+
+Length        6 seconds (180 frames), made to loop without a visible join.
+
+
+  Make a 6-second moving background that loops perfectly: slow folds of dark, glossy
+  material, like heavy silk or liquid glass, with soft light sliding over them. I will put
+  text over it, so it must stay calm and never compete.
+
+
+  The surface: broad, smooth, overlapping folds filling the whole frame, in a deep navy that
+  is almost black in the hollows, with long soft highlights along the crests in a slightly
+  lighter blue and one faint accent of violet. No sharp detail, no small busy patterns, no
+  bright spots. The middle of the frame is the calmest and darkest part; the brighter
+  highlights stay toward the edges.
+
+
+  Fine, barely visible dust floats in front of the surface, at two depths.
+
+  Animation:
+
+
+  * The folds move in a slow, continuous rolling motion, like a very gentle swell.
+
+
+  * The highlights slide along the crests as the folds move.
+
+
+  * The dust drifts slowly upward.
+
+
+  * The camera does not move.
+
+
+  The loop is the whole point. Every motion in the shot must complete a whole number of
+  cycles in exactly 180 frames, so that the frame after the last one would be identical to
+  the first. Do not render that repeated frame. Before the full render, show me the first and
+  last frames next to each other and play the join on the timeline so I can see there is no
+  jump.
+
+
+  Lighting: two large soft sources from opposite sides, low and raking, and nothing from the
+  front. Keep contrast low overall. Add the faintest grain to prevent visible steps in the
+  dark gradients. No vignette, so the edges still work when cropped.
+
+
+
+
+                                                          48 / 48
+

@@ -1,0 +1,192 @@
+{
+ "_note": "Film 10 'Strike' from Scenario's Content Engine (30 s, 9:16, music only), the episode file its edit was cut from. Clips, music and sound effects are not included: generate your own and keep these paths, or run --plan, --stills and --preview without them. The layout uses build.py's default positions, which keep every text block inside the Reels safe zone; the published cut placed its captions lower.",
+ "size": [
+  1080,
+  1920
+ ],
+ "fps": 30,
+ "look": {
+  "hud_role": "mono",
+  "hud_size": 64,
+  "caption_style": "serif",
+  "caption_size": 46,
+  "title_size": 64,
+  "halo": 0.55,
+  "row_size": 30,
+  "row_gap": 190,
+  "accent": "#B9A6FF"
+ },
+ "footer": "Hypothetical · figures from NWS and NASA · timings illustrative",
+ "clips": [
+  "clips/s1.mp4",
+  "clips/s2.mp4",
+  "clips/s3.mp4",
+  "clips/s4.mp4"
+ ],
+ "music": "audio/music.mp3",
+ "sfx": [
+  {
+   "file": "audio/sfx_rain.mp3",
+   "at": 0,
+   "gain_db": -15
+  },
+  {
+   "file": "audio/sfx_strike.mp3",
+   "at": 11.4,
+   "gain_db": -2
+  },
+  {
+   "file": "audio/sfx_rain.mp3",
+   "at": 19,
+   "gain_db": -17
+  }
+ ],
+ "beats": [
+  {
+   "start": 0,
+   "dur": 2.5,
+   "title": "*What if*\nlightning struck one metre from you?",
+   "jump": {
+    "big": "5"
+   }
+  },
+  {
+   "start": 2.5,
+   "dur": 2.5,
+   "caption": "Your hair stands up. The charge is *building*.",
+   "hud": {
+    "to": 4,
+    "label": "Countdown",
+    "fmt": "{v:.0f}",
+    "curve": "step"
+   },
+   "jump": {
+    "big": "4"
+   }
+  },
+  {
+   "start": 5.0,
+   "dur": 2.5,
+   "caption": "Above you, an invisible leader zigzags *down*.",
+   "hud": {
+    "label": "Countdown",
+    "fmt": "{v:.0f}",
+    "curve": "step",
+    "to": 3
+   },
+   "jump": {
+    "big": "3"
+   }
+  },
+  {
+   "start": 7.5,
+   "dur": 2.5,
+   "caption": "From the grass, the tree, your umbrella, sparks *reach up* to meet it.",
+   "hud": {
+    "label": "Countdown",
+    "fmt": "{v:.0f}",
+    "curve": "step",
+    "to": 2
+   },
+   "jump": {
+    "big": "2"
+   }
+  },
+  {
+   "start": 10.0,
+   "dur": 1.5,
+   "caption": "They connect about *50 m* up.",
+   "hud": {
+    "label": "Countdown",
+    "fmt": "{v:.0f}",
+    "curve": "step",
+    "to": 1
+   },
+   "jump": {
+    "big": "1"
+   }
+  },
+  {
+   "start": 11.5,
+   "dur": 3.5,
+   "caption": "The bolt. *About 28,000 °C*. Five times hotter than the Sun's surface.",
+   "hud": {
+    "label": "Event clock",
+    "fmt": "T+{v:.5f} s",
+    "curve": "exp",
+    "to": 3e-05,
+    "tag": "slow motion",
+    "from": 1e-05
+   },
+   "hud2": {
+    "to": 28000,
+    "label": "Air temp",
+    "fmt": "{v:,.0f} °C",
+    "over": 0.6,
+    "from": 18
+   },
+   "flash": 0.35
+  },
+  {
+   "start": 15.0,
+   "dur": 3.0,
+   "caption": "The air explodes outward faster than sound. *That's thunder.*",
+   "hud": {
+    "label": "Event clock",
+    "fmt": "T+{v:.5f} s",
+    "curve": "exp",
+    "tag": "slow motion",
+    "to": 0.001
+   },
+   "hud2": {
+    "to": 28000,
+    "label": "Air temp",
+    "fmt": "{v:,.0f} °C"
+   }
+  },
+  {
+   "start": 18.0,
+   "dur": 3.0,
+   "caption": "Current spreads through the ground *in rings*.",
+   "hud": {
+    "label": "Event clock",
+    "fmt": "T+{v:.5f} s",
+    "curve": "exp",
+    "tag": "slow motion",
+    "to": 0.01
+   }
+  },
+  {
+   "start": 21.0,
+   "dur": 3.0,
+   "caption": "Then it's over. You're alive, standing in *steam*.",
+   "hud": {
+    "label": "Event clock",
+    "fmt": "T+{v:.5f} s",
+    "curve": "exp",
+    "tag": "slow motion",
+    "to": 1.0
+   }
+  },
+  {
+   "start": 24.0,
+   "dur": 3.0,
+   "caption": "This happens about *44 times a second* on Earth.",
+   "hud": {
+    "label": "Flashes on Earth",
+    "fmt": "{v:,.0f}",
+    "curve": "linear",
+    "tag": "live",
+    "to": 132.0,
+    "from": 0
+   }
+  }
+ ],
+ "end": {
+  "dur": 3.0,
+  "title": "What if lightning struck one metre from you?",
+  "sub": [
+   "How close have you been?"
+  ]
+ }
+}

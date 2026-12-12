@@ -1,5 +1,8 @@
 # Material Trials - audio and finishing
 
+> Loudness procedure: references/audio-captions-music.md. MT keeps its own targets here.
+
+
 Contents: principle · sample library and roles · per-family sound placement · mix bus · loudness chain · AAC trap ·
 text line (geometry, colours, fader) · loop dissolve · encode · what is NOT used.
 

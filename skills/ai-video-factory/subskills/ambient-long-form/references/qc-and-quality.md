@@ -1,5 +1,8 @@
 # Ambient QC and quality: what is BUILT, what is only DESIGNED, and the 10-hour constraints
 
+> Loudness procedure: references/audio-captions-music.md. AMB keeps its own targets here.
+
+
 Two different things live under "quality gates" for this channel. Keep them separate:
 - **Built checks** (section 2): measured by the code that exists today (`full_render.py`, `qc_demo.py`).
 - **Designed gates** (section 3): the MASTER-REPORT section 24 quality profile (V/A/C/T/P). These are the rules and thresholds to

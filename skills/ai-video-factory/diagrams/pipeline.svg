@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1272" height="408" viewBox="0 0 1272 408" font-family="Arial, sans-serif">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="20" y="32" font-size="18" font-weight="bold">Abstract pipeline: owner per stage (Opus = complex, Sonnet = classical)</text>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#555"/></marker></defs>
+<text x="20" y="54" font-size="12" fill="#444">Amber = human gate. Arrows show the order of stages; each stage writes its file before the next starts.</text>
+<rect x="20" y="80" width="150" height="74" rx="8" fill="#d9e8fb" stroke="#333" stroke-width="1"/>
+<text x="28" y="100" font-size="12" font-weight="bold">0. Intake</text>
+<text x="28" y="120" font-size="11" fill="#222">owner: Sonnet</text>
+<rect x="28" y="132" width="134" height="16" rx="4" fill="#f7c948"/>
+<text x="32" y="144" font-size="10">GATE: owner approves topic</text>
+<rect x="196" y="80" width="150" height="74" rx="8" fill="#d9e8fb" stroke="#333" stroke-width="1"/>
+<text x="204" y="100" font-size="12" font-weight="bold">1. Research and sources</text>
+<text x="204" y="120" font-size="11" fill="#222">owner: Sonnet</text>
+<rect x="372" y="80" width="150" height="74" rx="8" fill="#d9e8fb" stroke="#333" stroke-width="1"/>
+<text x="380" y="100" font-size="12" font-weight="bold">2. Fact verification</text>
+<text x="380" y="120" font-size="11" fill="#222">owner: Sonnet</text>
+<rect x="548" y="80" width="150" height="74" rx="8" fill="#d9e8fb" stroke="#333" stroke-width="1"/>
+<text x="556" y="100" font-size="12" font-weight="bold">3. Topic novelty check</text>
+<text x="556" y="120" font-size="11" fill="#222">owner: Sonnet</text>
+<rect x="724" y="80" width="150" height="74" rx="8" fill="#d9e8fb" stroke="#333" stroke-width="1"/>
+<text x="732" y="100" font-size="12" font-weight="bold">4. Outline</text>
+<text x="732" y="120" font-size="11" fill="#222">owner: Sonnet</text>
+<rect x="900" y="80" width="150" height="74" rx="8" fill="#e9dcf7" stroke="#333" stroke-width="1"/>
+<text x="908" y="100" font-size="12" font-weight="bold">5. Analogy layer and scene design</text>
+<text x="908" y="120" font-size="11" fill="#222">owner: Opus</text>
+<rect x="1076" y="80" width="150" height="74" rx="8" fill="#e9dcf7" stroke="#333" stroke-width="1"/>
+<text x="1084" y="100" font-size="12" font-weight="bold">6. Camera plan</text>
+<text x="1084" y="120" font-size="11" fill="#222">owner: Opus</text>
+<rect x="20" y="224" width="150" height="74" rx="8" fill="#d9e8fb" stroke="#333" stroke-width="1"/>
+<text x="28" y="244" font-size="12" font-weight="bold">7. Script</text>
+<text x="28" y="264" font-size="11" fill="#222">owner: Sonnet</text>
+<rect x="196" y="224" width="150" height="74" rx="8" fill="#d9e8fb" stroke="#333" stroke-width="1"/>
+<text x="204" y="244" font-size="12" font-weight="bold">8. Screen elements and scene scripts</text>
+<text x="204" y="264" font-size="11" fill="#222">owner: Sonnet</text>
+<rect x="372" y="224" width="150" height="74" rx="8" fill="#e9dcf7" stroke="#333" stroke-width="1"/>
+<text x="380" y="244" font-size="12" font-weight="bold">9. Model generation and Blender build</text>
+<text x="380" y="264" font-size="11" fill="#222">owner: Opus</text>
+<rect x="548" y="224" width="150" height="74" rx="8" fill="#d9e8fb" stroke="#333" stroke-width="1"/>
+<text x="556" y="244" font-size="12" font-weight="bold">10. Voice and word timings</text>
+<text x="556" y="264" font-size="11" fill="#222">owner: Sonnet</text>
+<rect x="724" y="224" width="150" height="74" rx="8" fill="#d9e8fb" stroke="#333" stroke-width="1"/>
+<text x="732" y="244" font-size="12" font-weight="bold">11. Render and assembly</text>
+<text x="732" y="264" font-size="11" fill="#222">owner: Sonnet</text>
+<rect x="732" y="276" width="134" height="16" rx="4" fill="#f7c948"/>
+<text x="736" y="288" font-size="10">GATE: owner approves cut</text>
+<rect x="900" y="224" width="150" height="74" rx="8" fill="#e9dcf7" stroke="#333" stroke-width="1"/>
+<text x="908" y="244" font-size="12" font-weight="bold">12. Visual and camera QA</text>
+<text x="908" y="264" font-size="11" fill="#222">owner: Opus</text>
+<rect x="1076" y="224" width="150" height="74" rx="8" fill="#d9e8fb" stroke="#333" stroke-width="1"/>
+<text x="1084" y="244" font-size="12" font-weight="bold">13. Metadata and release ledger</text>
+<text x="1084" y="264" font-size="11" fill="#222">owner: Sonnet</text>
+<rect x="1084" y="276" width="134" height="16" rx="4" fill="#f7c948"/>
+<text x="1088" y="288" font-size="10">GATE: owner approves publish</text>
+<line x1="170" y1="117.0" x2="196" y2="117.0" stroke="#555" marker-end="url(#a)"/>
+<line x1="346" y1="117.0" x2="372" y2="117.0" stroke="#555" marker-end="url(#a)"/>
+<line x1="522" y1="117.0" x2="548" y2="117.0" stroke="#555" marker-end="url(#a)"/>
+<line x1="698" y1="117.0" x2="724" y2="117.0" stroke="#555" marker-end="url(#a)"/>
+<line x1="874" y1="117.0" x2="900" y2="117.0" stroke="#555" marker-end="url(#a)"/>
+<line x1="1050" y1="117.0" x2="1076" y2="117.0" stroke="#555" marker-end="url(#a)"/>
+<path d="M1151.0,154 L1151.0,184 L95.0,184 L95.0,224" fill="none" stroke="#555" marker-end="url(#a)"/>
+<line x1="170" y1="261.0" x2="196" y2="261.0" stroke="#555" marker-end="url(#a)"/>
+<line x1="346" y1="261.0" x2="372" y2="261.0" stroke="#555" marker-end="url(#a)"/>
+<line x1="522" y1="261.0" x2="548" y2="261.0" stroke="#555" marker-end="url(#a)"/>
+<line x1="698" y1="261.0" x2="724" y2="261.0" stroke="#555" marker-end="url(#a)"/>
+<line x1="874" y1="261.0" x2="900" y2="261.0" stroke="#555" marker-end="url(#a)"/>
+<line x1="1050" y1="261.0" x2="1076" y2="261.0" stroke="#555" marker-end="url(#a)"/>
+</svg>

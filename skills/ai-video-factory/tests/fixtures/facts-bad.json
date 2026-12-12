@@ -1,0 +1,5 @@
+{"facts":[{"id":"B1","text":"One source only.","category":"fact","sources":["S1"],"status":"verified"},
+ {"id":"B2","text":"Same publisher twice.","category":"fact","sources":["S2","S3"],"status":"verified"},
+ {"id":"B3","text":"Price is 40 pounds.","category":"fact","sources":["S1","S2"],"volatile":true,"status":"verified"},
+ {"id":"B4","text":"Disputed but not hedged.","category":"attributed","sources":["S1","S2"],"status":"disputed"},
+ {"id":"B5","text":"My guess, marked verified.","category":"inference","sources":["S1","S2"],"status":"verified"}]}

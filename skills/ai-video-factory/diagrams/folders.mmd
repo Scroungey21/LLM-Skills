@@ -1,0 +1,12 @@
+graph LR
+  n0["(root)"] -->|2| n1["channels"]
+  n0["(root)"] -->|2| n2["formats"]
+  n0["(root)"] -->|21| n3["references"]
+  n0["(root)"] -->|2| n4["sources"]
+  n0["(root)"] -->|14| n5["styles"]
+  n0["(root)"] -->|5| n6["subskills"]
+  n0["(root)"] -->|5| n7["toolkit"]
+  n3["references"] -->|23| n6["subskills"]
+  n3["references"] -->|23| n7["toolkit"]
+  n6["subskills"] -->|74| n3["references"]
+  n6["subskills"] -->|4| n7["toolkit"]
