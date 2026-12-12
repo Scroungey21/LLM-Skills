@@ -1,5 +1,8 @@
 # Material Trials - scenario families, materials and the uniqueness rules
 
+> Topic novelty rule: references/topic-history.md. This file keeps the MT novelty numbers and families.
+
+
 Contents: vocabulary · novelty gate (rules, fingerprint, planner) · press · drop · blade (MPM) · adding a scenario or
 family · what makes a good premise · ideas backlog · known generator weaknesses.
 

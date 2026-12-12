@@ -1,0 +1,3 @@
+{"S1":{"title":"Official record","publisher":"Records Office","url":"https://example.org/1","tier":"primary","retrieved":"2026-12-01"},
+ "S2":{"title":"Newspaper report","publisher":"Daily Paper","url":"https://example.org/2","tier":"secondary","retrieved":"2026-12-01"},
+ "S3":{"title":"Same paper again","publisher":"Daily Paper","url":"https://example.org/3","tier":"secondary","retrieved":"2026-12-01"}}

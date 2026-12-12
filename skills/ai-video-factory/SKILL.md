@@ -1,82 +1,123 @@
 ---
 name: ai-video-factory
-description: Plan, produce, QA and schedule AI-assisted YouTube videos of any type, including tech-news explainers, everyday-mechanism explainers (2D/Blender 3D), physics-simulation Shorts, found-clip caption-card Shorts, 10-hour ambient videos, and theme formats (horror stories, manga/webtoon recaps, themed news niches, chat-story videos, stickman storyboards, social-clip factories). Bundles pipelines, quality gates, a toolkit (dots.tts server, Remotion, VoiceStudio client) and release-calendar tooling. Use whenever the user wants to make, script, voice, render, review, schedule or upload a video or Short, start a channel or format in any theme, resume YTtechnews, Hidden Everyday Systems, Material Trials, Etcherr871 or the ambient channel, or asks about narration cadence, captions, thumbnails, topic de-duplication or video QA, even without naming a tool.
+description: Plan, produce, QA and schedule AI-assisted faceless videos in any style. Select a FORMAT (long documentary, vertical Short), one to three visual STYLES (evidence callouts, blender object explainer, worlds and landscapes, data and geography graphics, detective board, miniature sets, archive photo motion, low-poly character scenes, interface widgets, typography, whiteboard ink, papercraft, analogy layer) and a CHANNEL (brand rules). Includes the Abstract channel (faceless animated documentaries plus Shorts) and five legacy channel presets (LITMUS news, Hidden Everyday Systems, Material Trials, Etcherr871 clip cards, ambient long-form), a bundled toolkit (dots.tts narration server, Remotion renderer, VoiceStudio client), and a release-calendar/ledger system. Use whenever the user wants to make, script, voice, render, review, schedule or upload a video or Short, asks which style fits a topic, starts a new channel or video format, or asks about narration, captions, thumbnails, camera moves, render budget, release scheduling or video QA, even if no channel or tool is named.
 ---
 
 # AI Video Factory
 
-One skill for making any kind of AI-assisted video. It is the compacted knowledge of five production channels,
-the scenario/theme research the repo also holds (horror, manga recap, chat stories, stickman storyboards, social-clip factories, themed news niches),
-and the tools they share. Pick the **video type or theme**, load that **subskill**, and follow its pipeline and gates.
-Subskills come in two kinds: **channel subskills** (a live channel with data in a repo-root folder) and **theme subskills** (a reusable scenario with research, schemas and gates, to start a NEW channel from; some were implemented in the archived technews app and are restorable from git tag `pre-skill-reduction`).
-Shared, type-agnostic knowledge lives in `references/`; runnable tools live in `toolkit/`.
+One skill for making faceless AI-assisted video. It separates three things that earlier versions mixed together:
+a **format** (length and structure), **styles** (how the picture is made) and a **channel** (brand rules). Pick
+one of each, load their files, and follow the gates. Shared rules live in `references/`. Runnable tools live in
+`toolkit/`. Imported source material lives once in `sources/`.
 
-The repo this came from keeps only the channel folders (the data/state), `release-catalog/` and this skill
-at its root. Everything else was folded in here.
+## 1. Choose format, style and channel
 
-## 1. Pick the video type
+Step 1 — the format:
 
-| The user wants… | Subskill | Channel data folder (repo root) |
+| Request | Format file |
+|---|---|
+| Long-form documentary, 10 to 15 minutes by default | `formats/documentary-long-form/SUBSKILL.md` |
+| Vertical Short, up to 3 minutes, separate from long videos | `formats/short-vertical/SUBSKILL.md` |
+| A legacy channel's existing work (see table below) | that channel's `subskills/*/SUBSKILL.md` |
+| Something that fits none of these | `references/video-type-selector.md`, then `references/new-channel-playbook.md` |
+
+Step 2 — the style(s), one to three, plus an optional composer. Read only the ones the storyboard calls for:
+
+| Style | Use it for | File |
 |---|---|---|
-| Cyber / AI-ML / general tech-news long-form + Shorts with sources and human approval gates | [`subskills/news-explainer/`](subskills/news-explainer/SUBSKILL.md) | `technews/` |
-| "How does this ordinary object / infrastructure actually work" explainers — code-drawn 2D mechanism animation or the Blender 3D line; long + Short + gameplay-background Short | [`subskills/everyday-systems-explainer/`](subskills/everyday-systems-explainer/SUBSKILL.md) | `hidden-everyday-systems/` |
-| Satisfying physics-simulation Shorts (Blender / Taichi MPM) + long-form compilations, weekly automated job | [`subskills/physics-simulation-shorts/`](subskills/physics-simulation-shorts/SUBSKILL.md) | `material-trials/` |
-| Found real-world clips placed in a fake-post "Frame Studio" card with a one-line caption (Shorts) | [`subskills/clip-card-shorts/`](subskills/clip-card-shorts/SUBSKILL.md) | `etcherr871/` |
-| 10-hour ambient videos (roommate typing, marble machine, …) and quizzes | [`subskills/ambient-long-form/`](subskills/ambient-long-form/SUBSKILL.md) | `ambient-channel/` (heavy files on `S:/ambient`) |
-| **Theme:** horror / creepypasta / scary-story narration (long + vertical Shorts) | [`subskills/horror-story-videos/`](subskills/horror-story-videos/SUBSKILL.md) | none yet (new channel) |
-| **Theme:** manga / manhwa / webtoon recap videos | [`subskills/manga-recap/`](subskills/manga-recap/SUBSKILL.md) | none yet (new channel) |
-| **Theme:** a themed niche for evidence-led explainers (cyberattacks/zero-days, AI security, AI-ML papers, infra failures, startup autopsies, fraud/retractions, tech myths, retrospectives, weekly rundown) or defining a new niche | [`subskills/themed-news-niches/`](subskills/themed-news-niches/SUBSKILL.md) | `technews/` |
-| **Theme:** texting / chat-story fiction videos (fake messaging UI, voiced, gameplay background) | [`subskills/chat-story-videos/`](subskills/chat-story-videos/SUBSKILL.md) | `hidden-everyday-systems/chat-stories/` |
-| **Theme:** stickman / whiteboard scenario-storyboard videos (local-first storyboard → render system) | [`subskills/stickman-storyboard-videos/`](subskills/stickman-storyboard-videos/SUBSKILL.md) | none yet |
-| **Theme:** social / meme / compilation Shorts factory with rights + approval gates across several channels | [`subskills/social-clip-shorts-factory/`](subskills/social-clip-shorts-factory/SUBSKILL.md) | none yet (hand-reviewed sibling: Etcherr871) |
-| Something that fits none of these | [`references/new-channel-playbook.md`](references/new-channel-playbook.md) after [`references/video-type-selector.md`](references/video-type-selector.md) | create a new `<channel>/` folder |
+| evidence-object-callouts | one hero object with labelled parts and a chapter title | `styles/evidence-object-callouts/STYLE.md` |
+| blender-object-explainer | a real object or mechanism in 3D (parts, turntable, anatomy, physics) | `styles/blender-object-explainer/STYLE.md` |
+| worlds-and-landscapes | terrain, cities, abstract space, loop backgrounds | `styles/worlds-and-landscapes/STYLE.md` |
+| data-and-geo-graphics | charts, maps, timelines, comparisons, sourced positions | `styles/data-and-geo-graphics/STYLE.md` |
+| detective-board | pinned evidence, string, light table | `styles/detective-board/STYLE.md` |
+| miniature-sets | handmade model rooms as metaphor or workspace | `styles/miniature-sets/STYLE.md` |
+| archive-photo-motion | real pictures, parallax, grain, archive TV | `styles/archive-photo-motion/STYLE.md` |
+| character-scenes | low-poly figures in frozen, camera-directed moments | `styles/character-scenes/STYLE.md` |
+| interface-widgets | UI cards, screens, scans (concept only for scam and hacking topics) | `styles/interface-widgets/STYLE.md` |
+| typography-and-brand | titles, logo reveal, kinetic type, lower thirds | `styles/typography-and-brand/STYLE.md` |
+| whiteboard-ink | drawn ink strokes (spec only; prototype needed) | `styles/whiteboard-ink/STYLE.md` |
+| papercraft-ink | paper cut-outs and ink accents (waiting for the papercraft skill) | `styles/papercraft-ink/STYLE.md` |
+| analogy-layer | a big-picture metaphor that grows across a film (composer) | `styles/analogy-layer/STYLE.md` |
 
-Each subskill's entry file is named `SUBSKILL.md` (not `SKILL.md`) so this package stays a single installable skill; read it as that subskill's instructions.
+Full index and the non-overlap rules: `styles/README.md`. Every prompt recipe belongs to exactly one style:
+`sources/prompt-library/RECIPE-INDEX.md`.
 
-If the request is ambiguous about which channel it targets, ask before acting. Never mix channels: each has its own
-voice, rules, ledger and release calendar, and a decision made for one is not a decision for another.
+Step 3 — the channel: `channels/README.md` lists the channels. The Abstract channel is in
+`channels/abstract/CHANNEL.md`.
 
-## 2. Universal workflow (details in `references/workflow.md`)
+If a request names no channel, ask before acting. Never mix channels: each has its own voice, rules, ledger and calendar.
 
-Topic choice + repeat check against the channel ledger → research with claim→source mapping → script to the
-channel's length/cadence targets → narration → visuals → render → objective QA + human listening/viewing →
-metadata/thumbnail → release-calendar scheduling → post-release learning. Every subskill specialises these stages
-and names the gate at each one. A stage whose gate has not passed is not done — "files exist" is not "done".
+## 1a. Ownership
+No single owner. This skill is for anyone making any kind of video. Anyone may edit it. Skill-wide decisions go in `DECISIONS.md` with a date. A channel workspace belongs to the person who creates it, and its own decisions stay in its own files.
+
+## 2. Universal workflow
+Topic and repeat check → research with claim-to-source mapping → script to the format's length and cadence →
+voice → visuals (styles) → render → objective QA plus human viewing and listening → metadata and thumbnail →
+release-calendar scheduling → post-release learning. The format file gives the exact stage table. A stage whose
+gate has not passed is not done: "files exist" is not "done".
 
 ## 3. Shared references (read the one you need)
-
 | Need | File |
 |---|---|
-| Stage-by-stage pipeline abstracted from all channels | [`references/workflow.md`](references/workflow.md) |
-| Choosing a video type / when to start a new channel | [`references/video-type-selector.md`](references/video-type-selector.md) |
-| Cross-channel rules: agent is the LLM layer, no stock footage, no diffusion for physics, rights, no unauthorised publishing | [`references/agent-principles.md`](references/agent-principles.md) |
-| Consolidated catalogue of quality gates and thresholds | [`references/qa-gates.md`](references/qa-gates.md) |
-| Narration: dots.tts SOAR, house voices, GPU rule, VoiceStudio | [`references/voice-tts.md`](references/voice-tts.md) |
-| Rendering: Remotion, ffmpeg, fonts, thumbnails | [`references/rendering.md`](references/rendering.md) |
-| Captions, loudness, music/SFX policy | [`references/audio-captions-music.md`](references/audio-captions-music.md) |
-| Release calendar, LEDGER.json, uploader | [`references/release-calendar.md`](references/release-calendar.md) |
-| The `release-catalog/` desktop app | [`references/release-catalog.md`](references/release-catalog.md) |
-| Installing/providing the toolchain | [`references/environment-setup.md`](references/environment-setup.md) |
-| Every theme/scenario we have research or tooling for, with evidence, risk and owner subskill | [`references/theme-catalog.md`](references/theme-catalog.md) |
-| Creative Illustration Separation (CIS) for illustration-led videos (horror, manga, news) | [`references/creative-illustration-separation.md`](references/creative-illustration-separation.md) |
-| Designing a brand-new channel | [`references/new-channel-playbook.md`](references/new-channel-playbook.md) |
-| What was removed from the old repo and how to get it back | [`references/legacy-and-removed.md`](references/legacy-and-removed.md) |
+| Stage-by-stage pipeline abstracted from all channels | `references/workflow.md` |
+| Choosing a video type and deciding whether a new channel is needed | `references/video-type-selector.md` |
+| Cross-channel rules: agent is the LLM layer, rights, no unauthorised publishing | `references/agent-principles.md` |
+| Consolidated quality gates and thresholds | `references/qa-gates.md` |
+| Narration: voice adapters, house voices, GPU rule | `references/voice-tts.md` |
+| Rendering: Remotion, ffmpeg, fonts, thumbnails | `references/rendering.md` |
+| Captions, loudness, music and SFX policy | `references/audio-captions-music.md` |
+| Camera vocabulary, motion rules, the 2.2-second starting target | `references/camera-and-motion.md` |
+| Render budget formula and hardware notes | `references/render-budget.md` |
+| Documentary thumbnails and titles | `references/thumbnails-and-titles-documentary.md` |
+| Release calendar, ledger, uploader | `references/release-calendar.md` |
+| The release-catalog desktop app | `references/release-catalog.md` |
+| Installing and providing the toolchain | `references/environment-setup.md` |
+| Designing a new channel | `references/new-channel-playbook.md` |
+| Topic history and novelty (no repeated ideas) | `references/topic-history.md` (tool: `tools/topic/novelty_check.py`) |
+| Information verification and the two-source rule | `references/information-verification.md` (tool: `tools/verify/check_claims.py`) |
+| Metadata, tags, titles, manifest and ledger (canonical) | `references/release-and-metadata.md` (tools: `tools/release/build_metadata.py`, `tools/release/ledger.py`) |
+| Decisions log (skill-wide, dated) | `DECISIONS.md` |
+| Overlap merges (what was merged and what was kept on purpose) | `OVERLAP-MERGE-LOG.md` |
+| Generated index and pipeline diagram | `INDEX.md`, `diagrams/pipeline.svg` (regenerate: `tools/index/build_index.py`) |
+| What was removed from the old repo | `references/legacy-and-removed.md` |
+| Imported sources, what was kept and dropped | `sources/README.md` |
 
 ## 4. Toolkit and scripts
+- `toolkit/tts-dots/`: dots.tts narration server. Needs a 16 GB Blackwell-class GPU; reference voices are not bundled.
+  Do not select it on a 6 GB card.
+- `toolkit/docker-compose.yml`: `tts` and `tts-hidden` (never both at once, one GPU), and optional `voicestudio`.
+- `toolkit/voicestudio/`: VoiceStudio client and notes.
+- `toolkit/renderer/` and `toolkit/manifests/`: Remotion project (source only; run `pnpm install` first). Components are
+  listed in `EVALUATION-AND-CHANGELOG.md`, section 4.
+- `scripts/preflight.ps1`: read-only environment and channel check. Run it on an unfamiliar machine before expensive work.
+- `scripts/validate-deliverables.ps1`: ffprobe, CTA and source-URL checks for news-explainer deliverables.
+- `sources/`: imported material (Kreelux workflow, scenario-remake, the 45-prompt Blender library, selected Finn sections,
+  Ricks camera study and tools). Read the file you need; do not load whole folders.
 
-- `toolkit/tts-dots/` — dots.tts SOAR narration server, Dockerfile, reviewed house voices (with provenance).
-- `toolkit/docker-compose.yml` — `tts`, `tts-hidden` (never both at once — one GPU), optional `voicestudio`.
-- `toolkit/voicestudio/` — VoiceStudio API client + notes.
-- `toolkit/renderer/` + `toolkit/manifests/` — Remotion project (source only; run `pnpm install` first). Channel media lives with the channel (`hidden-everyday-systems/renderer-public/`).
-- `scripts/preflight.ps1` — read-only environment/channel check; run it when entering an unfamiliar machine or before expensive generation.
-- `scripts/validate-deliverables.ps1` — ffprobe/CTA/source-URL validation of news-explainer deliverables.
+## 5. Standing rules (apply to every format, style and channel)
+1. **Preserve user work.** Never run broad resets or cleanups, and never delete archived assets.
+2. **Never publish, upload, schedule-live, delete or overwrite** without explicit authorisation in that turn.
+3. **The agent is the LLM layer.** Do not build model-API backends into pipelines. Write hand-off packets and review them.
+4. **Gates are not negotiable by stretching.** A failed gate means reject and regenerate. Never time-stretch, speed up,
+   or hand-edit provenance to pass.
+5. **Report honestly:** what passed, what was rejected, what was not verified (for example, listening still outstanding).
+6. **Back up before editing** any state you cannot regenerate (ledgers, voices, the ambient engine).
+7. **One GPU:** voice generation, Blender, ComfyUI and VoiceStudio compete for VRAM. Check before starting any of them.
+8. **Labelling:** a reconstruction, dramatisation or illustration is labelled on screen. Never present invented imagery
+   as documentary evidence (`references/agent-principles.md`, section 4).
+9. **Imitation:** copy format mechanics and production logic. Never copy another creator's script, artwork, thumbnail
+   or scene sequence.
+10. **One owner per concern:** a recipe lives in one style file, a rule in one reference, a source in one folder under `sources/`.
 
-## 5. Standing rules (apply to every video type)
+## 6. Legacy channel presets (unchanged; each keeps its own data)
+| The user wants… | Subskill | Channel data folder (not in this package) |
+|---|---|---|
+| Cyber / AI-ML / general tech-news long-form and Shorts with sources and approval gates | `subskills/news-explainer/` | `technews/` |
+| "How does this ordinary object work" explainers, 2D or Blender 3D, with Shorts | `subskills/everyday-systems-explainer/` | `hidden-everyday-systems/` |
+| Satisfying physics-simulation Shorts and compilations | `subskills/physics-simulation-shorts/` | `material-trials/` |
+| Found real-world clips in a fake-post card (Shorts) | `subskills/clip-card-shorts/` | `etcherr871/` |
+| 10-hour ambient videos and quizzes | `subskills/ambient-long-form/` | `ambient-channel/` (heavy files on `S:/ambient`) |
 
-1. **Preserve user work.** Trees here are dirty and hold irreplaceable media; never run broad resets/cleanups, and never delete archived assets.
-2. **Never publish, upload, delete or overwrite** without explicit authorisation from the user in that turn.
-3. **The agent is the LLM layer.** Do not build model-API backends into pipelines; write hand-off packets and review them yourself.
-4. **Gates are not negotiable by stretching.** A failed cadence/quality gate means reject the take and regenerate, never time-stretch, speed-up or hand-edit provenance to make it pass.
-5. **Report honestly:** what passed, what was rejected, what was not verified (e.g. human listening still outstanding).
-6. **Back up before editing** state you cannot regenerate (ledgers, ambient engine, voices).
-7. **One GPU:** TTS, ComfyUI/Blender and VoiceStudio compete for VRAM — check before starting any of them.
+Each subskill's entry file is `SUBSKILL.md`, so the package stays a single installable skill. These subskills still
+carry their own pipelines, and some duplicate shared rules. `EVALUATION-AND-CHANGELOG.md` lists those overlaps and
+what needs deciding before they are merged. Their channel data folders are not in this package.

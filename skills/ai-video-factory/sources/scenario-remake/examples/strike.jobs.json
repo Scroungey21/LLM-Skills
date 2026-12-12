@@ -1,0 +1,139 @@
+{
+ "_note": "Every generation job behind film 10 'Strike' from Scenario's Content Engine, with the parameters as sent through model_run. Asset ids are placeholders, and the model for each job is left out on purpose: find yours with recommend or search, read its parameter names with model_schema_get (they differ between models), and price the exact job with dry_run before running it. Keyframes 2 to 5 are edits of keyframe 1, so the world, the hero and the camera hold. Each shot runs from keyframe N to keyframe N+1. The music was made 60 s long for a longer cut; the 30 s film uses its first 30 s.",
+ "keyframes": [
+  {
+   "id": "k1",
+   "parameters": {
+    "prompt": "Stylised low-poly 3D illustration, vertical 9:16, a grassy hilltop under a towering dark violet-grey thunderstorm cloud that fills the upper half of the sky. A single big oak tree stands on the right of the hill. In the middle of the frame, a person in a yellow raincoat holding an open black umbrella stands with their back to the camera, facing the storm. Wind bends the grass; the light is dim and eerie with a faint green-grey tint; faceted geometry; the yellow raincoat is the only saturated colour. Locked wide camera at eye level. No lightning yet. No text, no logos.",
+    "aspectRatio": "9:16",
+    "resolution": "2K",
+    "numOutputs": 2
+   },
+   "picked": "the second of the two outputs; it becomes <keyframe 1 asset id>"
+  },
+  {
+   "id": "k2",
+   "parameters": {
+    "prompt": "Same hilltop, same low-poly style, same locked camera and framing as the reference. A thin violet-white zigzag stepped lightning leader descends halfway from the storm cloud toward the tree; small faint violet sparks rise upward from the top of the oak tree, the umbrella tip and the tips of the grass; the person in the yellow raincoat still has their back to us. No text, no logos.",
+    "referenceImages": [
+     "<keyframe 1 asset id>"
+    ],
+    "aspectRatio": "9:16",
+    "resolution": "2K",
+    "numOutputs": 1
+   }
+  },
+  {
+   "id": "k3",
+   "parameters": {
+    "prompt": "Same hilltop, same low-poly style, same locked camera and framing as the reference. The lightning bolt strikes the oak tree: a blinding white-violet bolt from the cloud into the tree, everything lit flat bright white-blue, a visible ring of shockwave rippling through the air around the tree, sparks and bark flying; the person in yellow flinches. No text, no logos.",
+    "referenceImages": [
+     "<keyframe 1 asset id>"
+    ],
+    "aspectRatio": "9:16",
+    "resolution": "2K",
+    "numOutputs": 1
+   }
+  },
+  {
+   "id": "k4",
+   "parameters": {
+    "prompt": "Same hilltop, same low-poly style, same locked camera and framing as the reference. The aftermath: the oak is split down the middle and smoking, steam rises from the grass in a wide ring around it, rain falls, the person in the yellow raincoat crouches alive a few metres away, the black umbrella dropped beside them. No text, no logos.",
+    "referenceImages": [
+     "<keyframe 1 asset id>"
+    ],
+    "aspectRatio": "9:16",
+    "resolution": "2K",
+    "numOutputs": 1
+   }
+  },
+  {
+   "id": "k5",
+   "parameters": {
+    "prompt": "Same low-poly style as the reference: the night side of Earth seen from space, a curved horizon across the lower half of the frame, many bright violet-white lightning flashes glowing inside storm clouds across the continents, black space above. No text, no logos.",
+    "referenceImages": [
+     "<keyframe 1 asset id>"
+    ],
+    "aspectRatio": "9:16",
+    "resolution": "2K",
+    "numOutputs": 1
+   }
+  }
+ ],
+ "shots": [
+  {
+   "id": "s1",
+   "parameters": {
+    "prompt": "Stylised low-poly 3D, a grassy hilltop under a huge dark purple storm cloud, a lone tree on the right, a person in a yellow raincoat holding a black umbrella stands mid-frame with their back to us. Locked camera, no camera movement, one continuous take.\n0-5s: wind pushes the grass in waves, light rain, the clouds churn slowly, the raincoat hood flutters.\n5-9s: a faint jagged violet spark of light zigzags down out of the cloud towards the tree in short steps; tiny sparks flicker up from the tips of the grass. No text, no captions, no letters, no numbers, no UI, no logos, no watermark.",
+    "image": "<keyframe 1 asset id>",
+    "lastFrameImage": "<keyframe 2 asset id>",
+    "duration": 9,
+    "aspectRatio": "9:16",
+    "draft": true,
+    "generateAudio": false
+   }
+  },
+  {
+   "id": "s2",
+   "parameters": {
+    "prompt": "Same locked camera, one continuous take.\n0-2s: thin sparks rise from the tree, the grass and the umbrella tip to meet the descending zigzag.\n2-4s: a blinding white lightning bolt strikes the tree, a bright ring shockwave bursts outward, sparks and bark fly, the person flinches. No text, no captions, no letters, no numbers, no UI, no logos, no watermark.",
+    "image": "<keyframe 2 asset id>",
+    "lastFrameImage": "<keyframe 3 asset id>",
+    "duration": 4,
+    "aspectRatio": "9:16",
+    "draft": true,
+    "generateAudio": false
+   }
+  },
+  {
+   "id": "s3",
+   "parameters": {
+    "prompt": "Same locked camera, extreme slow motion, one continuous take.\n0-2s: the lightning bolt fades; a ring of pressure ripples outward through the air and rain.\n2-5s: glowing rings of current spread across the grass from the base of the tree; the grass flattens in a ring.\n5-7s: smoke rises from the split tree, steam curls up from a scorched circle, the person in the yellow raincoat crouches low, umbrella dropped beside them. No text, no captions, no letters, no numbers, no UI, no logos, no watermark.",
+    "image": "<keyframe 3 asset id>",
+    "lastFrameImage": "<keyframe 4 asset id>",
+    "duration": 7,
+    "aspectRatio": "9:16",
+    "draft": true,
+    "generateAudio": false
+   }
+  },
+  {
+   "id": "s4",
+   "parameters": {
+    "prompt": "One continuous take.\n0-3s: locked camera; steam and smoke drift up from the scorched ring, rain falls, the person in the yellow raincoat slowly stands up, alive.\n3-7s: the camera rises fast up into the storm cloud and through it into space, revealing the dark night side of Earth where dozens of lightning flashes flicker across the continents. No text, no captions, no letters, no numbers, no UI, no logos, no watermark.",
+    "image": "<keyframe 4 asset id>",
+    "lastFrameImage": "<keyframe 5 asset id>",
+    "duration": 7,
+    "aspectRatio": "9:16",
+    "draft": true,
+    "generateAudio": false
+   }
+  }
+ ],
+ "music": {
+  "parameters": {
+   "prompt": "Dark tense cinematic storm score: deep sub-bass drone and a ticking countdown pulse that tightens for fifteen seconds, then a sudden cut to near silence, then a slow, awed, ringing aftermath with soft high strings and a wide calm swell at the end. Instrumental, no vocals.",
+   "forceInstrumental": true,
+   "durationSeconds": 60
+  }
+ },
+ "sfx": [
+  {
+   "id": "strike",
+   "parameters": {
+    "text": "Extremely close lightning strike: an instant deafening crack and sizzle, then a massive rolling thunder boom that rumbles away",
+    "durationSeconds": 7,
+    "promptInfluence": 0.5
+   }
+  },
+  {
+   "id": "rain",
+   "parameters": {
+    "text": "Steady rain falling on grass in an open field with gusty wind and distant rolling thunder, ambience",
+    "durationSeconds": 20,
+    "loop": true,
+    "promptInfluence": 0.4
+   }
+  }
+ ]
+}

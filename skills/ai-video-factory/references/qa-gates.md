@@ -42,6 +42,8 @@ titles · 15 Release and delivery · 16 Process gates (triple verification, hone
 | Ledger is not proof of what is live | Ask the owner what is actually uploaded | The owner uploads manually | HES, all |
 | Concurrent builds must not clobber the ledger | Re-read the ledger immediately before every save (`weekly.update_entry`) | Concurrent builds overwrote each other's statuses | MT |
 
+> Canonical procedure for section 3 is references/information-verification.md. This section keeps the threshold table only.
+
 ## 3. Research, claims and sources
 
 | Gate | Threshold / rule | Why | Scope · owner |
@@ -210,6 +212,8 @@ An episode failing any check is never filed.
 | Content rules | audio synthesised only; textures/models real CC0 photo scans via `engine/fetch_textures.py`; own venv `S:/ambient/venv`; caches/demos/scratch on S: |
 | Honesty | never quote timings from overlapping GPU/CPU jobs; frame-generation fps is not end-to-end speed |
 | Open | the owner has not yet watched the full renders (as of 2026-10-13); do not call them accepted |
+
+> Canonical loudness procedure is references/audio-captions-music.md. This section lists per-channel targets; channel files hold their own values, which differ on purpose.
 
 ## 12. Audio mix, music and loudness (per channel; not universal)
 

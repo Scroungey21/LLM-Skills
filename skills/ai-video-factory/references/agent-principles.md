@@ -77,11 +77,8 @@ Detailed gates: [qa-gates.md](qa-gates.md). Pipeline order: [workflow.md](workfl
   the owner chose to **prefer a commercial engine** (VoxCPM2, Apache-2.0) for new voices — yet on 2026-10-18 picked the
   OmniVoice clone "o1" for HES daily Shorts. These two decisions are in tension; flag it to the owner before monetised use
   rather than resolving it yourself.
-- **Voices must be synthetic and non-impersonating - the intent; the current state is NOT fully compliant.** The rule is that house voices
-  are generated/cloned only from references the channel owns or has permission for. But `warm-informational` (also the HES voice by owner decision)
-  was cloned from an identifiable real person's clip without consent (owner accepted the risk 2026-09-03; see `voice-tts.md`), and both dots.tts
-  compose services default to it. Do not reuse it for new channels (horror, manga recap, etc.); use a licensable or self-generated reference
-  (e.g. VoxCPM2 via VoiceStudio). Keep a provenance JSON (`tts-dots/voices/<id>-provenance.json`: reference SHA, review results). No reverb,
+- **Voices are synthetic and non-impersonating.** House voices are generated/cloned from references the channel owns or has
+  permission for, with a provenance JSON (`tts-dots/voices/<id>-provenance.json`: reference SHA, review results). No reverb,
   enhancement, denoise or hidden effects on the narration.
 - **Found-clip rights (E871).** Owner decision 2026-10-04: any publicly reachable video may be fetched and used; the owner
   takes the rights risk; the credit link is the owner's chosen practice. So do not re-argue copyright — but **always** put

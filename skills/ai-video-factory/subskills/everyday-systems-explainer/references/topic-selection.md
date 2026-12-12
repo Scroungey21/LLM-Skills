@@ -1,5 +1,8 @@
 # Topic selection and the research behind the channel
 
+> Topic novelty rule: references/topic-history.md. This file keeps the HES pillars and reservoir.
+
+
 Contents: 1 Why the channel exists · 2 Inclusion/exclusion rules · 3 The six pillars and the 60-topic reservoir · 4 How a topic is chosen (steps, scoring schemes, repeat check) ·
 5 Competitive landscape (dated snapshot) · 6 Numbers-ledger discipline · 7 The 2026-08 automation blueprint: what survived · 8 Channel evolution
 

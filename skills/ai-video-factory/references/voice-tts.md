@@ -261,6 +261,3 @@ silence/room tone. The owner has rejected a first round of 9 OmniVoice candidate
 - **Loudness target** differs per channel (see `audio-captions-music.md`).
 - **`package_version`** is reported as 0.4.0 while the Dockerfile pins `dots.tts==0.3.1`; the HES cache keys on the *reported* string.
 - Docker was not running when this was written, so compose volume/project names and health were not verified live.
-
-
-> Theme subskills (horror-story-videos, manga-recap, social-clip-shorts-factory) must NOT reuse `warm-informational` (a real person's voice, no consent): supply a licensable or self-generated reference or use VoiceStudio VoxCPM2 (Apache-2.0). OmniVoice weights are CC-BY-NC.

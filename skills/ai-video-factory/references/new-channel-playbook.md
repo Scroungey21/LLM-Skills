@@ -12,7 +12,7 @@ Related: [video-type-selector.md](video-type-selector.md) (is this really a new 
 
 ## 1. Read the ownership rule first
 
-- A channel is one directory at the repo root with **one owning agent conversation**; no other channel agent reads/edits/reuses its
+- The skill itself has no single owner. Anyone may edit it, and skill-wide decisions go in DECISIONS.md. A channel is one directory at the repo root with **one owning agent conversation**; no other channel agent reads/edits/reuses its
   prompts, assets, ideas, pipeline or config, and it touches no other channel's directory. A new channel gets the same treatment:
   its own directory, its own ownership boundary, recorded in the repo's ownership list (`CLAUDE.md`) and in the skill router.
   Exceptions are recorded with date and scope (the only one: E871 read-only use of HES's release-calendar *folder structure*, 2026-10-04).

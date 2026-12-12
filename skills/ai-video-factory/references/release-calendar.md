@@ -1,5 +1,8 @@
 # Release calendar, ledgers, scheduling and upload
 
+> Metadata and manifest schema are canonical in references/release-and-metadata.md. This file covers folder mechanics, ledgers and schedules.
+
+
 The release calendar is the **hand-off point between "a video exists" and "a video goes out on a specific day/time"**, and the ledger is the durable record of what already shipped,
 so no topic is ever made twice. Every channel follows the same convention (HES defined it; technews, Material Trials, Etcherr871 and the ambient staging mirror copied the shape). The
 `release-catalog` desktop app browses these folders (see `release-catalog.md`).

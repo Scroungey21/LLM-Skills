@@ -1,5 +1,8 @@
 # Audio, captions, music and SFX (the pattern across channels)
 
+> Canonical owner of the loudness and caption procedure for every channel. Channel-specific targets stay in each channel file (see references/new-channel-playbook.md, section 2).
+
+
 Contents: 1 Per-channel summary · 2 Captions · 3 Timing: forced alignment vs proportional · 4 Loudness and ducking · 5 Music policy and library ·
 6 Sound effects policy · 7 Objective audio QA · 8 Contradictions and open questions
 

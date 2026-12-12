@@ -1,5 +1,8 @@
 # Audio: dots.tts, tempo, alignment, captions, music, loudness (news-explainer)
 
+> Shared voice rules: references/voice-tts.md. This file keeps only NEWS values.
+
+
 Sources: old skill `audio-tts`, playbook section 5, engine `audio/*` and `render/*` code constants (read 2026-11), LITMUS audio rules. Where prose and code disagree, **code and config win** (authority order) and the disagreement is recorded here.
 
 Contents: 1 TTS contract - 2 Tempo (conflict) - 3 Cadence workflow - 4 Chunking and cache - 5 Alignment and captions - 6 Music bed (conflict) - 7 Mastering, lead/tail, loudness - 8 Audio QA commands and thresholds
