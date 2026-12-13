@@ -1,0 +1,7 @@
+{
+  "title": "CODE QUEST",
+  "page_title": "Code Quest: MPI, CUDA, Qiskit",
+  "tagline": "Learn MPI, CUDA and Qiskit by doing: watch each program run line by line, fill its gaps, then write it from memory. A built-in compiler and simulator checks what your code does.",
+  "search": "Code Quest is a pixel-game style coding course for parallel programming. The learner steps through MPI, CUDA and Qiskit programs line by line beside animated diagrams, fills gaps in the code, then writes each program by hand in an editor. A built-in mini compiler and simulator runs the code and checks it. Covers Fermat and Shor factoring and matrix multiplication.",
+  "order": ["mpi.js", "cuda.js", "qiskit.js"]
+}
