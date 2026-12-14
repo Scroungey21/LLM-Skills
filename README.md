@@ -61,31 +61,35 @@ Skills for Claude Code, Claude.ai and other agent harnesses. Each skill is a fol
 | `good-design` | A UI built from one dealt direction and a token set, checked by a linter and screenshots at three widths; routes detail to the installed typography, colour, layout, motion and accessibility skills | You design or mock up a page, app screen or launcher and want it to look made, not generated |
 | `github-expressive-page` | A repo page: README, real screenshots, demo GIFs, About text, topics, legal note | You want a repo that explains itself and does not read like generated text |
 
-## Skill in use: this page
+## Example results
 
-`github-expressive-page` was run on this repository. The old README was 246 lines, left four skills out, had no install commands and no image. The skill's linter, `scripts/lint_readme.py`, reported this on it:
+These examples use fictional inputs and show the kinds of files a skill can produce. They contain no real project names, course files, user paths or account details.
 
-```text
-0 error(s), 18 warning(s), 246 lines, 0 image(s)
-  10 filler-word hits from the banned list (five different words)
-  6 em dashes
-  no image in the first 25 lines
-  no license mention
-```
+### Model routing
 
-What changed:
+Input: "Plan a small documentation update with research, editing and link checks."
 
-- The five-to-ten-line block for each skill moved to [docs/skills.md](docs/skills.md). This page now answers "which skill do I need" and links on.
-- The four missing skills are listed: `anything-tplab`, `short-gamey-lesson`, `subject-short-resume-summary`, `download-drive`.
-- The repo-page skill was renamed from `github-repo-page` to `github-expressive-page`.
-- Install commands, a folder map and the limits were added.
+The `model-routing` skill assigns a separate tier to each stage instead of running every stage at the highest tier:
 
-The same linter on this page:
+| Stage | Example assignment | Output |
+|---|---|---|
+| Research | sonnet, high | A short source-backed outline |
+| Writing | sonnet, medium | Updated documentation draft |
+| Verification | sonnet, high | Link and consistency checklist |
 
-```text
-WARN  no image in the first 25 lines (first screen should show the project)
-0 error(s), 1 warning(s), 130 lines, 0 image(s)
-```
+The table is illustrative. A project's own routing table and the user's instruction take precedence.
+
+### Study material
+
+A fictional request to explain "how a sorting algorithm works" can produce an interactive lesson with a step-through visualization, a short practice task and an answer key. `short-gamey-lesson` is built for this output; it does not need a real course archive for this example.
+
+### Scenario testing
+
+For a made-up shopping app, `scenario-coverage-testing` can turn "add an item, change its quantity, then remove it" into a user-flow checklist with expected results and recovery checks. This demonstrates the report format; it does not claim a test was run against a real app.
+
+### Repo pages
+
+Given a fictional command-line tool that renames files by date, `github-expressive-page` can draft a README with a one-line description, a sample command, install instructions and a limitations section. The skill requires real project evidence before it makes claims or creates media for an actual repository.
 
 ## Install
 
