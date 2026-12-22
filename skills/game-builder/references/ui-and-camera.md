@@ -2,6 +2,7 @@
 
 Read this when building menus, HUD, loading or results screens, overlays through geometry, any camera, and accessibility options.
 The UI must follow `ART_DIRECTION.md`; this file is about fit, behaviour and safety, not looks.
+Before drawing a new screen, collect references from the OpenGame Game UI Database (`opengame.md`): structure to learn from, never art to ship.
 
 ## Contents
 1. UI fit matrix

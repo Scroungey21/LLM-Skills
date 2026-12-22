@@ -36,6 +36,8 @@ Needs Blender 3.0+ (4.x recommended) and `uv`. Run only one MCP server instance.
 | Mixamo | Free with an Adobe account | Humanoid animation | Ship inside the game; never redistribute raw files |
 Every asset gets a `CREDITS.md` row the moment it enters the repo.
 
+**UI references, not assets:** the OpenGame Game UI Database (https://opengame.io/gui, AI-generated screens, free API). Use it to study screen structure; see `opengame.md`.
+
 ## 3. Audio
 Kenney audio packs (CC0); Freesound (check each file; prefer CC0); free generators such as jsfxr for blips; record foley yourself for item/impact sounds.
 Names, buses and the settings screen: `assets.md` section 8. Per-engine audio skills: `godot-audio`, `audio-design` (cross-engine).
