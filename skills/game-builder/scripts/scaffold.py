@@ -18,7 +18,7 @@ AGENTS = SKILL / "assets" / "agents"
 
 DESC = {
     "_project": "Design docs: vision, style bible, decisions, credits, toolchain, evidence screenshots.",
-    "shared": "Palette, the one shared shader/material, and the shared seams (state, events).",
+    "shared": "Material families and the shared seams (state, events).",
     "audio/music": "Music tracks.", "audio/sfx": "Sound effects.",
     "ui/main_menu": "Title screen.", "ui/hud": "In-game overlay (score, timer, prompts).",
     "ui/game_over": "Defeat screen.", "ui/victory": "Win screen.", "ui/settings": "Volume, controls, quality.",
@@ -26,7 +26,7 @@ DESC = {
     "network": "All multiplayer code (host, join, room codes, kick).",
     "addons": "Pinned third-party code (e.g. GUT). Never edit by hand.",
     "tests": "Automated tests and the multiplayer smoke test.",
-    "levels/level1": "The first level: a saved scene (or Blender model) plus its script. Walls, floors and props are authored, never built by script.",
+    "levels/level1": "The first level: a saved scene (or Blender model) plus its script. Fixed walls, floors and props are authored; exceptions are documented.",
     "levels/world1/level1": "First level of world 1.", "levels/arena1": "The first arena.",
     "tracks/track1": "First race track: scene, script, checkpoints.",
     "maps/map1": "First map: terrain, spawn points, resources.",
@@ -37,7 +37,7 @@ DESC = {
     "weapons": "Weapons and projectiles.", "vehicles": "Vehicles and vehicles script.",
     "units": "Unit types (data + scene).", "buildings": "Building types (data + scene).",
     "puzzles": "One data file per puzzle/level; rules live in board/.", "board": "Pure puzzle rules, no visuals.",
-    "items": "Item definitions.", "crafting": "Recipes.", "world": "The world generator script and the authored chunk scenes it places (it never builds geometry in code).",
+    "items": "Item definitions.", "crafting": "Recipes.", "world": "The world generator script and the authored chunk scenes it places (per-seed geometry exceptions are documented).",
     "data": "Tables of numbers (costs, waves, recipes).",
     "story": "Dialogue and branching script data.", "scenes": "Story scenes (backgrounds + characters).",
     "saves": "Save-file code (not the save data itself).",
@@ -127,7 +127,7 @@ def main():
     ctx = {"NAME": a.name, "TYPE": a.type, "NET": a.net, "GODOT": ev, "ENGINE": ENGINE_NAMES[a.engine],
            "ENGINE_NAME": f"{ENGINE_NAMES[a.engine]} {ev}" + (", GDScript" if a.engine == "godot" else ""),
            "ENGINE_BLOCK": ENGINE_BLOCKS[a.engine].replace("{V}", ev)}
-    for doc in ["GAME_VISION.md", "STYLE_BIBLE.md", "DECISIONS.md", "CREDITS.md", "TOOLCHAIN.md"]:
+    for doc in ["GAME_VISION.md", "ART_DIRECTION.md", "STYLE_BIBLE.md", "DECISIONS.md", "CREDITS.md", "TOOLCHAIN.md", "SOUND_EVENTS.md", "HANDOFF.md", "RELEASE_CHECKLIST.md"]:
         (root / "_project" / doc).write_text(fill((HERE / doc).read_text(), ctx))
     if a.engine == "godot" or not (root / ".gitignore").exists():
         shutil.copy(HERE / "gitignore.txt", root / ".gitignore")
@@ -138,7 +138,7 @@ def main():
             shutil.copy(f, root / ".claude" / "agents" / f.name)
 
     if a.engine == "godot":
-        for f in ["events.gd", "state.gd", "toon.gdshader"]:
+        for f in ["events.gd", "state.gd"]:
             shutil.copy(HERE / f, root / "shared" / f)
         shutil.copy(HERE / "main_menu.gd", root / "ui/main_menu/main_menu.gd")
         (root / "ui/main_menu/main_menu.tscn").write_text(
@@ -163,14 +163,14 @@ def main():
     for gk, ep in sorted(pairs, key=lambda x: x[1]):
         if gk in DESC:
             lines.append(f"- `{ep}/` - {DESC[gk]}")
-    lines += ["", "## Shared seams (the only abstraction allowed)", "", f"- {seams[0]}: signal bus.", f"- {seams[1]}: phase and score."]
+    lines += ["", "## Shared seams (default global boundaries)", "", f"- {seams[0]}: signal bus.", f"- {seams[1]}: phase and score."]
     if networked:
         lines.append(f"- {seams[2]}: all multiplayer.")
     lines += ["", "## Rules this project follows", "",
-              "- Environments (levels, rooms, fixed places) are authored scenes, prefabs and Blender models, never built by script. Procedural levels place authored pieces. An exception needs a row in _project/DECISIONS.md, named in the file header.",
+              "- Environments (levels, rooms, fixed places) are authored scenes, prefabs and Blender models, by default. Procedural levels place authored pieces. An exception needs a row in _project/DECISIONS.md, named in the file header.",
               "- Code is minimal-code: built-in first, extend what exists, one file until it hurts, a function only when reused or too long to read straight down, plain names, header WHAT / TALKS TO / EDIT HERE on every script."]
     lines += ["", "## Where do I find...", "", "| I want to change... | Open |", "|---|---|", "| the title screen | ui/main_menu |",
-              "| game phase / score | the State seam |", "| the look of everything | shared/ (shader + palette) |"]
+              "| game phase / score | the State seam |", "| the look of everything | _project/ART_DIRECTION.md, STYLE_BIBLE.md and shared materials |"]
     if networked:
         lines.append("| joining / room codes | the Net seam |")
     lines += ["| <<add a row per new script>> | |", "", "## How do I add a new...", "", "<<FILL a 5-line recipe per repeatable content type>>", ""]
@@ -180,6 +180,6 @@ def main():
     print(f"Created {a.type} project '{a.name}' ({a.engine} {ev}, net={a.net}) at {root}")
     if a.engine != "godot":
         print("Note: no engine code stubs were generated; create Events/State/Net per references/engines.md section 4.")
-    print("Next: fill _project/GAME_VISION.md, then run scripts/check_project.py" + (" and scripts/gate_boot.sh" if a.engine == "godot" else ""))
+    print("Next: fill _project/GAME_VISION.md and ART_DIRECTION.md, then run scripts/check_project.py" + (" and scripts/gate_boot.sh" if a.engine == "godot" else ""))
 
 main()

@@ -8,4 +8,5 @@ Ownership: the skill has no single owner and anyone may use it. A channel worksp
 | Channel | Status | File |
 |---|---|---|
 | Abstract (faceless animated documentaries + Shorts) | new, pilot not yet run | channels/abstract/CHANNEL.md |
+| Orynidium (animated comedy) | active, private assets stay with the owner | [Channel](orynidium/CHANNEL.md) · [Production desk](../references/animated-comedy.md) |
 | Five legacy channels (LITMUS / YTtechnews, Hidden Everyday Systems, Material Trials, Etcherr871, ambient) | existing, channel-specific data not in this package | subskills/*, see SKILL.md section 1 |

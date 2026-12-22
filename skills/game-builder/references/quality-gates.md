@@ -42,7 +42,7 @@ Edge cases (twice at once, worst moment, gone, second playthrough) are a checkli
 - Match PASS and failure lines with precise patterns (engine error lines at line start), not a bare word like `ERROR:` anywhere in the output, which false-fails on harmless text.
 - Every external process runs under a timeout. Kill only processes you started.
 - A new checker starts as warn-only, is proven (baseline, injected fault, seeded cases) and then promoted to failing (`clipping.md` section 8).
-- Gates that need pixels run in a window, never `--headless` (headless has no renderer). Read the images; a screenshot nobody opened is not evidence.
+- Gates that need pixels require a real renderer (windowed or verified offscreen). Rendererless headless runs cannot prove pixels. Label software rendering, scripted captures and physical-device omissions; do not infer native performance or live controls. Read the images; a screenshot nobody opened is not evidence.
 - Pictures and numbers from a gate are saved under `_project/evidence/` (or the project's output folder) with the date.
 - Record the last result of each gate in `HANDOFF.md`.
 

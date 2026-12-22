@@ -14,7 +14,7 @@ tools: Read, Grep, Glob, Edit, Write, Bash
 
 **Rules**
 - Re-grep every play call and audio node; the count must match the event table and the scope sweep in SOUND_EVENTS.md.
-- No synthesised or procedural sound effects unless the user asked and the exception is logged with their words.
+- No synthesised gameplay effects unless explicitly requested and logged. Spatial DSP of recorded sources and isolated QA calibration signals are allowed; verify channel routing, event deduplication and listening limits per audio.md section 11.
 - No UI sound used for a world event or the reverse. Local body feedback is on the effects bus.
 - Run the audio check (SFX_CHECK problems=0) and the mastering script (exit 0, byte-identical on rerun). Read the report: peaks, tails, family loudness, pitch budget, hit shapes.
 - Check every audio file has a CREDITS.md row with a licence inside the floor the user chose; check per-list download approvals were given.

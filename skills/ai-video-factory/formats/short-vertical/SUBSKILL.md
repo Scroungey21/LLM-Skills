@@ -5,6 +5,8 @@ description: Format for vertical Shorts (9:16, up to three minutes, default 90 s
 
 # Short, vertical (format)
 
+For animated comedy, use the [production desk](../../references/animated-comedy.md) for timing, drawing, sound and experiments. [Orynidium](../../channels/orynidium/CHANNEL.md) has an established cadence and separate approval process. A timing study or screening excerpt is outside the release schedule.
+
 A Short is its own piece, never a cut-down of a long video. It complements the channel: a different subject, a
 side story from the same research, or a different kind of content for the same audience. It never reuses long-form
 footage and never gives away a long video's reveal.

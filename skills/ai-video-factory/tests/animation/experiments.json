@@ -1,0 +1,117 @@
+{
+  "date": "2026-12-20",
+  "kind": "offline craft studies, no audience outcomes",
+  "resolution": [
+    1080,
+    1920
+  ],
+  "fps": 30,
+  "cuts": [
+    {
+      "cut": "A",
+      "frames": 639,
+      "shots": 12,
+      "telemetry": {
+        "feetSkipped": 3834,
+        "arms": 3834,
+        "poles": 3834,
+        "cameraSteps": 627
+      },
+      "flags": [],
+      "unmeasured": [
+        "plantedSamples"
+      ],
+      "rigLayer": {
+        "sampling": "first middle last pose in every shot with an actor, rig layer before occlusion, same pixels with and without directional edge, linear sRGB",
+        "masks": 108,
+        "maxScaleError": 3.3306690738754696e-16,
+        "maxShear": 0,
+        "rimCount": 36,
+        "medianLinearDifference": 0.46186253346181966,
+        "minimum": 0.26925759745534833
+      },
+      "encoded": {
+        "lufs": -15.4,
+        "peak": -3.3
+      },
+      "backgroundLUFS": -29.1,
+      "voiceLUFS": -15.4
+    },
+    {
+      "cut": "B",
+      "frames": 320,
+      "shots": 9,
+      "telemetry": {
+        "cameraSteps": 311,
+        "plantedSamples": 150,
+        "arms": 336,
+        "poles": 336,
+        "feetSkipped": 186
+      },
+      "flags": [],
+      "unmeasured": [],
+      "rigLayer": {
+        "sampling": "first middle last pose in every shot with an actor, rig layer before occlusion, same pixels with and without directional edge, linear sRGB",
+        "masks": 15,
+        "maxScaleError": 0.0,
+        "maxShear": 0,
+        "rimCount": 12,
+        "medianLinearDifference": 0.4755610502594954,
+        "minimum": 0.447484336237135
+      },
+      "encoded": {
+        "lufs": -15.8,
+        "peak": -2.9
+      },
+      "backgroundLUFS": -27.6,
+      "voiceLUFS": -15.9
+    },
+    {
+      "cut": "C",
+      "frames": 678,
+      "shots": 12,
+      "telemetry": {
+        "cameraSteps": 666,
+        "feetSkipped": 364,
+        "arms": 364,
+        "poles": 364
+      },
+      "flags": [],
+      "unmeasured": [
+        "plantedSamples"
+      ],
+      "rigLayer": {
+        "sampling": "first middle last pose in every shot with an actor, rig layer before occlusion, same pixels with and without directional edge, linear sRGB",
+        "masks": 12,
+        "maxScaleError": 2.220446049250313e-16,
+        "maxShear": 0,
+        "rimCount": 9,
+        "medianLinearDifference": 0.4776687443281743,
+        "minimum": 0.44951375278991956
+      },
+      "encoded": {
+        "lufs": -15.7,
+        "peak": -2.9
+      },
+      "backgroundLUFS": -28.6,
+      "voiceLUFS": -15.5
+    }
+  ],
+  "pairedShot": {
+    "frames": [
+      309,
+      401
+    ],
+    "size": [
+      540,
+      960
+    ],
+    "maxVpDelta": 0.0,
+    "meshRange": [
+      199,
+      224
+    ],
+    "textures": 13,
+    "notes": "Timing for diagnostics only. Different readbacks, passes and texture work. Mesh-only approximation. No backend speed conclusion."
+  }
+}

@@ -39,7 +39,7 @@ Every asset gets a `CREDITS.md` row the moment it enters the repo.
 **UI references, not assets:** the OpenGame Game UI Database (https://opengame.io/gui, AI-generated screens, free API). Use it to study screen structure; see `opengame.md`.
 
 ## 3. Audio
-Kenney audio packs (CC0); Freesound (check each file; prefer CC0); free generators such as jsfxr for blips; record foley yourself for item/impact sounds.
+Kenney audio packs (CC0); Freesound (check each file; prefer CC0); record foley yourself for item/impact sounds; synthesis only if explicitly requested and logged (audio.md).
 Names, buses and the settings screen: `assets.md` section 8. Per-engine audio skills: `godot-audio`, `audio-design` (cross-engine).
 
 ## 4. Skill catalogs

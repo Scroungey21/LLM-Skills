@@ -34,7 +34,7 @@ Reviewability for a human new to the engine and agent-editability both favor tex
 | Signal / event | `signal` | C# `event` or ScriptableObject channel | Delegate (`DECLARE_DYNAMIC_MULTICAST_DELEGATE`) |
 | Group / find-all | node groups | tags or a registry list | Actor tags, or `GetAllActorsOfClass` once at BeginPlay |
 | Kill plane | `Area3D` + body_entered | trigger collider | `KillZ` / trigger volume |
-| Authored environment (never built by script) | Saved `.tscn` scenes, instanced sub-scenes, `GridMap` + `MeshLibrary`, Terrain3D, CSG for blockout only | Scenes, prefabs and variants, Terrain, ProBuilder, Tilemaps, additive scene loading | Levels, level instances, Landscape |
+| Authored environment (default; documented per-seed exceptions) | Saved `.tscn` scenes, instanced sub-scenes, `GridMap` + `MeshLibrary`, Terrain3D, CSG for blockout only | Scenes, prefabs and variants, Terrain, ProBuilder, Tilemaps, additive scene loading | Levels, level instances, Landscape |
 
 ## 3. Folder layouts
 Same rule everywhere: **folder by category, each folder self-contained, design docs in `_project/` at the repo root** (outside engine-imported folders).
@@ -56,7 +56,7 @@ Unreal: C++ lives in `Source/`, assets in `Content/`: mirror the same category n
 Max three. Nothing else becomes a global.
 
 ## 5. Code style per engine
-Same rules in every engine: the minimal-code ladder (built-in, extend what exists, one vetted dependency, short custom code), one file until it hurts, a function only when reused or too long to read straight down, no tape, a header comment (WHAT / TALKS TO / EDIT HERE) on every script, tunables exposed to the editor, plain names (`standard.md` section 8). Environments are authored scenes, prefabs and models, never built by script (`standard.md` section 6).
+Same rules in every engine: the minimal-code ladder (built-in, extend what exists, one vetted dependency, short custom code), one file until it hurts, a function only when reused or too long to read straight down, no tape, a header comment (WHAT / TALKS TO / EDIT HERE) on every script, tunables exposed to the editor, plain names (`standard.md` section 8). Environments are authored scenes, prefabs and models, by default; documented per-seed exceptions follow `standard.md` section 6.
 - **Unity C#:** one MonoBehaviour per file, file name equals class name, no custom base classes, no dependency-injection frameworks, no `Find`-by-string in `Update`; use `[SerializeField]` references, tags, and C# events. ScriptableObjects for data tables. Cache components in `Awake`.
 - **Unreal C++:** one class per header/source pair, `UPROPERTY` for every tunable, no Blueprint spaghetti (if Blueprints are used for logic, keep graphs small and commented), no raw `new` (use `NewObject`/`CreateDefaultSubobject`), Epic's naming prefixes (`A`, `U`, `F`, `E`). Gameplay logic in C++; Blueprint for asset wiring.
 - **Header comment syntax:** `#` in GDScript, `//` in C#/C++, same three lines (WHAT, TALKS TO, EDIT HERE).

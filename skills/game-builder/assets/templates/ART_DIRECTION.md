@@ -1,5 +1,5 @@
 # Art Direction - {{NAME}}
-(The user's look is the law. Every <<FILL>> is the user's answer, in their words where possible. If a field is blank, ask; do not guess.
+(The user's look is the law. Reuse the brief and accepted decisions first. Ask about consequential gaps; label reversible assumptions and provisional anchors. Do not ask the user to repeat existing decisions.
 Nothing enters the game until it passes the lineup gate against the anchors below. Rules: references/art-direction.md.)
 
 ## Vision in the user's words

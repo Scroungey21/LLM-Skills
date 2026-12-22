@@ -31,3 +31,12 @@ Play calls found by grep on <<FILL date>>: <<FILL count>> in <<FILL count>> file
 ## Rejected sources (measured reason)
 | Source | Reason |
 |---|---|
+
+## Spatial and acoustic routing (when applicable)
+| Event ID | Emitter / contact | Dry bus | Spatial mode / range | Obstruction / room send | Variant / cooldown | Priority / voice limit |
+|---|---|---|---|---|---|---|
+
+| Output route | Actual backend / layout | HRTF or discrete / fold-down | Test capture | Physical listening status |
+|---|---|---|---|---|
+
+List QA-only calibration signals separately from emitted gameplay assets. A rendered multichannel file does not constitute physical listening evidence.

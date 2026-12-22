@@ -7,7 +7,7 @@ Read this when a game needs terrain, VFX, voxels, a physics, noise or animation 
 - **$0.** Anything paid is flagged **PAID** and stays off unless the user accepts a logged exception.
 - **Pin a release tag** in `_project/TOOLCHAIN.md`, and add a `CREDITS.md` row when files enter the repo.
 - **Integrate only what the project needs.** Give the agent the relevant docs for that one system, not the whole list. (This is the advice of the thread the ten libraries below come from.)
-- **The standard wins.** A resource that builds levels, terrain or meshes in code does not override "environments are authored, never built by script" (`standard.md` section 6). Using it for geometry built in code needs a DECISIONS row.
+- **The standard wins.** A resource that builds levels, terrain or meshes in code does not override "environments are authored by default" (`standard.md` section 6). Using it for geometry built in code needs a DECISIONS row.
 - Stars, versions and sizes drift: re-check the facts you rely on before pinning.
 
 ## Contents
@@ -36,7 +36,7 @@ Source: a thread by `@rosemoni18` (x.com/rosemoni18/status/2124998123210891290) 
 |---|---|---|---|---|---|---|
 | **Terrain3D** (`TokisanGames/Terrain3D`) | Editable terrain for Godot 4 (section 1) | MIT | Godot only | Open outdoor terrain | Indoor or modular levels | AssetLib or release zip into `addons/` |
 | **JoltPhysics** (`jrouwe/JoltPhysics`) | Multi-core rigid body physics and collision library in C++. v5.7.0, about 12.5k stars | MIT | **Built into Godot 4.4+** (vendored copy). Unity and Unreal ship their own physics | Never add it by hand to Godot: pick it in Project Settings > Physics > 3D. Directly only for a custom engine or a C++ extension that needs the raw library | Any Godot, Unity or Unreal game | Nothing to install in Godot |
-| **Material Maker** (`RodZill4/material-maker`) | Procedural texture authoring and 3D model painting tool, built on Godot. v1.8 (2026-10-25), standalone downloads for Windows, Linux, macOS | MIT | Any engine (exports image maps and materials; check its export menu for your engine) | A game whose style bible allows tiling textures or painted models | The default low-poly palette style: one palette, no per-asset textures (`assets.md` section 2). Only with a style-bible change logged in DECISIONS | Download the release zip and unzip. No engine install. Textures made with it are own-made assets: log them in `CREDITS.md` |
+| **Material Maker** (`RodZill4/material-maker`) | Procedural texture authoring and 3D model painting tool, built on Godot. v1.8 (2026-10-25), standalone downloads for Windows, Linux, macOS | MIT | Any engine (exports image maps and materials; check its export menu for your engine) | A game whose style bible allows tiling textures or painted models | A project whose approved finish uses only palette swatches (`assets.md` section 2). Only with a style-bible change logged in DECISIONS | Download the release zip and unzip. No engine install. Textures made with it are own-made assets: log them in `CREDITS.md` |
 | **Effekseer** (`effekseer/Effekseer`) | Particle and effects editor with runtimes. Build 1808 (2026-10-30) | MIT (the tool and the runtime licence files all read MIT) | Godot (community plugin `effekseer/EffekseerForGodot4`, MIT, about 120 stars, small), Unity (`EffekseerForUnity`, MIT), Unreal (`EffekseerForUE`, MIT) | A big library of authored 3D or 2D effects that artists make in an editor | Simple effects: Godot's `GPUParticles`, Unity's VFX Graph or Particle System and Unreal's Niagara already cover them | Editor from the GitHub release; engine plugin from its own repo release; pin both |
 | **Voxel Tools** (`Zylann/godot_voxel`) | Voxel terrain, caves, digging and building for Godot. v1.7 (2026-08-20), built on the Godot 4.7 branch | MIT | Godot only. Its releases are **custom Godot engine builds** (editor and export templates); a GDExtension build also exists | A voxel or destructible-terrain game (diggable ground, block building) | Any normal level. A voxel world is generated geometry, so it needs a DECISIONS row under `standard.md` section 6 | Use its engine build or its extension build; read its docs first, pin the release |
 | **Recast Navigation** (`recastnavigation/recastnavigation`) | Navigation-mesh generation and pathfinding C++ toolset. v1.6.0 (2023), still maintained | zlib | **Godot already bakes navmeshes with a vendored Recast** (only the `Recast/` folder; its pathfinding is Godot's own). Unreal's navigation is Recast-based. Unity has its AI Navigation package | Only a custom engine, or a server-side tool outside the engine | Any Godot, Unity or Unreal game: use `NavigationRegion3D` / `NavMeshSurface` / `NavMeshBoundsVolume` | Nothing to install |
@@ -60,7 +60,7 @@ Source: a thread by `@rosemoni18` (x.com/rosemoni18/status/2124998123210891290) 
   claude plugin install godot@awesome-gamedev-agent-skills              # or unity | unreal | web-engines | other-engines
   ```
   With many skills already installed, install the router plus one engine bundle, not everything: agents cut skill descriptions past a size budget.
-- **Precedence.** This skill's structure rules win: folders, three seams, minimal code, environments authored not scripted.
+- **Precedence.** Explicit requirements and accepted decisions first, then this skill's structure rules: folders, three seams, minimal code, authored environments by default, with section 6 exceptions.
 
 The skills that matter for game building, one row each (KB is the skill's whole folder; load the matching one, not all):
 
@@ -75,7 +75,7 @@ The skills that matter for game building, one row each (KB is the skill's whole 
 | `godot-physics` | 14 | Bodies, areas, layers and masks, raycasts, Jolt. Use in the vertical slice |
 | `godot-animation` | 15 | `AnimationPlayer`, `AnimationTree`, `Tween`. Use when characters or props move |
 | `godot-ui-control` | 15 | `Control` nodes, anchors, themes, focus. Use for screens as scenes |
-| `godot-shaders` | 13 | Spatial and canvas shaders with a headless compile check. Use for the shared toon shader |
+| `godot-shaders` | 13 | Spatial and canvas shaders with a headless compile check. Use for the approved shader families |
 | `godot-audio` | 13 | Players, buses, looping. Use for the audio phase |
 | `godot-multiplayer` | 16 | ENet, `@rpc`, spawner and synchronizer, two-instance headless test. Use with this skill's `net.gd` template |
 | `godot-gdscript-headless-testing` | 8 | Tests with exit codes. Use for gate G3 |
@@ -127,7 +127,7 @@ It is two different things.
 | `scenario-blender-expert` | 218 | Lead: the Blender 5.x API traps, headless or live-bridge protocol, review loop and mesh-audit toolkit. Load first for any Blender task |
 | `scenario-blender-export` | 62 | Export presets for Godot, Unity, Unreal, three.js; round-trip checks, LODs, collision, batch. Use before handing a model to the engine |
 | `scenario-blender-uv-baking` | 192 | Seams, packing, texel density, bakes. Use for the palette-UV rule and any bake |
-| `scenario-blender-texturing-shading` | 176 | PBR, procedural materials, stylized looks. Use when materials need work (keep to the shared palette) |
+| `scenario-blender-texturing-shading` | 176 | PBR, procedural materials, stylized looks. Use when materials need work (follow ART_DIRECTION.md) |
 | `scenario-blender-geometry-nodes` | 163 | Procedural modelling, scattering, node-group assets. Blender modelling: export the result |
 | `scenario-blender-hard-surface` | 150 | Booleans, bevels, weighted normals. Use for architecture and props |
 | `scenario-blender-retopology` | 246 | Clean topology and game low-poly from dense meshes. Use for generated or sculpted meshes |
@@ -151,7 +151,7 @@ It is two different things.
 | `scenario-godot-performance-export` | 187 | Profiling, hitches, exports. Use in hardening and release |
 | `scenario-godot-gameplay` | 144 | Enemy AI, state machines, behavior trees, `NavigationAgent3D`. Use for enemies |
 | `scenario-godot-multiplayer` | 144 | ENet, WebSocket, RPCs, spawner and synchronizer. Use with `net.gd` |
-| `scenario-godot-shaders` | 158 | `.gdshader` code and VisualShaders, toon looks. Use for the shared shader |
+| `scenario-godot-shaders` | 158 | `.gdshader` code and VisualShaders, toon looks. Use for the approved shader families |
 | `scenario-godot-rendering-lighting` | 136 | Renderer choice, GI options, lighting. Use for the lighting pass |
 | `scenario-godot-ui` | 156 | Menus, settings, HUD, containers. Use for screens as scenes |
 | `scenario-godot-animation` | 180 | `AnimationPlayer`, `AnimationTree`, Mixamo retargeting. Use for characters |

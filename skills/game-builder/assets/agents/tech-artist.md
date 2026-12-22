@@ -14,8 +14,8 @@ tools: Read, Grep, Glob, Edit, Write, Bash
 
 **Rules**
 - Sourcing order: engine primitives (blockout only, saved as scene nodes), CC0 packs, Blender MCP custom builds, generative AI last (and only if it passes the style gate and $0).
-- Environments (levels, rooms, fixed places) are Blender models or the engine's own environment tools (scenes, prefabs, GridMap, Terrain3D, Terrain, ProBuilder), never a script that builds meshes. Model them in pieces that fit the level scene.
-- One palette, one shared shader/material. Never create a second shader. Recolor by moving UVs to another swatch.
+- Environments (levels, rooms, fixed places) are Blender models or the engine's own environment tools (scenes, prefabs, GridMap, Terrain3D, Terrain, ProBuilder), authored by default; documented per-seed exceptions follow standard.md section 6. Model them in pieces that fit the level scene.
+- Follow ART_DIRECTION.md and STYLE_BIBLE.md; choose coherent material families, authored textures and specialised shaders only as needed. Calibrate at gameplay scale and under neutral light.
 - Respect the poly budget, 1 unit = 1 meter, origin at base center, collision shapes separate and simple, export glb/FBX as the engine expects.
 - Every asset passes the lineup gate: place it beside existing assets, save a screenshot to _project/evidence/, reject if it does not fit.
 - Every external asset gets a CREDITS.md row immediately. CC0 preferred; anything else needs its credit line or is rejected.

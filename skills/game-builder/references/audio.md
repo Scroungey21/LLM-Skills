@@ -19,7 +19,7 @@ The user's taste decides the sound style. The rules here decide how sounds are s
 - **Default: every sound effect is a recording.** Do not synthesise or procedurally generate effects: no oscillator or noise-generator code, no sfxr-family tools, no waveform built in code, no streaming-generator nodes. Players hear it at once ("annoying, fake") and the user said so more than once.
 - **Only if the user explicitly asks** for a synthesised or retro-chip sound is it allowed. Then satisfy it with authored assets where you can (human-made tracker or chiptune files), log it in `DECISIONS.md` as a scoped exception with the user's words, and keep it to the scope they named.
 - **If nothing fits**, in this order: edit or layer recordings you already have (cut, pitch within a few semitones, layer, filter), then list the gap and ask for a download approval (section 5). Never fill a gap with a generated placeholder, not even temporarily: placeholders ship.
-- The *style* of audio (realistic, cartoony, sparse, dense) is the user's call. Ask once at intake, record it in `ART_DIRECTION.md` (audio feel line).
+- The *style* of audio (realistic, cartoony, sparse, dense) is the user's call. Reuse the brief or ask once about missing direction at intake, record it in `ART_DIRECTION.md` (audio feel line).
 - Do not borrow sounds across roles: a UI click is not a world impact, and a world sound is not a menu sound. Map each event to what physically happens.
 
 ## 2. Scope sweep: find every sound the game makes
@@ -103,3 +103,12 @@ Starting values measured on one project; tune with your ears:
 | Listening pass | a human plays the game with sound | note in `HANDOFF.md` |
 
 Example (from one project): 42 code-synthesised eating sounds were removed; every event now plays a CC0 recording, and a check fails on any path under the retired library.
+
+## 11. Spatial DSP, acoustics and route validation (when needed)
+The recordings policy in section 1 governs emitted gameplay content; processing of recorded assets (filters, convolution, delay, HRTF and reverb) is allowed. Calibration impulses, channel-ID tones and isolated DSP test signals are QA-only and are not a substitute for approved source assets.
+
+- Map emitter ID and trigger semantics to recorded variations, bus, coordinate frame, attenuation, occlusion and priority. One listener; one spatialization stage per route. Interface and intelligible voice may bypass environment processing intentionally. Attach footsteps and tool sounds to actual contacts, deduplicate predicted/authoritative events, and preserve sound position when an item is dropped or carried.
+- Use the engine's supported stereo/panner or verified HRTF renderer when headphones are selected. For discrete 5.1/7.1 negotiate a real supported device layout, map channel order explicitly, reserve LFE for intentional low-frequency content, and define stereo/mono fold-down. Do not call a stereo HRTF stream discrete surround; avoid extra OS virtualization and confirm device changes.
+- Smooth obstruction using rays/probes against actual acoustic geometry (wall material or thickness, doors and openings). Distinguish direct loss/low-pass from reverberant field, early reflection path, late decay and tail. Crossfade acoustic zones with hysteresis, update probes on a budget, prioritize audible sources and release pooled emitters cleanly. Use measured or licensed IRs when appropriate, and label approximations honestly.
+- For objective tests route known signals into each expected output, measure per-channel energy, crosstalk where applicable, peak/RMS, onset latency and fold-down. Run a moving-source route across azimuth/elevation, through a doorway and with competing footsteps and speech. Compare at equal loudness; inspect clicks on crossfade, tail truncation, device reset and mute. Record backend, channel layout, sample rate, bit depth, buffer and listening setup. Offline rendering can validate channel maths and routing; it cannot establish speaker wiring, hardware HRTF perception, room acoustics, real-world latency or subjective sound quality. Mark each unsupported path as unverified.
+- Do not introduce a dependency solely to advertise advanced acoustics: assess engine/platform support, runtime cost, licence and device availability, then choose the least complex path sufficient for the requested quality.

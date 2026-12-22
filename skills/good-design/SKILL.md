@@ -1,6 +1,6 @@
 ---
 name: good-design
-description: Design and build UI that looks made by a designer, not generated, for a web page, app screen, desktop tool, launcher, dashboard or concept mock-up. Picks one deliberate direction from a deck instead of defaults, builds from tokens, holds a short non-negotiable floor (contrast, focus, motion, touch targets, no invented facts), checks the result in a real browser with a linter and screenshots at three widths, and routes detail work to the specialist skills installed on the machine (typography, colour, layout, motion, accessibility, writing). Use whenever the user asks to design, build, mock up, restyle, polish or review a UI, or says it looks generic, templated or AI-made. Not for backend work or non-visual scripts.
+description: Design and build UI that looks made by a designer, not generated, for a web page, app screen, desktop tool, launcher, dashboard or concept mock-up. Picks one deliberate direction from a deck instead of defaults, builds from tokens, uses material and purposeful interaction states, holds a floor (contrast, focus, motion, touch targets, no invented facts), checks the result in a real browser with a linter and screenshots at three widths, and routes detail work to the specialist skills installed on the machine (typography, colour, layout, motion, accessibility, writing). Use whenever the user asks to design, build, mock up, restyle, polish or review a UI, or says it looks generic, templated or AI-made. Not for backend work or non-visual scripts.
 ---
 
 # Good design
@@ -30,11 +30,11 @@ Models drift to the same look: purple-blue gradient, rounded cards, centred hero
 python scripts/deal.py --prompt "<the brief>" --tags launcher,game,dark --log .design/log.json
 ```
 
-It scores the deck in `references/directions.json` against your tags, skips directions used in the last three builds recorded in the log, and prints the direction with a ready `:root` token block. Take the first result unless the product refuses it (say which pick you swapped and why). `--list` shows the deck. A user-named tone beats the deal. A custom direction is allowed when the user asks for one; write it in the same shape as a deck entry so the rest of the method still works.
+It scores the deck in `references/directions.json` against your tags, skips directions used in the last three builds recorded in the log, and prints the direction with a ready `:root` token block. Take the first result unless the product refuses it (say which pick you swapped and why). `--list` shows the deck. A user-named tone beats the deal. A custom direction is allowed when the user asks for one; write it in the same shape as a deck entry. For matte glass, tactile materials, expressive loading or technical desktop interfaces, use the Signal Matte direction and read [material and motion](references/material-motion.md).
 
 ## 3. Tokens first
 
-Write the token block before any component: colours, two font families at most, a type scale, a spacing scale, radii, shadows, motion durations. Every colour and font in the page goes through a token. Components use tokens only. For the type scale, spacing and colour maths, use the specialist skills (section 7) instead of inventing values.
+Write the token block before any component: colours, two font families at most, a type scale, a spacing scale, radii, shadows, motion durations. Every colour and font in the page goes through a token. Components use tokens only. If texture is used, declare surface tint, grain, edge, shadow, and solid fallbacks as tokens. Treat material and animation as communication of hierarchy or lifecycle. For the type scale, spacing and colour maths, use the specialist skills (section 7) instead of inventing values.
 
 ## 4. Build the first screen first
 
@@ -48,7 +48,7 @@ Full list with the reason for each is in `references/floor.md`. Short form:
 
 - Colour and font only from tokens. Text contrast 4.5:1 at least, large text 3:1.
 - Visible `:focus-visible` on everything interactive. Targets 44 px for touch, never hover-only.
-- Animate `transform` and `opacity` only. No `transition: all`. Every animation has a `prefers-reduced-motion` fallback. Content is visible with scripting off.
+- Animate `transform` and `opacity` only. No `transition: all`. Every animation has a `prefers-reduced-motion` fallback. Long-running activity loops use adjacent text, a real lifecycle state, cancellation or pause where appropriate, and an app-level motion option when displayed alongside other work. Content is visible with scripting off.
 - No `overflow-x: hidden` or `100vw` to hide a layout bug; fix the layout.
 - No emoji as icons, no hand-drawn browser or OS windows, no card inside a card, no purple-to-blue gradient.
 - About 80 words on any one screen. No eyebrow labels in tracked capitals.
@@ -74,7 +74,9 @@ These are skills installed on this machine (names as listed by the harness). Loa
 | Spacing, grouping, alignment, responsive structure | `better-layout` |
 | Keyboard, focus, ARIA, forms, screen readers | `better-accessibility` |
 | Radius, shadows, optical alignment, icons | `better-ui`, `emil-design-eng` |
-| What to animate, durations, easing, springs, gestures | `better-motion`, `animate`, `apple-design` |
+| What to animate, durations, easing, springs, gestures | `animate`, `review-animations`, `emil-design-eng`, `apple-design` |
+| Activity indicators, matte materials, transition specimens | [Material and motion](references/material-motion.md), `micro-interaction-spec`, [activity material template](assets/activity-and-material-template.html) |
+| Real product styles, navigation and component examples | [Inspiration library](references/inspiration-library.md), `design-critique`, `tastemaker` |
 | Naming a motion effect you can only describe | `animation-vocabulary` |
 | Interface copy: labels, errors, empty states | `better-writing` |
 | Whole-screen critique and ranked review | `better-interface`, `design-critique` |
@@ -87,6 +89,8 @@ These are skills installed on this machine (names as listed by the harness). Loa
 | Heavy motion and scroll sites | `cinematic-scroll-storytelling`, `build-awwwards-quality-sites` |
 | Interaction laws (Fitts, closure, similarity), micro-interactions | `fitts-law`, `law-of-closure`, `law-of-similarity`, `micro-interaction-spec` |
 
+Use the [inspiration library](references/inspiration-library.md) for a reference-led brief or design iteration. Study two or three relevant examples and distill the transferable interaction or token decisions. Choose a reference for its job and platform, check its terms before reuse, and avoid importing premium components or proprietary visual identities.
+
 When two of them disagree (for example, one asks for a hero effect and another bans it), apply section 0 rule 1, say which you followed, and move on.
 
 ## 8. Report
@@ -95,12 +99,16 @@ Say in plain words, with concrete names and numbers: the direction and why; what
 
 ## Files
 
-- `references/directions.json`: the deck of ten directions (palette, fonts, radius, motion, density, signature, avoid). `python scripts/deal.py --list` prints it.
+- `references/directions.json`: the deck of directions (palette, fonts, radius, motion, density, signature, avoid). `python scripts/deal.py --list` prints it.
 - `references/concept-standards.md`: standards for concept GUIs and build notes, adapted from `app-idea-to-build-prompt`.
 - `references/floor.md`: the floor with reasons.
 - `references/app-screens.md`: rules for launchers, dashboards, settings and tool windows.
 - `references/review.md`: the critique round.
-- `references/sources.md`: what came from the four source skill sets.
+- `references/sources.md`: what came from the source skill sets and external guidance.
+- `references/material-motion.md`: material hierarchy, functional state animation and verification.
+- `references/inspiration-library.md`: vetted component, navigation, style and template references, with selection guidance.
+- `assets/activity-and-material-template.html`: original, dependency-free interactive specimen for matte surfaces and six activity states.
+- `assets/design-brief-template.md`: reusable template for capturing source references, original tokens, workflows and design review.
 - `scripts/deal.py`: deals a direction and prints tokens. `--list`, `--check` (contrast of every deck entry).
 - `scripts/lint.py`: static floor checks on HTML and CSS.
 - `scripts/shoot.py`: headless Chrome or Edge screenshots at 1440, 768 and 390 px.

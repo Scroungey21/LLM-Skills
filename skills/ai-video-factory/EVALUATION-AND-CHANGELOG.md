@@ -1,5 +1,11 @@
 # AI Video Factory: evaluation of v1, and what v2 changes
 
+## 2026-12-20 · Animated comedy
+
+Added [a production desk](references/animated-comedy.md), a dedicated style, an Orynidium brief, work sheets, research with reproducible shot data and a Python motion checker. Tested on three encoded studies, 33 shots and seven regression cases. Coverage excludes hidden feet. Renderer timings are diagnostic. No audience lift has been measured.
+
+## Original v2 evaluation
+
 Scope of this review: every file in the uploaded package (159 files, 1.8 MB unpacked), plus the new material
 imported from the earlier uploads. Nothing was executed: no Remotion render, no TTS, no Blender run. Findings are from
 reading files and checking references.

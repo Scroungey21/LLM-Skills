@@ -5,13 +5,13 @@ Rules that hold on every screen. `scripts/lint.py` checks the ones marked (lint)
 ## Colour and type
 1. **Every colour and font comes from a token declared once** at `:root`. (lint) A page with ten literal hexes cannot be re-themed or audited, and is the first sign of generated work.
 2. **Text contrast 4.5:1, large text (24 px or 19 px bold) 3:1,** UI boundaries and focus rings 3:1. Measure with `better-colors`; do not eyeball dark themes.
-3. **Two font families at most** (three if one is mono). Body 16 px or more. Labels are the body face a step smaller, in sentence case, untracked: no eyebrow labels in tracked capitals. (lint warns)
+3. **Two font families at most** (three if one is mono). Body 16 px or more for comfortable layouts. Dense desktop tools may use the 13–14 px body scale defined in app-screens.md. Labels are the body face a step smaller, in sentence case, untracked: no eyebrow labels in tracked capitals. (lint warns)
 4. **One heading weight and colour.** Never one italic word inside a roman heading.
 
 ## Motion
 5. **Animate `transform` and `opacity` only.** No `transition: all`; no transitions or keyframes on width, height, top, left or margins. (lint) Layout animation janks and shifts content.
 6. **Every animation has a `prefers-reduced-motion: reduce` fallback,** and content is visible with scripting off. (lint)
-7. **Motion says something:** an entrance orients, a state change confirms, a transition keeps spatial continuity. A loop that only decorates is cut. Durations 120 to 240 ms for controls, up to 400 ms for panels. Never 0 ms state changes on a thing the user just pressed without some feedback.
+7. **Motion says something:** an entrance orients, a state change confirms, a transition keeps spatial continuity. Use distinct activity loops for meaningful ongoing stages and stop them on completed, paused, failed, cancelled or hidden work. Keep labels and measured progress available independently. Long-running motion alongside other content has a pause/off option. Durations 120 to 240 ms for controls, usually 180 to 300 ms for panels. Never 0 ms state changes on a thing the user just pressed without some feedback.
 
 ## Interaction
 8. **Visible `:focus-visible` on everything interactive, shown instantly.** Never remove an outline without replacing it. (lint)
@@ -30,4 +30,5 @@ Rules that hold on every screen. `scripts/lint.py` checks the ones marked (lint)
 
 ## Taste floor (the usual tells of generated UI)
 17. No purple-to-blue gradient, no card inside a card, no emoji as icons, no glow on everything, no centred-everything layout, no three-icon feature grid unless the product really has three equal things. Icons come from one set, one stroke weight.
-18. Decorative status dots, arrows glued to link text and middle-dot-joined meta strings are cut.
+18. Decorative status dots, arrows glued to link text and middle-dot-joined meta strings are cut. Dots may communicate processing when accompanied by an explicit state label.
+19. Glass and texture are intentional material choices: stable readable content surfaces, lightly frosted navigation or overlays, contrast tested on the worst underlying color, and solid and reduced-motion alternatives. Avoid animated blur, nested transparency and shader-heavy effects in a work surface.

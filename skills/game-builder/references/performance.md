@@ -60,3 +60,6 @@ Write budgets as numbers per target: draw calls, triangles on screen, texture me
 | Export excludes tools | export preset review | by hand |
 
 Example (from one project): the reference was an integrated GPU selected by index, the perf script asserted its adapter name, and DLSS/FSR results were recorded only as extra gains over the native baseline.
+
+## Temporal and spatial validation
+If a frame-rate defect is reported, compare simulation updates, snapshot age and visible transform at independent render times (see motion-and-interaction.md). A scripted 240 Hz clock test measures temporal logic only; claim actual 240 FPS only from measured target hardware. For distance blackout or large worlds, cull rendering by conservative spatial cells, bounds and visibility ranges; do not discard collision, navigation, authoritative AI or state simply because a surface is black. Preserve shadow casters, sound emitters, interaction targets and silhouettes at the transition, test entry/exit and teleport, and measure both CPU and GPU cost. Use a clean gameplay capture and a separate instrumented view.

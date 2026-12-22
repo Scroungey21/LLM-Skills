@@ -1,7 +1,7 @@
 # Release Checklist - {{NAME}}
 (Tick each line only with evidence: a PASS line, an image or a note. Rules: references/release-and-legal.md and references/quality-gates.md.)
 
-## Gates (fresh checkout and exported build)
+## Production gates (fresh checkout and exported build; separate from quick G1–G5)
 - [ ] G0 lint, G1 import, G2 boot and walk
 - [ ] G3 unit tests
 - [ ] G4 content checks (every unit, 3+ seeds)

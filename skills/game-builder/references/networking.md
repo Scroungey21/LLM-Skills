@@ -64,8 +64,7 @@ Plain rules, same for every genre:
 1. **The host is the truth** for anything that affects more than one player: score, round state, timers, doors,
    shared items, who holds what, who is alive.
 2. **Clients send requests, never results.** "I want to grab crate 7", not "I now hold crate 7".
-3. **Each player controls their own movement** (client-authoritative for the own character). It feels
-   instant and is fine between friends. Switch to host-authoritative only for competitive games.
+3. **Clients control input and predicted presentation; the host owns gameplay-relevant movement.** Validate reach and speed from host state; reconcile locally and interpolate remote snapshots. A trusted-LAN prototype may explicitly document weaker authority, never silently ship it as secure.
 4. **The host validates every request**: Is the sender alive? Is the item free? Is it in range? Is the room open?
 5. Announcements go **host to everyone**; requests go **client to host**. Nothing client-to-client.
 
@@ -81,9 +80,9 @@ func request_grab(item_path: NodePath) -> void:
 func announce_grab(item_path: NodePath, who: int) -> void: ...
 
 @rpc("any_peer", "call_remote", "unreliable")      # frequent data like position: lossy is fine
-func send_position(pos: Vector3) -> void: ...
+func send_input(sequence: int, move: Vector2, look: Vector2) -> void: ...
 ```
-- Set authority explicitly: `player.set_multiplayer_authority(peer_id)`; never rely on the default.
+- Set authority explicitly on authoritative state (host); assign input ownership separately. Never grant a client authority over shared inventory or gameplay transforms by accident.
 - Name player nodes by peer id (`str(peer_id)`) so everyone resolves the same node path.
 - Use `MultiplayerSpawner` so late and re-joining players get existing objects, and `MultiplayerSynchronizer`
   for plain properties (transform, health). Both are built in: no code beats built-in.

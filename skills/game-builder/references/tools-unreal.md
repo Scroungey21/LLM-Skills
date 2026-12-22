@@ -63,7 +63,7 @@ Whichever is chosen, the folder, seam and header-comment rules still apply (see 
 - **Fab** (successor to the Unreal Marketplace, Sketchfab Store and Quixel): Standard License is stated by Epic to work in any engine, but a third-party summary claims some free Megascans use is limited to Unreal: **read each asset's license**. The full free Megascans library ended 2024-12-31; a permanent free starter pack (over 1,500 assets) and a rotating free drop every two weeks remain.
 - CC0 packs (Kenney, Quaternius, KayKit) import as FBX or glTF (Interchange).
 - Blender MCP as in `tools-general.md`. Style gate: one master material with a palette texture and a Lineup level `/Game/_Lineup`.
-- Same principle as Godot and Unity: levels are made in the editor (levels, level instances, Landscape) or in Blender, never built by a script (`standard.md` section 6).
+- Same principle as Godot and Unity: levels are made in the editor (levels, level instances, Landscape) or in Blender by default; documented exceptions follow standard.md section 6 (`standard.md` section 6).
 - Prefer stylized low-poly. Nanite, Lumen and Megascans-scale realism are the opposite of "simple and goofy" and cost performance on integrated graphics: switch them off unless the vision needs them.
 
 ## 5. Networking and voice

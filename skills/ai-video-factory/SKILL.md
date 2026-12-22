@@ -1,9 +1,11 @@
 ---
 name: ai-video-factory
-description: Plan, produce, QA and schedule AI-assisted faceless videos in any style. Select a FORMAT (long documentary, vertical Short), one to three visual STYLES (evidence callouts, blender object explainer, worlds and landscapes, data and geography graphics, detective board, miniature sets, archive photo motion, low-poly character scenes, interface widgets, typography, whiteboard ink, papercraft, analogy layer) and a CHANNEL (brand rules). Includes the Abstract channel (faceless animated documentaries plus Shorts) and five legacy channel presets (LITMUS news, Hidden Everyday Systems, Material Trials, Etcherr871 clip cards, ambient long-form), a bundled toolkit (dots.tts narration server, Remotion renderer, VoiceStudio client), and a release-calendar/ledger system. Use whenever the user wants to make, script, voice, render, review, schedule or upload a video or Short, asks which style fits a topic, starts a new channel or video format, or asks about narration, captions, thumbnails, camera moves, render budget, release scheduling or video QA, even if no channel or tool is named.
+description: Plan, produce, QA and schedule AI-assisted faceless videos in any style. For Orynidium, Ricks-style animated comedy, 2.5D rig QA and hook research, start at references/animated-comedy.md. Select a FORMAT, one to three STYLES and a CHANNEL. Supports documentaries and Shorts using Blender, animated diagrams, object explainers, archive, miniature sets, character scenes, typography and other styles. Includes Abstract and five legacy presets, a bundled toolkit (dots.tts narration server, Remotion renderer, VoiceStudio client), and a release-calendar/ledger system. Use whenever the user wants to make, script, voice, render, review, schedule or upload a video or Short, asks which style fits a topic, starts a new channel or video format, or asks about narration, captions, thumbnails, camera moves, render budget, release scheduling or video QA, even if no channel or tool is named.
 ---
 
 # AI Video Factory
+
+**Animated comedy** · [Start here](references/animated-comedy.md) · [Gates](references/animated-comedy-qa.md) · [Research and data](references/animated-comedy-research.md) · [Motion tool](tools/animation/README.md) · [Orynidium](channels/orynidium/CHANNEL.md)
 
 One skill for making faceless AI-assisted video. It separates three things that earlier versions mixed together:
 a **format** (length and structure), **styles** (how the picture is made) and a **channel** (brand rules). Pick
@@ -33,6 +35,7 @@ Step 2 — the style(s), one to three, plus an optional composer. Read only the 
 | miniature-sets | handmade model rooms as metaphor or workspace | `styles/miniature-sets/STYLE.md` |
 | archive-photo-motion | real pictures, parallax, grain, archive TV | `styles/archive-photo-motion/STYLE.md` |
 | character-scenes | low-poly figures in frozen, camera-directed moments | `styles/character-scenes/STYLE.md` |
+| 2-5d-comedy | drawn people acting in 3D sets, comedic timing, contact and light | [Style](styles/2-5d-comedy/STYLE.md) |
 | interface-widgets | UI cards, screens, scans (concept only for scam and hacking topics) | `styles/interface-widgets/STYLE.md` |
 | typography-and-brand | titles, logo reveal, kinetic type, lower thirds | `styles/typography-and-brand/STYLE.md` |
 | whiteboard-ink | drawn ink strokes (spec only; prototype needed) | `styles/whiteboard-ink/STYLE.md` |
@@ -63,6 +66,7 @@ gate has not passed is not done: "files exist" is not "done".
 | Choosing a video type and deciding whether a new channel is needed | `references/video-type-selector.md` |
 | Cross-channel rules: agent is the LLM layer, rights, no unauthorised publishing | `references/agent-principles.md` |
 | Consolidated quality gates and thresholds | `references/qa-gates.md` |
+| Animated Short story, first second, shot design, sound and measured checks | [Production desk](references/animated-comedy.md) |
 | Narration: voice adapters, house voices, GPU rule | `references/voice-tts.md` |
 | Rendering: Remotion, ffmpeg, fonts, thumbnails | `references/rendering.md` |
 | Captions, loudness, music and SFX policy | `references/audio-captions-music.md` |

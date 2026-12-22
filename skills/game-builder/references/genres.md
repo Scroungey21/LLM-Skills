@@ -24,7 +24,7 @@ Read **only the section for the game's type** (plus the cross-cutting tables). E
 | Choice | Standard |
 |---|---|
 | **2D** | Pick one pixel scale or one vector style and never mix. Use `CharacterBody2D`, `TileMapLayer`, one `Camera2D`. |
-| **3D** | Low-poly flat/toon default (see `assets.md`). One shared material. One directional light. Prefer `CharacterBody3D` over rigid-body players. |
+| **3D** | Use the approved art direction (see `assets.md`); choose appropriate materials and lighting. Prefer `CharacterBody3D` over rigid-body players. |
 | **Levels** | Authored scenes or prefabs and Blender models. Procedural means placing authored pieces (`standard.md` section 6). |
 | **PC (Win/Linux/Mac)** | Target 60 FPS on integrated graphics. Provide a settings screen: volume, fullscreen, key rebinding if more than 6 actions. |
 | **Web** | Compatibility renderer; no ENet; audio starts after a click; keep the download small; test in a real browser. |
@@ -48,7 +48,7 @@ Back; pause works everywhere; restart takes under 3 seconds; no text wall before
 - **Structure:** `levels/<level>/` with sub-folders per area, `characters/players/`, `network/net.gd`, `ui/room/`.
   One object script per area (`shop1objs.gd`); the level script (`mall1.gd`) connects to each area through
   signals and a group, not hard paths.
-- **Network default:** online, host-authoritative, 2-4 players (`networking.md`). Movement client-authoritative, items and round state host-authoritative.
+- **Network default:** online, host-authoritative, 2-4 players (`networking.md`). Clients predict movement, with host-authoritative gameplay state and validated movement.
 - **Edge cases:** two grab one item; carrier disconnects (drop and reset the item); item falls out of the
   world (respawn at its spawn point); player stuck (stuck-button that teleports to spawn after a few seconds);
   player is the only one left; late joiners (room closed once playing); a second round has no leftovers;
@@ -93,7 +93,7 @@ Back; pause works everywhere; restart takes under 3 seconds; no text wall before
   sphere/body controller with fake grip over a full wheel simulation; use `VehicleBody3D` only if it can be tuned in one sitting.
 - **Controls and camera:** accelerate, brake/reverse, steer (+ one drift or boost button). Chase camera with smoothing.
 - **Structure:** `tracks/track1/` (scene, `track1.gd` with checkpoints), `vehicles/` (one `vehicles.gd` for all cars), `objects/`.
-- **Network default:** online, each player drives their own car (client-authoritative); the host owns lap counting and results.
+- **Network default:** online, each player supplies driving input and predicts their car; the host validates movement, lap counting and results.
 - **Edge cases:** car upside-down or stuck (reset button to the last checkpoint); cutting the track (checkpoints must be
   passed in order); wrong-way driving; falling off the map; start countdown lock; tying finish times; player leaves
   mid-race (remove from standings); a lap counter that counts the start line twice.
@@ -132,7 +132,7 @@ Back; pause works everywhere; restart takes under 3 seconds; no text wall before
 - **Loop:** gather, craft, survive needs, expand, explore.
 - **Feel:** a steady stream of small rewards; needs (hunger, cold) create pressure but never feel unfair.
 - **Controls and camera:** first or third person; hotbar numbers; one inventory screen.
-- **Structure:** `items/` and `crafting/` as data resources, `world/` for the generator that places authored chunk scenes (it never builds geometry in code: `standard.md` section 6), `saves/` for persistence, `data/` tables.
+- **Structure:** `items/` and `crafting/` as data resources, `world/` for the generator that places authored chunk scenes (documented per-seed geometry exceptions: `standard.md` section 6), `saves/` for persistence, `data/` tables.
 - **Network default:** none, or online co-op where the host owns the world and the save.
 - **Warning: this is the largest scope.** Do a vertical slice with **one biome, one crafting chain, one threat**. Ask the user before
   accepting more. The scope cap is a hard rule here.

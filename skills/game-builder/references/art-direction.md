@@ -13,15 +13,15 @@ This skill has no house style. The agent asks, records what the user chose, and 
 7. Technique menu (neutral, unranked)
 8. AI-generated and downloaded assets
 
-## 1. Ask, never assume
-Do not suggest or default to a style, palette, mood, shader or polygon budget. The first art question at intake is open:
+## 1. Establish direction from the brief
+Reuse existing decisions and only ask about material gaps. Do not impose a house style. A useful open intake question when direction is unknown:
 - What should it look and feel like? Which games, films, images or places do you love? (Ask for files or links; store the images.)
 - Mood in your own words. Realism level. How detailed should surfaces be?
 - Finish policy: flat colour, textured, painted, pixel, something else? How strong should texture be on different classes (environment, props, characters, UI)?
 - Colour intent: any must-have or forbidden colours?
 - Camera and UI feel: how close, how busy, how loud?
 - What must never appear in this game?
-If the user wants a recommendation, give 2 or 3 labelled options with their costs and risks (section 7) and no ranking. Wait for their pick before producing assets: assets made in a guessed style are rework.
+If asked for a recommendation, give 2 or 3 labelled options with costs and risks (section 7) and recommend the best fit when useful. For consequential irreversible choices wait for confirmation; a small reversible look test can proceed with a logged assumption. Never ask again for a look already accepted.
 Ask for audio feel in the same conversation (see `audio.md`).
 
 ## 2. Record it in `ART_DIRECTION.md`
@@ -83,3 +83,6 @@ An optional example shader lives in `assets/examples/` for projects whose user p
 - Custom models come from a repeatable script (`assets.md`), so a change in direction is a rerun, not a redraw.
 
 Example (from one project): the user named one visual feature as art-defining, so quality presets could drop other effects but never that one, and a key surface was approved from a small sample before the full pass.
+
+## 9. Readable atmospheric scenes (when chosen)
+For darkness, build a near playable band, a smooth haze/attenuation transition and an intentional far cutoff in world space. Test opaque surfaces, alpha/particles, emissive objects, reflected light, terrain horizon and exposure/tone mapping together; sample the final rendered values. Retain important close cues without lifting the distant black floor. Use original silhouettes, material wear and fixtures appropriate to the setting, not assets or exact shaders from reference titles. Provide a stable motion route, lights-on inspection scene and opt-in debug overlays; evaluate the final image both with and without HUD. See SKILL.md field test A and performance.md for visibility versus collision.
