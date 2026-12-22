@@ -15,6 +15,10 @@ A screen someone works in is judged on speed and trust, not on a hero. Everythin
 ## States every screen needs
 Empty (what to do next, one action), loading (skeleton or progress with a real fraction), partial, error (what happened, what to try, where the log is), success, offline or unavailable, and "needs permission". Design them, do not leave them to defaults. A state you could not design is listed in the report as missing.
 
+## Material and activity
+
+For requested matte, translucent or playful desktop products, read [material and motion](material-motion.md). Keep data surfaces stable and use the expressive motion vocabulary at the stage where it adds feedback. An activity indicator is always accompanied by its status, progress if known, and a cancel, pause or retry affordance appropriate to the task. Keep hidden activity unanimated and retain a plain display option.
+
 ## Keyboard and input
 - Every action reachable from the keyboard in a logical order, shortcuts shown next to the action, a visible focus ring, Escape closes any overlay and returns focus.
 - Pointer targets at least 32 px; drag handles have a keyboard alternative.

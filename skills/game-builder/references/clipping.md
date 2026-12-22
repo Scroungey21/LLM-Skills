@@ -108,7 +108,7 @@ Rules for any detector:
 ## 9. Visual tours
 - Named camera presets at eye height and low angles for every unit x seed; also the knocked-down, lobby and results cameras.
 - Keep every screenshot the user sent as a permanent regression view (a preset that reproduces it).
-- Before/after sheets for every fix. Pictures come from a windowed run, never headless.
+- Before/after sheets for every fix. Pictures come from a renderer-backed run (windowed or verified offscreen); label the backend and inspect the image.
 - A "hunter" reviewer builds their own cameras to find what the detector missed.
 - Use a light review: one full-coverage pass, fixes, one verify pass (`agent-process.md`).
 

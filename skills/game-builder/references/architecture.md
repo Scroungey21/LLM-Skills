@@ -27,7 +27,7 @@ This file shows how they look in practice.
 - Find objects by **group** (`get_tree().get_nodes_in_group("shops")`) or `@export` references set in the editor. Avoid long
   `get_node("../../Shop1/Door")` paths: they break when the scene is rearranged.
 - A scene is the equivalent of a "prefab": built once, instanced many times. Variation comes from `@export` values, not copy-pasted scenes.
-- **A level is a saved scene, never a script that builds one.** Its structure is a Blender model or saved nodes, its repeats are instanced sub-scenes, and its script only connects, scores and places. A generator may place authored scenes; it never builds geometry (`standard.md` section 6).
+- **A fixed level is an authored scene by default.** Its structure is a Blender model or saved nodes, its repeats are instanced sub-scenes, and its script only connects, scores and places. A generator may place authored scenes; only documented per-seed geometry exceptions are allowed (`standard.md` section 6).
 
 ## 3. Worked example: a level that connects its areas
 

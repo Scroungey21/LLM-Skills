@@ -31,7 +31,7 @@ launch the game with a display, reach the screen, save an image. A one-line capt
 ```gdscript
 get_viewport().get_texture().get_image().save_png("res://_project/evidence/main_menu.png")
 ```
-Headless mode has no renderer, so it cannot capture images; use it for G1, G3, G4 only. Look at the screenshot: check that text is readable,
+Rendererless headless mode is for quick G1, G3 and G4; a real offscreen or windowed renderer can produce pixel evidence if its backend and limitations are recorded. Visual capture alone does not verify live input or native performance. Look at the screenshot: check that text is readable,
 nothing is off-screen, colors match the palette, and the HUD does not cover the action.
 
 ## 3. Tests with GUT
@@ -41,7 +41,7 @@ in Project Settings, then:
 ```
 godot --headless -s addons/gut/gut_cmdln.gd -gdir=res://tests -gexit
 ```
-Write tests for **logic with numbers or state**: scoring, inventory stacking, puzzle rules, wave tables, room codes. Do not unit-test visuals.
+Write tests for **logic with numbers or state**: scoring, inventory stacking, puzzle rules, wave tables, room codes. Test deterministic geometry, pose/contact and interpolation invariants in code; use renderer-backed inspection for perceptual quality.
 ```gdscript
 # test_score.gd - rules for scoring.
 extends GutTest

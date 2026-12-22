@@ -1,5 +1,7 @@
 # Audio, captions, music and SFX (the pattern across channels)
 
+[Animated comedy sound](animated-comedy-qa.md#sound) covers scene-based cue sheets, recorded effects, a dry narrator and controlled voice comparisons.
+
 > Canonical owner of the loudness and caption procedure for every channel. Channel-specific targets stay in each channel file (see references/new-channel-playbook.md, section 2).
 
 

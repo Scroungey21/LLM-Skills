@@ -73,23 +73,22 @@ Out of scope: voice chat, progression, skins
 
 ## 3. Visual style
 
-**Rule.** One style, written in `STYLE_BIBLE.md`, enforced by a shared shader and one palette. Nothing is
-added that does not fit.
+**Rule.** One coherent original direction in `ART_DIRECTION.md`, implemented in `STYLE_BIBLE.md` with appropriate material families. Nothing is added that does not fit.
 
-**Style options** (pick one per game; default is the first):
+**Style options** (examples; no default or required choice):
 
 | Style | Best for | Agent-friendliness | Risk |
 |---|---|---|---|
-| **Low-poly, flat or toon shaded** (default) | Almost everything 3D | High: primitives in Blender, free CC0 packs match | Needs one shared material |
+| **Low-poly, flat or toon shaded** | Almost everything 3D | High: primitives in Blender, free CC0 packs match | Needs coherent lighting and materials |
 | Simple-geometry blobs (Fall Guys / Among Us 3D) | Party games, few characters | High: capsules and spheres, minimal rigging | Looks bland without good colors and sound |
 | Goofy old-school 3D (Goat Simulator, Who's Your Daddy) | Comedy physics games | Low: charm depends on janky physics and uneven assets | Hard to keep bug-free and consistent |
 | 2D pixel art | Platformers, puzzle, RPG | Medium: needs consistent pixel scale | Mixed pixel densities break the look |
 | 2D flat vector | Puzzle, casual, UI-heavy | High | Style drift between assets |
 
 **The lineup gate.** Every new asset is placed in `_project/lineup.tscn` next to existing assets, under the
-shared shader and palette. If it looks like it came from a different game, it is rejected or re-skinned.
+approved lighting and materials. If it looks like it came from a different game, it is rejected or re-skinned.
 
-**Example: `STYLE_BIBLE.md`**
+**Example only: `STYLE_BIBLE.md` for a chosen flat-toon look**
 ```
 Style:        low-poly-flat
 Palette:      shared/palette.png (16 colors, see swatches below)
@@ -108,7 +107,7 @@ Forbidden:    realistic textures, normal maps, photoreal HDRIs, gradients on mod
 1. Engine primitives (CSG boxes, capsules, spheres) for blockouts only, saved as scene nodes and replaced by a Blender model or an authored scene before the level counts as done (§6). A simple prop is a saved scene of primitives, never a script that builds them.
 2. **CC0 packs** in the target style: Kenney, Quaternius, KayKit (all CC0), Poly Haven for textures and HDRIs (CC0).
 3. Poly Pizza / Sketchfab filtered to CC0.
-4. **Blender MCP** for anything custom, built from primitives to match the style bible.
+4. **Blender MCP** for anything custom, modelled and textured to match the approved direction.
 5. Generative AI services last, only if they pass the style gate and the $0 rule (see `toolchain.md`).
 
 **Rule: license ledger.** Every external asset gets a row in `_project/CREDITS.md` the moment it enters the repo.
@@ -119,7 +118,7 @@ Some packs forbid reselling or redistributing the raw pack (Quaternius, for one)
 - 1 Blender unit = 1 meter, forward axis as Godot expects, transforms applied.
 - Origin at the base center of the object.
 - Collision shapes are separate simple meshes named with Godot import suffixes (`-col`, `-colonly`, `-convcolonly`), never the visual mesh.
-- One shared material or one palette texture; no per-asset materials.
+- Shared material families where appropriate; named per-asset slots, textures and specialised shaders when needed.
 
 **Example: `CREDITS.md`**
 ```
@@ -185,7 +184,7 @@ res://
   ui/
     main_menu/  room/  hud/  game_over/  victory/  settings/     each: .tscn + .gd
   network/      net.gd  room.gd
-  shared/       palette.png  toon.gdshader  state.gd  events.gd
+  shared/       materials/  state.gd  events.gd
   audio/        music/  sfx/
   addons/       pinned, vendored third-party code
   tests/
@@ -202,12 +201,12 @@ Single-player games drop `network/` and `room/`. Other game types adapt the tree
 | what happens in shop 1         | levels/mall1/shops/shop1/shop1objs.gd |
 | room codes / joining           | network/net.gd                        |
 | the lobby screen               | ui/room/room.gd                       |
-| the look of everything         | shared/toon.gdshader, shared/palette.png |
+| visual implementation          | ART_DIRECTION.md, STYLE_BIBLE.md, shared material families |
 ```
 
-### Environments: authored, never built by script
+### Environments: authored by default
 
-**Rule.** Every environment, level, room, layout and fixed place is made in Blender (or other 3D modelling), with the engine's own environment tools, or both. It is never built by a script. This holds for Godot and Unity, and the same principle holds for Unreal and any other engine.
+**Rule.** Every environment, level, room, layout and fixed place is made in Blender (or other 3D modelling), with the engine's own environment tools, or both. Do not generate fixed geometry in runtime scripts; see the documented per-seed exception below. This holds for Godot and Unity, and the same principle holds for Unreal and any other engine.
 
 | Engine | The environment is made of |
 |---|---|
@@ -216,9 +215,9 @@ Single-player games drop `network/` and `room/`. Other game types adapt the tree
 | Unreal and others | The engine's own level tools: levels, level instances, landscape or the equivalent |
 | Any | A model made in Blender and exported (`assets.md` section 5), placed as an instance |
 
-Screens (menus, HUD) follow the same rule: a saved scene of Control nodes or a prefab, styled by a Theme, not laid out by code.
+Screens (menus, HUD) use editable saved scenes, prefabs or native markup/components appropriate to the engine or web stack, with shared styling. Dynamic layout and data-driven widgets are valid.
 
-**Procedural and random levels are still allowed, as scene generation.** A generator picks and places instances of authored scenes or prefabs (rooms, tiles, props) at spots it computes. It never builds walls, floors or props node by node or mesh by mesh in code: no loops of `MeshInstance3D.new()`, `CollisionShape3D.new()` or `CSG*.new()`, no `ArrayMesh` or `SurfaceTool` for level geometry (Unity: no `GameObject.CreatePrimitive` loops or `new Mesh()` for level geometry). A seed or noise may decide *where* things go; it does not make the things. Baking a heightmap offline and importing it into the terrain tool is fine.
+**Procedural and random levels are still allowed, as scene generation.** A generator picks and places instances of authored scenes or prefabs (rooms, tiles, props) at spots it computes. For authored kits it does not build walls, floors or props node by node or mesh by mesh in code: no loops of `MeshInstance3D.new()`, `CollisionShape3D.new()` or `CSG*.new()`, no `ArrayMesh` or `SurfaceTool` for level geometry (Unity: no `GameObject.CreatePrimitive` loops or `new Mesh()` for level geometry). A seed or noise may decide *where* things go; it does not make the things. Baking a heightmap offline and importing it into the terrain tool is fine.
 
 **Exception.** Truly per-seed geometry that no authored piece can express (a voxel world, say) needs a DECISIONS row saying why. Name the row (`D-###`) in the header of every file that builds geometry. `check_project.py` flags files that build many nodes or meshes and name no such row.
 
@@ -230,7 +229,7 @@ Screens (menus, HUD) follow the same rule: a saved scene of Control nodes or a p
 1. **Readable hierarchy.** Named nodes in groups a person can read (for example `Structure/`, `Props/`, `Lights/`). Baked structure may be one named node or a few: what matters is that every part has a plain name and a place. No parent holds hundreds of anonymous siblings. No node has an automatic name.
 2. **Repeats are instances.** A bench, a shelf unit, a stall, a button is one sub-scene or prefab, so one edit reaches every copy.
 3. **Tunables on the nodes, styles in the Theme.** Values a person would change are `@export` (Unity: serialized) fields on the scene. Exception: a constant that tools read without instancing the scene stays a `const`.
-4. **Every part is classed.** (a) Fully editable nodes. (b) Movable but baked: a mesh or resource you can move or replace, not reshape. (c) Stays code, with the reason. Class (c) is for what is per match, host-derived or rule-dependent, never for fixed layout.
+4. **Every part is classed.** (a) Fully editable nodes. (b) Movable but baked: a mesh or resource you can move or replace, not reshape. (c) Stays code, with the reason. Class (c) is for what is per match, host-derived or rule-dependent, never for fixed layout unless a documented exception genuinely requires it.
 5. **The editor shows what the game shows.** A part built at run time has an editor stand-in: saved nodes, a short `@tool` preview, or a plain placeholder. A `@tool` script touches no autoload (autoloads do not exist in the editor).
 6. **No tape.** Once a scene is the source of truth, its builder code is deleted in the same change. No second copy, no "children already exist" guard.
 7. **Nothing breaks.** Determinism between players, ids and names that other code reads, and every gate still pass.
@@ -243,12 +242,12 @@ Screens (menus, HUD) follow the same rule: a saved scene of Control nodes or a p
 **Rule.** One compact script per trackable category of objects, containing everything about it
 (behavior and physics). `shop1objs.gd` holds shop 1's objects; `vehicles.gd` holds all vehicles.
 
-**Rule: abstraction only at seams.** Exactly three shared seams exist, all in autoloads:
+**Rule: shared global seams.** Up to three global seams exist (autoloads in Godot); local components may be split when warranted by section 8:
 - `net.gd` (**Net**): networking. Changes often and everything touches it.
 - `state.gd` (**State**): game phase, scores, player list.
 - `events.gd` (**Events**): a signal bus for "something happened" messages between categories.
 
-Everything else is plain, self-contained scripts. **Repetitive logic is allowed to repeat.** Object physics in
+Everything else is plain, self-contained scripts or local components; no additional global singleton is required. **Repetitive logic is allowed to repeat.** Object physics in
 `shop1objs.gd` and `shop2objs.gd` may look alike; each carries a comment naming its sibling.
 
 **Graduation rule (the rule of three).** Logic repeated twice stays repeated, with a comment naming its sibling. When the same logic, or the same fix, reaches a third sibling, it has proven it

@@ -52,7 +52,7 @@ Build admission *before* any game state is allocated for a stranger. A peer at t
 Example (from one project): one 300 KB hello message froze a host for 33 s and dropped its players; moving the hello into the pre-connection hook and turning away anything over the largest legal size (83 bytes) fixed it.
 
 ## 5. Anti-cheat basics
-- Speed and teleport checks on client-authoritative movement (max speed x time, with slack for lag), reconcile on mismatch.
+- Speed and teleport checks on client input and any predicted movement (max speed x time, with slack for lag), reconcile on mismatch.
 - Reject impossible state (negative amounts, items you cannot reach, actions while down).
 - Never trust client timestamps or client-reported hit results.
 - Server-side cooldowns and costs; the client's UI is a hint.

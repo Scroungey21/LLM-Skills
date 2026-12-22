@@ -11,3 +11,7 @@ This skill is an original synthesis. It bundles no text or code from the skills 
 | `app-idea-to-build-prompt` (this repo) | The concept-GUI and build-notes standards in `concept-standards.md` | Nothing, it is the user's own |
 
 Check each upstream repo's LICENSE before copying anything from it into this one.
+
+## Material and modern interaction research
+
+The user-linked [X resource list](https://x.com/himanshubuildss/status/2133933169007071652) was verified and the six sites evaluated individually in [inspiration-library.md](inspiration-library.md). Original local examples draw on general activity metaphors, [Fluent material guidance](https://fluent2.microsoft.design/material/), [Apple materials](https://developer.apple.com/design/human-interface-guidelines/materials), [IBM Carbon progress](https://www.carbondesignsystem.com/building-blocks/core/components/progress-bar/guidelines), [Material motion](https://m3.material.io/styles/motion/overview) and [W3C motion accessibility](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html). No paid gallery source code, shader, screenshot or proprietary template was bundled.

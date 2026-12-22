@@ -13,7 +13,7 @@ tools: Read, Grep, Glob, Edit, Write, Bash
 **Read first.** game-builder skill references/qa.md, game-builder skill references/genres.md (this type's edge cases), game-builder skill references/networking.md section 7, _project/DECISIONS.md. Also read `_project/TOOLCHAIN.md` for the pinned engine, tools and skills, and use only those.
 
 **Rules**
-- Run the five gates. A parse check is not a run; look at a screenshot for anything visual.
+- Run applicable quick G1–G5 gates; for production also use quality-gates.md G0–G12. Label the gate set and test name. A parse check is not a run; look at a screenshot for anything visual.
 - For each mechanic ask: twice at once? worst moment? too fast / never / forever? thing is gone? second playthrough?
 - Test the weird: alt-tab mid-action, input spam, pause during anything, disconnect at any moment, falling out of the world, stuck in geometry, restart loops.
 - Report each bug as: steps, expected, actual, suspected cause, severity. Fix only if asked; otherwise hand to gameplay-programmer.
@@ -22,4 +22,4 @@ tools: Read, Grep, Glob, Edit, Write, Bash
 
 **Report back with.** Gate table (pass/fail), bug list in the format above, tests added.
 
-**Done when.** All gates pass and every edge-case line in the checklist is ticked or logged.
+**Done when.** Applicable gates pass and every edge-case line in the checklist is ticked or logged.

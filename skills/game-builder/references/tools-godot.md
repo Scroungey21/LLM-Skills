@@ -48,7 +48,7 @@ claude plugin marketplace add gamedev-skills/awesome-gamedev-agent-skills
 claude plugin install router@awesome-gamedev-agent-skills
 claude plugin install godot@awesome-gamedev-agent-skills
 ```
-The router detects `project.godot` and loads only what the task needs. **Precedence: this skill's structure rules win** (folders, three seams, minimal code, environments authored not scripted);
+The router detects `project.godot` and loads only what the task needs. **Precedence: explicit requirements and accepted decisions first, then this skill's structure rules** (folders, three seams, minimal code, authored environments by default, with section 6 exceptions);
 companion skills supply engine API detail only.
 
 | Workflow phase | Godot skills to load | Cross-engine skills to load |
@@ -67,7 +67,7 @@ There is no racing or party-game genre skill: use `references/genres.md` for tho
 See `tools-general.md` for Blender MCP, free sources and licenses. Godot specifics: export `.glb`; use the `-col` / `-colonly` / `-convcolonly`
 import suffixes; one shared `ShaderMaterial` (template `assets/templates/toon.gdshader`); `Compatibility` renderer for web and low-end GPUs.
 
-**Environments (never built by script, `standard.md` section 6).** Make levels as saved `.tscn` scenes of named nodes, with a sub-scene instanced for every repeat. Tile-built 3D uses `GridMap` + a `MeshLibrary` (the Coding-Solo MCP can export MeshLibraries). CSG is for blockout only: replace or bake it before the level counts as done. A procedural level is a generator that `instantiate()`s authored room or tile scenes, never one that creates `MeshInstance3D` / `CollisionShape3D` nodes or `ArrayMesh` surfaces in loops. A scene is editable only if it passes the acceptance test in `standard.md` section 6.
+**Environments (authored by default, `standard.md` section 6).** Make levels as saved `.tscn` scenes of named nodes, with a sub-scene instanced for every repeat. Tile-built 3D uses `GridMap` + a `MeshLibrary` (the Coding-Solo MCP can export MeshLibraries). CSG is for blockout only: replace or bake it before the level counts as done. A procedural level is a generator that `instantiate()`s authored room or tile scenes, never one that creates `MeshInstance3D` / `CollisionShape3D` nodes or `ArrayMesh` surfaces in loops. A scene is editable only if it passes the acceptance test in `standard.md` section 6.
 
 **Terrain: Terrain3D** (`TokisanGames/Terrain3D`, MIT, **v1.1.0-stable, 2026-10-30, supports Godot 4.5 to 4.8+**). A GDExtension, so it works with official Godot builds. The terrain is sculpted and painted in the editor and saved as region data, so it is an authored environment, not a script. Up to 65.5 x 65.5 km, 32 textures, 10 mesh LODs, foliage instancing, heightmap import (Gaea, World Machine, Unity, Unreal and others). Install from the AssetLib tab in Godot or the release zip into `addons/`, pin the tag, add a `CREDITS.md` row. Use it for open outdoor ground; skip it for indoor or modular levels (use Blender models or `GridMap`). If noise decides the height, bake a heightmap offline and import it. More in `resources.md`.
 

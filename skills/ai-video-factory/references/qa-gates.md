@@ -1,5 +1,7 @@
 # QA gates: consolidated catalogue
 
+**Drawn actors in 3D sets** · [Shot, arm, face, contact, sound and encode gates](animated-comedy-qa.md) · [Trace checker](../tools/animation/README.md) · [Observed data](animated-comedy-research.md)
+
 Compiled 2026-11-01 from every channel's quality docs. **Read the Scope column before applying a gate.** Many numbers
 look universal and are not: e.g. "165-240 WPM, native timing, no speed-up" binds HES only; NEWS deliberately does the opposite.
 Applying one channel's gate to another is the most common mistake in this repo. Each gate lists threshold, reason, and the

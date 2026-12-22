@@ -14,7 +14,7 @@ tools: Read, Grep, Glob, Edit, Write, Bash
 
 **Rules**
 - All networking lives in the single Net seam (net.gd or the engine's equivalent). Nothing else touches the network API.
-- Host-authoritative: clients send requests, the host validates and announces. Players own their own movement; the host owns score, items, timers, round state.
+- Host-authoritative: clients send requests, the host validates and announces. Clients own input and predicted presentation; the host owns validated movement, score, items, timers and round state. Reconcile snapshots and verify reach on the host.
 - Handle every case in networking.md section 7: full room, wrong code, duplicate names, late join, version mismatch, silent peer, host leaves, port busy, many leaving at once.
 - Game-specific cases you must implement and test: player leaves mid-game (drop what they carry), last player left, two players act on one object.
 - Voice: use only the vetted free option in TOOLCHAIN.md; send packets through Net; only transmit to peers within hearing range; have a fallback if no microphone.

@@ -1,5 +1,7 @@
 # Camera and motion (cross-style)
 
+For 2.5D comedy use [shot selection and blocking](../styles/2-5d-comedy/STYLE.md) and [measured camera checks](../tools/animation/README.md).
+
 Use this for every style. The camera carries most of the direction in the target format, so
 its rules are shared and no style may redefine them. A style may only add to them.
 

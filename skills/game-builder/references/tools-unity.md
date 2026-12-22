@@ -58,7 +58,7 @@ claude plugin install unity@awesome-gamedev-agent-skills
 - CC0 packs (Kenney, Quaternius, KayKit) import as `.fbx`/`.glb` (glTF needs a package such as glTFast: **verify** current recommendation).
 - Style enforcement in Unity: one URP material (or Shader Graph toon shader) with a palette texture; lineup scene `Assets/Game/_Lineup.unity`.
 - Blender MCP as in `tools-general.md`; export FBX or glTF with 1 unit = 1 m and applied transforms.
-- **Environments (never built by script, `standard.md` section 6).** Make levels as Unity scenes and prefabs (variants for the repeats), terrain with Terrain, graybox with ProBuilder (replace it before the level counts as done), 2D with Tilemaps, and stream big worlds with additive scene loading. A procedural level is a generator that instantiates authored prefabs at computed spots; it never builds level geometry with `GameObject.CreatePrimitive` loops or `new Mesh()`. Tunables are `[SerializeField]` fields, styles are shared materials. Open the scene and it must show the level.
+- **Environments (authored by default, `standard.md` section 6).** Make levels as Unity scenes and prefabs (variants for the repeats), terrain with Terrain, graybox with ProBuilder (replace it before the level counts as done), 2D with Tilemaps, and stream big worlds with additive scene loading. A procedural level is a generator that instantiates authored prefabs at computed spots; it never builds level geometry with `GameObject.CreatePrimitive` loops or `new Mesh()`. Tunables are `[SerializeField]` fields, styles are shared materials. Open the scene and it must show the level.
 
 ## 4. Networking and voice
 

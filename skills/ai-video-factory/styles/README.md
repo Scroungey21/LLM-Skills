@@ -27,6 +27,7 @@ A project is one format, up to three styles, an optional analogy-layer composer,
 | miniature-sets | ready | 10, 44 | handmade model rooms, metaphor sets |
 | archive-photo-motion | ready | 12, 34-36 | real pictures, parallax, grain, archive TV |
 | character-scenes | ready (low-poly adaptation) | 11, 14, 15, 21 | low-poly figures, camera-directed moments |
+| [2-5d-comedy](2-5d-comedy/STYLE.md) | tested in three screening cuts | none | fully drawn actors, 3D sets and prop performance |
 | interface-widgets | ready | 09, 17-19, 33 | UI cards, screens, scans |
 | typography-and-brand | ready | 16, 30-32 | titles, logo, kinetic type, lower thirds |
 | whiteboard-ink | spec-only | none | drawn ink, vector strokes |

@@ -17,7 +17,7 @@ tools: Read, Grep, Glob, Edit, Write, Bash
 - One file until it hurts; a function only when its logic is reused or too long to read straight down; no tape (wrappers, flags, delays, swallowed errors); do not golf.
 - Header on every script: WHAT / TALKS TO / EDIT HERE.
 - Tunable numbers are exposed to the editor at the top of the file. No magic numbers in functions.
-- Do not build level or environment geometry in code (standard.md section 6): use the authored scenes.
+- Use authored environments by default; only documented per-seed exceptions under standard.md section 6. For motion, tool interactions and spatial inventory read motion-and-interaction.md.
 - Signals/events go up, calls go down. Find objects by group/tag or editor reference, never long paths.
 - Before finishing each mechanic write its edge cases (twice at once, worst moment, too fast/never, thing is gone, second playthrough) and handle them.
 - Add a test for any rule with numbers or state.
