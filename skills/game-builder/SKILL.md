@@ -84,6 +84,7 @@ Show the user a short status after each phase (what works, what you decided, any
 | `references/tools-godot.md`, `tools-unity.md`, `tools-unreal.md` | Phase 2 and whenever a tool question comes up: MCP servers, skills per phase, terrain and environment tools, networking, voice, testing, release, verdicts |
 | `references/tools-general.md` | Blender MCP, asset sources and licenses, skill catalogs, agent lists, rejected tools |
 | `references/resources.md` | Phase 2, or when the game needs terrain, VFX, voxels, a noise or physics library, or more agent skills: Terrain3D, ten open-source libraries with verdicts, two skill collections (sizes, licences, install). Nothing is installed without the user's yes |
+| `references/opengame.md` | Designing or reviewing any screen, or when opengame.io comes up: the Game UI Database, its API, filters and licence |
 | `references/engines.md` | Choosing an engine; mapping the standard onto Unity and Unreal |
 | `references/agents.md` | Delegating steps to the nine custom agents (copied to `.claude/agents/` by the scaffold) |
 
