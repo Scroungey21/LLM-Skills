@@ -20,7 +20,7 @@ One HTML page with every take inside it, so the mixer opens from disk on a PC or
 - **Add a layer** to any card: heard with each swing, the crumbs or a break, with a delay of up to 500 ms.
 - **Own files** (MP3, OGG, WAV, M4A, FLAC) join every list, cut into takes in the page.
 - Loops that behave like the game, and a tour through the materials.
-- **The game on the right** (`GAME` in the config): every event it plays is heard through the mixer, so a slider is judged while playing.
+- **The game on the right** (`GAME` in the config): the real game, playing its own sounds. Every change on the board goes into it at once, with a "New game" button and test buttons, so a sound is judged exactly as players will hear it.
 - "Save as file" keeps the whole mix, own files included. "Open a mix file" brings it back.
 
 ## 2. Build it
@@ -34,17 +34,30 @@ python scripts/sound_lab.py sound_mix_board.html --game build/soundlab
 ```
 
 4. Read the `WARNING:` lines (a layer with fewer than four choices), then the pictures in `sound_takes/`: a silent, cut-off, doubled or spoken take shows in its wave and spectrogram.
-5. Press a loop, move a slider, play the game panel and save the mix once yourself before you hand it over. Say that you have not heard it.
+5. Press a loop, move a slider, play the game panel and save the mix once yourself before you hand it over. Check in the game's frame that a changed layer is the one that plays (section 3). Say that you have not heard it.
 6. Give the owner a one-click launcher for step 3 (a `.bat` or `.command` file in the project).
 
 ## 3. The game beside the mixer
-The game runs as a web build in a frame and **tells** the page which sound it wants instead of playing it. Add a build flag for this (Godot: an export preset with the custom feature `soundlab`; web games: `?soundlab` in the address).
+The game runs as a web build in a frame and **plays its own sounds**. The page renders each changed layer as
+`apply_mix.py` would write it and sends it into the running game. Do not let the page play the game's sounds for it:
+the owner would judge the browser's mix, not the game's, and could not hear an engine fault such as lossy import.
+Add a build flag (Godot: an export preset with the custom feature `soundlab`; web games: `?soundlab` in the address).
 
-Messages, sent with `parent.postMessage(message, location.origin)`:
-- once, at start: `{soundlab: "table", rows}`: event name → row
-- for every sound: `{soundlab: "event", event, step, strength}`: `step` rises along a run, `strength` is 0 to 1
+Game to page, `parent.postMessage(message, location.origin)`, once at start:
+`{soundlab: "table", rows, actions}`. `rows` is event name → row. `actions` are the test buttons, each
+`{label, ask, ...}`.
 
-A row says how that event plays. The game's own player must follow the same rules:
+Page to game, a JSON string (check the origin):
+
+| Message | The game does |
+|---|---|
+| `{ask: "layers", mix, layers: [{takes: [base64], db, loops, delay}]}` | swaps in this layer's takes (16-bit mono 44.1 kHz) and level, its added layers after it |
+| `{ask: "climb", on}` | pitch rises along a run, or not |
+| `{ask: "play", event}` | fires the event through its own sound path (a bed: the page repeats the call) |
+| `{ask: "new"}` | starts the game over |
+| one of `actions` | the shortcut: give money, lay a material under the player, open a level |
+
+A row says how that event plays. Keep these rules in the game's sound player:
 
 | Key | Meaning |
 |---|---|
@@ -55,33 +68,36 @@ A row says how that event plays. The game's own player must follow the same rule
 | `tail`, `tail_chance` | another event that follows |
 | `delay: [a, b]` | seconds before it starts |
 | `semitones`, `step`, `spread` | fixed pitch, rise for each `step`, random spread |
-| `climbs: true` | the board's "pitch climbs" box decides the rise |
 | `softer`, `by_strength` | random dB down; quieter when weaker |
 | `bed: true` | a loop that lasts while the event keeps coming |
 
-Godot bridge, inside the sound player:
+Godot: copy `assets/templates/sound_lab.gd`, fill `ACTIONS` and `press()`, add the node only in the lab build. The
+sound player needs `ROWS`, `climbs` and this:
 
 ```gdscript
-var _is_in_lab := OS.has_feature("soundlab")
-
-func _ready() -> void:
-	if _is_in_lab:
-		_tell_board({soundlab = "table", rows = ROWS})
-
-func _on_sound(event: StringName, step: int, strength: float) -> void:
-	if _is_in_lab and ROWS[event].has("mix"):
-		_tell_board({soundlab = "event", event = event, step = step, strength = strength})
-		return
-	# ...the game's own playing
-
-func _tell_board(message: Dictionary) -> void:
-	JavaScriptBridge.eval("parent.postMessage(%s, location.origin)" % JSON.stringify(message))
+# The sound lab's mix in place of the built one, for every event that plays `mix`.
+func replace(mix: StringName, layers: Array) -> void:
+	for event: StringName in ROWS:
+		if ROWS[event].get("mix") != mix:
+			continue
+		takes[event] = layers[0].takes
+		ROWS[event].loud = layers[0].loud        # keep the table in a var, or a copy of it, so it can change
+		ROWS[event].recorded = layers[0].recorded
+		extras[event] = layers.slice(1)
+		if ROWS[event].get("bed", false):
+			make_bed(event)                      # free the old looped player and start one with takes[event]
 ```
 
-Web games send the same two messages from their sound function. Unity WebGL sends them through a `.jslib` plugin. Unreal has no web build: hand over the mixer alone, and listen in the engine after each apply.
+Web games use the same messages from their sound module. Unity WebGL passes them through a `.jslib` plugin. Unreal
+has no web build: hand over the mixer alone, and listen in the engine after each apply.
 
 The frame's storage is the browser's: the lab build must not reach live services, ads or a real account.
 
+Test it once in the frame: change a layer to a sound of a clearly different length, fire the event, and read the
+length of the buffer the game plays (wrap `AudioBufferSourceNode.prototype.start` in the frame).
+
+**Godot import:** WAV files import as Quite OK Audio by default, which adds hiss that a phone speaker makes plain.
+Set `compress/mode=0` on every game sound, and `[importer_defaults] wav={"compress/mode": 0}` in `project.godot`.
 ## 4. How each take is engineered
 Recordings only. The scripts never generate a sound.
 | Step | Value |

@@ -3,15 +3,16 @@
   mix_board.html - The sound lab: the mixer, and beside it the game itself when the project has a web build of it.
   WHAT:      every material and event, its layers, a recording for each (any one of all, or the owner's own file), a
              volume and a 20-band equaliser, loops that play them as the game would, and layers the owner adds. Any
-             layer's sound can be copied to or swapped with another. The game beside it reports each sound it wants
-             and this page plays it with the mix as it is on screen, so a slider is heard at once while playing.
+             layer's sound can be copied to or swapped with another. The game beside it plays its own sounds, and
+             every change is rendered as scripts/apply_mix.py would write it and sent into the running game, so the
+             owner judges exactly what the game will sound like. Its panel starts the game over and runs test buttons.
   SOUND:     take -> 20 equaliser bands -> the layer's volume -> max volume -> limiter. One chain per layer.
   EQUALISER: 20 peaking (bell) biquads in series (Audio EQ Cookbook, Web Audio type "peaking"), Q 2.9, about half an
              octave apart at the frequencies in FREQS, each -12 to +12 dB. scripts/apply_mix.py bakes the same curve.
   TALKS TO:  scripts/make_mix_board.py fills in DATA; scripts/apply_mix.py reads the saved mix; scripts/sound_lab.py
              serves the page and the game; the game talks to it with postMessage (references/sound-mixing.md).
-  EDIT HERE: how a loop behaves in work() and tour(), how a game event plays in gameEvent(), how an own file is cut
-             in cutTakes(). Which sounds and cards exist: the project's recordings.py.
+  EDIT HERE: how a loop behaves in work() and tour(), how a layer is rendered for the game in rendered(), how an
+             own file is cut in cutTakes(). Which sounds and cards exist: the project's recordings.py.
 -->
 <html lang="en">
 <head>
@@ -72,6 +73,8 @@
   aside iframe { border: 3px solid #92705c; border-radius: 16px; background: #000; height: 100%; max-width: 100%; aspect-ratio: 9 / 19; }
   aside.wide iframe { height: auto; width: 100%; aspect-ratio: 19 / 9; }
   aside.wide { width: clamp(420px, 48vw, 900px); }
+  #gameTools .bar { margin-bottom: 6px; }
+  aside button { padding: 4px 9px; min-height: 30px; }
   #gameNote { margin: 0; color: #d9c9f0; }
   #panic { display: none; position: fixed; right: 10px; bottom: 10px; z-index: 3; box-shadow: 0 3px 10px #000a; }
   @media (max-width: 900px) {
@@ -97,7 +100,7 @@
 </header>
 <main>
   <p class="tip">For each layer, choose any recording (or your own file), set its volume, and open EQ to shape it from bass (31 Hz) to treble (18 kHz). "Send to…" copies or swaps a sound between two layers. "+ Add a layer" plays one more sound with a card. "Off" silences a layer.</p>
-  <p class="tip" id="liveTip" hidden>Play the game beside the mixer and move the sliders: you hear the change at once.</p>
+  <p class="tip" id="liveTip" hidden>Play the game beside the mixer. It plays its own sounds, and every change you make here goes into it at once. "New game" starts it over.</p>
   <p class="tip" id="earlier" hidden>This page now shows the mix that is in the game. Your earlier choices in this browser are kept. <button id="useEarlier">Use my earlier choices</button></p>
   <h2>Your sound files</h2>
   <p class="tip">MP3, OGG, WAV, M4A or FLAC. A file you add appears in every list. Use only sounds you may publish with the game.</p>
@@ -111,7 +114,11 @@
 </main>
 </div>
 <aside id="game" aria-label="The game" hidden>
-  <div class="bar"><strong>The game</strong><button id="gameSound" class="loop">Sound on</button><button id="gameTurn">Turn</button><button id="gameReload">Start again</button></div>
+    <div class="bar"><strong>The game</strong><button id="gameTurn">Turn</button><button id="gameReload">Reload</button><button id="gameNew">New game</button></div>
+  <div id="gameTools" hidden>
+    <div class="bar" id="gameActions"></div>
+    <div class="bar"><select id="gameEvent" aria-label="Sound to play in the game"></select><button id="gamePlay">Play it in the game</button></div>
+  </div>
   <p id="gameNote"></p>
   <div class="frame"><iframe id="gameFrame" title="The game, playing with this mix" allow="autoplay" hidden></iframe></div>
 </aside>
@@ -147,7 +154,7 @@ const kept = read(KEY);
 const before = kept && kept.stamp === DATA.stamp ? kept : null;
 const earlier = before ? null : kept;
 if (earlier) write(EARLIER, earlier);
-const mix = {stamp: DATA.stamp, master: before?.master ?? 80, rise: !!before?.rise, sounds: {}};
+const mix = {stamp: DATA.stamp, master: before?.master ?? DATA.master, rise: before ? !!before.rise : DATA.rise, sounds: {}};
 
 function extraLayer(id, set) {
   return {id, title: set.title || "Extra", role: set.role || "hit", options: [], choice: "", volume: NEW_VOLUME, eq: [], extra: true};
@@ -214,7 +221,6 @@ function audio() {
     master = ctx.createGain();
     master.connect(limiter).connect(ctx.destination);
     master.gain.value = gainOf(mix.master);
-    ctx.onstatechange = sayWhetherHeard;
   }
   if (ctx.state !== "running") ctx.resume();
   return ctx;
@@ -411,86 +417,72 @@ const loopButton = (label, key, make) => {
   return button;
 };
 
-// ---------- the game beside the mixer: its sounds, played as its sound table says ----------
+// ---------- the game beside the mixer: it plays its own sounds, and what is changed here is sent into it ----------
 
 let rows = null;                  // the game's sound table, sent when it starts
-const game = {last: {}, power: {}, waiting: {}, live: {}, beds: {}};
+let inGame = {};                  // mix name -> what the running game has of it, as text
+let built = {};                   // the same for the sounds the game was built with: the board's starting values
 
-// "soil_body" is the body layer of the soil card; "coins" the only layer ("sound") of the coins card.
-function named(name) {
-  for (const sound of sounds) for (const layer of sound.layers)
-    if (name === (layer.id === "sound" ? sound.id : sound.id + "_" + layer.id)) return [sound, layer];
-  return null;
-}
+// The name of a layer in the game's table: card_layer, the card's name for its "sound" layer. An added layer rides
+// on the card's first layer of the same role, as apply_mix.py does it.
+const mixName = (sound, layer) => {
+  if (!layer.extra) return layer.id === "sound" ? sound.id : sound.id + "_" + layer.id;
+  const first = sound.kind === "action" && sound.layers.find(one => !one.extra && one.role === layer.role);
+  return first ? sound.id + "_" + first.id : sound.id;
+};
 
-function gameEvent(event, step, strength) {
-  const row = rows[event];
-  const found = row?.mix && named(row.mix);
-  if (!found) return;
-  const [sound, base] = found;
-  const layers = [base, ...sound.layers.filter(layer => layer.extra && (sound.kind !== "action" || rides(sound, layer, base)))]
-    .filter(layer => mix.sounds[layerKey(sound, layer)].choice && mix.sounds[layerKey(sound, layer)].volume > 0);
-  if (row.bed) { if (layers[0]) feedBed(sound, layers[0], strength); return; }
-  if (row.every) {
-    game.waiting[event] = (game.waiting[event] || 0) - 1;
-    if (game.waiting[event] > 0) return;
-    game.waiting[event] = Math.floor(rand(row.every[0], row.every[1] + 1));
+// mix name -> its card and the settings of its layers, the card's own layer first.
+function mixes(settingsOf) {
+  const made = {};
+  for (const sound of sounds) for (const layer of sound.layers) {
+    const at = made[mixName(sound, layer)] ||= {sound, layers: []};
+    at.layers[layer.extra ? "push" : "unshift"](settingsOf(sound, layer));
   }
-  if (row.tail && Math.random() < (row.tail_chance ?? 1)) gameEvent(row.tail, 0, strength);
-  if (!layers.length) return;
-  const start = () => {
-    const now = performance.now();
-    if (now - (game.last[event] ?? -1e9) < row.gap && strength <= game.power[event]) return;
-    game.last[event] = now; game.power[event] = strength;
-    const spread = row.spread ?? 0.4;
-    const climb = row.climbs ? (mix.rise ? 0.15 : 0) : row.step ?? 0;
-    const semitones = Math.min(step, 24) * climb + (row.semitones ?? 0) + rand(-spread, spread);
-    const swell = row.by_strength ? -8 * (1 - strength) : 0;
-    const gain = Math.pow(10, (swell - rand(0, row.softer ?? 1.5)) / 20);
-    const live = game.live[event] ||= [];
-    const hold = source => {
-      live.push(source);
-      source.onended = () => { const at = live.indexOf(source); if (at >= 0) live.splice(at, 1); };
-      if (live.length > row.most * layers.length) live.shift().stop();
-    };
-    layers.forEach(layer => play(sound, layer, {gain, semitones, exact: true, started: hold}));
-  };
-  if (row.delay) setTimeout(start, rand(...row.delay) * 1000); else start();
+  return made;
+}
+const textOf = (master, layers) => JSON.stringify([master, layers.map(set => [set.choice || "", set.volume, clean(set.eq), set.delay || 0])]);
+
+// One layer as apply_mix.py would write it: its takes through the equaliser, 16 bit, and how loud they are heard.
+async function rendered(sound, set) {
+  const loops = sound.kind === "bed", delay = (set.delay || 0) / 1000;
+  if (!set.choice || set.volume <= 0 || mix.master <= 0) return {takes: [], db: 0, loops, delay};
+  const made = await Promise.all((await buffers(set.choice)).map(async take => {
+    const rate = 44100, length = Math.ceil(take.duration * rate);
+    // A bed goes round twice and keeps the second pass, so that its end meets its beginning.
+    const off = new OfflineAudioContext(1, loops ? 2 * length : length + Math.round(rate * 0.08), rate);
+    const source = new AudioBufferSourceNode(off, {buffer: take, loop: loops});
+    FREQS.reduce((from, frequency, i) => {
+      if (!set.eq[i]) return from;
+      const band = new BiquadFilterNode(off, {type: "peaking", frequency, Q, gain: set.eq[i]});
+      from.connect(band);
+      return band;
+    }, source).connect(off.destination);
+    source.start();
+    const samples = (await off.startRendering()).getChannelData(0);
+    return loops ? samples.slice(length) : samples;
+  }));
+  const peak = made.reduce((top, take) => take.reduce((most, x) => Math.max(most, Math.abs(x)), top), 1e-9);
+  const fit = Math.min(0, -1.5 - 20 * Math.log10(peak)), gain = Math.pow(10, fit / 20) * 32767;
+  return {takes: made.map(take => base64(Int16Array.from(take, x => x * gain).buffer)), db: dbOf(set.volume) + dbOf(mix.master) - fit, loops, delay};
 }
 
-function feedBed(sound, layer, strength) {
-  const key = layerKey(sound, layer);
-  let running = game.beds[key];
-  if (!running) {
-    running = game.beds[key] = {level: audio().createGain()};
-    running.level.gain.value = 0;
-    running.level.connect(chain(key).input);
-    buffers(mix.sounds[key].choice).then(takes => {
-      if (game.beds[key] !== running) return;
-      running.source = ctx.createBufferSource(); running.source.buffer = takes[0]; running.source.loop = true;
-      running.source.connect(running.level); running.source.start();
-    });
+const ask = message => $("gameFrame").contentWindow.postMessage(JSON.stringify(message), location.origin);
+
+// Every mix that is not as the game has it is rendered and sent.
+async function sendChanges() {
+  if (!rows) return;
+  ask({ask: "climb", on: mix.rise});
+  for (const [name, {sound, layers}] of Object.entries(mixes((sound, layer) => mix.sounds[layerKey(sound, layer)]))) {
+    const text = textOf(mix.master, layers);
+    if (text === inGame[name]) continue;
+    inGame[name] = text;
+    const made = await Promise.all(layers.map(set => rendered(sound, set)));
+    if (inGame[name] !== text) continue;      // changed again meanwhile: that call sends it
+    ask({ask: "layers", mix: name, layers: [made[0], ...made.slice(1).filter(layer => layer.takes.length)]});
   }
-  running.level.gain.setTargetAtTime(Math.pow(10, -8 * (1 - strength) / 20), ctx.currentTime, 0.2);
-  clearTimeout(running.timer);
-  running.timer = setTimeout(() => {
-    running.level.gain.setTargetAtTime(0, ctx.currentTime, 0.2);
-    running.timer = setTimeout(() => stopBed(key), 900);
-  }, 400);
 }
-
-function stopBed(key) {
-  const running = game.beds[key];
-  if (!running) return;
-  clearTimeout(running.timer);
-  running.source?.stop();
-  delete game.beds[key];
-}
-
-function sayWhetherHeard() {
-  $("gameSound").textContent = ctx?.state === "running" ? "Sound is on" : "Sound on";
-}
-
+let waiting;
+const sync = () => { clearTimeout(waiting); waiting = setTimeout(sendChanges, 150); };
 function startGame() {
   const frame = $("gameFrame"), note = words => { $("gameNote").textContent = words; };
   if (!location.protocol.startsWith("http")) {
@@ -499,18 +491,22 @@ function startGame() {
   }
   fetch(DATA.game, {method: "HEAD"}).then(answer => {
     if (!answer.ok) { note("The game's sound lab build is not there yet. Build it, then reload this page."); return; }
-    note("Click in the game, then play. Sounds come from the mixer.");
+    note("Click in the game once, so that it may play sound.");
     frame.hidden = false;
     frame.src = DATA.game;
   });
 }
 
+// The game says it is up: its sound table, and the test buttons it offers ({label, ask, ...}).
 addEventListener("message", e => {
-  if (e.source !== $("gameFrame").contentWindow || e.origin !== location.origin || !e.data?.soundlab) return;
-  if (e.data.soundlab === "table") rows = e.data.rows;
-  else if (rows) { audio(); gameEvent(e.data.event, e.data.step, e.data.strength); }
+  if (e.source !== $("gameFrame").contentWindow || e.origin !== location.origin || e.data?.soundlab !== "table") return;
+  rows = e.data.rows;
+  inGame = {...built};
+  $("gameActions").replaceChildren(...(e.data.actions || []).map(action => el("button", {textContent: action.label, onclick: () => ask(action)})));
+  $("gameEvent").replaceChildren(...Object.keys(rows).sort().map(name => el("option", {value: name, textContent: name.replaceAll("_", " ")})));
+  $("gameTools").hidden = false;
+  sync();
 });
-
 // ---------- the mix as text ----------
 
 function mixObject() {
@@ -536,6 +532,7 @@ function mixText(files) {
 function save() {
   write(KEY, mix);
   $("mixText").value = mixText();
+  sync();
 }
 
 function base64(bytes) {
@@ -730,7 +727,7 @@ function layerRow(sound, layer) {
   const count = () => DATA.options[set.choice].takes.length;
   const about = () => source.textContent = set.choice ? `${DATA.options[set.choice].source} · ${count()} ${count() > 1 ? "takes" : "take"}` : "";
   select.onchange = () => {
-    set.choice = select.value; about(); save(); audio(); stopBed(key);
+    set.choice = select.value; about(); save(); audio();
     if (sound.kind === "bed" && loops.has(sound.id)) { loops.get(sound.id).stop(); loops.set(sound.id, bed(sound)); }
     else play(sound, layer);
   };
@@ -790,7 +787,6 @@ function extraControls(sound, layer) {
 }
 
 function dropChain(key) {
-  stopBed(key);
   if (!chains[key]) return;
   chains[key].out.disconnect();
   delete chains[key];
@@ -834,6 +830,7 @@ function card(sound) {
 
 async function start() {
   try { (await store("getAll")).forEach(offer); } catch { $("fileNote").textContent = "This browser cannot keep your own files."; }
+  built = Object.fromEntries(Object.entries(mixes((sound, layer) => layer)).map(([name, {layers}]) => [name, textOf(DATA.master, layers)]));
   buildState();
   document.title = $("title").textContent = DATA.title + ": sound mix board";
   $("tool").append(...DATA.speeds.map(([name, factor]) => el("option", {value: factor, textContent: name})));
@@ -879,9 +876,15 @@ async function start() {
     $("earlier").hidden = false;
     $("useEarlier").onclick = () => { write(KEY, {...read(EARLIER), stamp: DATA.stamp}); localStorage.removeItem(EARLIER); location.reload(); };
   }
-  $("gameSound").onclick = () => { audio().resume().then(sayWhetherHeard); };
+
   $("gameTurn").onclick = () => $("game").classList.toggle("wide");
-  $("gameReload").onclick = () => { rows = null; Object.keys(game.beds).forEach(stopBed); $("gameFrame").contentWindow?.location.reload(); };
+  $("gameReload").onclick = () => { rows = null; $("gameTools").hidden = true; $("gameFrame").contentWindow?.location.reload(); };
+  $("gameNew").onclick = () => ask({ask: "new"});
+  $("gamePlay").onclick = () => {
+    const event = $("gameEvent").value;
+    // A bed lasts only while its calls keep coming.
+    for (let i = 0; i < (rows[event].bed ? 15 : 1); i++) setTimeout(() => ask({ask: "play", event}), i * 200);
+  };
   save();
   if (DATA.game) {
     $("game").hidden = $("liveTip").hidden = false;

@@ -68,7 +68,7 @@ These apply to every platform in spirit; engine-specific steps in them are for G
 | Godot, Unity, Unreal | `scripts/scaffold.py`, `check_project.py`, `gate_boot.sh`, `net_test.sh`; on Windows `gate.ps1`, `net_test.ps1` |
 | Roblox | `scripts/scaffold_roblox.py`, `check_roblox.py` |
 | Minecraft | listed in `references/platform-minecraft.md` |
-| Sound lab, any platform: build the board, open it with the game, bake the saved mix | `scripts/make_mix_board.py`, `scripts/sound_lab.py`, `scripts/apply_mix.py` |
+| Sound lab, any platform: build the board, open it with the game (the game plays its own sounds and takes each change live), bake the saved mix | `scripts/make_mix_board.py`, `scripts/sound_lab.py`, `scripts/apply_mix.py`, `assets/templates/sound_lab.gd` (Godot side) |
 | Keeping this skill current | `scripts/sync_from_game_builder.py` (`--check` first) |
 
 Without the engine available, produce the files, say which gates were not run, and give the exact commands.

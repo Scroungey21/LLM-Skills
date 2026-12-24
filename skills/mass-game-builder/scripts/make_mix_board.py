@@ -282,11 +282,14 @@ def main():
         takes[name] = takes_of(name, source, folder, loaded)
         options[name] = {"label": source[0], "source": source[1], "takes": [ogg(take) for take in takes[name]]}
 
-    stamp = start_from_applied(config.LAYOUT, a.applied or folder / "current_mix.json")
+    applied_file = a.applied or folder / "current_mix.json"
+    stamp = start_from_applied(config.LAYOUT, applied_file)
+    applied = json.loads(applied_file.read_bytes()) if applied_file.exists() else {}
     data = {"title": config.TITLE, "options": options, "groups": config.LAYOUT, "rewards": rewards,
             "speeds": getattr(config, "SPEEDS", [["Normal", 1]]),
             "timing": getattr(config, "TIMING", {"hold": 0.15, "tap": 0.07}), "stamp": stamp,
-            "game": a.game or getattr(config, "GAME", None), "wide": getattr(config, "WIDE", False)}
+            "game": a.game or getattr(config, "GAME", None), "wide": getattr(config, "WIDE", False),
+            "master": applied.get("max_volume", 80), "rise": applied.get("pitch_climbs_while_digging", False)}
     held = json.dumps(data, separators=(",", ":")).replace("</", "<\\/")     # or a label could end the script
     a.out.parent.mkdir(parents=True, exist_ok=True)
     a.out.write_text(a.template.read_text(encoding="utf-8").replace("/*DATA*/null", held), encoding="utf-8")
