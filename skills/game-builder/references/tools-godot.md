@@ -13,6 +13,7 @@ Pin: **Godot 4.7.1 stable** (4.7 released June 2026, 4.7.1 July 2026). Language:
 5. Testing and gates
 6. Build and release
 7. Verdict summary
+8. Field notes
 
 ---
 
@@ -102,3 +103,9 @@ Steam has a one-time fee and is the user's call (`steam-publish`).
 **Adopt:** Godot 4.7.x, Coding-Solo/godot-mcp, awesome-gamedev-agent-skills (godot + router), TwoVoip, GUT, this skill's scripts; Terrain3D when the game has open terrain.
 **Use with care:** hi-godot/godot-ai (alternative editor server), runtime MCPs, Open-Godot-MCP, dot-voice.
 **Reject:** every paid Godot MCP, one-voip-godot-4 (superseded).
+
+## 8. Field notes
+- Measure both renderers on the real phone. On one 2019 phone the Compatibility renderer ran near 60 frames a second where the Mobile (Vulkan) one ran near 39, with the same picture.
+- Starting an OGG cost more than anything else in a game tick. Short effects as WAV (QOA in the build) were far cheaper; keep OGG for music and loops.
+- A headless import of a large Chinese, Japanese or Korean font can crash and leave empty files: delete that font's files in `.godot/imported/` and run `--import` again.
+- `get_multiline_string_size` with word-bound breaks reports a width wider than the box when one word does not fit. `assets/templates/fit_words.gd` uses this.

@@ -14,6 +14,7 @@ decision: ask the user**), then follow only that mode's section.
 8. Testing
 9. Web and WebRTC (not shipped as a template)
 10. When $0 networking is not enough
+11. Voice chat (proximity)
 
 ---
 
@@ -63,8 +64,7 @@ Plain rules, same for every genre:
 1. **The host is the truth** for anything that affects more than one player: score, round state, timers, doors,
    shared items, who holds what, who is alive.
 2. **Clients send requests, never results.** "I want to grab crate 7", not "I now hold crate 7".
-3. **Each player controls their own movement** (client-authoritative for the own character). It feels
-   instant and is fine between friends. Switch to host-authoritative only for competitive games.
+3. **Clients control input and predicted presentation; the host owns gameplay-relevant movement.** Validate reach and speed from host state; reconcile locally and interpolate remote snapshots. A trusted-LAN prototype may explicitly document weaker authority, never silently ship it as secure.
 4. **The host validates every request**: Is the sender alive? Is the item free? Is it in range? Is the room open?
 5. Announcements go **host to everyone**; requests go **client to host**. Nothing client-to-client.
 
@@ -80,9 +80,9 @@ func request_grab(item_path: NodePath) -> void:
 func announce_grab(item_path: NodePath, who: int) -> void: ...
 
 @rpc("any_peer", "call_remote", "unreliable")      # frequent data like position: lossy is fine
-func send_position(pos: Vector3) -> void: ...
+func send_input(sequence: int, move: Vector2, look: Vector2) -> void: ...
 ```
-- Set authority explicitly: `player.set_multiplayer_authority(peer_id)`; never rely on the default.
+- Set authority explicitly on authoritative state (host); assign input ownership separately. Never grant a client authority over shared inventory or gameplay transforms by accident.
 - Name player nodes by peer id (`str(peer_id)`) so everyone resolves the same node path.
 - Use `MultiplayerSpawner` so late and re-joining players get existing objects, and `MultiplayerSynchronizer`
   for plain properties (transform, health). Both are built in: no code beats built-in.
@@ -197,8 +197,28 @@ Also note: Godot 4 web export uses the Compatibility renderer and has a smaller 
 ---
 
 ## 10. When $0 networking is not enough
+11. Voice chat (proximity)
 
 Say it plainly to the user and offer the nearest $0 alternative:
 - Matchmaking with strangers, ranked play, persistent accounts: needs servers. Alternative: friends-only rooms.
 - Voice chat: needs relay infrastructure. Alternative: tell players to use Discord.
 - Steam lobbies/relay: has a developer fee and ties the game to a store. Only if the user chooses to ship there.
+
+---
+
+## 11. Voice chat (proximity)
+
+Voice is the hardest $0 requirement: engines do not ship a free, ready voice stack. Decide it early (it is an expensive choice: ask) and vet the option in the engine's
+`tools-<engine>.md` (Godot: TwoVoip; Unity: OpenVoiceSharp, or Vivox after verifying limits; Unreal: EOS Voice after verifying terms). Fallback: players use Discord and the game shows a speaking indicator.
+
+**Pattern (all engines):**
+1. Capture the microphone and compress with Opus (the vetted addon does this; push-to-talk by default, voice-activation as an option).
+2. Send the packets through the **Net seam**, never a second network path. Voice packets are small and frequent: send them **unreliable**.
+3. The host forwards each speaker's packets **only to peers within hearing range** (distance check on the host), which keeps bandwidth flat as players are added.
+4. The receiver plays them from a **3D audio source attached to the speaker's character**, so volume and panning follow distance for free.
+5. A jitter buffer smooths late packets (the addons include one).
+
+**Voice edge cases:** no microphone or permission denied (the game must still start; show a muted icon), device unplugged mid-match, wrong sample rate (Opus wants 48 kHz or a resample), echo when using speakers
+(push-to-talk default helps), player muted by someone else, speaking while knocked down, a player leaving mid-sentence (stop their stream), joining mid-sentence, many people talking at once (cap simultaneous voices), voice during pause, host migration is not supported (room closes).
+
+**Test:** two real instances, speak, confirm the indicator, distance falloff and that a player out of range is not heard. Automated G4 cannot test audio: log it as a manual check in `DECISIONS.md`.

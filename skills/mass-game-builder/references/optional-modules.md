@@ -1,6 +1,6 @@
 # Optional modules (user-requested only)
 
-Read this only when the user picks a module (R, L, P, T or A) or asks for one of these jobs by name.
+Read this only when the user picks a module (R, L, P, T, A or B) or asks for one of these jobs by name.
 **Never start a module on your own.** Before running one, ask how (see Rule 0 in `SKILL.md`): depth, how much the user wants to approve, anything to include or avoid.
 Every module writes its results into the standard's files so nothing drifts: `_project/GAME_VISION.md`, `DECISIONS.md`, `_project/evidence/`.
 
@@ -10,6 +10,8 @@ Every module writes its results into the standard's files so nothing drifts: `_p
 - Module P: Juice and polish
 - Module T: Playtest session
 - Module A: Audit, remaster or remake an existing game (includes optional reference research)
+- Module B: Port your game to Roblox
+- Minecraft modpack notes (inside modules R, P, T, A); the modpack-only jobs are in `platform-minecraft.md`
 - What Claude is good and bad at
 
 ## Module R: Research a game idea, then (optionally) spec the vision
@@ -60,6 +62,8 @@ Interview rules:
 - Read the spec back in a short summary. Exit: the user approves it. Contradictions are resolved and logged in `DECISIONS.md`.
 After R3, ask the Rule 0 question again (usually: continue with the standard Intake/Toolchain phases).
 
+**Minecraft modpack addendum.** When the target is a Minecraft modpack, add `assets/templates/minecraft/VISION_SPEC_MODPACK_ADDENDUM.md` to the spec (platform and rig, world generation, content scope, art direction, audio source policy, licensing, slice order) and label every claim `[Verified]`, `[Unverified]` or `[Decision]`: each `[Unverified]` becomes a row in `_project/SPIKES.md`. If the user already has a vision spec (for example `assets/examples/RUINED_CITY_GAME_VISION.md`), do not re-interview: read it, list its gaps and unverified claims, and ask only about those.
+
 ## Module L: Step-by-step build loop
 **Use when** the user wants tight, hands-on pacing instead of phase-level pacing.
 **Ask first:** approve every step or every few steps; which steps to include.
@@ -79,10 +83,11 @@ Do not add features before the grey-box loop is fun.
 **Ask first:** which parts (feel, tutorial, world fill, performance, code clean-up) and how far.
 - **Juice:** screen shake, hit flashes, damage numbers, sound, small particle bursts. Prefer engine built-ins and vetted addons over custom code (standard rule 3).
   Juice makes a good loop feel great; it cannot rescue a bad one.
-- **Polish:** skybox, fill the empty world (by placing authored scenes or models, never by a script that builds geometry), a short tutorial level (teach one mechanic per level).
+- **Polish:** skybox, fill the empty world, a short tutorial level (teach one mechanic per level).
 - **Optimize:** triangle counts (bake leaves and grass to textures on planes), draw calls, frame rate on the weakest target machine; test expensive settings such as soft shadows.
 - **Refactor:** a clean-up pass for readability: small functions, header comments, tunables as `@export`. Run `scripts/check_project.py`.
 Exit: G1 passes, no new debug warnings, the earlier steps still work.
+**Minecraft modpack:** the "optimize" part is the performance gates M-P1 to M-P4 on the user's reference rig (`PERF_BUDGET.md`), the "juice" part is audio, particles and feedback within the style bible and the audio provenance rule, and the "polish" part is an **art direction pass** (`references/minecraft-art-direction.md` sections 14 to 16: lineup, golden screenshots, art director review). Polish never loosens a budget or the contract.
 
 ## Module T: Playtest session
 **Use when** the user wants real-player feedback or says the game "feels off". Claude cannot tell whether a game is fun; real players can.
@@ -93,6 +98,7 @@ Exit: G1 passes, no new debug warnings, the earlier steps still work.
 4. Warning signs: boring after a few minutes, unclear goal, unclear rewards, difficulty spikes, tutorial too long.
 5. Log in `_project/PLAYTEST_LOG.md`: what happened, what changed, what is next. Feed findings into `DECISIONS.md`.
 Suggested moments: after the grey box, after polish, before handover. Offer, never force.
+**Minecraft modpack:** the grey box is one content unit with plain blocks and the core loop before any art (for example one zone's streets, one tech tier's machines, one quest chapter); playtesters join a dedicated server (2 to 4 people), and capture frame times and spark reports alongside their notes. Recognition tests (two players name the area from a screenshot) belong here for packs with distinct areas. Log in `_project/PLAYTEST_LOG.md` as usual.
 
 ## Module A: Audit, remaster or remake an existing game
 **Use when** the user already has a game in development (or finished) and wants to continue it, clean it up, improve parts of it, or reimagine it as the best version of **the author's own vision**.
@@ -115,6 +121,7 @@ All levels finish through the standard's phases for the parts that change, so th
 - **Frozen means frozen.** A KEEP item is not modified, restyled, "tidied" or re-audited unless the user reopens it. If a kept item blocks something, say so and ask.
 - Existing assets with unknown licences: flag them, do not ship them silently (`CREDITS.md`).
 - If the project is not Godot (Unity, Unreal, Three.js...): ask whether to stay in that engine (apply the folder, seam, gate and asset rules unchanged; scripts and templates are Godot-specific) or to port. The user decides; log it.
+- If the project is an existing **Minecraft modpack or mod**: stay in it. Use `references/minecraft-modpack.md`; the Keep/Change ledger gains rows for custom mods, datapack content, resource-pack art, mods in `pack/`, worlds and configs. Never change the pinned Minecraft version, loader or registry names of kept content without an explicit decision (it is a port project: new branch, parity matrix), and re-run `check_modpack.py`, `check_palette.py` and `check_structures.py` as the audit.
 
 ### Steps
 1. **Intake.** Ask for the project path or upload, engine and version, and what state it is in. Offer a quick or a thorough pass.
@@ -160,6 +167,11 @@ Offer module T (playtest) and module P (polish) at the end as suggestions only.
 - If an inspiration pulls against the author's vision, show both sides; **the user decides** and the author's vision wins by default; log it in `DECISIONS.md`.
 - Do not clone: borrow principles, never characters, names, art, audio or level layouts.
 **Output:** `_project/REFERENCE_NOTES.md` (`assets/templates/REFERENCE_NOTES.md`) with the per-reference tables and the "Combined direction" section. Read it back in a short summary; exit: the user confirms what is taken and how.
+
+## Module B: Port your own game to Roblox
+**Use when** the user has their own game (any engine) and wants a Roblox version, translated properly rather than copied line by line.
+**Never start on its own.** Ask first (Rule 0). Full workflow, translation tables, add/remove/replace lists and sign-off are in `references/roblox-port.md`; the engine rules are in `references/roblox.md`.
+Outline: ask what "perfect" means and who plays it; cheap inventory of the source; a parity matrix (KEEP / ADAPT / ADD / REPLACE / REMOVE with reasons, filled with the user, one question at a time); Roblox design decisions; toolchain and `scaffold_roblox.py`; asset conversion to Roblox budgets; port system by system with gates (R-G1 to R-G5); the Roblox layer (server authority, data saving, mobile controls); platform QA; a side-by-side comparison and `ROBLOX_DIFFERENCES.md` (what was added, removed, replaced and why). Use the Keep/Change ledger (module A) to freeze what must stay identical. Only the user's own game; never someone else's IP.
 
 ## What Claude is good and bad at
 - **Good:** code, character controllers, game systems, save systems, menu logic, bug fixing, scripts and tooling, refactors.

@@ -107,6 +107,8 @@ A fixed architecture, code style, and vetted $0 toolchain for building complete,
 - **Per-Genre Playbooks:** Party/co-op, platformer, shooter, racing, puzzle, strategy, survival, and more, solo or multiplayer.
 - **Agents, Templates & Scripts:** Specialist agent definitions, code templates, a project scaffolder, a structure checker, boot-gate and networking tests.
 - **Reference Library:** Engines, MCP tools, assets (CC0), networking, architecture, and QA checklists.
+- **Sound Mix Board:** `scripts/make_mix_board.py` cuts real recordings into takes and builds one HTML page where the owner picks and tunes every sound by ear (20-band equaliser).
+- **Text Unslop Inside:** say "unslop the text" and it rewrites every player-facing line by `sub-skills/text-unslop.md`.
 *Use this to make, extend, or structure a game of any type.*
 
 ### 14. `game-idea-to-build-prompt`
@@ -118,11 +120,11 @@ Guides a discussion that settles a game's vision, mechanics, style, engine, and 
 *Use this when pitching a game idea and you want a ready-to-hand-off build prompt.*
 
 ### 15. `mass-game-builder`
-**Master Game-Building Skill**
-Builds complete, playable, polished, human-readable games of any genre, theme, and art direction (2D or 3D, solo or multiplayer; Godot, Unity, or Unreal) with one fixed architecture, strict quality gates, and a vetted toolchain.
-- **Optional Modules:** Idea research and vision speccing, a step-by-step build loop, juice and polish, playtesting, and audit/remaster/remake.
-- **Extended References:** Godot MCP, Blender MCP, and asset generators, plus guidance on clipping and collision, recorded audio, multiplayer security, balance, UI fit, and QA gates.
-*Use this as the broader sibling of `game-builder` when you want the full pipeline from idea to release.*
+**Guided, Question-First Game Building**
+Asks what job to run, proposes answers, then loads only that path: `game-builder`'s method (Godot, Unity, Unreal, web), Roblox (Luau, Rojo) or Minecraft modpacks (NeoForge).
+- **Optional Modules:** Idea research and vision speccing, a step-by-step build loop, juice and polish, playtesting, audit/remaster/remake and porting.
+- **Kept Current:** `scripts/sync_from_game_builder.py` copies `game-builder`'s pages, the sound mix board and the text unslop sub-skill.
+*Use this when you want to be walked through the choices. For a clear brief in Godot, Unity or Unreal, `game-builder` is enough.*
 
 ### 16. `minimal-code`
 **"Minimal Code, Maximal Power" Coding Philosophy**
@@ -230,3 +232,11 @@ A method for UI that looks designed, built as a thin layer over the specialist d
 - **A router** that says which installed skill owns typography, colour, layout, motion, accessibility, writing, charts, Figma builds and reviews.
 - Informed by Hallmark, Taste Skill, UI/UX Pro Max and Jakub Krehel's skills (all MIT). Nothing from them is bundled; `references/sources.md` lists what shaped it.
 *Use this when you design, mock up, restyle or review any UI and want it to look made, not generated.*
+
+### 31. `text-unslop`
+**Plain, Human Text**
+ASD-STE100 Simplified Technical English with the owner's conditions on top: clear first, one sentence rather than two, no repeated words, short, and no marketing or business tone.
+- **One phrase is enough:** "unslop the text" rewrites the text in front of it, or every line a player can read in a game or app project.
+- **Reversible:** a sheet of old and new lines, translations and text fit checked, the owner's own lines left alone.
+- The same file travels inside `game-builder` as `sub-skills/text-unslop.md`.
+*Use this when text sounds like AI, marketing or business writing.*

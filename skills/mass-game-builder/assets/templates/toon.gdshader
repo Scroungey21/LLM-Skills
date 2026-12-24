@@ -1,6 +1,6 @@
-// toon.gdshader - THE one shader every 3D model uses (style rule: no per-asset materials).
+// toon.gdshader - OPTIONAL EXAMPLE for an approved palette-toon look; not automatically copied.
 // WHAT:  reads color from the shared palette image and lights it in flat bands.
-// USE:   make ONE ShaderMaterial with this shader, assign it to every mesh. Never make another shader.
+// USE:   make a ShaderMaterial for meshes that use this chosen look.
 shader_type spatial;
 render_mode diffuse_toon, specular_disabled;
 

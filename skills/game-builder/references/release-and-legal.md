@@ -21,6 +21,9 @@ At intake (and again before release) ask, and record in `GAME_VISION.md` and `DE
 - Where it is sold or published (a store page, a website). The store's rules apply.
 - The streaming and video policy (encouraged, allowed, restricted, rewards for promoters).
 - Budget and paid tools allowed. The skill assumes nothing.
+- Ads and purchases, for each store: the default is a rewarded ad that the player chooses, never a forced one. Use test ad units until the owner gives real ids. A second store can need a second edition with its own ad and payment code.
+
+**Publishing is the owner's act.** Each upload, release, track change, price change or public reply needs their yes for that exact action. An earlier yes does not carry over.
 
 ## 2. Credits: two places
 Every third-party asset, font, library, music track and sound appears:
