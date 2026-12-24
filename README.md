@@ -2,7 +2,7 @@
 
 Skills for Claude Code, Claude.ai and other agent harnesses. Each skill is a folder of instructions, and sometimes scripts, that makes an agent follow a fixed method for a long job: research a topic, turn course files into study material, build a game, QA a project, hand work to another chat, make a repo page.
 
-30 skills. Twelve are a single `SKILL.md`, fourteen ship scripts, and four ship reference files only. The long description of each one is in [docs/skills.md](docs/skills.md). This page is the short version.
+31 skills. Thirteen are a single `SKILL.md`, fourteen ship scripts, and four ship reference files only. The long description of each one is in [docs/skills.md](docs/skills.md). This page is the short version.
 
 ## Pick a skill
 
@@ -35,8 +35,8 @@ Skills for Claude Code, Claude.ai and other agent harnesses. Each skill is a fol
 |---|---|---|
 | `app-idea-to-build-prompt` | A clickable concept GUI and a structured build prompt for a coding agent | You have an app idea and no spec |
 | `game-idea-to-build-prompt` | A complete build prompt for a game, reached through discussion first | You have a game idea and no spec |
-| `game-builder` | A complete, readable game on one architecture and a free toolchain, with per-genre playbooks | You want a game of any type built |
-| `mass-game-builder` | `game-builder` plus optional user-requested extras | Same, with the extras |
+| `game-builder` | A complete, readable game on one architecture and a free toolchain, with per-genre playbooks, a sound mix board and a text unslop sub-skill | You want a game of any type built |
+| `mass-game-builder` | `game-builder` behind a question-first guide, plus Roblox, Minecraft modpacks and optional jobs | You want to be walked through the choices |
 | `ai-video-factory` | Planned, produced, checked and scheduled YouTube videos of several formats | You run or start a video channel |
 | `minimal-code` | Code with the fewest files and functions that still read clearly | Any build, fix or refactor |
 | `code-discipline` | A codebase with an architecture contract, one file per thing and a checker script | You want it findable in a minute and learnable in an hour |
@@ -59,6 +59,7 @@ Skills for Claude Code, Claude.ai and other agent harnesses. Each skill is a fol
 | Skill | What it makes | Use it when |
 |---|---|---|
 | `good-design` | A UI built from one dealt direction and a token set, checked by a linter and screenshots at three widths; routes detail to the installed typography, colour, layout, motion and accessibility skills | You design or mock up a page, app screen or launcher and want it to look made, not generated |
+| `text-unslop` | Plain, human text: the owner's writing rules on top of ASD-STE100, for one paragraph or every line in a game | Text sounds like AI, marketing or business writing |
 | `github-expressive-page` | A repo page: README, real screenshots, demo GIFs, About text, topics, legal note | You want a repo that explains itself and does not read like generated text |
 
 ## Example results
@@ -107,6 +108,7 @@ Copy-Item -Recurse skills\github-expressive-page $HOME\.claude\skills\
 skills/<name>/SKILL.md      the instructions, with name and trigger description at the top
 skills/<name>/references/   longer rules the agent reads when it needs them
 skills/<name>/scripts/      helpers the agent runs
+skills/game-builder/sub-skills/  skills that travel inside their parent (claude.ai takes one SKILL.md per upload)
 claude-web-skills/*.skill   one zip per skill, for Claude.ai
 docs/skills.md              the full description of each skill
 MODEL_ROUTING.md            the sub-agent model and effort table used by model-routing
@@ -118,7 +120,7 @@ tplab-lessons-ledger.md     lessons folded back into anything-tplab
 - A skill is a set of instructions. The result depends on the model and on the files you give it. I have not benchmarked any of them, so this page says what each one is built to produce, not how often it succeeds.
 - Several skills are written around my own courses: lab sheets in the French TP/TD style, and exam packs modelled on a professor's past papers.
 - `download-drive` and `github-expressive-page/scripts/window_capture.py` are Windows only.
-- Some skills need tools on your machine: LaTeX for the exam packs, headless Chrome for `subject-short-resume-summary`, `pip install markdown` for `anything-tplab`, ffmpeg for GIFs.
+- Some skills need tools on your machine: LaTeX for the exam packs, headless Chrome for `subject-short-resume-summary`, `pip install markdown` for `anything-tplab`, ffmpeg for GIFs; ffmpeg with `numpy`, `scipy` and `soundfile` for the game builder's sound mix board.
 - There are no screenshots of the study-pack skills in this repo, because their real outputs are built from private course material.
 
 ## License

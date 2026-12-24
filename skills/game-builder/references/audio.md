@@ -20,6 +20,7 @@ The user's taste decides the sound style. The rules here decide how sounds are s
 - **Only if the user explicitly asks** for a synthesised or retro-chip sound is it allowed. Then satisfy it with authored assets where you can (human-made tracker or chiptune files), log it in `DECISIONS.md` as a scoped exception with the user's words, and keep it to the scope they named.
 - **If nothing fits**, in this order: edit or layer recordings you already have (cut, pitch within a few semitones, layer, filter), then list the gap and ask for a download approval (section 5). Never fill a gap with a generated placeholder, not even temporarily: placeholders ship.
 - The *style* of audio (realistic, cartoony, sparse, dense) is the user's call. Reuse the brief or ask once about missing direction at intake, record it in `ART_DIRECTION.md` (audio feel line).
+- When the user cannot settle on sounds, or a swap is still wrong, let them choose and tune by ear on a mix board (`sound-mixing.md`).
 - Do not borrow sounds across roles: a UI click is not a world impact, and a world sound is not a menu sound. Map each event to what physically happens.
 
 ## 2. Scope sweep: find every sound the game makes

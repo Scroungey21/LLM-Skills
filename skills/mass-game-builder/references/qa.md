@@ -31,8 +31,10 @@ launch the game with a display, reach the screen, save an image. A one-line capt
 ```gdscript
 get_viewport().get_texture().get_image().save_png("res://_project/evidence/main_menu.png")
 ```
-Headless mode has no renderer, so it cannot capture images; use it for G1, G3, G4 only. Look at the screenshot: check that text is readable,
+Rendererless headless mode is for quick G1, G3 and G4; a real offscreen or windowed renderer can produce pixel evidence if its backend and limitations are recorded. Visual capture alone does not verify live input or native performance. Look at the screenshot: check that text is readable,
 nothing is off-screen, colors match the palette, and the HUD does not cover the action.
+
+With many screens, write a script that saves a picture of each one at several sizes and languages, run it after every layout change, and look at the pictures.
 
 ## 3. Tests with GUT
 GUT is the test runner for GDScript-only projects. Pin a release that matches the Godot version, vendor it in `addons/gut/`, enable it
@@ -41,7 +43,7 @@ in Project Settings, then:
 ```
 godot --headless -s addons/gut/gut_cmdln.gd -gdir=res://tests -gexit
 ```
-Write tests for **logic with numbers or state**: scoring, inventory stacking, puzzle rules, wave tables, room codes. Do not unit-test visuals.
+Write tests for **logic with numbers or state**: scoring, inventory stacking, puzzle rules, wave tables, room codes. Test deterministic geometry, pose/contact and interpolation invariants in code; use renderer-backed inspection for perceptual quality.
 ```gdscript
 # test_score.gd - rules for scoring.
 extends GutTest
@@ -64,6 +66,12 @@ For each mechanic, answer in writing (in `DECISIONS.md` or a comment):
 5. What if a **second playthrough** starts from this state?
 
 Then pick: prevent, handle, or accept (and say why). Test the "handle" ones.
+
+Saves and generated worlds have their own cases:
+- Every new save draws and stores its own seed, the first and default slot too. Make two new saves in each slot and difficulty and compare their layouts: a default seed that works silently gives the same map every time.
+- A change to the generator must not move what a save already holds: store a generator version, or mark new saves by their seed range.
+- A save replaces the old one only after it reads back whole, a save file counts even when the list of saves is damaged, and a save's time never goes backwards.
+- Nothing goes to the cloud while the tutorial runs, and a save taken from the cloud counts as already played.
 
 ## 5. Performance pass
 Once per phase: run the game and watch the Monitors panel (frame time, draw calls, physics objects). Targets come from `GAME_VISION.md`

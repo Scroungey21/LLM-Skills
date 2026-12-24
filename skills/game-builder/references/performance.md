@@ -43,6 +43,8 @@ Write budgets as numbers per target: draw calls, triangles on screen, texture me
 - Presets are chosen by compute class (low, medium, high, plus a custom page) and change cost, not identity. **A preset must keep every art-defining feature** the user named (`art-direction.md`). Ask which those are.
 - Quality choices that cost noticeable money (reflections, volumetrics, high shadow resolution) are higher-preset features.
 - Upscalers and frame generation are extra options on lower hardware. Verify them in a separate run and label the result "additional gain".
+- On phones, name what each tier adds (for example low, medium, high, ultra) and leave the low tier as it is when higher ones gain effects. Pay for the expensive effects with a cap on the 3D resolution (for example 1080 on the short side).
+- Put a benchmark button in the test panel (this tier for 90 seconds, or every tier in turn), so that the owner can measure on their own phones.
 - The same game with each preset must pass the same content gates (no clipping appearing at a low preset because of a simplified collider).
 
 ## 6. Tours and regressions

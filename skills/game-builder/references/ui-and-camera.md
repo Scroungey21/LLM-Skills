@@ -13,11 +13,15 @@ Before drawing a new screen, collect references from the OpenGame Game UI Databa
 6. Camera rules
 7. Detached cameras
 8. Accessibility and settings
-9. Checks
+9. Touch screens
+10. Checks
 
 ## 1. UI fit matrix
 The user's complaint was a menu whose elements left the screen when the window changed. Prevent it by test, not by care.
 - Anchor everything to a defined **safe zone** and fixed layout regions that adapt to the window. Never place a control by absolute pixels.
+- **Screen density.** A denser or larger screen gets more room, not bigger buttons: scale the canvas by density-independent pixels and, on very sharp screens, by pixel count.
+  Example (from one project): `room = max(1, short_side / 1080) ^ 0.4`, on phones `max(room, short_side * 160 / dpi / 400)`, never over 1.8. Say when a screen size was only simulated.
+
 - Build a matrix: every screen x several resolutions and aspect ratios (include small windows, ultrawide, portrait if mobile) x UI scale settings x the longest strings of every language you ship (a 2x longer string is a good stress test) x keyboard, mouse and controller focus.
 - Pass criteria per cell: no control outside the safe zone, no clipped or overlapping text, no overlap with the action the player must see, every control reachable by the input device in use, focus visible.
 - Produce a screenshot sheet from a windowed run, then read it. A script can report bounds; only eyes judge "looks natural".
@@ -39,6 +43,8 @@ The user's complaint was a menu whose elements left the screen when the window c
 
 ## 4. Text and fonts
 - Render text at the scales it is used; check for artefacts (dark spots, jaggies, halos) in screenshots at small and large sizes. Distance-field fonts can fix blurry text in 3D.
+- Words stay off the corners of buttons and panels: set content margins in the theme, not screen by screen.
+- One place makes a box whose words do not fit use a smaller font (Godot: `assets/templates/fit_words.gd`), and messages wider than the screen wrap. Check the longest languages you ship (for example German, Russian, Japanese, Arabic) by looking at the pictures.
 - Numbers that change live should not jump layout: fix their width or format them (thousands abbreviated consistently).
 - Check font licences and ship their notices (`release-and-legal.md`).
 - Credits and legal screens say what the owner says (`release-and-legal.md`), not boilerplate copied from an asset pack.
@@ -77,7 +83,14 @@ Free camera, drone, selfie-stick and spectator cameras are rendering convenience
 - Graphics settings: presets chosen by compute class plus a custom page; presets never remove an art-defining feature (`art-direction.md`). Upscalers (DLSS/FSR and similar) are options for lower hardware, reported as extra gains only (`performance.md`).
 - Settings persist per player; QA runs do not write them.
 
-## 9. Checks
+## 9. Touch screens
+- In landscape, keep buttons away from the middle of the screen, where the player looks.
+- A wheel or stick that the thumb rests on can be moved and resized, and the place is saved for each orientation.
+- Controls can fade after a time without a touch (example: 30 s), with an opacity setting.
+- Show what the next action will hit before it happens (an outline on the target), where a fingertip does not hide it.
+- After a full-screen ad or a system overlay closes, input, pause, timers and sound come back. Close it in every way it can close: a stuck game after an ad blocks the release.
+
+## 10. Checks
 | Check | How | PASS |
 |---|---|---|
 | UI fit | matrix run + screenshot sheet read by eye | `UI_FIT ... problems=0` |

@@ -1,13 +1,12 @@
 # Style Bible - {{NAME}}
-(One style only. Nothing enters the game unless it passes the lineup scene.)
+Implementation summary derived from ART_DIRECTION.md; do not re-decide its approved intent here.
 
-Style:         <<FILL low-poly-flat | simple-geometry | goofy-3d | pixel-2d | vector-2d>>
-Palette:       shared/palette.png (<<FILL number>> colors) - list swatches here
-Shader:        shared/toon.gdshader (<<FILL number>> light bands, rim light yes/no, outlines NO)
-Poly budget:   character <= <<FILL>> tris, prop <= <<FILL>> tris, building <= <<FILL>> tris
-Proportions:   <<FILL e.g. chunky; head = 1/3 of character height>>
-Lighting:      <<FILL e.g. one sun, soft ambient, no baked shadows>>
-Forbidden:     <<FILL e.g. realistic textures, normal maps, gradients on models>>
-Audio feel:    <<FILL e.g. chunky, rubbery, short sounds>>
-
-Lineup gate:   every new asset is placed in _project/lineup.tscn and judged next to the others.
+Style and anchors: <<FILL link to approved references and lineup>>
+Colour / value: <<FILL ranges, palette if relevant>>
+Material families: <<FILL shader, texture, UV and texel-density rules per class>>
+Geometry budgets: <<FILL platform and category budgets>>
+Proportions / rig: <<FILL silhouettes, scale, motion character>>
+Lighting / visibility: <<FILL near and far visibility, exposure, shadows, post-processing>>
+Forbidden or restricted: <<FILL only approved constraints>>
+Audio: <<FILL reference to ART_DIRECTION.md and SOUND_EVENTS.md>>
+Lineup: <<FILL engine scene path, compare under neutral and gameplay light>>

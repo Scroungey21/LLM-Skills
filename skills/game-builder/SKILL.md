@@ -1,6 +1,6 @@
 ---
 name: game-builder
-description: Build, extend, inspect, and playtest readable games with a free toolchain. Use for playable demos or production work across co-op, platformers, shooters, racing, puzzle, strategy, survival, narrative and arcade games, solo or multiplayer, 2D or 3D. Handle Godot, Unity, Unreal, web games, Blender pipelines, architecture, authored scenes, procedural layouts, player movement, rigs, interaction animation, texture and shader direction, spatial sound, UI, economy, network ownership, performance and regression testing. Use when the user wants a game, a gameplay fix, more atmosphere, improved game feel, an asset pass, visual proposals, a grounded critique or a release check. Preserve the design brief and the existing project.
+description: Build, extend, inspect, and playtest readable games with a free toolchain. Use for playable demos or production work across co-op, platformers, shooters, racing, puzzle, strategy, survival, narrative and arcade games, solo or multiplayer, 2D or 3D. Handle Godot, Unity, Unreal, web games, Blender pipelines, architecture, authored scenes, procedural layouts, player movement, rigs, interaction animation, texture and shader direction, spatial sound, UI, economy, network ownership, performance and regression testing. Use when the user wants a game, a gameplay fix, more atmosphere, improved game feel, an asset pass, visual proposals, a grounded critique or a release check, sounds tuned by ear on a mix board, or game text rewritten in plain human words ("unslop the text"). Preserve the design brief and the existing project.
 ---
 
 # Game Builder
@@ -12,6 +12,10 @@ Build for players and leave the project readable to a teammate new to the engine
 For an existing game, first boot the exact build the user plays. Capture the reported moment, save the seed and inputs, trace input to simulation to presentation, fix the cause and compare under the same conditions. Preserve the current engine, asset licences, saves and networking. Keep a playable build between passes. For a fresh game use the intake and phases below. When the only requested output is a design or prompt, stop at that deliverable.
 
 Treat the brief and accepted decisions as authoritative. Mark each extra as a reversible assumption, an optional proposal or an unresolved decision. When the user has already chosen, act. Keep the art direction they chose across materials, motion, UI, sound and prose. Reuse an existing vision or build prompt instead of interviewing the player again.
+
+### "Unslop the text"
+
+When the user says this, or says the words in the game sound like AI or marketing, read `sub-skills/text-unslop.md` and follow it, "In a game or app" included. Those words are a full request: ask for nothing more.
 
 ### Select evidence before spending time
 
@@ -30,6 +34,8 @@ Treat the brief and accepted decisions as authoritative. Mark each extra as a re
 | Any screen: HUD, shop, inventory, collection, settings | `references/ui-and-camera.md`, `references/opengame.md` | Chosen reference links per screen, then an own layout that fits |
 | Walk, IK, capture, HUD | `references/motion-and-interaction.md`, `references/ui-and-camera.md`, `references/clipping.md` | Side and player views of the same action, movement trace and contact report |
 | Any audio change | `references/audio.md`, `assets/templates/SOUND_EVENTS.md` | Event map, licence ledger, level check and listening route |
+| Wording, translations, "unslop the text" | `sub-skills/text-unslop.md` | A sheet of old and new lines, applied, with translations and fit checked |
+| The user chooses or tunes sounds by ear | `references/sound-mixing.md`, `references/audio.md` | A mix board page, then the chosen mix built into the game |
 | Economy, solo and group pressure | `references/balance.md`, `references/networking.md` | Seeded strategies, failure rate and recovery trace |
 | Regression and delivery | `references/quality-gates.md`, `references/performance.md`, `references/security.md`, `references/release-and-legal.md` | Applicable passes, failures, skips, reproducible build |
 
@@ -76,6 +82,7 @@ Select only relevant sections. Treat examples and suggested measurements as star
 ### E. Worlds, tension and playable evidence
 
 - Structure generated space in causal order. Build a connectivity graph from authored modules, solve heights and door sockets, reserve traversal and camera clearances, match encounter and loot tags to local history, then dress unused space. Derive independent seeded streams for geometry, vegetation, loot and threats. Save a failing seed and generator version with reproduction steps.
+- Before a large generated world, write its rule book: the forms, their size ranges, where each may appear, how rare, and what stays fixed for a saved game. Give every new save its own seed (`references/qa.md` section 4).
 - Sweep starts, exits, item reach, use angle, rescue radius, clearance, spawn safety and return paths with the actual avatar dimensions. Compare navigation data with rendered geometry. Run both a breadth-first connectivity check and a controller-driven traversal. Check visual repetition by comparing route sequence, silhouette and decision distribution across seeds.
 - Give hazards a readable tell, an escalation trigger, a counteraction and a way to recover. Keep player knowledge separate from simulated perception. Check transitions at exact timer boundaries. Compare cautious, greedy, rushing and intentionally disruptive strategies across crew sizes. Track payoff, time to first decision, danger exposure, deaths, idle stretches and loss recovery. Tune incentives when one strategy bypasses the intended drama.
 - For multiplayer, replay the same trace on a host and a remote client. Interpolate unwrapped angles, avoid interpolating teleports, deduplicate one-shots and bound extrapolation. Record jitter, event counts, object ownership and end state under delayed, duplicated and dropped messages. Include host departure and two full resets.
@@ -133,7 +140,7 @@ For new projects use this order. When extending a game, enter at the affected ph
 7. **Hardening.** Edge-case pass from `references/qa.md` and the genre list, performance pass, `scripts/check_project.py` with no errors. Exit: **G5**.
 8. **Handover.** README, `ARCHITECTURE.md` "where do I find X" table and "how do I add a new..." recipes, header comments everywhere. Exit: release checklist in `references/qa.md`.
 
-Show the user a short status after each phase (what works, what you decided, anything you need from them). Do not narrate every step.
+Show the user a short status after each phase (what works, what you decided, anything you need from them). Do not narrate every step. End each round of work with what changed and got better, progress against `_project/ROADMAP.md`, what remains, and additions you propose.
 
 ## Non-negotiables (details in `references/standard.md`)
 1. **Folder by category, self-contained.** Scene, script and models of a category live together. `ARCHITECTURE.md` always matches the tree.
@@ -152,7 +159,8 @@ Show the user a short status after each phase (what works, what you decided, any
 - `scripts/scaffold.py` creates the folder tree, docs and agents for any engine; for Godot also autoloads, a booting main menu, and (if networked) the tested `net.gd` and smoke test.
 - `scripts/check_project.py <project>` enforces headers, documented folders, the credits ledger (and the autoload cap for Godot); it flags levels built by script and warns about very long files and functions. Auto-detects Godot, Unity, Unreal.
 - `scripts/gate_boot.sh <project>` = G1 and `scripts/net_test.sh <project>` = G4 (Godot only; Unity/Unreal commands are in their tools files). Set `GODOT=/path/to/godot` if it is not on PATH.
-- Templates in `assets/templates/`: project docs, `net_enet.gd`, `net_smoke.gd`, `events.gd`, `state.gd`, `toon.gdshader` (optional example, not auto-copied).
+- `scripts/make_mix_board.py recordings.py` builds the sound mix board from real recordings, any engine (`references/sound-mixing.md`). Its example config is `assets/templates/recordings.py`, its page `assets/templates/mix_board.html`.
+- Templates in `assets/templates/`: project docs, `net_enet.gd`, `net_smoke.gd`, `events.gd`, `state.gd`, `fit_words.gd` (words that fit their boxes), `toon.gdshader` (optional example, not auto-copied).
 - When an engine is unavailable, keep implementing and testing independent parts. Name every unverified gate and the shortest way to exercise it in the intended runtime.
 
 ## Reference index (read only what the task needs)
@@ -163,6 +171,8 @@ Show the user a short status after each phase (what works, what you decided, any
 | `references/networking.md` | Any game with more than one player |
 | `references/motion-and-interaction.md` | Movement clocks, animation, manipulation, tool contact, spatial inventory and temporal QA |
 | `references/audio.md` | Audio events, acoustic simulation, routing and listening tests |
+| `references/sound-mixing.md` | The user wants to hear, choose and tune sounds themselves |
+| `sub-skills/text-unslop.md` | "Unslop the text", or any player-facing wording |
 | `references/art-direction.md` | Original art direction and visual calibration |
 | `references/quality-gates.md` | Expanded production gates (not quick gate numbering) |
 | `references/architecture.md` | Laying out or growing the folder tree, explaining it to a reviewer |
