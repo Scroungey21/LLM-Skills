@@ -71,3 +71,5 @@ LAYOUT = [
 REWARDS = {}                          # material id -> sound id heard when a piece of it comes free in the tour
 SPEEDS = [["Normal", 1.0]]            # [name, factor on the time between actions]: the tools or speeds in the game
 TIMING = {"hold": 0.15, "tap": 0.07}  # seconds between actions while held and while tapping, taken from the code
+GAME = None    # web build shown beside the mixer, relative to the page, for example "build/soundlab/index.html"
+WIDE = False   # True for a landscape game

@@ -1,6 +1,6 @@
 ---
 name: game-builder
-description: Build, extend, inspect, and playtest readable games with a free toolchain. Use for playable demos or production work across co-op, platformers, shooters, racing, puzzle, strategy, survival, narrative and arcade games, solo or multiplayer, 2D or 3D. Handle Godot, Unity, Unreal, web games, Blender pipelines, architecture, authored scenes, procedural layouts, player movement, rigs, interaction animation, texture and shader direction, spatial sound, UI, economy, network ownership, performance and regression testing. Use when the user wants a game, a gameplay fix, more atmosphere, improved game feel, an asset pass, visual proposals, a grounded critique or a release check, sounds tuned by ear on a mix board, or game text rewritten in plain human words ("unslop the text"). Preserve the design brief and the existing project.
+description: Build, extend, inspect, and playtest readable games with a free toolchain. Use for playable demos or production work across co-op, platformers, shooters, racing, puzzle, strategy, survival, narrative and arcade games, solo or multiplayer, 2D or 3D. Handle Godot, Unity, Unreal, web games, Blender pipelines, architecture, authored scenes, procedural layouts, player movement, rigs, interaction animation, texture and shader direction, spatial sound, UI, economy, network ownership, performance and regression testing. Use when the user wants a game, a gameplay fix, more atmosphere, improved game feel, an asset pass, visual proposals, a grounded critique or a release check, sounds tuned by ear in a sound lab (a mix board with the live game beside it), or game text rewritten in plain human words ("unslop the text"). Preserve the design brief and the existing project.
 ---
 
 # Game Builder
@@ -35,7 +35,7 @@ When the user says this, or says the words in the game sound like AI or marketin
 | Walk, IK, capture, HUD | `references/motion-and-interaction.md`, `references/ui-and-camera.md`, `references/clipping.md` | Side and player views of the same action, movement trace and contact report |
 | Any audio change | `references/audio.md`, `assets/templates/SOUND_EVENTS.md` | Event map, licence ledger, level check and listening route |
 | Wording, translations, "unslop the text" | `sub-skills/text-unslop.md` | A sheet of old and new lines, applied, with translations and fit checked |
-| The user chooses or tunes sounds by ear | `references/sound-mixing.md`, `references/audio.md` | A mix board page, then the chosen mix built into the game |
+| Any game with sound, from its first playable slice; the user chooses or tunes by ear | `references/sound-mixing.md`, `references/audio.md` | The sound lab (mixer and live game), then the saved mix built into the game |
 | Economy, solo and group pressure | `references/balance.md`, `references/networking.md` | Seeded strategies, failure rate and recovery trace |
 | Regression and delivery | `references/quality-gates.md`, `references/performance.md`, `references/security.md`, `references/release-and-legal.md` | Applicable passes, failures, skips, reproducible build |
 
@@ -135,7 +135,7 @@ For new projects use this order. When extending a game, enter at the affected ph
 3. **Style.** Capture decisions in `_project/ART_DIRECTION.md`, derive the implementation summary in `STYLE_BIBLE.md`, and create the appropriate material families and lineup scene. Exit: a screenshot of the lineup in `_project/evidence/`.
 4. **Skeleton.** Run `python scripts/scaffold.py --name ... --type ... --net ... --path ... [--engine godot|unity|unreal]` (Unity/Unreal: create the project in the engine first, scaffold inside it). By default it copies the bundled agent profiles into `.claude/agents/`. Build menu, (room), an empty level, and for networked games
    two instances connected. Exit: **G1** (`scripts/gate_boot.sh`), plus **G4** (`scripts/net_test.sh`) if networked.
-5. **Vertical slice.** One level (authored scene or model, or documented per-seed geometry exception), one full loop, fully playable (and networked if applicable). Exit: **G2** screenshot, **G3** tests for rules, 30/60-second tests pass.
+5. **Vertical slice.** One level (authored scene or model, or documented per-seed geometry exception), one full loop, fully playable (and networked if applicable). Exit: **G2** screenshot, **G3** tests for rules, 30/60-second tests pass. Once the slice makes sound, build its **sound lab** (`references/sound-mixing.md`) and hand it to the owner; it grows with every new event.
 6. **Content.** Add one category at a time (new shop, enemy, track...). Each addition: lineup gate, `CREDITS.md` row, `ARCHITECTURE.md` row. Exit per addition: G1.
 7. **Hardening.** Edge-case pass from `references/qa.md` and the genre list, performance pass, `scripts/check_project.py` with no errors. Exit: **G5**.
 8. **Handover.** README, `ARCHITECTURE.md` "where do I find X" table and "how do I add a new..." recipes, header comments everywhere. Exit: release checklist in `references/qa.md`.
@@ -153,13 +153,14 @@ Show the user a short status after each phase (what works, what you decided, any
 7. **Licenses.** CC0 first. Every external asset has a `CREDITS.md` row the moment it enters the repo.
 8. **Edge cases first-class.** Write down what a clumsy, hostile or unlucky player can do, then handle it.
 9. **Evidence over claims.** "Done" means gates passed and the game was seen running. A parse check is not a run.
-10. **Host-authoritative multiplayer.** Use `network/net.gd` in a new Godot project or the existing authority boundary in another engine. Validate commands and defer presentation to clients.
+10. **Sound is chosen by ear.** Every game with sound has a sound lab: each event and layer on the mix board, the game playing beside it. A new event gets its card in the same change. A value the owner tuned stays.
+11. **Host-authoritative multiplayer.** Use `network/net.gd` in a new Godot project or the existing authority boundary in another engine. Validate commands and defer presentation to clients.
 
 ## Tools and scripts
 - `scripts/scaffold.py` creates the folder tree, docs and agents for any engine; for Godot also autoloads, a booting main menu, and (if networked) the tested `net.gd` and smoke test.
 - `scripts/check_project.py <project>` enforces headers, documented folders, the credits ledger (and the autoload cap for Godot); it flags levels built by script and warns about very long files and functions. Auto-detects Godot, Unity, Unreal.
 - `scripts/gate_boot.sh <project>` = G1 and `scripts/net_test.sh <project>` = G4 (Godot only; Unity/Unreal commands are in their tools files). Set `GODOT=/path/to/godot` if it is not on PATH.
-- `scripts/make_mix_board.py recordings.py` builds the sound mix board from real recordings, any engine (`references/sound-mixing.md`). Its example config is `assets/templates/recordings.py`, its page `assets/templates/mix_board.html`.
+- The sound lab, any engine (`references/sound-mixing.md`): `scripts/make_mix_board.py recordings.py` builds the mix board from real recordings, `scripts/sound_lab.py` opens it with the game beside it, `scripts/apply_mix.py` bakes the saved mix into the game. Example config `assets/templates/recordings.py`, page `assets/templates/mix_board.html`.
 - Templates in `assets/templates/`: project docs, `net_enet.gd`, `net_smoke.gd`, `events.gd`, `state.gd`, `fit_words.gd` (words that fit their boxes), `toon.gdshader` (optional example, not auto-copied).
 - When an engine is unavailable, keep implementing and testing independent parts. Name every unverified gate and the shortest way to exercise it in the intended runtime.
 
@@ -171,7 +172,7 @@ Show the user a short status after each phase (what works, what you decided, any
 | `references/networking.md` | Any game with more than one player |
 | `references/motion-and-interaction.md` | Movement clocks, animation, manipulation, tool contact, spatial inventory and temporal QA |
 | `references/audio.md` | Audio events, acoustic simulation, routing and listening tests |
-| `references/sound-mixing.md` | The user wants to hear, choose and tune sounds themselves |
+| `references/sound-mixing.md` | Any game with sound: the mix board, the live game beside it, the owner's own files |
 | `sub-skills/text-unslop.md` | "Unslop the text", or any player-facing wording |
 | `references/art-direction.md` | Original art direction and visual calibration |
 | `references/quality-gates.md` | Expanded production gates (not quick gate numbering) |

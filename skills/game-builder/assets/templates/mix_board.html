@@ -1,16 +1,17 @@
 <!doctype html>
 <!--
-  mix_board.html - The page on which the owner chooses and tunes the game's sounds.
-  WHAT:      every material and event, its layers, the recordings to choose from, a volume and a 20-band equaliser
-             for each, and loops that play them the way the game would (speed, breaks, crumbs, pauses).
-             "Copy my mix" gives the choice back.
-  SOUND:     take -> 20 equaliser bands -> the layer's volume -> max volume -> limiter. One chain per layer, so a
-             slider is heard at once, in single plays and in loops.
+  mix_board.html - The sound lab: the mixer, and beside it the game itself when the project has a web build of it.
+  WHAT:      every material and event, its layers, a recording for each (any one of all, or the owner's own file), a
+             volume and a 20-band equaliser, loops that play them as the game would, and layers the owner adds. Any
+             layer's sound can be copied to or swapped with another. The game beside it reports each sound it wants
+             and this page plays it with the mix as it is on screen, so a slider is heard at once while playing.
+  SOUND:     take -> 20 equaliser bands -> the layer's volume -> max volume -> limiter. One chain per layer.
   EQUALISER: 20 peaking (bell) biquads in series (Audio EQ Cookbook, Web Audio type "peaking"), Q 2.9, about half an
-             octave apart at the frequencies in FREQS, each -12 to +12 dB. Bake the same curve into the game files
-             with those numbers.
-  TALKS TO:  scripts/make_mix_board.py fills in DATA from your recordings.py. Nothing is loaded from outside.
-  EDIT HERE: how a loop behaves in work(), layerLoop() and tour(). Which sounds exist: recordings.py.
+             octave apart at the frequencies in FREQS, each -12 to +12 dB. scripts/apply_mix.py bakes the same curve.
+  TALKS TO:  scripts/make_mix_board.py fills in DATA; scripts/apply_mix.py reads the saved mix; scripts/sound_lab.py
+             serves the page and the game; the game talks to it with postMessage (references/sound-mixing.md).
+  EDIT HERE: how a loop behaves in work() and tour(), how a game event plays in gameEvent(), how an own file is cut
+             in cutTakes(). Which sounds and cards exist: the project's recordings.py.
 -->
 <html lang="en">
 <head>
@@ -20,30 +21,37 @@
 <style>
   :root { --night: #2c1c4a; --card: #faecd0; --ink: #2a1a34; --soft: #6c5480; --green: #2c8a34; --red: #c23f3d; --gold: #ffc42e; }
   * { box-sizing: border-box; }
-  body { margin: 0; background: var(--night); color: var(--ink); font: 15px/1.4 system-ui, sans-serif; }
+  body { margin: 0; background: var(--night); color: var(--ink); font: 15px/1.4 system-ui, sans-serif; display: flex; align-items: flex-start; }
+  .left { flex: 1; min-width: 0; }
   header { position: sticky; top: 0; z-index: 2; background: #1f1336; color: #fff; padding: 10px 14px; display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; box-shadow: 0 4px 12px #0007; }
   header h1 { font-size: 17px; margin: 0; width: 100%; }
   header label { display: flex; align-items: center; gap: 8px; }
   main { max-width: 1180px; margin: 0 auto; padding: 12px; }
   h2 { color: #fff; font-size: 16px; margin: 22px 4px 8px; }
   p.tip { color: #d9c9f0; margin: 4px 4px 0; }
-  .grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(360px, 100%), 1fr)); align-items: start; }
+  .grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr)); align-items: start; }
   .card { background: var(--card); border-radius: 14px; border: 3px solid #92705c; padding: 10px 10px 12px; min-width: 0; }
   .card.playing { border-color: var(--gold); box-shadow: 0 0 0 3px var(--gold); }
   .card h3 { margin: 0 0 6px; font-size: 16px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .card h3 span:first-child { margin-right: auto; }
   .layer { border-top: 1px solid #0002; padding-top: 8px; margin-top: 8px; }
+  .layer.flash { background: #ffe39a; }
   .layer .top { display: flex; gap: 8px; align-items: center; }
   .layer .name { width: 74px; font-weight: 600; flex: none; }
-  .layer select { flex: 1; min-width: 0; padding: 6px; border-radius: 8px; border: 2px solid #b9a080; background: #fff7e4; color: var(--ink); font: inherit; }
+  select { min-width: 0; padding: 6px; border-radius: 8px; border: 2px solid #b9a080; background: #fff7e4; color: var(--ink); font: inherit; }
+  .layer .top select { flex: 1; }
   .layer .row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 6px; }
+  select.send { width: 118px; }
   .row input[type=range] { flex: 1; accent-color: var(--green); height: 30px; min-width: 80px; }
-  .db { width: 54px; text-align: right; color: var(--soft); font-variant-numeric: tabular-nums; flex: none; }
+  .db { width: 58px; text-align: right; color: var(--soft); font-variant-numeric: tabular-nums; flex: none; }
   header .db { color: #d9c9f0; }
-  button { font: inherit; font-weight: 700; border: 0; border-radius: 9px; padding: 7px 11px; min-height: 36px; background: #6b5a7e; color: #fff; cursor: pointer; }
-  button.loop { background: var(--green); }
+  button, .pick { font: inherit; font-weight: 700; border: 0; border-radius: 9px; padding: 7px 11px; min-height: 36px; background: #6b5a7e; color: #fff; cursor: pointer; }
+  button.loop, .pick { background: var(--green); }
   button.on { background: var(--red); }
   button.set { background: var(--gold); color: var(--ink); }
-  button:focus-visible, select:focus-visible, input:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+  button:focus-visible, select:focus-visible, input:focus-visible, .pick:focus-within { outline: 3px solid var(--gold); outline-offset: 2px; }
+  .pick input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+  .add { width: 100%; margin-top: 10px; }
   .source { color: var(--soft); font-size: 12px; margin-top: 3px; overflow-wrap: anywhere; }
   .eq { background: #2a1a34; color: #f4eaff; border-radius: 10px; padding: 8px 4px; margin-top: 8px; }
   .eq canvas { display: block; width: 100%; height: 70px; }
@@ -52,60 +60,151 @@
   .eq .band input { writing-mode: vertical-lr; direction: rtl; width: 100%; max-width: 34px; height: 110px; margin: 0; accent-color: var(--gold); touch-action: none; }
   .eq .band b { font-weight: 700; color: var(--gold); }
   .eq .range { display: flex; justify-content: space-between; align-items: center; padding: 6px 6px 0; font-size: 12px; }
+  #files .file { background: var(--card); border-radius: 10px; padding: 8px; margin: 6px 0; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  #files .file b { overflow-wrap: anywhere; }
+  #files .file input[type=text] { flex: 1; min-width: 180px; padding: 6px; border-radius: 8px; border: 2px solid #b9a080; font: inherit; }
   textarea { width: 100%; min-height: 160px; border-radius: 10px; padding: 8px; font: 12px/1.4 ui-monospace, monospace; }
+  aside[hidden] { display: none; }
+  aside { width: clamp(330px, 34vw, 640px); flex: none; position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; gap: 8px; padding: 8px; background: #150d25; color: #fff; }
+  aside .bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  aside .bar strong { margin-right: auto; }
+  aside .frame { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; }
+  aside iframe { border: 3px solid #92705c; border-radius: 16px; background: #000; height: 100%; max-width: 100%; aspect-ratio: 9 / 19; }
+  aside.wide iframe { height: auto; width: 100%; aspect-ratio: 19 / 9; }
+  aside.wide { width: clamp(420px, 48vw, 900px); }
+  #gameNote { margin: 0; color: #d9c9f0; }
   #panic { display: none; position: fixed; right: 10px; bottom: 10px; z-index: 3; box-shadow: 0 3px 10px #000a; }
-  @media (max-width: 700px) { header { position: static; } #panic { display: block; } main { padding: 8px; } }
+  @media (max-width: 900px) {
+    body { display: block; }
+    header { position: static; }
+    aside, aside.wide { width: auto; height: 88vh; position: static; }
+    #panic { display: block; }
+    main { padding: 8px; }
+  }
 </style>
 </head>
 <body>
+<div class="left">
 <header>
   <h1 id="title">Sound mix board</h1>
   <label>Max volume <input id="master" type="range" min="0" max="100" style="width:150px"><span id="masterDb" class="db"></span></label>
-  <label id="speedLabel">Speed <select id="speed"></select></label>
-  <label><input id="crew" type="checkbox"> Others working too</label>
+  <label>Tool or speed <select id="tool"></select></label>
+  <label><input id="crew" type="checkbox"> Others at work too</label>
   <label><input id="wobble" type="checkbox" checked> Tiny pitch changes</label>
-  <label><input id="rise" type="checkbox"> Pitch climbs during a run</label>
-  <button id="tour" class="loop">Play a tour</button>
+  <label><input id="rise" type="checkbox"> Pitch climbs while held</label>
+  <button id="tour" class="loop">Tour the materials</button>
   <button id="stop">Stop all</button>
 </header>
-<button id="panic" class="on">Stop all</button>
 <main>
-  <p class="tip">A shared tool sound is set once. For each layer: choose a recording (it plays when chosen), set its volume, and open EQ to shape it from bass (31 Hz) to treble (18 kHz). Sliders are heard at once, also while a loop runs. "Off" silences a layer. Your choices are saved in this browser.</p>
+  <p class="tip">For each layer, choose any recording (or your own file), set its volume, and open EQ to shape it from bass (31 Hz) to treble (18 kHz). "Send to…" copies or swaps a sound between two layers. "+ Add a layer" plays one more sound with a card. "Off" silences a layer.</p>
+  <p class="tip" id="liveTip" hidden>Play the game beside the mixer and move the sliders: you hear the change at once.</p>
+  <p class="tip" id="earlier" hidden>This page now shows the mix that is in the game. Your earlier choices in this browser are kept. <button id="useEarlier">Use my earlier choices</button></p>
+  <h2>Your sound files</h2>
+  <p class="tip">MP3, OGG, WAV, M4A or FLAC. A file you add appears in every list. Use only sounds you may publish with the game.</p>
+  <p><label class="pick">Add my own sound file<input id="addFile" type="file" accept="audio/*" multiple></label> <span id="fileNote" style="color:#fff"></span></p>
+  <div id="files"></div>
   <div id="groups"></div>
   <h2>Your mix</h2>
-  <p class="tip">When it sounds right, press Copy and paste it into the chat (or save the file into the project folder).</p>
-  <p><button id="copy" class="loop">Copy my mix</button> <button id="save">Save as file</button> <button id="reset">Start over</button> <span id="copied" style="color:#fff"></span></p>
+  <p class="tip">Save as file keeps everything, your own sound files too. Open a mix file brings a saved mix back.</p>
+  <p><button id="save" class="loop">Save as file</button> <button id="copy">Copy my mix</button> <label class="pick">Open a mix file<input id="open" type="file" accept=".json,application/json"></label> <button id="reset">Start over</button> <span id="copied" style="color:#fff"></span></p>
   <textarea id="mixText" readonly aria-label="Your mix as text"></textarea>
 </main>
+</div>
+<aside id="game" aria-label="The game" hidden>
+  <div class="bar"><strong>The game</strong><button id="gameSound" class="loop">Sound on</button><button id="gameTurn">Turn</button><button id="gameReload">Start again</button></div>
+  <p id="gameNote"></p>
+  <div class="frame"><iframe id="gameFrame" title="The game, playing with this mix" allow="autoplay" hidden></iframe></div>
+</aside>
+<button id="panic" class="on">Stop all</button>
 <script>
 const DATA = /*DATA*/null;
-const KEY = "sound_mix:" + DATA.title;
-const HOLD_SECONDS = DATA.timing.hold, TAP_SECONDS = DATA.timing.tap;
+const KEY = "sound_mix:" + DATA.title, EARLIER = KEY + ":earlier";
+const HOLD_SECONDS = DATA.timing.hold, TAP_SECONDS = DATA.timing.tap;   // the game's own times
 // The equaliser: see EQUALISER at the top of this file.
 const FREQS = [31, 44, 62, 87, 120, 170, 240, 330, 460, 630, 880, 1200, 1700, 2400, 3400, 4700, 6600, 9200, 13000, 18000];
-const Q = 2.9, RANGE = 12;
-const EQ_NOTE = "20 peaking (bell) biquads in series (Audio EQ Cookbook / Web Audio type 'peaking'), Q 2.9, one at each eq_hz, gain eq_db (-12 to +12). Order: take -> eq -> the sound's db -> max_volume_db. recording = a name in recordings.py.";
+const Q = 2.9, RANGE = 12, NEW_VOLUME = 74;
+const EQ_NOTE = "20 peaking (bell) biquads in series (Audio EQ Cookbook / Web Audio type 'peaking'), Q 2.9, one at each eq_hz, gain eq_db (-12 to +12). Order: take -> eq -> the sound's db -> max_volume_db. The takes are cut by scripts/make_mix_board.py (recording = a name in recordings.py).";
+// An added layer of a material rides on the card's first layer with the same role, as apply_mix.py does it.
+const rides = (sound, extra, base) => sound.layers.find(layer => !layer.extra && layer.role === extra.role) === base;
+const RIDE_WORDS = {hit: "with each swing", tail: "with the crumbs", break: "with a break"};
+
+const $ = id => document.getElementById(id);
+const el = (tag, props = {}, ...inside) => { const made = Object.assign(document.createElement(tag), props); made.append(...inside); return made; };
+const read = key => { try { return JSON.parse(localStorage.getItem(key)); } catch { return null; } };
+const write = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* a browser that keeps nothing: Save still works */ } };
+const sounds = DATA.groups.flatMap(g => g.sounds);
+const layerKey = (sound, layer) => sound.id + "." + layer.id;
+const dbOf = v => (v - 80) * 0.5;
+const gainOf = v => v <= 0 ? 0 : Math.pow(10, dbOf(v) / 20);
+const rand = (a, b) => a + Math.random() * (b - a);
+const signed = v => (v > 0 ? "+" : "") + v;
+const flat = () => FREQS.map(() => 0);
+const clean = eq => FREQS.map((_, i) => Math.max(-RANGE, Math.min(RANGE, Number(eq?.[i]) || 0)));
+
+// ---------- what is kept: the choices (localStorage) and your own files (IndexedDB) ----------
+
+const kept = read(KEY);
+const before = kept && kept.stamp === DATA.stamp ? kept : null;
+const earlier = before ? null : kept;
+if (earlier) write(EARLIER, earlier);
+const mix = {stamp: DATA.stamp, master: before?.master ?? 80, rise: !!before?.rise, sounds: {}};
+
+function extraLayer(id, set) {
+  return {id, title: set.title || "Extra", role: set.role || "hit", options: [], choice: "", volume: NEW_VOLUME, eq: [], extra: true};
+}
+
+function buildState() {
+  for (const [key, set] of Object.entries(before?.sounds || {})) {
+    const [card, id] = key.split(".");
+    const sound = sounds.find(s => s.id === card);
+    if (sound && !sound.layers.some(layer => layer.id === id)) sound.layers.push(extraLayer(id, set));
+  }
+  for (const sound of sounds) {
+    // A layer that was added and then removed in this browser stays removed.
+    if (before) sound.layers = sound.layers.filter(layer => !layer.extra || before.sounds[layerKey(sound, layer)]);
+    for (const layer of sound.layers) {
+      const was = before?.sounds?.[layerKey(sound, layer)];
+      let choice = was?.choice ?? layer.choice ?? "";
+      if (choice && !DATA.options[choice]) choice = DATA.options[layer.choice] ? layer.choice : "";
+      const set = {choice, volume: was?.volume ?? layer.volume, eq: clean(was ? was.eq : layer.eq)};
+      if (layer.extra) {
+        set.role = layer.role = was?.role ?? layer.role;
+        set.title = layer.title;
+        set.delay = was?.delay ?? layer.delay ?? 0;
+      }
+      mix.sounds[layerKey(sound, layer)] = set;
+    }
+  }
+}
+
+let database;
+const db = () => database ||= new Promise((done, failed) => {
+  const request = indexedDB.open("sound_lab:" + DATA.title, 1);
+  request.onupgradeneeded = () => request.result.createObjectStore("files", {keyPath: "key"});
+  request.onsuccess = () => done(request.result);
+  request.onerror = () => failed(request.error);
+});
+async function store(how, value) {
+  const at = (await db()).transaction("files", how === "getAll" ? "readonly" : "readwrite").objectStore("files");
+  return new Promise((done, failed) => {
+    const request = at[how](value);
+    request.onsuccess = () => done(request.result);
+    request.onerror = () => failed(request.error);
+  });
+}
+
+const own = new Map();          // key -> {key, name, bytes, split, source, takes}
+function offer(file) {
+  own.set(file.key, file);
+  delete decoded[file.key];
+  DATA.options[file.key] = {label: file.name, source: "your own file", takes: file.takes, mine: true};
+}
+
+// ---------- playing ----------
 
 let ctx, master, limiter;
 const decoded = {}, chains = {};
 const loops = new Map();          // key -> {stop()}
-
-const read = key => { try { return JSON.parse(localStorage.getItem(key)); } catch { return null; } };
-const before = read(KEY) || {};     // what the owner had, kept when the board is built again
-const mix = {master: before.master ?? 80, rise: !!before.rise, sounds: {}};
-
-const dbOf = v => (v - 80) * 0.5;
-const gainOf = v => v <= 0 ? 0 : Math.pow(10, dbOf(v) / 20);
-const rand = (a, b) => a + Math.random() * (b - a);
-const layerKey = (sound, layer) => sound.id + "." + layer.id;
-
-for (const group of DATA.groups) for (const sound of group.sounds) for (const layer of sound.layers) {
-  const key = layerKey(sound, layer), was = before.sounds?.[key];
-  let choice = was?.choice ?? layer.choice;
-  if (choice && !layer.options.includes(choice)) choice = layer.choice;
-  mix.sounds[key] = {choice, volume: was?.volume ?? layer.volume,
-                     eq: FREQS.map((_, i) => Math.max(-RANGE, Math.min(RANGE, Number((was ? was.eq : layer.eq)?.[i]) || 0)))};
-}
 
 function audio() {
   if (!ctx) {
@@ -115,6 +214,7 @@ function audio() {
     master = ctx.createGain();
     master.connect(limiter).connect(ctx.destination);
     master.gain.value = gainOf(mix.master);
+    ctx.onstatechange = sayWhetherHeard;
   }
   if (ctx.state !== "running") ctx.resume();
   return ctx;
@@ -132,36 +232,62 @@ function chain(key) {
   return chains[key] = {input, bands, out};
 }
 
+const bytesOf = text => Uint8Array.from(atob(text), c => c.charCodeAt(0));
 function buffers(optionId) {
-  if (!decoded[optionId]) decoded[optionId] = Promise.all(DATA.options[optionId].takes.map(text => {
-    const bytes = Uint8Array.from(atob(text), c => c.charCodeAt(0));
-    return audio().decodeAudioData(bytes.buffer);
-  }));
-  return decoded[optionId];
+  if (decoded[optionId]) return decoded[optionId];
+  const option = DATA.options[optionId], file = own.get(optionId);
+  if (option.mine) return decoded[optionId] = audio().decodeAudioData(file.bytes.slice(0)).then(all => file.takes.map(([a, b]) => takeFrom(all, a, b)));
+  return decoded[optionId] = Promise.all(option.takes.map(text => audio().decodeAudioData(bytesOf(text).buffer)));
+}
+
+// One take of your own file: mono, cut at its times and levelled as make_mix_board.py levels the others.
+function takeFrom(all, from, to) {
+  const start = Math.floor(from * all.sampleRate), length = Math.max(64, Math.floor(to * all.sampleRate) - start);
+  const made = audio().createBuffer(1, length, all.sampleRate), out = made.getChannelData(0);
+  for (let c = 0; c < all.numberOfChannels; c++) {
+    const data = all.getChannelData(c);
+    for (let i = 0; i < length; i++) out[i] += (data[start + i] || 0) / all.numberOfChannels;
+  }
+  const fadeIn = Math.min(Math.floor(0.002 * all.sampleRate), length / 3 | 0), fadeOut = Math.min(Math.floor(0.04 * all.sampleRate), length / 3 | 0);
+  for (let i = 0; i < fadeIn; i++) out[i] *= i / fadeIn;
+  for (let i = 0; i < fadeOut; i++) out[length - fadeOut + i] *= (1 - i / fadeOut) ** 2;
+  let peak = 0, sum = 0, loudest = 0;
+  const window = Math.floor(0.03 * all.sampleRate);
+  for (let i = 0; i < length; i++) {
+    peak = Math.max(peak, Math.abs(out[i]));
+    sum += out[i] ** 2;
+    if (i >= window) sum -= out[i - window] ** 2;
+    loudest = Math.max(loudest, sum / window);
+  }
+  const gain = Math.min(Math.pow(10, -17 / 20) / Math.max(Math.sqrt(loudest), 1e-6), Math.pow(10, -1.5 / 20) / Math.max(peak, 1e-6));
+  for (let i = 0; i < length; i++) out[i] *= gain;
+  return made;
 }
 
 const bags = {};
 // Every take once, in a new order each round, never the same one twice in a row.
 function nextTake(optionId, count) {
   const bag = bags[optionId] ||= {left: [], last: -1};
-  if (!bag.left.length) {
+  if (!bag.left.length || bag.left.some(i => i >= count)) {
     bag.left = [...Array(count).keys()].map(i => [Math.random(), i]).sort((a, b) => a[0] - b[0]).map(pair => pair[1]);
     if (count > 1 && bag.left[0] === bag.last) bag.left.push(bag.left.shift());
   }
   return bag.last = bag.left.shift();
 }
 
-async function play(sound, layer, {delay = 0, gain = 1, semitones = 0} = {}) {
-  const key = layerKey(sound, layer), choice = mix.sounds[key].choice;
-  if (!choice) return;
-  const takes = await buffers(choice);
+// exact: the pitch and level are the game's own, with nothing random added here.
+async function play(sound, layer, {delay = 0, gain = 1, semitones = 0, exact = false, started} = {}) {
+  const key = layerKey(sound, layer), set = mix.sounds[key];
+  if (!set?.choice) return;
+  const takes = await buffers(set.choice);
   const source = audio().createBufferSource();
-  source.buffer = takes[nextTake(choice, takes.length)];
-  source.playbackRate.value = Math.pow(2, semitones / 12) * (document.getElementById("wobble").checked ? rand(0.975, 1.025) : 1);
+  source.buffer = takes[nextTake(set.choice, takes.length)];
+  source.playbackRate.value = Math.pow(2, semitones / 12) * (!exact && $("wobble").checked ? rand(0.975, 1.025) : 1);
   const level = ctx.createGain();
-  level.gain.value = gain * Math.pow(10, rand(-2, 0) / 20);
+  level.gain.value = gain * (exact ? 1 : Math.pow(10, rand(-2, 0) / 20));
   source.connect(level).connect(chain(key).input);
-  source.start(ctx.currentTime + delay);
+  source.start(ctx.currentTime + delay + (set.delay || 0) / 1000);
+  started?.(source);
 }
 
 // A chain of timeouts that can be stopped. step() plays something and says how many seconds to wait.
@@ -172,17 +298,17 @@ function repeat(step) {
   return {stop() { alive = false; clearTimeout(timer); }};
 }
 
-const TOOL = DATA.groups.flatMap(g => g.sounds).find(s => s.kind === "tool");
-const speed = () => Number(document.getElementById("speed").value);
+const TOOL = sounds.find(s => s.kind === "tool");
+const speed = () => Number($("tool").value);
 const role = (sound, name) => sound.layers.filter(layer => layer.role === name);
+const playAll = (sound, how) => sound?.layers.forEach(layer => play(sound, layer, how));
 
-// One action on a material: the tool and the material together, crumbs now and then, a piece breaking free.
+// One swing of a digging player: the tool and the material together, crumbs now and then, a piece breaking free.
 function swing(sound, state, gain = 1) {
-  // Optional: 0.15 semitone higher with every action of a run, up to 24, on the layer with id "body".
   state.combo = Math.min(24, (state.combo || 0) + 1);
-  const climb = document.getElementById("rise").checked ? state.combo * 0.15 : 0;
-  for (const layer of TOOL?.layers ?? []) play(TOOL, layer, {gain});
-  for (const layer of role(sound, "hit")) play(sound, layer, {gain, semitones: layer.id === "body" ? climb : 0});
+  const climb = $("rise").checked ? state.combo * 0.15 : 0;
+  playAll(TOOL, {gain});          // a project without a shared tool has none
+  for (const layer of role(sound, "hit")) play(sound, layer, {gain, semitones: layer.role === "hit" ? climb : 0});
   state.until -= 1;
   const breaks = state.until <= 0;
   if (breaks) {
@@ -209,7 +335,7 @@ function work(sound) {
     return HOLD_SECONDS * speed() * rand(0.92, 1.15);
   });
   const others = [];
-  if (document.getElementById("crew").checked)
+  if ($("crew").checked)
     for (let i = 0; i < 3; i++) {
       const theirs = {until: 3 + i};
       others.push(repeat(async () => { swing(sound, theirs, 0.22); return HOLD_SECONDS * rand(1.4, 2.6); }));
@@ -240,14 +366,15 @@ function bed(sound) {
 function loopOf(sound) {
   if (sound.kind === "action") return work(sound);
   if (sound.kind === "bed") return bed(sound);
-  const parts = sound.layers.map(layer => layerLoop(sound, layer));
-  return {stop() { parts.forEach(p => p.stop()); }};
+  return repeat(async () => {
+    playAll(sound);
+    return sound.kind === "tool" ? HOLD_SECONDS * speed() * rand(0.92, 1.15) : rand(...sound.every);
+  });
 }
 
-// A tour: each material for a few seconds, with what is found on the way.
+// Each material for a few seconds, with what REWARDS names when a piece comes free.
 function tour() {
-  const all = DATA.groups.flatMap(g => g.sounds);
-  const materials = all.filter(s => s.kind === "action");
+  const materials = sounds.filter(s => s.kind === "action");
   let at = -1, state = {until: 4}, left = 0;
   const loop = repeat(async () => {
     if (left <= 0) {
@@ -256,8 +383,8 @@ function tour() {
       document.querySelectorAll(".card").forEach(c => c.classList.toggle("playing", c.dataset.id === materials[at].id));
     }
     const broke = swing(materials[at], state);
-    const reward = DATA.rewards[materials[at].id];
-    if (broke && reward) { const found = all.find(s => s.id === reward); for (const layer of found.layers) play(found, layer, {delay: rand(0.12, 0.3)}); }
+    const prize = DATA.rewards[materials[at].id];
+    if (broke && prize) playAll(sounds.find(s => s.id === prize), {delay: rand(0.12, 0.3)});
     left -= 1;
     if (left === 0) return rand(0.5, 1.1);
     return HOLD_SECONDS * speed() * rand(0.92, 1.15);
@@ -274,10 +401,9 @@ function toggle(key, button, make) {
 
 function stopAll() {
   loops.forEach(l => l.stop()); loops.clear();
-  document.querySelectorAll("main button.on, header button.on").forEach(b => { b.classList.remove("on"); b.textContent = b.dataset.off; });
+  document.querySelectorAll(".left button.on, #panic ~ button.on").forEach(b => { b.classList.remove("on"); b.textContent = b.dataset.off; });
 }
 
-const el = (tag, props = {}, ...inside) => { const made = Object.assign(document.createElement(tag), props); made.append(...inside); return made; };
 const loopButton = (label, key, make) => {
   const button = el("button", {className: "loop", textContent: label});
   button.dataset.off = label;
@@ -285,24 +411,226 @@ const loopButton = (label, key, make) => {
   return button;
 };
 
-const signed = v => (v > 0 ? "+" : "") + v;
+// ---------- the game beside the mixer: its sounds, played as its sound table says ----------
 
-// The mix as text: what "Copy my mix" and "Save as file" give.
-function mixText() {
-  const lines = Object.entries(mix.sounds).map(([key, set]) => "  " + JSON.stringify(key) + ": " +
-    JSON.stringify({recording: set.choice || "off", from: set.choice ? DATA.options[set.choice].source : "", volume: set.volume, db: dbOf(set.volume), eq_db: set.eq}));
+let rows = null;                  // the game's sound table, sent when it starts
+const game = {last: {}, power: {}, waiting: {}, live: {}, beds: {}};
+
+// "soil_body" is the body layer of the soil card; "coins" the only layer ("sound") of the coins card.
+function named(name) {
+  for (const sound of sounds) for (const layer of sound.layers)
+    if (name === (layer.id === "sound" ? sound.id : sound.id + "_" + layer.id)) return [sound, layer];
+  return null;
+}
+
+function gameEvent(event, step, strength) {
+  const row = rows[event];
+  const found = row?.mix && named(row.mix);
+  if (!found) return;
+  const [sound, base] = found;
+  const layers = [base, ...sound.layers.filter(layer => layer.extra && (sound.kind !== "action" || rides(sound, layer, base)))]
+    .filter(layer => mix.sounds[layerKey(sound, layer)].choice && mix.sounds[layerKey(sound, layer)].volume > 0);
+  if (row.bed) { if (layers[0]) feedBed(sound, layers[0], strength); return; }
+  if (row.every) {
+    game.waiting[event] = (game.waiting[event] || 0) - 1;
+    if (game.waiting[event] > 0) return;
+    game.waiting[event] = Math.floor(rand(row.every[0], row.every[1] + 1));
+  }
+  if (row.tail && Math.random() < (row.tail_chance ?? 1)) gameEvent(row.tail, 0, strength);
+  if (!layers.length) return;
+  const start = () => {
+    const now = performance.now();
+    if (now - (game.last[event] ?? -1e9) < row.gap && strength <= game.power[event]) return;
+    game.last[event] = now; game.power[event] = strength;
+    const spread = row.spread ?? 0.4;
+    const climb = row.climbs ? (mix.rise ? 0.15 : 0) : row.step ?? 0;
+    const semitones = Math.min(step, 24) * climb + (row.semitones ?? 0) + rand(-spread, spread);
+    const swell = row.by_strength ? -8 * (1 - strength) : 0;
+    const gain = Math.pow(10, (swell - rand(0, row.softer ?? 1.5)) / 20);
+    const live = game.live[event] ||= [];
+    const hold = source => {
+      live.push(source);
+      source.onended = () => { const at = live.indexOf(source); if (at >= 0) live.splice(at, 1); };
+      if (live.length > row.most * layers.length) live.shift().stop();
+    };
+    layers.forEach(layer => play(sound, layer, {gain, semitones, exact: true, started: hold}));
+  };
+  if (row.delay) setTimeout(start, rand(...row.delay) * 1000); else start();
+}
+
+function feedBed(sound, layer, strength) {
+  const key = layerKey(sound, layer);
+  let running = game.beds[key];
+  if (!running) {
+    running = game.beds[key] = {level: audio().createGain()};
+    running.level.gain.value = 0;
+    running.level.connect(chain(key).input);
+    buffers(mix.sounds[key].choice).then(takes => {
+      if (game.beds[key] !== running) return;
+      running.source = ctx.createBufferSource(); running.source.buffer = takes[0]; running.source.loop = true;
+      running.source.connect(running.level); running.source.start();
+    });
+  }
+  running.level.gain.setTargetAtTime(Math.pow(10, -8 * (1 - strength) / 20), ctx.currentTime, 0.2);
+  clearTimeout(running.timer);
+  running.timer = setTimeout(() => {
+    running.level.gain.setTargetAtTime(0, ctx.currentTime, 0.2);
+    running.timer = setTimeout(() => stopBed(key), 900);
+  }, 400);
+}
+
+function stopBed(key) {
+  const running = game.beds[key];
+  if (!running) return;
+  clearTimeout(running.timer);
+  running.source?.stop();
+  delete game.beds[key];
+}
+
+function sayWhetherHeard() {
+  $("gameSound").textContent = ctx?.state === "running" ? "Sound is on" : "Sound on";
+}
+
+function startGame() {
+  const frame = $("gameFrame"), note = words => { $("gameNote").textContent = words; };
+  if (!location.protocol.startsWith("http")) {
+    note("To play the game here, open this page with scripts/sound_lab.py. The mixer works as it is.");
+    return;
+  }
+  fetch(DATA.game, {method: "HEAD"}).then(answer => {
+    if (!answer.ok) { note("The game's sound lab build is not there yet. Build it, then reload this page."); return; }
+    note("Click in the game, then play. Sounds come from the mixer.");
+    frame.hidden = false;
+    frame.src = DATA.game;
+  });
+}
+
+addEventListener("message", e => {
+  if (e.source !== $("gameFrame").contentWindow || e.origin !== location.origin || !e.data?.soundlab) return;
+  if (e.data.soundlab === "table") rows = e.data.rows;
+  else if (rows) { audio(); gameEvent(e.data.event, e.data.step, e.data.strength); }
+});
+
+// ---------- the mix as text ----------
+
+function mixObject() {
+  const made = {};
+  for (const [key, set] of Object.entries(mix.sounds)) {
+    made[key] = {recording: set.choice || "off", from: set.choice ? DATA.options[set.choice].source : "", volume: set.volume, db: dbOf(set.volume), eq_db: set.eq};
+    if (set.role) Object.assign(made[key], {role: set.role, title: set.title, delay_ms: set.delay});
+  }
+  return made;
+}
+
+function mixText(files) {
+  const lines = Object.entries(mixObject()).map(([key, set]) => "  " + JSON.stringify(key) + ": " + JSON.stringify(set));
   return ["{",
     ` "max_volume": ${mix.master}, "max_volume_db": ${dbOf(mix.master)},`,
     ` "pitch_climbs_while_digging": ${mix.rise},`,
     ` "eq_design": ${JSON.stringify(EQ_NOTE)},`,
     ` "eq_hz": ${JSON.stringify(FREQS)},`,
+    ...(files ? [` "files": ${JSON.stringify(files)},`] : []),
     ` "sounds": {`, lines.join(",\n"), " }", "}"].join("\n");
 }
 
 function save() {
-  try { localStorage.setItem(KEY, JSON.stringify(mix)); } catch { /* a browser that keeps nothing: Copy still works */ }
-  document.getElementById("mixText").value = mixText();
+  write(KEY, mix);
+  $("mixText").value = mixText();
 }
+
+function base64(bytes) {
+  const view = new Uint8Array(bytes);
+  let text = "";
+  for (let i = 0; i < view.length; i += 0x8000) text += String.fromCharCode(...view.subarray(i, i + 0x8000));
+  return btoa(text);
+}
+
+async function openMix(text) {
+  const given = JSON.parse(text);
+  if (!given.sounds) throw new Error("not a mix");
+  for (const [key, file] of Object.entries(given.files || {}))
+    await store("put", {key, name: file.name, bytes: bytesOf(file.data).buffer, split: file.takes.length > 1, source: file.source || "", takes: file.takes});
+  const made = {stamp: DATA.stamp, master: given.max_volume ?? 80, rise: !!given.pitch_climbs_while_digging, sounds: {}};
+  for (const [key, set] of Object.entries(given.sounds)) {
+    made.sounds[key] = {choice: set.recording === "off" ? "" : set.recording, volume: set.volume, eq: set.eq_db};
+    if (set.role) Object.assign(made.sounds[key], {role: set.role, title: set.title, delay: set.delay_ms || 0});
+  }
+  write(KEY, made);
+  location.reload();
+}
+
+// ---------- your own files ----------
+
+// Where the separate sounds of a file are, in seconds. split false: the whole file, silence trimmed.
+function cutTakes(all, split) {
+  const size = Math.floor(all.sampleRate * 0.01), data = all.getChannelData(0), level = [];
+  for (let at = 0; at < data.length; at += size) {
+    let sum = 0;
+    for (let i = at; i < Math.min(at + size, data.length); i++) sum += data[i] ** 2;
+    level.push(Math.sqrt(sum / size));
+  }
+  const top = level.reduce((a, b) => Math.max(a, b), 0), on = top * 0.12, off = top * 0.035;
+  const seconds = block => Math.min(block * 0.01, all.duration);
+  if (!split) {
+    let first = level.findIndex(v => v > off), last = level.length - 1;
+    while (last > first && level[last] <= off) last--;
+    return [[seconds(Math.max(0, first - 1)), seconds(last + 2)]];
+  }
+  const found = [];
+  for (let at = 0; at < level.length; at++) {
+    if (level[at] < on) continue;
+    let start = at, end = at, quiet = 0;
+    while (start > 0 && at - start < 3 && level[start - 1] >= off) start--;
+    while (end < level.length - 1 && quiet < 4 && end - start < 150) { end++; quiet = level[end] < off ? quiet + 1 : 0; }
+    if (end - start >= 7) found.push([seconds(start), seconds(end)]);
+    at = end;
+  }
+  if (!found.length) return cutTakes(all, false);
+  return found.length <= 8 ? found : [...Array(8).keys()].map(i => found[Math.floor(i * (found.length - 1) / 7)]);
+}
+
+async function addFiles(list) {
+  for (const given of list) {
+    try {
+      const bytes = await given.arrayBuffer();
+      const all = await audio().decodeAudioData(bytes.slice(0));
+      const split = all.duration > 2;
+      const file = {key: "file:" + given.name, name: given.name, bytes, split, source: "", takes: cutTakes(all, split)};
+      await store("put", file);
+      offer(file);
+      $("fileNote").textContent = given.name + " added. It is in every list now.";
+    } catch {
+      $("fileNote").textContent = given.name + " could not be read as sound.";
+    }
+  }
+  showFiles();
+  redrawAll();
+}
+
+function showFiles() {
+  $("files").replaceChildren(...[...own.values()].map(file => {
+    const split = el("input", {type: "checkbox", checked: file.split});
+    split.onchange = async () => {
+      file.split = split.checked;
+      file.takes = cutTakes(await audio().decodeAudioData(file.bytes.slice(0)), file.split);
+      await store("put", file); offer(file); showFiles(); redrawAll();
+    };
+    const source = el("input", {type: "text", value: file.source, placeholder: "Where is it from? Licence?", ariaLabel: "Source and licence of " + file.name});
+    source.onchange = async () => { file.source = source.value; await store("put", file); };
+    const remove = el("button", {textContent: "Remove"});
+    remove.onclick = async () => {
+      if (!confirm("Remove " + file.name + " from the board?")) return;
+      await store("delete", file.key);
+      own.delete(file.key); delete DATA.options[file.key]; delete decoded[file.key];
+      for (const set of Object.values(mix.sounds)) if (set.choice === file.key) set.choice = "";
+      save(); showFiles(); redrawAll();
+    };
+    return el("div", {className: "file"}, el("b", {textContent: file.name}), el("span", {textContent: file.takes.length + (file.takes.length > 1 ? " takes" : " take")}),
+      el("label", {}, split, " Cut into separate hits"), source, remove);
+  }));
+}
+
+// ---------- the page ----------
 
 // What the 20 bands do together, drawn: the sum of the filters in dB.
 function drawCurve(canvas, eq) {
@@ -350,33 +678,70 @@ function equaliser(name, key, changed) {
     }
     panel.append(el("div", {className: "range"}, el("span", {textContent: words})), row);
   }
-  const flat = el("button", {textContent: "Reset EQ"});
-  flat.onclick = () => sliders.forEach(([slider]) => { slider.value = 0; slider.oninput(); });
-  panel.append(el("div", {className: "range"}, el("span", {textContent: "Hz along the bottom, dB above each slider"}), flat));
+  const level = el("button", {textContent: "Reset EQ"});
+  level.onclick = () => sliders.forEach(([slider]) => { slider.value = 0; slider.oninput(); });
+  panel.append(el("div", {className: "range"}, el("span", {textContent: "Hz along the bottom, dB above each slider"}), level));
   drawCurve(canvas, set.eq);
   return panel;
+}
+
+function fillChoices(select, layer) {
+  const ids = Object.keys(DATA.options), byLabel = (a, b) => DATA.options[a].label.localeCompare(DATA.options[b].label);
+  const suggested = layer.options.filter(id => DATA.options[id]);
+  select.append(el("option", {value: "", textContent: "Off"}));
+  for (const [label, list, numbered] of [["Suggested", suggested, true], ["Your sound files", ids.filter(id => id.startsWith("file:")), false],
+      ["All recordings", ids.filter(id => !id.startsWith("file:") && !suggested.includes(id)).sort(byLabel), false]])
+    if (list.length) select.append(el("optgroup", {label}, ...list.map((id, i) => el("option", {value: id, textContent: (numbered ? `${i + 1}. ` : "") + DATA.options[id].label}))));
+}
+
+const rowsOnPage = {};            // key -> {box, sound, layer}
+
+// Copy puts this layer's recording, volume and equaliser on the other; swap trades them.
+function send(from, to, isSwap) {
+  const take = set => ({choice: set.choice, volume: set.volume, eq: [...set.eq]});
+  const mine = take(mix.sounds[from]), theirs = take(mix.sounds[to]);
+  Object.assign(mix.sounds[to], mine);
+  if (isSwap) Object.assign(mix.sounds[from], theirs);
+  redraw(from); redraw(to); save();
+  const box = rowsOnPage[to].box;
+  box.classList.add("flash"); box.scrollIntoView({block: "nearest", behavior: "smooth"});
+  setTimeout(() => box.classList.remove("flash"), 1200);
+}
+
+function sendMenu(key, name) {
+  const menu = el("select", {className: "send", ariaLabel: `Send ${name} to another layer`}, el("option", {value: "", textContent: "Send to…"}));
+  menu.onblur = () => { menu.length = 1; };         // filled afresh at each opening: layers come and go
+  menu.onpointerdown = menu.onfocus = () => {
+    if (menu.options.length > 1) return;
+    for (const [label, how] of [["Copy to", "copy"], ["Swap with", "swap"]])
+      menu.append(el("optgroup", {label}, ...Object.entries(rowsOnPage).filter(([other]) => other !== key)
+        .map(([other, row]) => el("option", {value: how + " " + other, textContent: row.sound.title + " · " + row.layer.title}))));
+  };
+  menu.onchange = () => { const [how, to] = menu.value.split(" "); menu.value = ""; if (to) send(key, to, how === "swap"); };
+  return menu;
 }
 
 function layerRow(sound, layer) {
   const key = layerKey(sound, layer), set = mix.sounds[key], name = sound.title + " " + layer.title;
   const source = el("div", {className: "source"});
-  const select = el("select", {ariaLabel: name + " recording"}, el("option", {value: "", textContent: "Off"}));
-  layer.options.forEach((id, i) => select.append(el("option", {value: id, textContent: `${i + 1}. ${DATA.options[id].label}`})));
+  const select = el("select", {ariaLabel: name + " recording"});
+  fillChoices(select, layer);
   select.value = set.choice;
-  const about = () => source.textContent = set.choice ? DATA.options[set.choice].source + " · " + DATA.options[set.choice].takes.length + (DATA.options[set.choice].takes.length > 1 ? " takes" : " take") : "";
+  const count = () => DATA.options[set.choice].takes.length;
+  const about = () => source.textContent = set.choice ? `${DATA.options[set.choice].source} · ${count()} ${count() > 1 ? "takes" : "take"}` : "";
   select.onchange = () => {
-    set.choice = select.value; about(); save(); audio();
+    set.choice = select.value; about(); save(); audio(); stopBed(key);
     if (sound.kind === "bed" && loops.has(sound.id)) { loops.get(sound.id).stop(); loops.set(sound.id, bed(sound)); }
     else play(sound, layer);
   };
   const shown = el("span", {className: "db"});
-  const write = () => shown.textContent = set.volume <= 0 ? "mute" : signed(dbOf(set.volume)) + " dB";
+  const tell = () => shown.textContent = set.volume <= 0 ? "mute" : signed(dbOf(set.volume)) + " dB";
   const slider = el("input", {type: "range", min: 0, max: 100, value: set.volume, ariaLabel: name + " volume"});
   slider.oninput = () => {
-    set.volume = Number(slider.value); write(); save();
+    set.volume = Number(slider.value); tell(); save();
     if (chains[key]) chains[key].out.gain.value = gainOf(set.volume);
   };
-  about(); write();
+  about(); tell();
   const bottom = el("div", {className: "row"}, slider, shown);
   if (sound.kind !== "bed") {
     const once = el("button", {textContent: "▶", ariaLabel: "Play " + name + " once"});
@@ -394,55 +759,138 @@ function layerRow(sound, layer) {
   };
   open.setAttribute("aria-expanded", "false");
   mark();
-  bottom.append(open);
+  bottom.append(open, sendMenu(key, name));
+  if (layer.extra) box.insertBefore(extraControls(sound, layer), source);
+  rowsOnPage[key] = {box, sound, layer};
   return box;
 }
 
-for (const group of DATA.groups) {
-  const grid = el("div", {className: "grid"});
-  for (const sound of group.sounds) {
-    const label = sound.kind === "action" ? "Loop as played" : "Loop";
-    const card = el("div", {className: "card"}, el("h3", {}, el("span", {textContent: sound.title}), loopButton(label, sound.id, () => loopOf(sound))));
-    card.dataset.id = sound.id;
-    sound.layers.forEach(layer => card.append(layerRow(sound, layer)));
-    grid.append(card);
+// An added layer also says when it is heard, how much later, and can be taken away again.
+function extraControls(sound, layer) {
+  const key = layerKey(sound, layer), set = mix.sounds[key];
+  const line = el("div", {className: "row"});
+  if (sound.kind === "action") {
+    const when = el("select", {ariaLabel: layer.title + " is heard"}, ...Object.entries(RIDE_WORDS).map(([value, textContent]) => el("option", {value, textContent})));
+    when.value = set.role;
+    when.onchange = () => { set.role = layer.role = when.value; save(); };
+    line.append(when);
   }
-  document.getElementById("groups").append(el("h2", {textContent: group.title}), grid);
+  const later = el("span", {className: "db", textContent: set.delay + " ms"});
+  const delay = el("input", {type: "range", min: 0, max: 500, step: 5, value: set.delay, ariaLabel: layer.title + " delay in milliseconds"});
+  delay.oninput = () => { set.delay = Number(delay.value); later.textContent = set.delay + " ms"; save(); };
+  const remove = el("button", {textContent: "Remove"});
+  remove.onclick = () => {
+    loops.get(key)?.stop(); loops.delete(key);
+    sound.layers = sound.layers.filter(one => one !== layer);
+    delete mix.sounds[key]; rowsOnPage[key].box.remove(); delete rowsOnPage[key];
+    save();
+  };
+  line.append(el("span", {textContent: "Later by"}), delay, later, remove);
+  return line;
 }
 
-const riseBox = document.getElementById("rise");
-riseBox.checked = mix.rise;
-riseBox.onchange = () => { mix.rise = riseBox.checked; save(); };
-const masterSlider = document.getElementById("master"), masterDb = document.getElementById("masterDb");
-const writeMaster = () => masterDb.textContent = mix.master <= 0 ? "mute" : signed(dbOf(mix.master)) + " dB";
-masterSlider.value = mix.master; writeMaster();
-masterSlider.oninput = () => { mix.master = Number(masterSlider.value); if (master) master.gain.value = gainOf(mix.master); writeMaster(); save(); };
-const tourButton = document.getElementById("tour");
-tourButton.dataset.off = tourButton.textContent;
-tourButton.onclick = () => toggle("tour", tourButton, tour);
-document.title = DATA.title + " sound mix board";
-document.getElementById("title").textContent = DATA.title + ": sound mix board";
-for (const [name, factor] of DATA.speeds) document.getElementById("speed").append(el("option", {value: factor, textContent: name}));
-document.getElementById("speedLabel").hidden = DATA.speeds.length < 2;
-tourButton.hidden = !DATA.groups.some(g => g.sounds.some(s => s.kind === "action"));
-document.getElementById("stop").onclick = stopAll;
-document.getElementById("panic").onclick = stopAll;
-document.addEventListener("keydown", e => { if (e.key === "Escape") stopAll(); });
-document.getElementById("copy").onclick = async () => {
-  const box = document.getElementById("mixText"), note = document.getElementById("copied");
-  try { await navigator.clipboard.writeText(box.value); note.textContent = "Copied."; }
-  catch { box.select(); note.textContent = "Press Ctrl+C to copy the selected text."; }
-};
-document.getElementById("save").onclick = () => {
-  const link = el("a", {href: URL.createObjectURL(new Blob([document.getElementById("mixText").value], {type: "application/json"})), download: "my_sound_mix.json"});
-  link.click();
-};
-document.getElementById("reset").onclick = () => {
-  if (!confirm("Forget your choices, volumes and equalisers?")) return;
-  try { localStorage.removeItem(KEY); } catch { }
-  location.reload();
-};
-save();
+function dropChain(key) {
+  stopBed(key);
+  if (!chains[key]) return;
+  chains[key].out.disconnect();
+  delete chains[key];
+}
+
+function redraw(key) {
+  const {box, sound, layer} = rowsOnPage[key];
+  loops.get(key)?.stop(); loops.delete(key); dropChain(key);
+  box.replaceWith(layerRow(sound, layer));
+}
+
+const redrawAll = () => Object.keys(rowsOnPage).forEach(redraw);
+
+function card(sound) {
+  const label = sound.kind === "action" ? "Loop as played" : "Loop";
+  const head = el("h3", {}, el("span", {textContent: sound.title}));
+  if (sound.kind !== "bed" && sound.kind !== "action") {
+    const all = el("button", {textContent: "▶ All", ariaLabel: "Play every layer of " + sound.title + " once"});
+    all.onclick = () => { audio(); playAll(sound); };
+    head.append(all);
+  }
+  head.append(loopButton(label, sound.id, () => loopOf(sound)));
+  const box = el("div", {className: "card"}, head);
+  box.dataset.id = sound.id;
+  sound.layers.forEach(layer => box.append(layerRow(sound, layer)));
+  if (sound.kind !== "bed") {
+    const add = el("button", {className: "add", textContent: "+ Add a layer"});
+    add.onclick = () => {
+      let n = 1;
+      while (sound.layers.some(layer => layer.id === "x" + n)) n++;
+      const layer = extraLayer("x" + n, {title: "Extra " + n});
+      sound.layers.push(layer);
+      mix.sounds[layerKey(sound, layer)] = {choice: "", volume: NEW_VOLUME, eq: flat(), role: "hit", title: layer.title, delay: 0};
+      add.before(layerRow(sound, layer));
+      save();
+    };
+    box.append(add);
+  }
+  return box;
+}
+
+async function start() {
+  try { (await store("getAll")).forEach(offer); } catch { $("fileNote").textContent = "This browser cannot keep your own files."; }
+  buildState();
+  document.title = $("title").textContent = DATA.title + ": sound mix board";
+  $("tool").append(...DATA.speeds.map(([name, factor]) => el("option", {value: factor, textContent: name})));
+  $("tool").parentElement.hidden = DATA.speeds.length < 2;
+  for (const group of DATA.groups)
+    $("groups").append(el("h2", {textContent: group.title}), el("div", {className: "grid"}, ...group.sounds.map(card)));
+  showFiles();
+
+  const rise = $("rise"), masterSlider = $("master"), masterDb = $("masterDb");
+  rise.checked = mix.rise;
+  rise.onchange = () => { mix.rise = rise.checked; save(); };
+  const tell = () => masterDb.textContent = mix.master <= 0 ? "mute" : signed(dbOf(mix.master)) + " dB";
+  masterSlider.value = mix.master; tell();
+  masterSlider.oninput = () => { mix.master = Number(masterSlider.value); if (master) master.gain.value = gainOf(mix.master); tell(); save(); };
+  const tourButton = $("tour");
+  tourButton.dataset.off = tourButton.textContent;
+  tourButton.hidden = !sounds.some(sound => sound.kind === "action");
+  tourButton.onclick = () => toggle("tour", tourButton, tour);
+  $("stop").onclick = $("panic").onclick = stopAll;
+  document.addEventListener("keydown", e => { if (e.key === "Escape") stopAll(); });
+  $("addFile").onchange = e => { addFiles([...e.target.files]); e.target.value = ""; };
+  $("open").onchange = e => {
+    const file = e.target.files[0];
+    if (file) file.text().then(openMix).catch(() => { $("copied").textContent = file.name + " is not a mix from this board."; });
+  };
+  $("copy").onclick = async () => {
+    const box = $("mixText"), note = $("copied");
+    try { await navigator.clipboard.writeText(box.value); note.textContent = "Copied. Your own sound files travel only with Save as file."; }
+    catch { box.select(); note.textContent = "Press Ctrl+C to copy the selected text."; }
+  };
+  $("save").onclick = () => {
+    const used = new Set(Object.values(mix.sounds).map(set => set.choice));
+    const files = Object.fromEntries([...own.values()].filter(file => used.has(file.key))
+      .map(file => [file.key, {name: file.name, source: file.source, takes: file.takes, data: base64(file.bytes)}]));
+    el("a", {href: URL.createObjectURL(new Blob([mixText(files)], {type: "application/json"})), download: "my_sound_mix.json"}).click();
+  };
+  $("reset").onclick = () => {
+    if (!confirm("Forget your choices and go back to the mix that is in the game?")) return;
+    try { localStorage.removeItem(KEY); } catch { }
+    location.reload();
+  };
+  if (read(EARLIER)) {
+    $("earlier").hidden = false;
+    $("useEarlier").onclick = () => { write(KEY, {...read(EARLIER), stamp: DATA.stamp}); localStorage.removeItem(EARLIER); location.reload(); };
+  }
+  $("gameSound").onclick = () => { audio().resume().then(sayWhetherHeard); };
+  $("gameTurn").onclick = () => $("game").classList.toggle("wide");
+  $("gameReload").onclick = () => { rows = null; Object.keys(game.beds).forEach(stopBed); $("gameFrame").contentWindow?.location.reload(); };
+  save();
+  if (DATA.game) {
+    $("game").hidden = $("liveTip").hidden = false;
+    $("game").classList.toggle("wide", !!DATA.wide);
+    startGame();
+  }
+}
+
+start();
 </script>
 </body>
 </html>
