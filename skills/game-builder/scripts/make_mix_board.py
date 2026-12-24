@@ -4,15 +4,19 @@
 WHAT:      sound engineering on real recordings only: rumble cut, a light hiss cut where asked, separate hits
            found and trimmed, faded, brought to one loudness. Nothing is synthesised. Writes one HTML file with the
            takes inside it; --sheet also writes pictures of every take (wave and spectrogram) to check by eye.
+           The page opens on the mix that is in the game (current_mix.json beside the config, written by
+           apply_mix.py) and offers the owner's own files (own/own.json beside it).
 TALKS TO:  the config you pass (recordings and cards, see assets/templates/recordings.py) and the page
            assets/templates/mix_board.html.
 EDIT HERE: the numbers below. Sounds, layers and choices go in your copy of recordings.py.
 
 usage: make_mix_board.py CONFIG.py [--out sound_mix_board.html] [--sheet DIR] [--template mix_board.html]
+       [--game build/soundlab/index.html] [--applied current_mix.json]
 needs: ffmpeg on PATH; pip install numpy scipy soundfile (and pillow for --sheet)
 """
 import argparse
 import base64
+import hashlib
 import importlib.util
 import io
 import json
@@ -85,18 +89,22 @@ def hits(samples, longest, apart):
     return found
 
 
+def looped(stretch):
+    """A stretch that goes round without a seam: its end fades into its beginning."""
+    fade = min(int(RATE * 0.8), len(stretch) // 3)
+    loop = stretch[:-fade].copy()
+    rise = np.sqrt(np.linspace(0, 1, fade))
+    loop[:fade] = stretch[:fade] * rise + stretch[-fade:] * rise[::-1]
+    gain = 10 ** (BED_LOUDNESS / 20) / max(np.sqrt(np.mean(loop ** 2)), 1e-6)
+    return loop * min(gain, 10 ** (CEILING / 20) / max(np.abs(loop).max(), 1e-6))
+
+
 def cut(samples, how):
     """The takes of one recording. `spans` are the stretches (seconds) to use: they keep spoken slates out."""
     spans = [samples[int(RATE * a):int(RATE * b)] for a, b in how.get("spans", [(0, len(samples) / RATE)])]
     mode, longest, count = how.get("mode", "hits"), how.get("long", 0.45), how.get("takes", TAKES)
     if mode == "bed":
-        stretch = spans[0]
-        fade = min(int(RATE * 0.8), len(stretch) // 3)
-        loop = stretch[:-fade].copy()
-        rise = np.sqrt(np.linspace(0, 1, fade))
-        loop[:fade] = stretch[:fade] * rise + stretch[-fade:] * rise[::-1]
-        gain = 10 ** (BED_LOUDNESS / 20) / max(np.sqrt(np.mean(loop ** 2)), 1e-6)
-        return [loop * min(gain, 10 ** (CEILING / 20) / max(np.abs(loop).max(), 1e-6))]
+        return [looped(spans[0])]
     fade_in, fade_out = how.get("fade", (0.002, 0.04))
     if mode == "whole":     # one take per stretch, from its first sound on
         takes = []
@@ -189,6 +197,58 @@ def config_from(path):
     return module
 
 
+def with_own_files(config, folder):
+    """SOURCES plus the owner's own files (own/own.json), cut where the board cut them."""
+    sources, listed = dict(config.SOURCES), folder / "own" / "own.json"
+    if listed.exists():
+        for key, entry in json.loads(listed.read_text(encoding="utf-8")).items():
+            sources[key] = (entry["label"], entry["source"], [f"own/{entry['file']}"], {"own": entry["takes"]})
+    return sources
+
+
+def takes_of(name, source, folder, loaded):
+    """The takes of one choice. `loaded` keeps every file that was read, for the next choice from it."""
+    _, _, files, how = source
+    found = []
+    for file in files:
+        path = folder / file
+        if not path.exists():
+            raise SystemExit(f"PROBLEM: {name}: no file {path}")
+        key = (path, how.get("highpass", RUMBLE), bool(how.get("clean")))
+        if key not in loaded:
+            samples = load(path, key[1])
+            loaded[key] = hush(samples) if key[2] else samples
+        if "own" in how:
+            found += [finish(loaded[key][int(RATE * a):int(RATE * b)]) for a, b in how["own"]]
+        else:
+            found += cut(loaded[key], how)
+    if not found:
+        raise SystemExit(f"PROBLEM: {name}: no takes found in {files}")
+    return found if "own" in how else spread(found, how.get("takes", TAKES))
+
+
+def start_from_applied(groups, applied):
+    """Puts the mix that is in the game on the cards, the owner's added layers included. Returns its stamp: a
+    browser that kept another mix is shown this one and offered its own."""
+    if not applied.exists():
+        return ""
+    raw = applied.read_bytes()
+    sounds = {sound["id"]: sound for group in groups for sound in group["sounds"]}
+    for key, own in json.loads(raw)["sounds"].items():
+        card, part = key.split(".", 1)
+        if card not in sounds:
+            continue
+        layers = sounds[card]["layers"]
+        layer = next((one for one in layers if one["id"] == part), None)
+        if layer is None:
+            layer = {"id": part, "title": own.get("title", "Extra"), "role": own.get("role", "hit"), "options": [],
+                     "extra": True}
+            layers.append(layer)
+        layer.update(choice="" if own["recording"] == "off" else own["recording"], volume=own["volume"],
+                     eq=own["eq_db"], delay=own.get("delay_ms", 0))
+    return hashlib.sha1(raw).hexdigest()[:12]
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("config", type=Path)
@@ -196,6 +256,8 @@ def main():
     ap.add_argument("--sheet", type=Path)
     ap.add_argument("--template", type=Path,
                     default=Path(__file__).resolve().parent.parent / "assets" / "templates" / "mix_board.html")
+    ap.add_argument("--game", help="web build of the game, relative to the page (else the config's GAME)")
+    ap.add_argument("--applied", type=Path, help="the mix in the game (else current_mix.json beside the config)")
     a = ap.parse_args()
 
     config = config_from(a.config)
@@ -213,28 +275,18 @@ def main():
     if unknown:
         raise SystemExit(f"PROBLEM: REWARDS names sounds that do not exist: {sorted(unknown)}")
 
+    folder = a.config.resolve().parent
     takes, options, loaded = {}, {}, {}
-    for name, (label, source, files, how) in config.SOURCES.items():
-        if name not in used:
-            continue
-        found = []
-        for file in files:
-            path = a.config.resolve().parent / file
-            if not path.exists():
-                raise SystemExit(f"PROBLEM: {name}: no file {path}")
-            key = (path, how.get("highpass", RUMBLE), bool(how.get("clean")))
-            if key not in loaded:
-                samples = load(path, key[1])
-                loaded[key] = hush(samples) if key[2] else samples
-            found += cut(loaded[key], how)
-        if not found:
-            raise SystemExit(f"PROBLEM: {name}: no takes found in {files}")
-        takes[name] = found = spread(found, how.get("takes", TAKES))
-        options[name] = {"label": label, "source": source, "takes": [ogg(take) for take in found]}
+    # Every recording is in the page, used by a card or not: the owner can send any of them to any layer.
+    for name, source in with_own_files(config, folder).items():
+        takes[name] = takes_of(name, source, folder, loaded)
+        options[name] = {"label": source[0], "source": source[1], "takes": [ogg(take) for take in takes[name]]}
 
+    stamp = start_from_applied(config.LAYOUT, a.applied or folder / "current_mix.json")
     data = {"title": config.TITLE, "options": options, "groups": config.LAYOUT, "rewards": rewards,
             "speeds": getattr(config, "SPEEDS", [["Normal", 1]]),
-            "timing": getattr(config, "TIMING", {"hold": 0.15, "tap": 0.07})}
+            "timing": getattr(config, "TIMING", {"hold": 0.15, "tap": 0.07}), "stamp": stamp,
+            "game": a.game or getattr(config, "GAME", None), "wide": getattr(config, "WIDE", False)}
     held = json.dumps(data, separators=(",", ":")).replace("</", "<\\/")     # or a label could end the script
     a.out.parent.mkdir(parents=True, exist_ok=True)
     a.out.write_text(a.template.read_text(encoding="utf-8").replace("/*DATA*/null", held), encoding="utf-8")

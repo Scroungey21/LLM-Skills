@@ -1,6 +1,6 @@
 ---
 name: mass-game-builder
-description: Guided, question-first game building. It asks what job to run, proposes answers, then loads only that path - build a game (Godot, Unity, Unreal, web) with game-builder's method, Roblox (Luau, Rojo), Minecraft modpacks (NeoForge), research and pitch ideas, spec a vision, polish, playtest, audit, remaster, remake or port, tune sounds by ear on a mix board, and rewrite game text in plain human words. Use for loose requests like "make me a game", "make a Minecraft modpack", "make a Roblox game", "help me figure out my game", "remake my game", "port it to Roblox", "unslop the text", or whenever the user wants to be walked through the choices. For a direct fix or build with an already clear brief in Godot, Unity or Unreal, game-builder is enough.
+description: Guided, question-first game building. It asks what job to run, proposes answers, then loads only that path - build a game (Godot, Unity, Unreal, web) with game-builder's method, Roblox (Luau, Rojo), Minecraft modpacks (NeoForge), research and pitch ideas, spec a vision, polish, playtest, audit, remaster, remake or port, tune sounds by ear in a sound lab with the live game beside the mixer, and rewrite game text in plain human words. Use for loose requests like "make me a game", "make a Minecraft modpack", "make a Roblox game", "help me figure out my game", "remake my game", "port it to Roblox", "unslop the text", or whenever the user wants to be walked through the choices. For a direct fix or build with an already clear brief in Godot, Unity or Unreal, game-builder is enough.
 ---
 
 # Mass Game Builder
@@ -36,7 +36,7 @@ Before doing work, confirm **what job** and **how involved** the user wants to b
 | Minecraft spikes, art direction pass, quality gate | `references/platform-minecraft.md` |
 | Review, QA, hardening, handover | `references/qa.md` |
 | Unslop the game's text, or any wording a player reads | `sub-skills/text-unslop.md` |
-| Choose or tune sounds by ear on a mix board | `references/sound-mixing.md`, `references/audio.md` |
+| Choose or tune sounds by ear (mix board and live game; own files, extra layers) | `references/sound-mixing.md`, `references/audio.md` |
 | Tools and toolchain | `references/toolchain.md`, then the one `tools-<engine>.md`; `references/tool-addendum.md`; `references/external-skills.md` only for third-party skills |
 
 Modules run only when the user picked them. You may suggest one, once, in one sentence, when it clearly helps. A module writes its results into `_project/` so documents never drift.
@@ -49,7 +49,7 @@ Most weak results are missing direction, not missing code. **Before** the matchi
 | Any model, texture, shader, light, colour | `references/art-direction.md`, `references/assets.md`. No house style: the user's look is the law |
 | Movement, animation, grabbing, carrying | `references/motion-and-interaction.md`, `references/clipping.md` |
 | HUD, menus, any screen, camera | `references/ui-and-camera.md` |
-| Any sound | `references/audio.md`, and `references/sound-mixing.md` when the user chooses by ear |
+| Any sound | `references/audio.md`, and `references/sound-mixing.md`: every game with sound gets the sound lab from its first playable slice |
 | Any words a player reads | `sub-skills/text-unslop.md` |
 | Calling something done | `references/qa.md`, `references/quality-gates.md`, `references/performance.md` |
 
@@ -68,7 +68,7 @@ These apply to every platform in spirit; engine-specific steps in them are for G
 | Godot, Unity, Unreal | `scripts/scaffold.py`, `check_project.py`, `gate_boot.sh`, `net_test.sh`; on Windows `gate.ps1`, `net_test.ps1` |
 | Roblox | `scripts/scaffold_roblox.py`, `check_roblox.py` |
 | Minecraft | listed in `references/platform-minecraft.md` |
-| Sound mix board, any platform | `scripts/make_mix_board.py` |
+| Sound lab, any platform: build the board, open it with the game, bake the saved mix | `scripts/make_mix_board.py`, `scripts/sound_lab.py`, `scripts/apply_mix.py` |
 | Keeping this skill current | `scripts/sync_from_game_builder.py` (`--check` first) |
 
 Without the engine available, produce the files, say which gates were not run, and give the exact commands.
