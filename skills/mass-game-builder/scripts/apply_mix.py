@@ -12,7 +12,8 @@ EDIT HERE: nothing for a new mix.
 usage: apply_mix.py CONFIG.py [MIX.json] --out DIR
        MIX.json is what the board's "Save as file" gives; without it, the mix applied last.
 
-mix_table.json: {"layers": {name: {files, loud, recorded, delay?}}, "extras": {layer: [added layers]}, "climbs": bool}
+mix_table.json: {"layers": {name: {files, loud, recorded, delay?}}, "extras": {layer: [added layers]}, "climbs": bool,
+            "settings": {key: value} of the whole game's sound (sound_space.gd)}
     loud     the level the layer is heard at, dB; play its file at  loud - recorded  dB of gain
     recorded the level the written takes are at
     delay    seconds an added layer waits after the sound it rides on
@@ -180,10 +181,11 @@ def main():
         (a.out / name).unlink(missing_ok=True)
         (a.out / f"{name}.import").unlink(missing_ok=True)
     table.write_text(json.dumps({"climbs": bool(mix.get("pitch_climbs_while_digging", False)), "extras": extras,
-                                 "layers": layers}, indent=1), encoding="utf-8", newline="\n")
+                                 "settings": mix.get("settings", {}), "layers": layers}, indent=1), encoding="utf-8", newline="\n")
     lines = ",\n".join(f"  {json.dumps(key)}: {json.dumps(value)}" for key, value in record.items())
     current.write_text(f'{{\n "max_volume": {master}, "pitch_climbs_while_digging": '
                        f'{json.dumps(bool(mix.get("pitch_climbs_while_digging", False)))},\n'
+                       f' "settings": {json.dumps(mix.get("settings", {}))},\n'
                        f' "sounds": {{\n{lines}\n }}\n}}\n', encoding="utf-8", newline="\n")
     size = sum((a.out / name).stat().st_size for name in kept)
     print(f"{len(layers)} layers, {len(kept)} files, {size / 1e6:.1f} MB in {a.out}")

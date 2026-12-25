@@ -9,6 +9,8 @@
   SOUND:     take -> 20 equaliser bands -> the layer's volume -> max volume -> limiter. One chain per layer.
   EQUALISER: 20 peaking (bell) biquads in series (Audio EQ Cookbook, Web Audio type "peaking"), Q 2.9, about half an
              octave apart at the frequencies in FREQS, each -12 to +12 dB. scripts/apply_mix.py bakes the same curve.
+  SETTINGS:  everything the game lists (sound_space.gd: surroundings, balancer, whole-game equaliser and effects,
+             every play rule, the game's own audio numbers). The running game sends the list; saved as "settings".
   TALKS TO:  scripts/make_mix_board.py fills in DATA; scripts/apply_mix.py reads the saved mix; scripts/sound_lab.py
              serves the page and the game; the game talks to it with postMessage (references/sound-mixing.md).
   EDIT HERE: how a loop behaves in work() and tour(), how a layer is rendered for the game in rendered(), how an
@@ -74,6 +76,15 @@
   aside.wide iframe { height: auto; width: 100%; aspect-ratio: 19 / 9; }
   aside.wide { width: clamp(420px, 48vw, 900px); }
   #gameTools .bar { margin-bottom: 6px; }
+  details { background: var(--card); border-radius: 10px; padding: 6px 10px; margin: 6px 0; }
+  summary { cursor: pointer; font-weight: 700; min-height: 30px; }
+  .count { color: var(--red); font-weight: 400; }
+  .set { display: grid; grid-template-columns: minmax(120px, 1fr) minmax(90px, 2fr) 84px 40px; gap: 8px; align-items: center; padding: 2px 0; }
+  .set[hidden], details[hidden] { display: none; }
+  .set input[type=checkbox] { justify-self: start; width: 22px; height: 22px; }
+  .set input[type=number] { width: 100%; box-sizing: border-box; font: inherit; }
+  .set.changed span { color: var(--red); font-weight: 700; }
+  #find { width: min(420px, 100%); padding: 8px; border-radius: 8px; border: 2px solid #b9a080; font: inherit; }
   aside button { padding: 4px 9px; min-height: 30px; }
   #gameNote { margin: 0; color: #d9c9f0; }
   #panic { display: none; position: fixed; right: 10px; bottom: 10px; z-index: 3; box-shadow: 0 3px 10px #000a; }
@@ -102,6 +113,12 @@
   <p class="tip">For each layer, choose any recording (or your own file), set its volume, and open EQ to shape it from bass (31 Hz) to treble (18 kHz). "Send to…" copies or swaps a sound between two layers. "+ Add a layer" plays one more sound with a card. "Off" silences a layer.</p>
   <p class="tip" id="liveTip" hidden>Play the game beside the mixer. It plays its own sounds, and every change you make here goes into it at once. "New game" starts it over.</p>
   <p class="tip" id="earlier" hidden>This page now shows the mix that is in the game. Your earlier choices in this browser are kept. <button id="useEarlier">Use my earlier choices</button></p>
+  <section id="settingsPart" hidden>
+    <h2>The whole game: surroundings, balance, equaliser, effects and play rules</h2>
+    <p class="tip">Every number that shapes the sound is here. A changed one is marked; ↺ puts it back. The three switches in the first box turn a whole system off. <strong id="where"></strong></p>
+    <p><input id="find" type="search" placeholder="Find: cavern, stone, balance, dig soil, gap" aria-label="Find a setting"> <button id="settingsReset">All of these back to default</button></p>
+    <div id="settings"></div>
+  </section>
   <h2>Your sound files</h2>
   <p class="tip">MP3, OGG, WAV, M4A or FLAC. A file you add appears in every list. Use only sounds you may publish with the game.</p>
   <p><label class="pick">Add my own sound file<input id="addFile" type="file" accept="audio/*" multiple></label> <span id="fileNote" style="color:#fff"></span></p>
@@ -154,7 +171,8 @@ const kept = read(KEY);
 const before = kept && kept.stamp === DATA.stamp ? kept : null;
 const earlier = before ? null : kept;
 if (earlier) write(EARLIER, earlier);
-const mix = {stamp: DATA.stamp, master: before?.master ?? DATA.master, rise: before ? !!before.rise : DATA.rise, sounds: {}};
+const mix = {stamp: DATA.stamp, master: before?.master ?? DATA.master, rise: before ? !!before.rise : DATA.rise,
+  settings: {...(before?.settings ?? DATA.settings)}, sounds: {}};
 
 function extraLayer(id, set) {
   return {id, title: set.title || "Extra", role: set.role || "hit", options: [], choice: "", volume: NEW_VOLUME, eq: [], extra: true};
@@ -471,6 +489,9 @@ const ask = message => $("gameFrame").contentWindow.postMessage(JSON.stringify(m
 // Every mix that is not as the game has it is rendered and sent.
 async function sendChanges() {
   if (!rows) return;
+  // The settings first: they put every play rule anew, and the climb then has its say.
+  const settings = JSON.stringify(mix.settings);
+  if (settings !== inGameSettings) { inGameSettings = settings; ask({ask: "settings", values: mix.settings}); }
   ask({ask: "climb", on: mix.rise});
   for (const [name, {sound, layers}] of Object.entries(mixes((sound, layer) => mix.sounds[layerKey(sound, layer)]))) {
     const text = textOf(mix.master, layers);
@@ -481,7 +502,7 @@ async function sendChanges() {
     ask({ask: "layers", mix: name, layers: [made[0], ...made.slice(1).filter(layer => layer.takes.length)]});
   }
 }
-let waiting;
+let waiting, inGameSettings;
 const sync = () => { clearTimeout(waiting); waiting = setTimeout(sendChanges, 150); };
 function startGame() {
   const frame = $("gameFrame"), note = words => { $("gameNote").textContent = words; };
@@ -499,14 +520,80 @@ function startGame() {
 
 // The game says it is up: its sound table, and the test buttons it offers ({label, ask, ...}).
 addEventListener("message", e => {
-  if (e.source !== $("gameFrame").contentWindow || e.origin !== location.origin || e.data?.soundlab !== "table") return;
+  if (e.source !== $("gameFrame").contentWindow || e.origin !== location.origin) return;
+  if (e.data?.soundlab === "here") $("where").textContent = "You are now in: " + e.data.type + ", " + e.data.family + " around.";
+  if (e.data?.soundlab !== "table") return;
   rows = e.data.rows;
+  inGameSettings = null;
+  if (e.data.schema?.length) showSettings(e.data.schema);
   inGame = {...built};
   $("gameActions").replaceChildren(...(e.data.actions || []).map(action => el("button", {textContent: action.label, onclick: () => ask(action)})));
   $("gameEvent").replaceChildren(...Object.keys(rows).sort().map(name => el("option", {value: name, textContent: name.replaceAll("_", " ")})));
   $("gameTools").hidden = false;
   sync();
 });
+// ---------- the whole game: every setting the game lists ----------
+
+// A row: [key, label, least, most, step, default]. A default of true or false makes a switch.
+let settingGroups = [], shownSchema = "";
+
+function settingRow([key, label, least, most, step, usual]) {
+  const isSwitch = typeof usual === "boolean", value = mix.settings[key] ?? usual;
+  const line = el("div", {className: "set"});
+  line.dataset.key = key;
+  const input = el("input", isSwitch ? {type: "checkbox", checked: value, ariaLabel: label}
+    : {type: "range", min: least, max: most, step, value, ariaLabel: label});
+  const number = isSwitch ? el("i") : el("input", {type: "number", min: least, max: most, step, value, ariaLabel: label + ", value"});
+  const back = el("button", {textContent: "↺", title: "Back to default", ariaLabel: label + ": back to default"});
+  const show = now => { if (isSwitch) input.checked = now; else input.value = number.value = now; };
+  const keep = now => {
+    if (isSwitch ? now === usual : Math.abs(now - usual) < 1e-6) delete mix.settings[key]; else mix.settings[key] = now;
+    line.classList.toggle("changed", key in mix.settings);
+    countChanged();
+    save();
+  };
+  input.oninput = () => { const now = isSwitch ? input.checked : Number(input.value); if (!isSwitch) number.value = now; keep(now); };
+  number.onchange = () => { const now = Math.max(least, Math.min(most, Number(number.value))); show(now); keep(now); };
+  back.onclick = () => { show(usual); keep(usual); };
+  line.classList.toggle("changed", key in mix.settings);
+  line.append(el("span", {textContent: label}), input, number, back);
+  return line;
+}
+
+function countChanged() {
+  for (const {box, group} of settingGroups) {
+    const n = group.rows.filter(([key]) => key in mix.settings).length;
+    box.querySelector(".count").textContent = n ? "(" + n + " changed)" : "";
+  }
+}
+
+// The rows of a group are made when it is first opened.
+function showSettings(schema = []) {
+  if (JSON.stringify(schema) === shownSchema) return;
+  shownSchema = JSON.stringify(schema);
+  settingGroups = schema.map(group => {
+    const box = el("details", {}, el("summary", {}, group.title + " ", el("span", {className: "count"})));
+    const fill = () => { if (box.children.length === 1) group.rows.forEach(row => box.append(settingRow(row))); };
+    box.ontoggle = () => { if (box.open) fill(); };
+    return {box, group, fill};
+  });
+  if (settingGroups.length) { settingGroups[0].fill(); settingGroups[0].box.open = true; }
+  $("settings").replaceChildren(...settingGroups.map(one => one.box));
+  $("settingsPart").hidden = !settingGroups.length;
+  countChanged();
+}
+
+function findSettings() {
+  const words = $("find").value.toLowerCase().split(/\s+/).filter(Boolean);
+  settingGroups.forEach(({box, group, fill}, i) => {
+    const hits = new Set(group.rows.filter(([, label]) => words.every(word => (group.title + " " + label).toLowerCase().includes(word))).map(row => row[0]));
+    box.hidden = !hits.size;
+    if (words.length && hits.size) fill();
+    box.open = words.length ? hits.size > 0 : i === 0;
+    box.querySelectorAll(".set").forEach(line => { line.hidden = !hits.has(line.dataset.key); });
+  });
+}
+
 // ---------- the mix as text ----------
 
 function mixObject() {
@@ -523,6 +610,7 @@ function mixText(files) {
   return ["{",
     ` "max_volume": ${mix.master}, "max_volume_db": ${dbOf(mix.master)},`,
     ` "pitch_climbs_while_digging": ${mix.rise},`,
+    ` "settings": ${JSON.stringify(mix.settings)},`,
     ` "eq_design": ${JSON.stringify(EQ_NOTE)},`,
     ` "eq_hz": ${JSON.stringify(FREQS)},`,
     ...(files ? [` "files": ${JSON.stringify(files)},`] : []),
@@ -547,7 +635,8 @@ async function openMix(text) {
   if (!given.sounds) throw new Error("not a mix");
   for (const [key, file] of Object.entries(given.files || {}))
     await store("put", {key, name: file.name, bytes: bytesOf(file.data).buffer, split: file.takes.length > 1, source: file.source || "", takes: file.takes});
-  const made = {stamp: DATA.stamp, master: given.max_volume ?? 80, rise: !!given.pitch_climbs_while_digging, sounds: {}};
+  const made = {stamp: DATA.stamp, master: given.max_volume ?? 80, rise: !!given.pitch_climbs_while_digging,
+    settings: given.settings || {}, sounds: {}};
   for (const [key, set] of Object.entries(given.sounds)) {
     made.sounds[key] = {choice: set.recording === "off" ? "" : set.recording, volume: set.volume, eq: set.eq_db};
     if (set.role) Object.assign(made.sounds[key], {role: set.role, title: set.title, delay: set.delay_ms || 0});
@@ -838,6 +927,17 @@ async function start() {
   for (const group of DATA.groups)
     $("groups").append(el("h2", {textContent: group.title}), el("div", {className: "grid"}, ...group.sounds.map(card)));
   showFiles();
+  showSettings(DATA.schema);
+  $("find").oninput = findSettings;
+  $("settingsReset").onclick = () => {
+    if (!confirm("Put every setting of this part back to its default?")) return;
+    mix.settings = {};
+    const groups = settingGroups.map(one => one.group);
+    shownSchema = "";
+    showSettings(groups);
+    $("find").value = "";
+    save();
+  };
 
   const rise = $("rise"), masterSlider = $("master"), masterDb = $("masterDb");
   rise.checked = mix.rise;
