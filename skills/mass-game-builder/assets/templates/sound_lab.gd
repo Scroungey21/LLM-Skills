@@ -1,7 +1,8 @@
 # sound_lab.gd - The game's side of the sound lab: does what the mixer page beside it asks for.
 # WHAT:      only in the web build with the custom feature "soundlab". The game plays its own sounds; the page sends
-#            each changed mix, and can start the game over, play any event and press the test buttons in ACTIONS.
-# TALKS TO:  mix_board.html (messages both ways), the sound player (ROWS, replace, climbs), the Events autoload
+#            each changed mix and the settings, and can start the game over, play any event and press the test buttons
+#            in ACTIONS. The page gets the sound table, the list of settings and the kind of place the player is in.
+# TALKS TO:  mix_board.html (messages both ways), the sound player (ROWS, replace, climbs, space), the Events autoload
 #            (signal sound), the game's restart. ROWS must be a var: replace() changes a row, and a const is read-only.
 # ADD IT:    where the game starts:  if OS.has_feature("soundlab"): var lab := preload(".../sound_lab.gd").new();
 #            lab.player = <the sound player>; add_child(lab)
@@ -12,15 +13,26 @@ extends Node
 ## Examples: {label = "+100,000 coins", ask = "coins"}, {label = "Stone", ask = "ground", sound = "dig_stone"}.
 const ACTIONS: Array[Dictionary] = []
 
-var player: Node                   # the sound player: var ROWS, replace(mix, layers), var climbs
+var player: Node                   # the sound player: var ROWS, replace(mix, layers), var climbs, var space
 var _heard: JavaScriptObject       # kept: without it the page's messages stop arriving
+var _shown := {}                   # the place last told to the page
 
 
 func _ready() -> void:
 	_heard = JavaScriptBridge.create_callback(_on_message)
 	JavaScriptBridge.get_interface("window").addEventListener("message", _heard)
-	JavaScriptBridge.eval("parent.postMessage(%s, location.origin)"
-			% JSON.stringify({soundlab = "table", rows = player.ROWS, actions = ACTIONS}))
+	_tell({soundlab = "table", rows = player.ROWS, actions = ACTIONS, schema = player.space.schema()})
+
+
+# The page hears where the player is, for tuning the surroundings.
+func _process(_delta: float) -> void:
+	if player.space.here != _shown:
+		_shown = player.space.here.duplicate()
+		_tell({soundlab = "here", type = _shown.type, family = _shown.family})
+
+
+func _tell(message: Dictionary) -> void:
+	JavaScriptBridge.eval("parent.postMessage(%s, location.origin)" % JSON.stringify(message))
 
 
 func _on_message(arguments: Array) -> void:
@@ -38,6 +50,8 @@ func answer(asked: Dictionary) -> void:
 	match asked.get("ask"):
 		"layers":
 			player.replace(StringName(asked.mix), asked.layers.map(_layer))
+		"settings":
+			player.space.apply(asked.values)
 		"climb":
 			player.climbs = asked.on
 		"play":

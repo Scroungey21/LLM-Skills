@@ -3,13 +3,18 @@
 Every game with sound gets one, from its first playable slice. It is the mix board and, beside it, the game itself.
 `audio.md` still rules the sources and the licences. An agent cannot hear, so the choice belongs to the owner.
 
+**The rule of full control.** The mixer gives the developer full, separate control over every audio number and
+switch of the game, including the ones that only this game has. Each sound, each system and each rule is tunable on
+its own. A number that the code keeps to itself is a fault: give it a row (section 4).
+
 ## Contents
 1. What it does
 2. Build it
 3. The game beside the mixer
-4. How each take is engineered
-5. After the owner picks
-6. The owner's own files
+4. The whole game's sound: surroundings, balance, effects
+5. How each take is engineered
+6. After the owner picks
+7. The owner's own files
 
 ## 1. What it does
 One HTML page with every take inside it, so the mixer opens from disk on a PC or a phone and loads nothing.
@@ -21,7 +26,8 @@ One HTML page with every take inside it, so the mixer opens from disk on a PC or
 - **Own files** (MP3, OGG, WAV, M4A, FLAC) join every list, cut into takes in the page.
 - Loops that behave like the game, and a tour through the materials.
 - **The game on the right** (`GAME` in the config): the real game, playing its own sounds. Every change on the board goes into it at once, with a "New game" button and test buttons, so a sound is judged exactly as players will hear it.
-- "Save as file" keeps the whole mix, own files included. "Open a mix file" brings it back.
+- **The whole game** (section 4): every setting the game lists, in groups, with a search box. A changed value is marked and can be put back.
+- "Save as file" keeps the whole mix, settings and own files included. "Open a mix file" brings it back.
 
 ## 2. Build it
 1. Copy `assets/templates/recordings.py` into the project and replace the example rows: each recording with its author, page and licence, then the cards and their choices. Add what the game plays now as one of the choices, so that the owner can compare.
@@ -34,7 +40,7 @@ python scripts/sound_lab.py sound_mix_board.html --game build/soundlab
 ```
 
 4. Read the `WARNING:` lines (a layer with fewer than four choices), then the pictures in `sound_takes/`: a silent, cut-off, doubled or spoken take shows in its wave and spectrogram.
-5. Press a loop, move a slider, play the game panel and save the mix once yourself before you hand it over. Check in the game's frame that a changed layer is the one that plays (section 3). Say that you have not heard it.
+5. Press a loop, move a slider, play the game panel and save the mix once yourself before you hand it over. Check in the game's frame that a changed layer is the one that plays (section 3), and that each group of settings changes what the game does. Say that you have not heard it.
 6. Give the owner a one-click launcher for step 3 (a `.bat` or `.command` file in the project).
 
 ## 3. The game beside the mixer
@@ -44,14 +50,16 @@ the owner would judge the browser's mix, not the game's, and could not hear an e
 Add a build flag (Godot: an export preset with the custom feature `soundlab`; web games: `?soundlab` in the address).
 
 Game to page, `parent.postMessage(message, location.origin)`, once at start:
-`{soundlab: "table", rows, actions}`. `rows` is event name → row. `actions` are the test buttons, each
-`{label, ask, ...}`.
+`{soundlab: "table", rows, actions, schema}`. `rows` is event name → row. `actions` are the test buttons, each
+`{label, ask, ...}`. `schema` is every setting (section 4): `[{title, rows: [[key, label, least, most, step, default]]}]`.
+Later, when the kind of place changes: `{soundlab: "here", type, family}`.
 
 Page to game, a JSON string (check the origin):
 
 | Message | The game does |
 |---|---|
 | `{ask: "layers", mix, layers: [{takes: [base64], db, loops, delay}]}` | swaps in this layer's takes (16-bit mono 44.1 kHz) and level, its added layers after it |
+| `{ask: "settings", values}` | takes all the changed settings at once (`space.apply`) |
 | `{ask: "climb", on}` | pitch rises along a run, or not |
 | `{ask: "play", event}` | fires the event through its own sound path (a bed: the page repeats the call) |
 | `{ask: "new"}` | starts the game over |
@@ -98,7 +106,49 @@ length of the buffer the game plays (wrap `AudioBufferSourceNode.prototype.start
 
 **Godot import:** WAV files import as Quite OK Audio by default, which adds hiss that a phone speaker makes plain.
 Set `compress/mode=0` on every game sound, and `[importer_defaults] wav={"compress/mode": 0}` in `project.godot`.
-## 4. How each take is engineered
+## 4. The whole game's sound: surroundings, balance, effects
+Copy `assets/templates/sound_space.gd` (Godot; other engines follow the same list). The board shows whatever
+`schema()` lists, so a new setting needs no change to the page.
+
+| Part | What the developer controls |
+|---|---|
+| Effects over everything | a 21-band equaliser, filters, distortion, chorus, phaser, delay, reverb, stereo, compressor, limiter, volume |
+| Loudness balancer | turns loud sounds down towards the game's usual loudness; raising quiet ones starts at 0, so a tuned mix stays |
+| Surroundings | the kind of place (open, tunnel, cave, cavern, room, water) sets reverb and echo; what the walls are made of and how deep it is change them |
+| Walls and distance | rock between muffles and turns down; far sounds turn down |
+| Each sound | how much it takes the surroundings, its level, the balancer, and every play rule of its row |
+| This game only | `GAME_SETTINGS`: every other audio number the game has |
+
+Each of the three systems has its own off switch. Wire it in the sound player:
+
+```gdscript
+# In _ready:  space = preload("sound_space.gd").new(self)
+#             space.listener = func() -> Vector2: return player.position
+#             space.ray = _look          # (from, way, reach) -> {distance, family, sky}
+#             space.apply(saved_settings)    # mix_table.json "settings"
+var way := space.route(event, spot)            # spot: where it happens, null = at the listener
+voice.bus = way.dry
+voice.volume_db = layer.loud - layer.recorded + space.level(event, layer, voice.stream) + way.level_db
+voice.play()
+if way.wet != &"":                             # a second player sends the same take to the place's reverb
+	twin.bus = way.wet
+	twin.stream = voice.stream
+	twin.pitch_scale = voice.pitch_scale
+	twin.volume_db = voice.volume_db + way.send_db
+	twin.play()
+```
+
+- Give every sound that happens away from the listener its `spot`, or the walls cannot muffle it.
+- `ray` works on a tile grid or with physics raycasts, in 2D or 3D. Return `sky` true when a ray leaves into the open.
+- Godot web builds play sounds as samples by default, which skips every bus effect. Set
+  `audio/general/default_playback_type.web=0` and check the frame rate on a weak device.
+- `ROWS` and each row must be writable (`duplicate()` a const), because the settings write into them.
+- Menu sounds take no surroundings (`SCREEN_SOUNDS`).
+- **Test it without ears:** play one sound in a tunnel, a cave and a cavern, record the `Game` bus with an
+  `AudioEffectCapture`, and compare the level over time. The tail must grow with the space, and stop with the
+  switch off.
+
+## 5. How each take is engineered
 Recordings only. The scripts never generate a sound.
 | Step | Value |
 |---|---|
@@ -109,7 +159,7 @@ Recordings only. The scripts never generate a sound.
 | Edges | 2 ms in, 40 ms out, or `fade=` |
 | Level | the loudest 30 ms of a hit at -17 dB, a looped bed at -26 dB, no sample above -1.5 dB |
 
-## 5. After the owner picks
+## 6. After the owner picks
 1. The saved file is the specification. Bake it:
 
 ```
@@ -123,5 +173,5 @@ It writes the game's files with the board's chain in the same order (take, equal
 4. **Never change a value the owner tuned** unless they ask. A new recording starts flat.
 5. Log the choice in `DECISIONS.md`, add the `CREDITS.md` rows, and ask the owner to listen once on the target device's own speaker.
 
-## 6. The owner's own files
+## 7. The owner's own files
 The owner may add anything they hold. Before release, every one that the game uses needs a source and a licence in `CREDITS.md`; the board has a field for it. Say so once, plainly, when a file has none.

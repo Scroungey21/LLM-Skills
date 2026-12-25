@@ -289,7 +289,10 @@ def main():
             "speeds": getattr(config, "SPEEDS", [["Normal", 1]]),
             "timing": getattr(config, "TIMING", {"hold": 0.15, "tap": 0.07}), "stamp": stamp,
             "game": a.game or getattr(config, "GAME", None), "wide": getattr(config, "WIDE", False),
-            "master": applied.get("max_volume", 80), "rise": applied.get("pitch_climbs_while_digging", False)}
+            "master": applied.get("max_volume", 80), "rise": applied.get("pitch_climbs_while_digging", False),
+            "settings": applied.get("settings", {}),
+            # Optional: a JSON file with the game's list of settings, so the board shows them without the game.
+            "schema": json.loads((folder / config.SCHEMA).read_text(encoding="utf-8")) if hasattr(config, "SCHEMA") else []}
     held = json.dumps(data, separators=(",", ":")).replace("</", "<\\/")     # or a label could end the script
     a.out.parent.mkdir(parents=True, exist_ok=True)
     a.out.write_text(a.template.read_text(encoding="utf-8").replace("/*DATA*/null", held), encoding="utf-8")

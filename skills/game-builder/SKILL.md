@@ -154,13 +154,14 @@ Show the user a short status after each phase (what works, what you decided, any
 8. **Edge cases first-class.** Write down what a clumsy, hostile or unlucky player can do, then handle it.
 9. **Evidence over claims.** "Done" means gates passed and the game was seen running. A parse check is not a run.
 10. **Sound is chosen by ear.** Every game with sound has a sound lab: each event and layer on the mix board, the game playing beside it. A new event gets its card in the same change. A value the owner tuned stays.
+    The mixer gives full, separate control over every audio number and switch, the game's own included: the effects over everything, the loudness balancer, reverb and echo from the surroundings, and each sound's play rules (`assets/templates/sound_space.gd`).
 11. **Host-authoritative multiplayer.** Use `network/net.gd` in a new Godot project or the existing authority boundary in another engine. Validate commands and defer presentation to clients.
 
 ## Tools and scripts
 - `scripts/scaffold.py` creates the folder tree, docs and agents for any engine; for Godot also autoloads, a booting main menu, and (if networked) the tested `net.gd` and smoke test.
 - `scripts/check_project.py <project>` enforces headers, documented folders, the credits ledger (and the autoload cap for Godot); it flags levels built by script and warns about very long files and functions. Auto-detects Godot, Unity, Unreal.
 - `scripts/gate_boot.sh <project>` = G1 and `scripts/net_test.sh <project>` = G4 (Godot only; Unity/Unreal commands are in their tools files). Set `GODOT=/path/to/godot` if it is not on PATH.
-- The sound lab, any engine (`references/sound-mixing.md`): `scripts/make_mix_board.py recordings.py` builds the mix board from real recordings, `scripts/sound_lab.py` opens it with the game beside it (the game plays its own sounds and takes each change live; Godot side: `assets/templates/sound_lab.gd`), `scripts/apply_mix.py` bakes the saved mix into the game. Example config `assets/templates/recordings.py`, page `assets/templates/mix_board.html`.
+- The sound lab, any engine (`references/sound-mixing.md`): `scripts/make_mix_board.py recordings.py` builds the mix board from real recordings, `scripts/sound_lab.py` opens it with the game beside it (the game plays its own sounds and takes each change live; Godot side: `assets/templates/sound_lab.gd`, and `assets/templates/sound_space.gd` for surroundings, loudness balance, whole-game effects and every setting), `scripts/apply_mix.py` bakes the saved mix into the game. Example config `assets/templates/recordings.py`, page `assets/templates/mix_board.html`.
 - Templates in `assets/templates/`: project docs, `net_enet.gd`, `net_smoke.gd`, `events.gd`, `state.gd`, `fit_words.gd` (words that fit their boxes), `toon.gdshader` (optional example, not auto-copied).
 - When an engine is unavailable, keep implementing and testing independent parts. Name every unverified gate and the shortest way to exercise it in the intended runtime.
 
@@ -172,7 +173,7 @@ Show the user a short status after each phase (what works, what you decided, any
 | `references/networking.md` | Any game with more than one player |
 | `references/motion-and-interaction.md` | Movement clocks, animation, manipulation, tool contact, spatial inventory and temporal QA |
 | `references/audio.md` | Audio events, acoustic simulation, routing and listening tests |
-| `references/sound-mixing.md` | Any game with sound: the mix board, the live game beside it, the owner's own files |
+| `references/sound-mixing.md` | Any game with sound: the mix board, the live game beside it, surroundings and balance, full control of every audio setting, the owner's own files |
 | `sub-skills/text-unslop.md` | "Unslop the text", or any player-facing wording |
 | `references/art-direction.md` | Original art direction and visual calibration |
 | `references/quality-gates.md` | Expanded production gates (not quick gate numbering) |
