@@ -38,10 +38,18 @@ The owner selected the combined treatment from the three first-second studies. U
 
 Keep the established Cut A character drawings and the WebGL finish. The narrator selection and release workflow are unchanged. Use the [checks](../../references/animated-comedy-qa.md) and [experiment record](../../references/animated-comedy-research.md) when reviewing a new cut. The combination is an editorial choice. Its effect on retention is still unmeasured.
 
+## Direction bar (owner, 2026-12-26)
+
+- Aim for the best direction available on YouTube. Every camera position and every set piece has a stated reason. Cut the ones that do not.
+- Reach the point as fast as possible. The first line and the first frame carry the problem.
+- Scripts sound like a person telling a story: plain rhythm, natural speech, events nobody can call in advance. Now and then make a fully random episode where the next move cannot be predicted.
+- Rarely, hide a cameo or an Easter egg in the background or as a passer-by, including edgy ones. Draw original parody types in the Cut A language. Do not trace real people's likenesses or someone else's characters.
+- Keep captions off signs, faces and hero props. Check one frame per caption line before release.
+
 ## Continuity and releases
 
 Use the approved Cut A drawing language. Preserve reusable cast, wardrobe layers, expressions, accessories, performance sequences, rigs, environments and material versions. Evaluate their fit before reuse. A fresh visual approach is a demo until chosen. No new default art style based on a technical experiment.
 
-The standing production plan is one Short each day and one longer story a week, prepared on weekends where feasible. Update the schedule only on an owner instruction. A weekly retrospective compares like formats at the same age. Do not infer a universal upload hour from a small sample.
+The standing production plan, from owner instruction on 2026-12-26, is two Shorts each day and one longer story a week, prepared on weekends where feasible. The first daily Short comes from the unpublished GPT-6.3 Astra cuts while unique scripts remain. The second is made in Claude Code. Do not reupload a script that is already on the channel. Update the schedule only on an owner instruction. A weekly retrospective compares like formats at the same age. Do not infer a universal upload hour from a small sample.
 
 Keep upload operations separate. Use the configured release workflow when requested. Offer multiple title choices per video and let the owner select variants of metadata and covers where these differ. Respect prior approvals for the named cuts. A screening file carries no release approval. Preserve the channel name and handle unless expressly changed. Disclose actual placements accurately. Never promise ad eligibility, outcomes or sponsorships.
