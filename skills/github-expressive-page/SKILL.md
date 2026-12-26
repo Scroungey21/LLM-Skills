@@ -1,6 +1,6 @@
 ---
 name: github-expressive-page
-description: Build or rebuild a GitHub repository page (README, screenshots, demo GIFs, About text, topics, social preview, legal note) that is clear, good-looking and written in plain human language. Covers games, game mods, patches and launchers, desktop apps, CLI and developer tools, libraries, reverse-engineering and preservation tools, web apps, data projects, and AI skill or prompt repos. Use whenever the user wants a README, a "good looking" or "intuitive" repo page, screenshots or GIFs for a repo, a repo made public, or says the README feels generic or AI-written. Also use to publish a new project to GitHub with a proper page.
+description: Build or rebuild a GitHub repository page (README, screenshots, demo GIFs, About text, topics, social preview, legal note) that is clear, good-looking and written in plain human language (rules based on ASD-STE100 Simplified Technical English). Covers games, game mods, patches and launchers, desktop apps, CLI and developer tools, libraries, reverse-engineering and preservation tools, web apps, data projects, and AI skill or prompt repos. Use whenever the user wants a README, a "good looking" or "intuitive" repo page, screenshots or GIFs for a repo, a repo made public, or says the README feels generic or AI-written. Also use to publish a new project to GitHub with a proper page.
 ---
 
 # GitHub repo page
@@ -12,7 +12,7 @@ The method: understand the project by running it, pick the layout for its type, 
 ## 0. Ground rules
 
 - **Run the thing.** Screenshots, GIFs and claims come from the real project. Never mock up a UI, invent numbers, or describe a feature you did not see working. If a part is unfinished, the page says so.
-- **Plain writing.** No marketing voice. Read `references/writing.md` before drafting and run `scripts/lint_readme.py` after.
+- **Plain writing.** No marketing voice. Every line a visitor reads follows `references/writing.md` (plain English from ASD-STE100, with the owner's conditions on top). Read it before drafting and run `scripts/lint_readme.py` after.
 - **Do not publish what is not the user's to publish.** Third-party art, game assets, keys, personal paths, usernames. Check before the first commit (section 6).
 - **Visibility is the user's call.** Create the repo private unless they said public. Say how to flip it. Pushing to an existing public repo needs their explicit ask.
 
@@ -59,7 +59,9 @@ Details and scripts in `references/media.md`. Short version:
 
 ## 4. Write the copy
 
-- Short sentences with a real subject. Names of real files, flags, versions, numbers with their context.
+- Clear first, then short, in the active voice. Merge two sentences into one when it still reads well, up to 20 words for an instruction and 25 for a description.
+- A real subject in each sentence. Names of real files, flags, versions, numbers with their context. One name for one thing.
+- No semicolons, no two-word verbs, no words that claim quality. Keep every hedge and condition.
 - Admit limits. "Phase 1 is read-only" beats a long feature list that is half unbuilt.
 - Say what the thing does to the user's disk and how to undo it, for anything that patches or installs.
 - Headings in sentence case, no emoji headings, no badge wall (0 to 4 badges, each answers a question).
@@ -87,7 +89,7 @@ Run all of these and read the output yourself:
 
 ## 7. Check, then ship
 
-1. `python scripts/lint_readme.py README.md` â†’ fix every ERROR, read every WARN.
+1. `python scripts/lint_readme.py README.md`, then fix every ERROR, read every WARN. Run it on each page in `docs/` too. It cannot see passive voice, vague words or lost facts, so read the text yourself.
 2. Render check: open the repo page (or `gh repo view --web`) and look at the first screen at normal width and on a phone width. Confirm images load, GIFs play, links resolve.
 3. Re-read as the stranger: can they say what it is, see it, and run it in 60 seconds?
 4. Create the repo (`gh repo create <name> --private --source . --push` or push to the named one), set About/topics, report the URL and the list of things the user must still do by hand (social preview, going public, license choice).
@@ -95,8 +97,8 @@ Run all of these and read the output yourself:
 ## Files
 
 - `references/playbooks.md`: section orders per type, repo settings, legal wording, what strong repos do.
-- `references/writing.md`: plain-writing rules, slop tells, banned phrases, before/after examples.
+- `references/writing.md`: the owner's conditions, the STE rules, slop tells, banned phrases, before/after examples.
 - `references/media.md`: screenshot and GIF production, size budgets, Windows capture workflow.
 - `scripts/window_capture.py`: find a window by title, click, move, screenshot, record frames (Windows, Python + Pillow).
 - `scripts/frames_to_gif.py`: crop and scale a frame folder into an optimised GIF with ffmpeg, and report size.
-- `scripts/lint_readme.py`: banned phrases, emoji headings, missing alt text, missing image files, oversized media, first-screen check.
+- `scripts/lint_readme.py`: banned phrases, semicolons, long sentences and paragraphs, emoji headings, missing alt text, missing image files, oversized media, first-screen check. Code blocks are skipped.

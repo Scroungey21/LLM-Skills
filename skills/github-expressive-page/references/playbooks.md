@@ -44,7 +44,7 @@ Media: a launcher or patcher wants one cropped window shot plus one GIF of the c
 Observed practice: no assets in the repo and say so; requires your own copy up front; verify with hashes instead of redistributing; trademark line naming the rights holder; "not endorsed by" for forks.
 
 Plain wording (adapt):
-> This is an unofficial, non-commercial fan project. It is not made by, affiliated with, or endorsed by <Publisher>. <Game> and related names are trademarks of <Owner>. This repo contains no game files or art; you need your own legitimate copy. The code here is <License>.
+> This is an unofficial, non-commercial fan project. It is not made by, affiliated with, or endorsed by <Publisher>. <Game> and related names are trademarks of <Owner>. This repo contains no game files or art, so you need your own legitimate copy. The code here is <License>.
 
 A disclaimer does not remove takedown risk. Keep game files, extracted assets, keys and rips out of the repo and out of release zips. Say whether the tool changes game files in place, whether it keeps a backup, and how to undo.
 

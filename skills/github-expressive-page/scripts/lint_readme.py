@@ -1,8 +1,9 @@
-"""Lint a README for slop phrases and broken media.
+"""Lint a README for slop phrases, hard-to-read sentences and broken media.
 
     python lint_readme.py README.md
 
 Exit 1 if there is any ERROR. WARN lines need a human read.
+Code blocks, inline code, link targets and HTML tags are not read as prose.
 """
 import os
 import re
@@ -22,18 +23,84 @@ IMG = re.compile(r"!\[([^\]]*)\]\(([^)\s]+)")
 HTML_IMG = re.compile(r"<img\b[^>]*>", re.I)
 MAX_GIF_MB = 10
 WARN_IMG_MB = 1.5
+MAX_WORDS_STEP = 20       # a numbered step is an instruction
+MAX_WORDS_TEXT = 25       # anything else is a description
+MAX_SENTENCES = 6         # in one paragraph
+
+
+def without_code(text):
+    """Blank fenced blocks and HTML comments, keeping the line numbers."""
+    text = re.sub(r"<!--.*?-->", lambda m: "\n" * m.group(0).count("\n"), text, flags=re.S)
+    out, fence = [], None
+    for line in text.split("\n"):
+        mark = re.match(r"\s*(?:>\s*)*(```+|~~~+)", line)
+        if fence:
+            if mark and mark.group(1).startswith(fence):
+                fence = None
+            out.append("")
+        elif mark:
+            fence = mark.group(1)
+            out.append("")
+        else:
+            out.append(line)
+    return "\n".join(out)
+
+
+def prose(text):
+    """Keep only what a visitor reads as words, one output line per input line."""
+    text = re.sub(r"<[a-zA-Z/][^>]*>", lambda m: " " + "\n" * m.group(0).count("\n"), text)
+    text = re.sub(r"`[^`\n]*`", "code", text)
+    text = IMG.sub("![](", text)
+    text = re.sub(r"!\[\]\([^)\n]*\)", "", text)
+    text = re.sub(r"\[([^\]]*)\]\([^)\n]*\)", r"\1", text)
+    text = re.sub(r"https?://\S+", "link", text)
+    text = re.sub(r"&#?\w+;", " ", text)
+    return text.split("\n")
+
+
+def long_text(lines):
+    """Warn about sentences and paragraphs that pass the limits in writing.md."""
+    blocks, block = [], None
+    for i, line in enumerate(lines, 1):
+        s = re.sub(r"^\s*(?:>\s*)+", "", line).strip()
+        if not s or s.startswith("#") or re.match(r"[\s|:-]+$", s):
+            block = None
+        elif s.startswith("|"):
+            blocks += [[i, MAX_WORDS_TEXT, cell] for cell in s.strip("|").split("|")]
+            block = None
+        else:
+            item = re.match(r"([-*+]|\d+[.)])\s+(.*)", s)
+            if item or block is None:
+                step = item and item.group(1)[0].isdigit()
+                block = [i, MAX_WORDS_STEP if step else MAX_WORDS_TEXT, item.group(2) if item else s]
+                blocks.append(block)
+            else:
+                block[2] += " " + s
+
+    warns = []
+    for start, limit, body in blocks:
+        sentences = [s for s in re.split(r"(?<=[.!?])[\"')*]*\s+", body) if re.search(r"\w", s)]
+        for s in sentences:
+            words = len([w for w in s.split() if re.search(r"\w", w)])
+            if words > limit:
+                warns.append(f"{start}: {words} words in one sentence (limit {limit}): {s[:60]}")
+        if len(sentences) > MAX_SENTENCES:
+            warns.append(f"{start}: {len(sentences)} sentences in one paragraph (limit {MAX_SENTENCES})")
+    return warns
 
 
 def main(path):
     base = os.path.dirname(os.path.abspath(path))
     text = open(path, encoding="utf-8").read()
     lines = text.splitlines()
+    shown = without_code(text)
+    read = prose(shown)
     errors, warns = [], []
 
-    for i, line in enumerate(lines, 1):
+    for i, line in enumerate(read, 1):
         low = line.lower()
-        if line.strip().startswith("```"):
-            pass
+        if ";" in line:
+            warns.append(f"{i}: semicolon (write two sentences): {line.strip()[:80]}")
         for w in BANNED:
             if w in low:
                 warns.append(f"{i}: banned phrase '{w}': {line.strip()[:80]}")
@@ -48,10 +115,12 @@ def main(path):
         if line.startswith("#") and re.match(r"#+\s+([A-Z][a-z]+\s+){2,}[A-Z]", line):
             warns.append(f"{i}: Title Case Heading")
 
+    warns += long_text(read)
+
     refs = []
-    for m in IMG.finditer(text):
+    for m in IMG.finditer(shown):
         refs.append((m.group(1), m.group(2)))
-    for m in HTML_IMG.finditer(text):
+    for m in HTML_IMG.finditer(shown):
         tag = m.group(0)
         src = re.search(r'src="([^"]+)"', tag)
         alt = re.search(r'alt="([^"]*)"', tag)

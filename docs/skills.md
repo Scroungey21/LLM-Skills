@@ -182,7 +182,8 @@ Packages a revision or study project (course inputs, generated guides and PDFs, 
 
 ### 25. `github-expressive-page`
 **GitHub Page Builder**
-Builds or rebuilds a repo page: README, real screenshots, demo GIFs, About text, topics and a legal note. It first classifies the project (game or mod, desktop app, CLI, library, reverse-engineering tool, web app, AI skill repo), then follows the layout that works for that type, drives the real app to capture media, writes in plain language, and lints the README for filler phrases, missing alt text and oversized media.
+Builds or rebuilds a repo page: README, real screenshots, demo GIFs, About text, topics and a legal note. It first classifies the project (game or mod, desktop app, CLI, library, reverse-engineering tool, web app, AI skill repo), then follows the layout that works for that type, drives the real app to capture media, writes in plain language, and lints the README for filler phrases, semicolons, long sentences, missing alt text and oversized media.
+- **Writing rules:** the owner's conditions on top of ASD-STE100 Simplified Technical English, the same base as `text-unslop`.
 - **Researched layouts:** section orders per project type taken from about 75 real READMEs and GitHub's docs.
 - **Scripts:** a Windows window driver and recorder, a frames-to-GIF tool with a size budget, and a README linter.
 *Use this when you want a repo that looks good, explains itself, and does not read like generated text.*

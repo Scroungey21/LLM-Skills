@@ -60,7 +60,7 @@ Skills for Claude Code, Claude.ai and other agent harnesses. Each skill is a fol
 |---|---|---|
 | `good-design` | A UI built from one dealt direction and a token set, checked by a linter and screenshots at three widths; routes detail to the installed typography, colour, layout, motion and accessibility skills | You design or mock up a page, app screen or launcher and want it to look made, not generated |
 | `text-unslop` | Plain, human text: the owner's writing rules on top of ASD-STE100, for one paragraph or every line in a game | Text sounds like AI, marketing or business writing |
-| `github-expressive-page` | A repo page: README, real screenshots, demo GIFs, About text, topics, legal note | You want a repo that explains itself and does not read like generated text |
+| `github-expressive-page` | A repo page: README, real screenshots, demo GIFs, About text, topics, legal note, with text written by ASD-STE100-based rules | You want a repo that explains itself and does not read like generated text |
 
 ## Example results
 
