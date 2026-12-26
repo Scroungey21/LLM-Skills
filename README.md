@@ -2,7 +2,7 @@
 
 Skills for Claude Code, Claude.ai and other agent harnesses. Each skill is a folder of instructions, and sometimes scripts, that makes an agent follow a fixed method for a long job: research a topic, turn course files into study material, build a game, QA a project, hand work to another chat, make a repo page.
 
-31 skills. Thirteen are a single `SKILL.md`, fourteen ship scripts, and four ship reference files only. The long description of each one is in [docs/skills.md](docs/skills.md). This page is the short version.
+33 skills. Thirteen are a single `SKILL.md`, fifteen ship scripts, and five ship reference files only. The long description of each one is in [docs/skills.md](docs/skills.md). This page is the short version.
 
 ## Pick a skill
 
@@ -53,6 +53,7 @@ Skills for Claude Code, Claude.ai and other agent harnesses. Each skill is a fol
 | `external-delegation` | Writes a self-contained prompt for another AI on another account | The next model cannot see this session |
 | `model-routing` | Picks the model and effort for each sub-agent | You launch several sub-agents and want to spend tokens where they pay off |
 | `download-drive` | Sends downloads and caches to the project drive, never C: | Any session that downloads or installs something heavy (Windows) |
+| `virtual-display-testing` | Tests games and apps without opening windows on your monitors: headless first, then a virtual display | Test windows keep covering your screen |
 
 ### Design and publish
 
@@ -61,6 +62,7 @@ Skills for Claude Code, Claude.ai and other agent harnesses. Each skill is a fol
 | `good-design` | A UI built from one dealt direction and a token set, checked by a linter and screenshots at three widths; routes detail to the installed typography, colour, layout, motion and accessibility skills | You design or mock up a page, app screen or launcher and want it to look made, not generated |
 | `text-unslop` | Plain, human text: the owner's writing rules on top of ASD-STE100, for one paragraph or every line in a game | Text sounds like AI, marketing or business writing |
 | `github-expressive-page` | A repo page: README, real screenshots, demo GIFs, About text, topics, legal note, with text written by ASD-STE100-based rules | You want a repo that explains itself and does not read like generated text |
+| `game-marketing` | A store page, then a demo, then a checked list of creators with message drafts, with events placed around them | You are about to market or release a game |
 
 ## Example results
 
@@ -119,8 +121,8 @@ tplab-lessons-ledger.md     lessons folded back into anything-tplab
 
 - A skill is a set of instructions. The result depends on the model and on the files you give it. I have not benchmarked any of them, so this page says what each one is built to produce, not how often it succeeds.
 - Several skills are written around my own courses: lab sheets in the French TP/TD style, and exam packs modelled on a professor's past papers.
-- `download-drive` and `github-expressive-page/scripts/window_capture.py` are Windows only.
-- Some skills need tools on your machine: LaTeX for the exam packs, headless Chrome for `subject-short-resume-summary`, `pip install markdown` for `anything-tplab`, ffmpeg for GIFs; ffmpeg with `numpy`, `scipy` and `soundfile` for the game builder's sound mix board.
+- `download-drive`, `github-expressive-page/scripts/window_capture.py` and `virtual-display-testing/scripts/vdisplay.py` are Windows only.
+- Some skills need tools on your machine: LaTeX for the exam packs, headless Chrome for `subject-short-resume-summary`, `pip install markdown` for `anything-tplab`, ffmpeg for GIFs; ffmpeg with `numpy`, `scipy` and `soundfile` for the game builder's sound mix board; the Parsec Virtual Display Driver for `virtual-display-testing`.
 - There are no screenshots of the study-pack skills in this repo, because their real outputs are built from private course material.
 
 ## License

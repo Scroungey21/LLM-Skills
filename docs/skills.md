@@ -241,3 +241,19 @@ ASD-STE100 Simplified Technical English with the owner's conditions on top: clea
 - **Reversible:** a sheet of old and new lines, translations and text fit checked, the owner's own lines left alone.
 - The same file travels inside `game-builder` as `sub-skills/text-unslop.md`.
 *Use this when text sounds like AI, marketing or business writing.*
+
+### 32. `virtual-display-testing`
+**Tests Without Windows On Your Screens**
+Keeps the agent's test windows off your monitors: headless where no picture is needed, then a monitor that exists only for the test, then past the edge of the last screen.
+- **Windows script:** adds a virtual screen with the Parsec Virtual Display Driver, runs the command there, takes a picture of it and removes it.
+- **Watch mode:** moves the test windows that other programs open, matched by text in their command line.
+- **Asks first** before installing a driver or a display server, and does not change your display settings.
+*Use this before any test that would open a window. The script is Windows only; on Linux the skill uses Xvfb.*
+
+### 33. `game-marketing`
+**Store Page, Demo, Creators**
+One order of work for marketing a game, with checklists, rule pages to read again before each claim, and a record per game.
+- **Store page first:** three concepts to choose from, then a checklist for each platform.
+- **Then a demo, then creators:** each creator claim needs a link that was opened, and messages are drafted for you to send.
+- **Nothing goes out** without your yes: no posting, sending, publishing or paying on its own.
+*Use this when you market or release a game. It does not promise sales.*
