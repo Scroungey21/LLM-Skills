@@ -48,10 +48,13 @@ def without_code(text):
 
 def prose(text):
     """Keep only what a visitor reads as words, one output line per input line."""
-    text = re.sub(r"<[a-zA-Z/][^>]*>", lambda m: " " + "\n" * m.group(0).count("\n"), text)
+    def tag(m):                       # an HTML tag keeps only its alt text
+        alt = " ".join(re.findall(r'\balt="([^"]*)"', m.group(0)))
+        return " " + alt + "\n" * m.group(0).count("\n")
+
+    text = re.sub(r"<[a-zA-Z/][^>]*>", tag, text)
     text = re.sub(r"`[^`\n]*`", "code", text)
-    text = IMG.sub("![](", text)
-    text = re.sub(r"!\[\]\([^)\n]*\)", "", text)
+    text = re.sub(r"!\[([^\]]*)\]\([^)\n]*\)", r"\1", text)
     text = re.sub(r"\[([^\]]*)\]\([^)\n]*\)", r"\1", text)
     text = re.sub(r"https?://\S+", "link", text)
     text = re.sub(r"&#?\w+;", " ", text)
