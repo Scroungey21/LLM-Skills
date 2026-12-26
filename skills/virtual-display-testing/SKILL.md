@@ -7,6 +7,18 @@ description: Test games and apps without opening windows on the user's screens -
 
 The user's monitors are for the user. A test does not open a window on them, unless the user asks to watch it.
 
+## Screens change only at a time the user gives
+
+Adding or removing a virtual screen disturbs every monitor, and that interrupts a game or a video.
+
+- While the user may be playing, test headless only. A window that opens off screen can also take the focus from them.
+- Before any run that needs a screen, ask the user for a time. If they just asked for the virtual screen, that is the time.
+- Do all the windowed tests in one `run`, so that the screen is added once and removed once. For several tests, `run` one
+  script that starts them all.
+- Use `watch` only in that time: it removes its screen by itself after 15 minutes without a test, which is one more change.
+- If the user says their screens keep changing, stop your `run` or `watch`, tell them that this changes the screens one
+  last time, and start no other.
+
 ## Pick the first way that works
 
 | Way | What happens | Use it for |

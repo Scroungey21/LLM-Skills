@@ -248,6 +248,7 @@ Keeps the agent's test windows off your monitors: headless where no picture is n
 - **Windows script:** adds a virtual screen with the Parsec Virtual Display Driver, runs the command there, takes a picture of it and removes it.
 - **Watch mode:** moves the test windows that other programs open, matched by text in their command line.
 - **Asks first** before installing a driver or a display server, and does not change your display settings.
+- **Screens change only at a time you give:** it tests headless while you may be playing, and asks before it adds a screen.
 *Use this before any test that would open a window. The script is Windows only; on Linux the skill uses Xvfb.*
 
 ### 33. `game-marketing`
@@ -257,3 +258,38 @@ One order of work for marketing a game, with checklists, rule pages to read agai
 - **Then a demo, then creators:** each creator claim needs a link that was opened, and messages are drafted for you to send.
 - **Nothing goes out** without your yes: no posting, sending, publishing or paying on its own.
 *Use this when you market or release a game. It does not promise sales.*
+
+### 34. `algorithm-step-visualizer`
+**Algorithms, One Instruction at a Time**
+Turns an algorithm from notes, code or a request into an interactive picture of each instruction and the state it changes.
+*Use this when you need to see how an algorithm runs, or how two of them differ.*
+
+### 35. `code-quest-engine`
+**A Coding Course That Checks Your Code**
+A pixel-game course that goes from explanation to writing by hand, with a bundled compiler or simulator that checks your code by behaviour.
+*Use this to learn a programming system by doing.*
+
+### 36. `exam-coach-interactive`
+**Past Exams as a Study Page**
+Turns past exams and lesson files into corrections, mock exams, animations and answers that you try before you open them.
+*Use this when you have past papers and want to practise.*
+
+### 37. `html-presentation-lesson`
+**Course Review Deck**
+Turns PDFs, slides or notes into one HTML deck with simulations, exercises with hidden answers and a final quiz.
+*Use this to review a whole course in one file.*
+
+### 38. `irl-simulation-lab`
+**How It Really Works**
+One HTML lesson that simulates networking, memory, storage, operating system or database concepts as real hardware and APIs do them.
+*Use this when an abstract explanation is not enough.*
+
+## Claude.ai packages only
+
+These five have a `.skill` file in `claude-web-skills/` and no folder in `skills/`.
+
+- `context-intake`: asks a short set of questions with suggested answers before a task starts.
+- `interactive-full-guide`: turns a whole course into one HTML exam course.
+- `scene-idea-to-build-prompt`: turns a short idea into a build prompt for a 3D scene.
+- `vn-maker`: makes a 3D visual novel as one offline HTML file.
+- `ytp-twister`: makes old-school YouTube Poop edits from a song or a clip.
