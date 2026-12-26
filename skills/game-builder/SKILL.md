@@ -174,6 +174,7 @@ Show the user a short status after each phase (what works, what you decided, any
 | `references/motion-and-interaction.md` | Movement clocks, animation, manipulation, tool contact, spatial inventory and temporal QA |
 | `references/audio.md` | Audio events, acoustic simulation, routing and listening tests |
 | `references/sound-mixing.md` | Any game with sound: the mix board, the live game beside it, surroundings and balance, full control of every audio setting, the owner's own files |
+| `references/voxel-studio.md` | Voxel game on Godot: offer the ready editor for models, pictures and scenes. Ask the owner before adding any asset or version to it |
 | `sub-skills/text-unslop.md` | "Unslop the text", or any player-facing wording |
 | `references/art-direction.md` | Original art direction and visual calibration |
 | `references/quality-gates.md` | Expanded production gates (not quick gate numbering) |

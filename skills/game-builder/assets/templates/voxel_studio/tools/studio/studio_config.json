@@ -1,0 +1,50 @@
+{
+	"about": "Everything that belongs to one game. This is a small example: change it for your game. Folders count from the project folder.",
+	"game": "My game",
+	"switch_off": [],
+
+	"blender": ["C:/Program Files/Blender Foundation/Blender 5.2/blender.exe"],
+	"temp_folder": "temp/studio",
+	"registry": "tools/studio/registry.json",
+
+	"model_folders": ["models"],
+	"hide_models_ending_in": ["_low"],
+	"own_model_folder": "models",
+	"edit_folder": "_project/art/edits",
+	"picture_folders": ["art"],
+	"game_folders": ["models", "art"],
+	"tile_sheets": {},
+	"crew_colour": "#4080d0",
+	"picture_backup_folder": "_project/art/edits/pictures",
+
+	"scene_folder": "_project/scenes",
+	"title_folder": "_project/scenes/titles",
+	"output_folder": "_project/renders",
+	"title_scenes": [],
+
+	"layers": ["smooth", "paint", "metal", "wood", "stone", "cloth"],
+	"layer_names": {"smooth": "Smooth", "paint": "Paint", "metal": "Metal", "wood": "Wood", "stone": "Stone", "cloth": "Cloth"},
+	"model_shader": "",
+	"model_shader_pictures": {},
+
+	"characters": {
+		"hero": {
+			"name": "Hero",
+			"parts": {
+				"Body": {"name": "Body"},
+				"Head": {"name": "Head", "on": "Body"},
+				"ArmRight": {"name": "Right arm", "on": "Body", "hand": [0, -0.8, 0]}
+			},
+			"colour_slots": {"main": "Main colour"},
+			"colours": {"Red": "#e05050", "Blue": "#50a0e0", "White": "#f0f0f0"},
+			"new": {"pose": {}, "colours": {"main": "#50a0e0"}, "held": null}
+		}
+	},
+	"tools": {"grip": [0, 0, 0], "turn": [0, 0, 0], "size": 1.0, "models": []},
+
+	"picture_sizes": {
+		"Wide picture": [1280, 720],
+		"Square icon": [512, 512]
+	},
+	"lettering": "tools/studio/lettering.json"
+}
