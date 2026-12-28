@@ -242,16 +242,7 @@ ASD-STE100 Simplified Technical English with the owner's conditions on top: clea
 - The same file travels inside `game-builder` as `sub-skills/text-unslop.md`.
 *Use this when text sounds like AI, marketing or business writing.*
 
-### 32. `virtual-display-testing`
-**Tests Without Windows On Your Screens**
-Keeps the agent's test windows off your monitors: headless where no picture is needed, then a monitor that exists only for the test, then past the edge of the last screen.
-- **Windows script:** adds a virtual screen with the Parsec Virtual Display Driver, runs the command there, takes a picture of it and removes it.
-- **Watch mode:** moves the test windows that other programs open, matched by text in their command line.
-- **Asks first** before installing a driver or a display server, and does not change your display settings.
-- **Screens change only at a time you give:** it tests headless while you may be playing, and asks before it adds a screen.
-*Use this before any test that would open a window. The script is Windows only; on Linux the skill uses Xvfb.*
-
-### 33. `game-marketing`
+### 32. `game-marketing`
 **Store Page, Demo, Creators**
 One order of work for marketing a game, with checklists, rule pages to read again before each claim, and a record per game.
 - **Store page first:** three concepts to choose from, then a checklist for each platform.
@@ -259,27 +250,27 @@ One order of work for marketing a game, with checklists, rule pages to read agai
 - **Nothing goes out** without your yes: no posting, sending, publishing or paying on its own.
 *Use this when you market or release a game. It does not promise sales.*
 
-### 34. `algorithm-step-visualizer`
+### 33. `algorithm-step-visualizer`
 **Algorithms, One Instruction at a Time**
 Turns an algorithm from notes, code or a request into an interactive picture of each instruction and the state it changes.
 *Use this when you need to see how an algorithm runs, or how two of them differ.*
 
-### 35. `code-quest-engine`
+### 34. `code-quest-engine`
 **A Coding Course That Checks Your Code**
 A pixel-game course that goes from explanation to writing by hand, with a bundled compiler or simulator that checks your code by behaviour.
 *Use this to learn a programming system by doing.*
 
-### 36. `exam-coach-interactive`
+### 35. `exam-coach-interactive`
 **Past Exams as a Study Page**
 Turns past exams and lesson files into corrections, mock exams, animations and answers that you try before you open them.
 *Use this when you have past papers and want to practise.*
 
-### 37. `html-presentation-lesson`
+### 36. `html-presentation-lesson`
 **Course Review Deck**
 Turns PDFs, slides or notes into one HTML deck with simulations, exercises with hidden answers and a final quiz.
 *Use this to review a whole course in one file.*
 
-### 38. `irl-simulation-lab`
+### 37. `irl-simulation-lab`
 **How It Really Works**
 One HTML lesson that simulates networking, memory, storage, operating system or database concepts as real hardware and APIs do them.
 *Use this when an abstract explanation is not enough.*

@@ -2,7 +2,7 @@
 
 Skills for Claude Code and Claude.ai that make an agent follow a fixed method for a long job: study a topic, turn course files into lessons, build an app or a game, test it, hand the work to another chat.
 
-[Install](#install) · [The 43 skills](#the-43-skills) · [Full descriptions](docs/skills.md)
+[Install](#install) · [The 42 skills](#the-42-skills) · [Full descriptions](docs/skills.md)
 
 ![A lab sheet with a time tag, three goal chips, two idea cards and a first numbered step with Python code](docs/media/sample-lab.png)
 
@@ -30,7 +30,7 @@ On macOS or Linux, the last two commands are `mkdir -p ~/.claude/skills` and `cp
 
 **Claude.ai.** Upload the matching file from [`claude-web-skills/`](claude-web-skills) (for example `minimal-code.skill`) on the plugin upload page, which accepts `.skill` files. A `.skill` file is a zip with the skill folder at its root.
 
-## The 43 skills
+## The 42 skills
 
 38 are folders in [`skills/`](skills): 16 are a single `SKILL.md`, 18 ship scripts and 4 ship reference files. The last 5 exist only as Claude.ai packages.
 
@@ -86,7 +86,6 @@ On macOS or Linux, the last two commands are `mkdir -p ~/.claude/skills` and `cp
 | `external-delegation` | Writes a self-contained prompt for another AI | The next model cannot see this session |
 | `model-routing` | Picks the model and effort for each sub-agent | You launch several sub-agents and watch token cost |
 | `download-drive` | Sends downloads and caches to the project drive, never C: | An agent downloads or installs something heavy (Windows) |
-| `virtual-display-testing` | Tests games and apps without windows on your monitors: headless first, then a virtual display | Test windows keep covering your screen |
 
 ### Design and publish
 
@@ -113,8 +112,8 @@ On macOS or Linux, the last two commands are `mkdir -p ~/.claude/skills` and `cp
 - Several skills are written around my own courses: lab sheets in the French TP/TD style, and exam packs modelled on a professor's past papers.
 - Some packages in `claude-web-skills/` differ from their folder. The package is newer for `aggregate-deep-research` and `game-idea-to-build-prompt`. The folder is newer for `ai-video-factory`, `context-handoff`, `context-resume`, `game-builder`, `good-design` and `mass-game-builder`.
 - The zips in the 1.0.4 release are older than this page. Clone the repo to get the current set.
-- `download-drive`, `vdisplay.py` in `virtual-display-testing` and `window_capture.py` in `github-expressive-page` run on Windows only.
-- Some skills need tools on your machine: LaTeX for the exam packs, Chrome for `subject-short-resume-summary`, `pip install markdown` for `anything-tplab`, ffmpeg (with `numpy`, `scipy` and `soundfile`) for GIFs and the game builder's sound work, and the Parsec Virtual Display Driver for `virtual-display-testing`.
+- `download-drive` and `window_capture.py` in `github-expressive-page` run on Windows only.
+- Some skills need tools on your machine: LaTeX for the exam packs, Chrome for `subject-short-resume-summary`, `pip install markdown` for `anything-tplab`, and ffmpeg (with `numpy`, `scipy` and `soundfile`) for GIFs and the game builder's sound work.
 
 ## Folder map
 
