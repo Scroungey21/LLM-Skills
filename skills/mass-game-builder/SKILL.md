@@ -36,6 +36,7 @@ Before doing work, confirm **what job** and **how involved** the user wants to b
 | Minecraft spikes, art direction pass, quality gate | `references/platform-minecraft.md` |
 | Review, QA, hardening, handover | `references/qa.md` |
 | Unslop the game's text, or any wording a player reads | `sub-skills/text-unslop.md` |
+| Make the store pages (Steam, itch.io, event forms) | `references/store-page.md` |
 | Choose or tune sounds by ear (mix board and live game; own files, extra layers; surroundings, loudness balance, whole-game effects) | `references/sound-mixing.md`, `references/audio.md` |
 | Tools and toolchain | `references/toolchain.md`, then the one `tools-<engine>.md`; `references/tool-addendum.md`; `references/external-skills.md` only for third-party skills |
 
@@ -51,6 +52,7 @@ Most weak results are missing direction, not missing code. **Before** the matchi
 | HUD, menus, any screen, camera | `references/ui-and-camera.md` |
 | Any sound | `references/audio.md`, and `references/sound-mixing.md`: every game with sound gets the sound lab from its first playable slice. The mixer must give the developer full, separate control over every audio number and switch, the game's own included |
 | Any words a player reads | `sub-skills/text-unslop.md` |
+| A store page, banners, screenshots, trailers, GIFs, the store description | `references/store-page.md`: page concepts with several variants per category, a title-first banner and a description of what the player does |
 | Calling something done | `references/qa.md`, `references/quality-gates.md`, `references/performance.md` |
 
 These apply to every platform in spirit; engine-specific steps in them are for Godot, Unity and Unreal.

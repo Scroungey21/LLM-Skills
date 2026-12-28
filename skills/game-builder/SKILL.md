@@ -36,6 +36,7 @@ When the user says this, or says the words in the game sound like AI or marketin
 | Any audio change | `references/audio.md`, `assets/templates/SOUND_EVENTS.md` | Event map, licence ledger, level check and listening route |
 | Wording, translations, "unslop the text" | `sub-skills/text-unslop.md` | A sheet of old and new lines, applied, with translations and fit checked |
 | Any game with sound, from its first playable slice; the user chooses or tunes by ear | `references/sound-mixing.md`, `references/audio.md` | The sound lab (mixer and live game), then the saved mix built into the game |
+| A store page, banners, screenshots, trailers, store text or an event form | `references/store-page.md` | A mock of each page with several variants per category, and the owner's picks |
 | Economy, solo and group pressure | `references/balance.md`, `references/networking.md` | Seeded strategies, failure rate and recovery trace |
 | Regression and delivery | `references/quality-gates.md`, `references/performance.md`, `references/security.md`, `references/release-and-legal.md` | Applicable passes, failures, skips, reproducible build |
 
@@ -176,6 +177,7 @@ Show the user a short status after each phase (what works, what you decided, any
 | `references/sound-mixing.md` | Any game with sound: the mix board, the live game beside it, surroundings and balance, full control of every audio setting, the owner's own files |
 | `references/voxel-studio.md` | Voxel game on Godot: offer the ready editor for models, pictures and scenes. Ask the owner before adding any asset or version to it |
 | `sub-skills/text-unslop.md` | "Unslop the text", or any player-facing wording |
+| `references/store-page.md` | Store page, capsules and banners, screenshots, trailers, GIFs, store description, event submission forms |
 | `references/art-direction.md` | Original art direction and visual calibration |
 | `references/quality-gates.md` | Expanded production gates (not quick gate numbering) |
 | `references/architecture.md` | Laying out or growing the folder tree, explaining it to a reviewer |
