@@ -33,7 +33,10 @@ The owner chooses what goes on each page, so give **several variants of every si
 
 The page concept has a picker: each variant has a name, the owner selects one (or an ordered set) per category, the preview updates, and the picks can be copied out as text. Save the final picks with the project's marketing records.
 
+When the owner names favourites, keep those, set the rest aside without deleting them, and build the next variants from what the favourites share.
+
 ## 4. The main banner
+- **Fill the picture with the game.** Key art shows as much of the game as one frame can hold: the whole place, what lives and moves in it, the things the player deals with and the hero subject, so that a viewer can guess what the game offers. A mechanic that removes or hides the world (destruction, fog, darkness) must not empty the frame: switch it off for the art or turn the camera the other way. Reject a picture that is mostly bare ground, blank sky or void.
 - The **title is the main thing**: large and sharp, never blurred or softened, legible at the smallest size.
 - The picture shows the game's **environment** with its hero subject inside it, seen from the side and almost from the front, or from a slightly angled front. A lone character or vehicle on a flat ground does not sell the place.
 - Render the art large and **compose every size again** from it. Do not stretch or blindly crop one banner.
@@ -59,6 +62,8 @@ Shape of a paragraph: *Light the lamp and step off the path. The dark moves clos
 
 ## 7. Capturing
 Make a small tool scene in the game that reads a list of jobs (settings, level, moment, camera place, colours) and saves pictures or film frames, so that a whole set can be made again after a change. Keep the owner's screen free: headless runs draw nothing, so render off their desktop (on Windows, a separate hidden desktop), never by adding a display to their computer, and stop the run if a window of it shows up where they are working.
+
+A large still renders slowly, so never time its moment in real seconds: drive or play in a small window, freeze the game, then draw that moment at full size. Look at the full-size files, not only at the small test ones.
 
 ## 8. Before handing over
 - Look at every picture and watch every clip. Reject clipping, broken geometry, cut-off words and empty frames.
