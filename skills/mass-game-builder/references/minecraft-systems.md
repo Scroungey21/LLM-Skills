@@ -96,7 +96,7 @@
 - Firearms are scarce and loud by design (noise is the cost). If a gun mod is used, check its licence, version and any port status; guns arrive through building loot pools like everything else.
 
 ## 12. Audio and provenance
-- All audio comes from existing mods or open libraries with a licence that allows modpack distribution; **never AI-generated, never synthesized** (default policy; the vision may change it). Basic editing is allowed and logged.
+- Recorded audio comes from existing mods or open libraries with a licence that allows modpack distribution. Ask where the sounds come from (`audio.md` section 1; recordings lead by default): **synthesised only if the owner chose code or a mix, and never from a generative audio model**. Basic editing is allowed and logged.
 - Categories to source: zombie vocals and footsteps, doors, rubble and glass, collapses, vehicles (engines, failed starts, horns, crashes), fuel pumps and jerrycans, bikes, dog and wolf sounds, ambience, UI, music beds. Build the source list in spike S6 before authoring.
 - Gate M-A: `check_modpack.py` compares audio files to the CREDITS ledger.
 

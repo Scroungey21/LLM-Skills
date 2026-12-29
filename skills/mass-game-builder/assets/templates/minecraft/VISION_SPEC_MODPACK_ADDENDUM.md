@@ -34,7 +34,7 @@ Label every claim you cannot prove [Verified] (source seen), [Unverified] (becom
 - Cultural care rules:
 
 ## Audio
-- Source policy (default: existing mods or open libraries; no AI-generated, no synthesized audio), music style, key sounds the player must hear:
+- Sound source (code, CC0 or a mix, and which leads; default: existing mods or open libraries lead and the owner picks each sound; no generative audio models), music style, key sounds the player must hear:
 
 ## Licensing and distribution
 - Private pack or public release; hosts; mods whose licence may force link-only:

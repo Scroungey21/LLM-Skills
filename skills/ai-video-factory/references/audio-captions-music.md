@@ -97,6 +97,10 @@ HES pacing constants: pipeline v3 defaults long lead-in 250 ms, 380 ms between s
 
 ## 6. SFX policy
 
+**A new channel, or a video with no recorded rule: ask.** "Sounds: all made in code, all from CC0 recordings, or a mix? With a mix, which side leads?" There is no default. Record the answer in the channel's file; a rule below, or one already recorded, stands.
+
+The HQ coded SFX skill (`hq-coded-sfx`) (`~/.claude/skills/hq-coded-sfx`; source https://github.com/owoevan-dev/sfx-skill, reviewed at commit `acad15e`; read its files before installing it; keep its library inside the project with `SFX_SKILL_LIBRARY`) does both sides: it layers CC0 recordings and synthesises in code, with no audio model. Without it, synthesise in code or use CC0 files directly, and say which.
+
 - **HES:** sounds belong to a drawn part and play only while it is on screen and moving; hits are timed from the part's motion (proof: a step joint is at the comb tip on each knock frame); the camera is the
   listener (level, off-screen fade, stereo pan, muffling by covers); sounds are presets or per-topic recipes synthesised from the part's physics (`sfx_v3.py`, `P.sound(...)`, at least one sound required by
   `validate_sounds`); the SFX stem is ducked under the voice, levelled to pass the `audio_bands` SFX margins, and QA re-checks it. Chapter changes in long videos get one quiet procedural whoosh (never over the hook).

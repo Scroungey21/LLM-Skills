@@ -74,7 +74,7 @@ Same eight phases as the standard. Per Rule 0, confirm the phase and depth with 
 | **M-S Soak** | Client and dedicated server soak (default 2 h and 8 h) with no crash and no repeating exception; `check_logs.py` clean | Logs, script output |
 | **M-Q Quality bar** | `QUALITY_BAR.md`: every row pass, or waived by the author in writing | The scorecard |
 | **M-D Docs** | A newcomer review of the repo and README passes (handover review) | Reviewer notes |
-| **M-A Audio** | Every audio file has a CREDITS row; none AI-generated or synthesized; no NC licence | `check_modpack.py` |
+| **M-A Audio** | Every audio file has a CREDITS row; none from a generative audio model; synthesised only if the owner chose code or a mix; no NC licence | `check_modpack.py` |
 | **M-L Licence** | Every adopted mod has a licence and redistribution verdict; the export contains only what may be shipped | `MODLIST.md` + export listing |
 | **M-C Compat** | A world saved on the previous release loads after the pack update; new chunks generate without errors | Test notes |
 Every content addition runs M-G2 and the relevant performance gate before merge.

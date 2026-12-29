@@ -1,10 +1,10 @@
-# Audio: recorded first, one event table, a licence floor you chose
+# Audio: the source you chose, one event table, a licence floor you chose
 
 Read this before adding, replacing or mastering any sound or music, and when the user complains about how the game sounds.
 The user's taste decides the sound style. The rules here decide how sounds are sourced, wired, checked and credited.
 
 ## Contents
-1. Policy: recorded, not synthesised
+1. Policy: ask where the sounds come from
 2. Scope sweep: find every sound the game makes
 3. One event table
 4. Licensing and sourcing
@@ -15,12 +15,30 @@ The user's taste decides the sound style. The rules here decide how sounds are s
 9. Mix and settings
 10. Checks
 
-## 1. Policy: recorded, not synthesised
-- **Default: every sound effect is a recording.** Do not synthesise or procedurally generate effects: no oscillator or noise-generator code, no sfxr-family tools, no waveform built in code, no streaming-generator nodes. Players hear it at once ("annoying, fake") and the user said so more than once.
-- **Only if the user explicitly asks** for a synthesised or retro-chip sound is it allowed. Then satisfy it with authored assets where you can (human-made tracker or chiptune files), log it in `DECISIONS.md` as a scoped exception with the user's words, and keep it to the scope they named.
-- **If nothing fits**, in this order: edit or layer recordings you already have (cut, pitch within a few semitones, layer, filter), then list the gap and ask for a download approval (section 5). Never fill a gap with a generated placeholder, not even temporarily: placeholders ship.
+## 1. Policy: the developer decides, at every step
+**Ask at intake, before any sound is added:** "Should the sounds be all CC0 recordings, all HQ coded SFX, or a mix? With a mix, which side leads (comes first and makes up most of the sounds)?" An answer the user already gave (in chat, in the brief or in `SOUND_EVENTS.md`) stands. A `[DEFAULT]` line in a brief is not their answer: ask. Write the answer, in their words, on the `Policy:` line of `SOUND_EVENTS.md`.
+
+**Default for a full game: CC0 recordings lead, and the developer selects and mixes every sound.** Work this way when they do not care or have not answered yet. Effects built in code have been heard as "annoying, fake" in past projects.
+
+| Their answer | What it means |
+|---|---|
+| CC0 only | Every effect is a CC0 recording. Nothing is made in code. |
+| HQ coded only | Every effect is designed with HQ coded SFX (or the game's own audio code, if they ask for that). |
+| Mix, CC0 first | A CC0 recording is the first candidate for every event; HQ coded sounds fill the gaps. |
+| Mix, HQ coded first | An HQ coded sound is the first candidate; CC0 recordings fill the gaps. |
+| By hand | Their own file, for any event or layer, under any of the above. |
+
+**The choice is theirs at each step, not only at intake.** Ask again before you download recordings (how many, how large), before you fill a gap with the other side, and before you bake a mix into the game. Say which sounds you mean. They may change the answer for one sound or for all of them at any time: on the board, "Unpicked layers" switches every layer they have not picked, and each layer lists every candidate with its side.
+
+- **The developer chooses; you prepare.** For every event and layer put at least four candidates on the mix board (`sound-mixing.md`), from the side or sides they chose. Your first pick is only a placeholder: list the events they have not chosen yet in every handover (`apply_mix.py` prints them), and never call the sound finished before they have.
+- **HQ coded SFX** (`hq-coded-sfx`) finds the recordings and makes the code-built sounds. Use the installed skill (`~/.claude/skills/hq-coded-sfx`) if there is one. Otherwise unpack the copy in this skill into the project (`python -m zipfile -e <this skill>/assets/hq-coded-sfx.zip tools/`; it needs Python with NumPy, and FFmpeg). Read its `SKILL.md` and follow it, with these differences:
+  - `samples --find` searches thousands of screened CC0 recordings without downloading anything. Fetch only after the user agrees, saying how many and how large (section 5).
+  - Render synthesised sounds into the project and put them in `recordings.py` as one source with all the variant files, so they sit on the board beside the recordings: `mode="whole"` with `long=` the sound's length (the default cuts at 0.45 s), or `mode="bed"` for a loop.
+  - Keep its library inside the project: set `SFX_SKILL_LIBRARY` for the command.
+  - Its audition page is for a first listen. The choosing and tuning happen on the mix board.
+  - On the board, add its sounds with `coded(...)` in `recordings.py`, so that they are marked HQ coded.
+- **If nothing fits** on the CC0 side, in this order: edit or layer recordings you already have (cut, pitch within a few semitones, layer, filter), then list the gap and ask: a download, or a code-made sound for this one. Never fill a gap with a placeholder nobody asked for: placeholders ship.
 - The *style* of audio (realistic, cartoony, sparse, dense) is the user's call. Reuse the brief or ask once about missing direction at intake, record it in `ART_DIRECTION.md` (audio feel line).
-- When the user cannot settle on sounds, or a swap is still wrong, let them choose and tune by ear on a mix board (`sound-mixing.md`).
 - Do not borrow sounds across roles: a UI click is not a world impact, and a world sound is not a menu sound. Map each event to what physically happens.
 
 ## 2. Scope sweep: find every sound the game makes
@@ -106,9 +124,9 @@ Starting values measured on one project; tune with your ears:
 Example (from one project): 42 code-synthesised eating sounds were removed; every event now plays a CC0 recording, and a check fails on any path under the retired library.
 
 ## 11. Spatial DSP, acoustics and route validation (when needed)
-The recordings policy in section 1 governs emitted gameplay content; processing of recorded assets (filters, convolution, delay, HRTF and reverb) is allowed. Calibration impulses, channel-ID tones and isolated DSP test signals are QA-only and are not a substitute for approved source assets.
+The source policy in section 1 governs emitted gameplay content; processing of source assets (filters, convolution, delay, HRTF and reverb) is allowed. Calibration impulses, channel-ID tones and isolated DSP test signals are QA-only and are not a substitute for approved source assets.
 
-- Map emitter ID and trigger semantics to recorded variations, bus, coordinate frame, attenuation, occlusion and priority. One listener; one spatialization stage per route. Interface and intelligible voice may bypass environment processing intentionally. Attach footsteps and tool sounds to actual contacts, deduplicate predicted/authoritative events, and preserve sound position when an item is dropped or carried.
+- Map emitter ID and trigger semantics to variations, bus, coordinate frame, attenuation, occlusion and priority. One listener; one spatialization stage per route. Interface and intelligible voice may bypass environment processing intentionally. Attach footsteps and tool sounds to actual contacts, deduplicate predicted/authoritative events, and preserve sound position when an item is dropped or carried.
 - Use the engine's supported stereo/panner or verified HRTF renderer when headphones are selected. For discrete 5.1/7.1 negotiate a real supported device layout, map channel order explicitly, reserve LFE for intentional low-frequency content, and define stereo/mono fold-down. Do not call a stereo HRTF stream discrete surround; avoid extra OS virtualization and confirm device changes.
 - Smooth obstruction using rays/probes against actual acoustic geometry (wall material or thickness, doors and openings). Distinguish direct loss/low-pass from reverberant field, early reflection path, late decay and tail. Crossfade acoustic zones with hysteresis, update probes on a budget, prioritize audible sources and release pooled emitters cleanly. Use measured or licensed IRs when appropriate, and label approximations honestly.
 - For objective tests route known signals into each expected output, measure per-channel energy, crosstalk where applicable, peak/RMS, onset latency and fold-down. Run a moving-source route across azimuth/elevation, through a doorway and with competing footsteps and speech. Compare at equal loudness; inspect clicks on crossfade, tail truncation, device reset and mute. Record backend, channel layout, sample rate, bit depth, buffer and listening setup. Offline rendering can validate channel maths and routing; it cannot establish speaker wiring, hardware HRTF perception, room acoustics, real-world latency or subjective sound quality. Mark each unsupported path as unverified.

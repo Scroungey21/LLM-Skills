@@ -50,7 +50,7 @@ Most weak results are missing direction, not missing code. **Before** the matchi
 | Any model, texture, shader, light, colour | `references/art-direction.md`, `references/assets.md`. No house style: the user's look is the law |
 | Movement, animation, grabbing, carrying | `references/motion-and-interaction.md`, `references/clipping.md` |
 | HUD, menus, any screen, camera | `references/ui-and-camera.md` |
-| Any sound | `references/audio.md`, and `references/sound-mixing.md`: every game with sound gets the sound lab from its first playable slice. The mixer must give the developer full, separate control over every audio number and switch, the game's own included |
+| Any sound | Ask first where the sounds come from: code, CC0 or a mix, and which leads (`references/audio.md` section 1). `references/audio.md`, and `references/sound-mixing.md`: every game with sound gets the sound lab from its first playable slice. The mixer must give the developer full, separate control over every audio number and switch, the game's own included |
 | Any words a player reads | `sub-skills/text-unslop.md` |
 | A store page, banners, screenshots, trailers, GIFs, the store description | `references/store-page.md`: page concepts with several variants per category, a title-first banner and a description of what the player does |
 | Calling something done | `references/qa.md`, `references/quality-gates.md`, `references/performance.md` |
@@ -70,7 +70,7 @@ These apply to every platform in spirit; engine-specific steps in them are for G
 | Godot, Unity, Unreal | `scripts/scaffold.py`, `check_project.py`, `gate_boot.sh`, `net_test.sh`; on Windows `gate.ps1`, `net_test.ps1` |
 | Roblox | `scripts/scaffold_roblox.py`, `check_roblox.py` |
 | Minecraft | listed in `references/platform-minecraft.md` |
-| Sound lab, any platform: build the board, open it with the game (the game plays its own sounds and takes each change live), bake the saved mix | `scripts/make_mix_board.py`, `scripts/sound_lab.py`, `scripts/apply_mix.py`, `assets/templates/sound_lab.gd` and `assets/templates/sound_space.gd` (Godot side: surroundings, balance, every setting) |
+| Sound lab, any platform: build the board, open it with the game (the game plays its own sounds and takes each change live), bake the saved mix | `scripts/make_mix_board.py`, `scripts/sound_lab.py`, `scripts/apply_mix.py` (`--unity`, `--minecraft MODID`). The sound player is written: Godot `assets/templates/sound_player.gd`, `sound_lab.gd`, `sound_space.gd` (surroundings, balance, every setting); Unity `assets/templates/unity/`; Unreal `assets/templates/unreal/` |
 | Keeping this skill current | `scripts/sync_from_game_builder.py` (`--check` first) |
 
 Without the engine available, produce the files, say which gates were not run, and give the exact commands.

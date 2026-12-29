@@ -57,7 +57,7 @@ Models come from vehicle packs. Fit rules: <<FILL retexture to palette? rust and
 Fonts, colours, icon style, district-name popup style, map style: <<FILL>>
 
 ## 12. Audio feel and provenance
-Feel: <<FILL>>. Source policy: <<FILL default: existing mods or open libraries (CC0 / CC-BY) only; no AI or synthesized audio>>. Every file has a CREDITS.md row.
+Feel: <<FILL>>. Source policy: <<FILL the owner's choice (GAME_VISION): code, CC0 or a mix. Default: existing mods or open libraries (CC0 / CC-BY) lead; no generative audio models>>. Every file has a CREDITS.md row.
 
 ## 13. VFX and particle budget
 <<FILL e.g. max particles per effect, no per-frame custom renderers without a measurement>>

@@ -112,6 +112,7 @@ gate has not passed is not done: "files exist" is not "done".
 9. **Imitation:** copy format mechanics and production logic. Never copy another creator's script, artwork, thumbnail
    or scene sequence.
 10. **One owner per concern:** a recipe lives in one style file, a rule in one reference, a source in one folder under `sources/`.
+11. **Where sound effects come from is the user's choice** (code, CC0 or a mix, and which leads). Ask when the channel has no rule (`references/audio-captions-music.md`, section 6).
 
 ## 6. Legacy channel presets (unchanged; each keeps its own data)
 | The user wants… | Subskill | Channel data folder (not in this package) |

@@ -7,4 +7,5 @@ extends Node
 signal round_started
 signal round_ended(won: bool)                  # emitted by the level script, heard by ui/game_over and ui/victory
 signal player_died(player_id: int)             # emitted by player.gd, heard by the level script
+signal sound(event: StringName, step: int, strength: float)   # anyone emits, the sound player plays the row
 # Add new messages below. Keep each to one line and say who emits / who listens.

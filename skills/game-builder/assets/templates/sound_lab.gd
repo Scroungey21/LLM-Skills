@@ -13,7 +13,7 @@ extends Node
 ## Examples: {label = "+100,000 coins", ask = "coins"}, {label = "Stone", ask = "ground", sound = "dig_stone"}.
 const ACTIONS: Array[Dictionary] = []
 
-var player: Node                   # the sound player: var ROWS, replace(mix, layers), var climbs, var space
+var player: Node                   # the sound player (sound_player.gd): ROWS, replace, relevel, card, moving, space
 var _heard: JavaScriptObject       # kept: without it the page's messages stop arriving
 var _shown := {}                   # the place last told to the page
 
@@ -50,6 +50,12 @@ func answer(asked: Dictionary) -> void:
 	match asked.get("ask"):
 		"layers":
 			player.replace(StringName(asked.mix), asked.layers.map(_layer))
+		"level":
+			player.relevel(StringName(asked.mix), asked.layers)
+		"card":
+			player.card(StringName(asked.mix), asked)
+		"speed":
+			player.moving(StringName(asked.mix), asked.value)
 		"settings":
 			player.space.apply(asked.values)
 		"climb":
@@ -70,21 +76,21 @@ func press(asked: Dictionary) -> void:
 			push_warning("sound lab: nothing does %s yet" % asked.get("ask"))
 
 
-# A layer as the page renders it: {takes: [base 64], db, loops, delay}. loud - recorded is the gain to play at.
+# A layer as the page renders it: {takes: [base 64], db, loud, loops, channels, delay}. db is the gain to play at,
+# loud how loud that is heard.
 func _layer(sent: Dictionary) -> Dictionary:
-	var layer := {takes = sent.takes.map(_stream.bind(sent.loops)), loud = sent.db, recorded = 0.0}
-	if sent.delay > 0.0:
-		layer.delay = sent.delay
-	return layer
+	return {takes = sent.takes.map(_stream.bind(sent.loops, int(sent.channels))), loud = sent.loud,
+		recorded = sent.loud - sent.db, delay = sent.delay}
 
 
-# A take the page rendered: 16 bit, mono, 44.1 kHz, in base 64.
-func _stream(text: String, loops: bool) -> AudioStreamWAV:
+# A take the page rendered: 16 bit, 44.1 kHz, mono or stereo, in base 64.
+func _stream(text: String, loops: bool, channels: int) -> AudioStreamWAV:
 	var made := AudioStreamWAV.new()
 	made.format = AudioStreamWAV.FORMAT_16_BITS
 	made.mix_rate = 44100
+	made.stereo = channels == 2
 	made.data = Marshalls.base64_to_raw(text)
 	if loops:
 		made.loop_mode = AudioStreamWAV.LOOP_FORWARD
-		made.loop_end = made.data.size() / 2
+		made.loop_end = made.data.size() / (2 * channels)
 	return made

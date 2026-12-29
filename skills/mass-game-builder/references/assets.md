@@ -77,7 +77,7 @@ Every new asset is added and a screenshot saved to `_project/evidence/lineup-<da
 level of detail? same edge softness? If any answer is no, fix or reject before the asset is used anywhere.
 
 ## 8. Audio
-- Follow audio.md for recorded source acquisition, rights and the explicit synthesis exception.
+- Follow audio.md for recorded source acquisition, rights and the source the owner chose.
 - Use Master, Music and SFX as a simple starting layout; separate voice, ambience and spatial buses when needed. Provide appropriate settings.
 - Design duration, dynamics and texture to match the approved audio direction. Log every file in `CREDITS.md`.
 - Never auto-play loud audio at startup; web builds need a click before sound.

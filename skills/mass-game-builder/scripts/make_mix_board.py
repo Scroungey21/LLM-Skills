@@ -1,13 +1,12 @@
 #!/usr/bin/env python3
 """make_mix_board.py - Cuts real recordings into takes and builds the sound mix board.
 
-WHAT:      sound engineering on real recordings only: rumble cut, a light hiss cut where asked, separate hits
-           found and trimmed, faded, brought to one loudness. Nothing is synthesised. Writes one HTML file with the
-           takes inside it; --sheet also writes pictures of every take (wave and spectrogram) to check by eye.
-           The page opens on the mix that is in the game (current_mix.json beside the config, written by
-           apply_mix.py) and offers the owner's own files (own/own.json beside it).
-TALKS TO:  the config you pass (recordings and cards, see assets/templates/recordings.py) and the page
-           assets/templates/mix_board.html.
+WHAT:      reads recordings.py, cuts every recording into takes (mix_audio.py), warns about weak ones, and writes one
+           HTML file with the takes inside it; --sheet also writes pictures of every take (wave and spectrogram) to
+           check by eye. The page opens on the mix that is in the game (current_mix.json beside the config, written
+           by apply_mix.py) and offers the owner's own files (own/own.json beside it).
+TALKS TO:  the config you pass (recordings and cards, see assets/templates/recordings.py), mix_audio.py, and the page
+           assets/templates/mix_board.html with its two scripts.
 EDIT HERE: the numbers below. Sounds, layers and choices go in your copy of recordings.py.
 
 usage: make_mix_board.py CONFIG.py [--out sound_mix_board.html] [--sheet DIR] [--template mix_board.html]
@@ -21,143 +20,89 @@ import importlib.util
 import io
 import json
 import site
-import subprocess
 import sys
 from pathlib import Path
 
 sys.path.append(site.getusersitepackages())     # python -I leaves it out
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.dont_write_bytecode = True                  # no __pycache__ in the skill or beside the project's recordings.py
 
 import numpy as np
-import soundfile as sf
-from scipy.signal import istft, stft
+from scipy.signal import stft
 
-RATE = 44100
-RUMBLE = 35             # Hz: cut below this unless a source says otherwise; the page's equaliser starts at 31
-LOUDNESS = -17.0        # dB: the loudest 30 ms of a hit
-BED_LOUDNESS = -26.0    # dB: a looped bed, over its whole length
-CEILING = -1.5          # dB: no sample above this
+import mix_audio
+from mix_audio import RATE, TAKES
+
 CHOICES = 4             # fewer recordings than this for a layer gets a warning
-TAKES = 8               # most takes kept from one recording
+VARIANTS = 3            # fewer takes than this for a repeated sound gets a warning (references/audio.md)
+PAGE_SCRIPTS = ["mix_board_sound.js", "mix_board_page.js"]
 
 
-def load(path, highpass):
-    """Mono samples, with the rumble under `highpass` Hz taken off."""
-    command = ["ffmpeg", "-v", "error", "-i", str(path), "-ac", "1", "-ar", str(RATE),
-               "-af", f"highpass=f={highpass}", "-f", "f32le", "-"]
-    return np.frombuffer(subprocess.run(command, capture_output=True, check=True).stdout, np.float32).copy()
+def config_from(path):
+    spec = importlib.util.spec_from_file_location("recordings", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
 
 
-def hush(samples):
-    """A light cut of steady hiss, for old recordings with silence between their sounds: each frequency's
-    quietest level is the noise, and what does not rise above it is turned down by 12 dB at most."""
-    _, _, frames = stft(samples, RATE, nperseg=2048)
-    size = np.abs(frames)
-    noise = np.percentile(size, 15, axis=1, keepdims=True) * 1.6
-    gain = np.clip(1 - (noise / np.maximum(size, 1e-9)) ** 2, 0.25, 1)
-    for axis in (0, 1):     # smoothed over neighbours, or the gate chirps
-        gain = (gain + np.roll(gain, 1, axis) + np.roll(gain, -1, axis)) / 3
-    return istft(frames * gain, RATE, nperseg=2048)[1][:len(samples)].astype(np.float32)
+def with_own_files(config, folder):
+    """SOURCES plus the owner's own files (own/own.json), cut where the board cut them."""
+    sources, listed = dict(config.SOURCES), folder / "own" / "own.json"
+    if listed.exists():
+        for key, entry in json.loads(listed.read_text(encoding="utf-8")).items():
+            sources[key] = (entry["label"], entry["source"], [f"own/{entry['file']}"], {"own": entry["takes"]})
+    return sources
 
 
-def envelope(samples, window):
-    """Loudness around every sample."""
-    size = max(1, int(RATE * window))
-    total = np.concatenate([[0.0], np.cumsum(np.pad(samples.astype(np.float64) ** 2, (size // 2, size - size // 2)))])
-    return np.sqrt(np.maximum(total[size:size + len(samples)] - total[:len(samples)], 0) / size)
+def kind_of(how):
+    """The kind of level a recording is brought to."""
+    return {"bed": "bed", "track": "track", "line": "line"}.get(how.get("mode"), "hit")
 
 
-def hits(samples, longest, apart):
-    """(start, end) of every separate sound: from just before it rises until it has died away."""
-    level = envelope(samples, 0.008)
-    floor, top = np.percentile(level, 10), np.percentile(level, 99.5)
-    on, off = max(floor * 4, top * 0.12), max(floor * 2, top * 0.035)
-    above = level >= on
-    rises = np.flatnonzero(above & ~np.concatenate([[False], above[:-1]]))
-    silence = int(RATE * 0.04)
-    quiet = np.concatenate([[0], np.cumsum(level < off)])
-    over = np.flatnonzero(quiet[silence:] - quiet[:-silence] == silence) + silence
-    found, free = [], 0
-    for rise in rises:
-        if rise < free:
-            continue
-        before = np.flatnonzero(level[max(0, rise - int(RATE * 0.025)):rise] < off)
-        start = max(0, rise - int(RATE * 0.025)) + (before[-1] if len(before) else 0)
-        later = over[over > rise]
-        end = min(later[0] if len(later) else len(samples), start + int(RATE * longest), len(samples))
-        found.append((start, end))
-        free = max(end, start + int(RATE * apart))
+def takes_of(name, source, folder, loaded):
+    """The takes of one choice. `loaded` keeps every file that was read, for the next choice from it."""
+    _, _, files, how = source
+    found = []
+    for file in files:
+        path = folder / file
+        if not path.exists():
+            raise SystemExit(f"PROBLEM: {name}: no file {path}")
+        channels = 2 if how.get("mode") == "track" else 1
+        key = (path, how.get("highpass", mix_audio.RUMBLE), bool(how.get("clean")), channels)
+        if key not in loaded:
+            samples = mix_audio.load(path, key[1], channels)
+            loaded[key] = mix_audio.hush(samples) if key[2] else samples
+        if "own" in how:
+            found += [mix_audio.finish(loaded[key][int(RATE * a):int(RATE * b)]) for a, b in how["own"]]
+        else:
+            found += mix_audio.cut(loaded[key], how)
+    if not found:
+        raise SystemExit(f"PROBLEM: {name}: no takes found in {files}")
+    return found if "own" in how else mix_audio.spread(found, how.get("takes", TAKES))
+
+
+def warnings_of(source, folder, loaded):
+    """What is wrong with a recording that a number can show. An ear still has to judge the rest."""
+    _, about, files, how = source
+    found = []
+    if any(mix_audio.clipped(folder / file) for file in files):
+        found.append("clipped: the recording passes full scale and crackles")
+    if not about.strip() or "<<" in about:
+        found.append("no source or licence written down")
+    if how.get("mode", "hits") == "hits" and "own" not in how:
+        paths = [folder / file for file in files]
+        for key, samples in loaded.items():
+            if key[0] in paths:
+                level = mix_audio.envelope(samples, 0.008)
+                if np.percentile(level, 10) > np.percentile(level, 99.5) / 18:    # under 25 dB apart
+                    found.append("noisy background between the hits")
+                    break
     return found
 
 
-def looped(stretch):
-    """A stretch that goes round without a seam: its end fades into its beginning."""
-    fade = min(int(RATE * 0.8), len(stretch) // 3)
-    loop = stretch[:-fade].copy()
-    rise = np.sqrt(np.linspace(0, 1, fade))
-    loop[:fade] = stretch[:fade] * rise + stretch[-fade:] * rise[::-1]
-    gain = 10 ** (BED_LOUDNESS / 20) / max(np.sqrt(np.mean(loop ** 2)), 1e-6)
-    return loop * min(gain, 10 ** (CEILING / 20) / max(np.abs(loop).max(), 1e-6))
-
-
-def cut(samples, how):
-    """The takes of one recording. `spans` are the stretches (seconds) to use: they keep spoken slates out."""
-    spans = [samples[int(RATE * a):int(RATE * b)] for a, b in how.get("spans", [(0, len(samples) / RATE)])]
-    mode, longest, count = how.get("mode", "hits"), how.get("long", 0.45), how.get("takes", TAKES)
-    if mode == "bed":
-        return [looped(spans[0])]
-    fade_in, fade_out = how.get("fade", (0.002, 0.04))
-    if mode == "whole":     # one take per stretch, from its first sound on
-        takes = []
-        for stretch in spans:
-            loud = np.flatnonzero(np.abs(stretch) > np.abs(stretch).max() * 0.1)
-            if len(loud):
-                first = max(0, loud[0] - int(RATE * 0.01))
-                takes.append(finish(stretch[first:min(len(stretch), first + int(RATE * longest))],
-                                    fade_in, fade_out))
-        return takes
-    if mode == "slices":    # a sound that does not stop (pouring, sliding): equal pieces of its louder stretches
-        size = int(RATE * longest)
-        pieces = [stretch[at:at + size] for stretch in spans for at in range(0, len(stretch) - size + 1, size)]
-        if not pieces:
-            return []
-        power = [np.sqrt(np.mean(piece ** 2)) for piece in pieces]
-        pieces = [piece for piece, own in zip(pieces, power) if own >= np.median(power) * 0.6]
-        # From its first grain on, or it would answer late.
-        pieces = [piece[max(0, min(np.argmax(np.abs(piece) > np.abs(piece).max() * 0.12) - int(RATE * 0.01),
-                                   len(piece) - int(RATE * 0.15))):] for piece in pieces]
-        return [finish(piece, *how.get("fade", (0.012, 0.07))) for piece in spread(pieces, count)]
-    found = [stretch[a:b] for stretch in spans
-             for a, b in hits(stretch, longest, how.get("apart", 0.12)) if b - a > RATE * how.get("short", 0.07)]
-    if not found:
-        return []
-    middle = np.median([np.abs(piece).max() for piece in found])
-    return [finish(piece, fade_in, fade_out)
-            for piece in spread([p for p in found if np.abs(p).max() >= middle * 0.45], count)]
-
-
-def spread(pieces, count):
-    """`count` of them, from all along the recording."""
-    if len(pieces) <= count:
-        return pieces
-    return [pieces[int(i)] for i in np.linspace(0, len(pieces) - 1, count)]
-
-
-def finish(take, fade_in=0.002, fade_out=0.04):
-    """Soft edges, and every take as loud as the next."""
-    take = take.copy()
-    a, b = min(int(RATE * fade_in), len(take) // 3), min(int(RATE * fade_out), len(take) // 3)
-    take[:a] *= np.linspace(0, 1, a)
-    take[len(take) - b:] *= np.linspace(1, 0, b) ** 2
-    gain = 10 ** (LOUDNESS / 20) / max(envelope(take, 0.03).max(), 1e-6)
-    return take * min(gain, 10 ** (CEILING / 20) / max(np.abs(take).max(), 1e-6))
-
-
-def ogg(take):
+def encoded(take):
     held = io.BytesIO()
-    with sf.SoundFile(held, "w", RATE, 1, format="OGG", subtype="VORBIS") as made:
-        # In pieces: libsndfile's Vorbis writer can overflow its stack on a long take given at once.
-        for at in range(0, len(take), 4096):
-            made.write(take[at:at + 4096].astype(np.float32))
+    mix_audio.written(take, held)
     return base64.b64encode(held.getvalue()).decode("ascii")
 
 
@@ -178,6 +123,7 @@ def sheet(all_takes, folder):
             draw.line((0, top, left + wide * TAKES, top), fill=(200, 60, 60))
             for column, take in enumerate(takes[:TAKES]):
                 x0 = left + column * wide
+                take = take if take.ndim == 1 else take.mean(axis=1)
                 for x, part in enumerate(np.array_split(np.abs(take), wide - 6)):
                     tall = int(part.max() * 14) if len(part) else 0
                     draw.line((x0 + x, top + 28 - tall, x0 + x, top + 28 + tall), fill=(60, 120, 70))
@@ -189,64 +135,50 @@ def sheet(all_takes, folder):
         picture.save(folder / f"sheet_{page // rows:02}.png")
 
 
-def config_from(path):
-    sys.dont_write_bytecode = True     # no __pycache__ beside the project's recordings.py
-    spec = importlib.util.spec_from_file_location("recordings", path)
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module
+def applied_mix(path):
+    """The mix that is in the game, {} without one. One tuned before the K-weighted level keeps the old measure."""
+    mix_audio.old_levels = False
+    if not path.exists():
+        return {}
+    mix = json.loads(path.read_text(encoding="utf-8-sig"))
+    mix_audio.old_levels = mix.get("levels") != "K"
+    if mix_audio.old_levels:
+        print("NOTE: the mix in the game is older than the K-weighted level measure, so it keeps the old measure "
+              "and the owner's volumes stay as they were.")
+    return mix
 
 
-def with_own_files(config, folder):
-    """SOURCES plus the owner's own files (own/own.json), cut where the board cut them."""
-    sources, listed = dict(config.SOURCES), folder / "own" / "own.json"
-    if listed.exists():
-        for key, entry in json.loads(listed.read_text(encoding="utf-8")).items():
-            sources[key] = (entry["label"], entry["source"], [f"own/{entry['file']}"], {"own": entry["takes"]})
-    return sources
-
-
-def takes_of(name, source, folder, loaded):
-    """The takes of one choice. `loaded` keeps every file that was read, for the next choice from it."""
-    _, _, files, how = source
-    found = []
-    for file in files:
-        path = folder / file
-        if not path.exists():
-            raise SystemExit(f"PROBLEM: {name}: no file {path}")
-        key = (path, how.get("highpass", RUMBLE), bool(how.get("clean")))
-        if key not in loaded:
-            samples = load(path, key[1])
-            loaded[key] = hush(samples) if key[2] else samples
-        if "own" in how:
-            found += [finish(loaded[key][int(RATE * a):int(RATE * b)]) for a, b in how["own"]]
-        else:
-            found += cut(loaded[key], how)
-    if not found:
-        raise SystemExit(f"PROBLEM: {name}: no takes found in {files}")
-    return found if "own" in how else spread(found, how.get("takes", TAKES))
-
-
-def start_from_applied(groups, applied):
-    """Puts the mix that is in the game on the cards, the owner's added layers included. Returns its stamp: a
-    browser that kept another mix is shown this one and offered its own."""
-    if not applied.exists():
-        return ""
-    raw = applied.read_bytes()
-    sounds = {sound["id"]: sound for group in groups for sound in group["sounds"]}
-    for key, own in json.loads(raw)["sounds"].items():
+def start_from_applied(groups, mix):
+    """Puts the mix that is in the game on the cards, the owner's added layers included."""
+    cards = {card["id"]: card for group in groups for card in group["sounds"]}
+    for key, state in mix.get("sounds", {}).items():
         card, part = key.split(".", 1)
-        if card not in sounds:
+        if card not in cards:
             continue
-        layers = sounds[card]["layers"]
+        layers = cards[card]["layers"]
         layer = next((one for one in layers if one["id"] == part), None)
         if layer is None:
-            layer = {"id": part, "title": own.get("title", "Extra"), "role": own.get("role", "hit"), "options": [],
-                     "extra": True}
+            layer = {"id": part, "title": state.get("title", "Extra"), "role": state.get("role", "hit"),
+                     "volume": state.get("volume", 74), "options": [], "choice": "", "extra": True}
             layers.append(layer)
-        layer.update(choice="" if own["recording"] == "off" else own["recording"], volume=own["volume"],
-                     eq=own["eq_db"], delay=own.get("delay_ms", 0))
-    return hashlib.sha1(raw).hexdigest()[:12]
+        layer["applied"] = state
+
+
+def checked(config):
+    """Stops on a config that cannot work, and warns where the owner gets too little to choose from."""
+    cards = [card for group in config.LAYOUT for card in group["sounds"]]
+    layers = [(card, layer) for card in cards for layer in card["layers"]]
+    missing = {choice for _, layer in layers for choice in layer["options"]} - set(config.SOURCES)
+    if missing:
+        raise SystemExit(f"PROBLEM: the cards offer recordings that have no source: {sorted(missing)}")
+    rewards = getattr(config, "REWARDS", {})
+    unknown = (set(rewards) | set(rewards.values())) - {card["id"] for card in cards}
+    if unknown:
+        raise SystemExit(f"PROBLEM: REWARDS names sounds that do not exist: {sorted(unknown)}")
+    for card, layer in layers:
+        if card["kind"] != "voice" and len(layer["options"]) < CHOICES:
+            print(f"WARNING: {card['id']}.{layer['id']} offers {len(layer['options'])} recordings (wants {CHOICES})")
+    return layers
 
 
 def main():
@@ -261,45 +193,48 @@ def main():
     a = ap.parse_args()
 
     config = config_from(a.config)
-    sounds = [sound for group in config.LAYOUT for sound in group["sounds"]]
-    layers = [(sound, layer) for sound in sounds for layer in sound["layers"]]
-    used = {choice for _, layer in layers for choice in layer["options"]}
-    missing = used - set(config.SOURCES)
-    if missing:
-        raise SystemExit(f"PROBLEM: the cards offer recordings that have no source: {sorted(missing)}")
-    for sound, layer in layers:
-        if len(layer["options"]) < CHOICES:
-            print(f"WARNING: {sound['id']}.{layer['id']} offers {len(layer['options'])} recordings (wants {CHOICES})")
-    rewards = getattr(config, "REWARDS", {})
-    unknown = (set(rewards) | set(rewards.values())) - {sound["id"] for sound in sounds}
-    if unknown:
-        raise SystemExit(f"PROBLEM: REWARDS names sounds that do not exist: {sorted(unknown)}")
-
+    layers = checked(config)
     folder = a.config.resolve().parent
+    applied_file = a.applied or folder / "current_mix.json"
+    applied = applied_mix(applied_file)        # before any take is cut: it decides the level measure
+
     takes, options, loaded = {}, {}, {}
     # Every recording is in the page, used by a card or not: the owner can send any of them to any layer.
     for name, source in with_own_files(config, folder).items():
         takes[name] = takes_of(name, source, folder, loaded)
-        options[name] = {"label": source[0], "source": source[1], "takes": [ogg(take) for take in takes[name]]}
+        options[name] = {"label": source[0], "source": source[1],
+                         "side": "own" if "own" in source[3] else "coded" if source[3].get("coded") else "recording",
+                         "kind": kind_of(source[3]),
+                         "takes": [encoded(take) for take in takes[name]],
+                         "warnings": warnings_of(source, folder, loaded)}
+    for card, layer in layers:
+        first = layer["options"][0] if layer["options"] else None
+        if first and card["kind"] in ("action", "tool", "shot") and len(takes[first]) < VARIANTS:
+            print(f"WARNING: {card['id']}.{layer['id']}: its first choice has {len(takes[first])} take(s) "
+                  f"(wants {VARIANTS}, or repeats are heard)")
 
-    applied_file = a.applied or folder / "current_mix.json"
-    stamp = start_from_applied(config.LAYOUT, applied_file)
-    applied = json.loads(applied_file.read_bytes()) if applied_file.exists() else {}
-    data = {"title": config.TITLE, "options": options, "groups": config.LAYOUT, "rewards": rewards,
+    start_from_applied(config.LAYOUT, applied)
+    data = {"title": config.TITLE, "options": options, "groups": config.LAYOUT,
+            "rewards": getattr(config, "REWARDS", {}),
             "speeds": getattr(config, "SPEEDS", [["Normal", 1]]),
-            "timing": getattr(config, "TIMING", {"hold": 0.15, "tap": 0.07}), "stamp": stamp,
+            "timing": getattr(config, "TIMING", {"hold": 0.15, "tap": 0.07}),
+            "stamp": hashlib.sha1(applied_file.read_bytes()).hexdigest()[:12] if applied else "",
+            "levels": "old" if mix_audio.old_levels else "K",
             "game": a.game or getattr(config, "GAME", None), "wide": getattr(config, "WIDE", False),
             "master": applied.get("max_volume", 80), "rise": applied.get("pitch_climbs_while_digging", False),
-            "settings": applied.get("settings", {}),
+            "settings": applied.get("settings", {}), "cards": applied.get("cards", {}),
             # Optional: a JSON file with the game's list of settings, so the board shows them without the game.
             "schema": json.loads((folder / config.SCHEMA).read_text(encoding="utf-8")) if hasattr(config, "SCHEMA") else []}
     held = json.dumps(data, separators=(",", ":")).replace("</", "<\\/")     # or a label could end the script
+    script = "\n".join((a.template.parent / name).read_text(encoding="utf-8") for name in PAGE_SCRIPTS)
+    page = a.template.read_text(encoding="utf-8").replace("/*SCRIPT*/", script).replace("/*DATA*/null", held)
     a.out.parent.mkdir(parents=True, exist_ok=True)
-    a.out.write_text(a.template.read_text(encoding="utf-8").replace("/*DATA*/null", held), encoding="utf-8")
+    a.out.write_text(page, encoding="utf-8")
     if a.sheet:
         sheet(takes, a.sheet)
     for name, found in takes.items():
-        print(f"{name:28} {len(found)} takes  {min(map(len, found)) / RATE:.2f}-{max(map(len, found)) / RATE:.2f} s")
+        noted = "  WARNING: " + "; ".join(options[name]["warnings"]) if options[name]["warnings"] else ""
+        print(f"{name:28} {len(found)} takes  {min(map(len, found)) / RATE:.2f}-{max(map(len, found)) / RATE:.2f} s{noted}")
     print(f"{a.out}: {a.out.stat().st_size / 1e6:.1f} MB, {len(options)} recordings")
 
 

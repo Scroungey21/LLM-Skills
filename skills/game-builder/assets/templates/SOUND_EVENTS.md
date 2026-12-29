@@ -1,7 +1,7 @@
 # Sound Events - {{NAME}}
-(Every sound the game makes is a named event in ONE table in code. This file documents it. Rules: references/audio.md. Recorded sounds only unless the user asked otherwise.)
+(Every sound the game makes is a named event in ONE table in code. This file documents it. Rules: references/audio.md. Where the sounds come from is the owner's answer on the Policy line.)
 
-Policy: <<FILL "recorded only" or the user's written exception with their words>>
+Policy: <<FILL CC0 (default) | code | mix, with which side leads; the user's words>>
 Licence floor chosen with the user: <<FILL>>
 Audio feel (user's words): <<FILL>>
 
@@ -9,9 +9,9 @@ Audio feel (user's words): <<FILL>>
 Play calls found by grep on <<FILL date>>: <<FILL count>> in <<FILL count>> files (re-grep when code changes).
 
 ## Events
-| Event | Trigger (script + function) | Family (folder + prefix) | Grades (light/med/heavy) | Level (dB) | Pitch range | Bus | Loop? | Source ids |
-|---|---|---|---|---|---|---|---|---|
-| <<FILL>> | | | | | | | | |
+| Event | Trigger (script + function) | Family (folder + prefix) | Grades (light/med/heavy) | Level (dB) | Pitch range | Bus | Loop? | Source ids | Picked by owner? |
+|---|---|---|---|---|---|---|---|---|---|
+| <<FILL>> | | | | | | | | | no |
 
 ## Music slots (the user can swap files without touching code)
 | Slot | When it plays | File path | Loop | Source and licence |

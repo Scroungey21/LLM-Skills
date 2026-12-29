@@ -68,6 +68,13 @@ Rules:
 3. **Iterate:** on follow-ups ("add a banana-peel item", "make it Unity", "drop voice chat"), update only the affected sections, re-run the checker, and say what changed. An engine change swaps §2.1, the §2.6 vocabulary and Part 4 together.
    Own mistakes plainly. Keep the prompt and the conversation consistent: if a decision changes, check every section that mentions it.
 
+## Sound: ask where it comes from
+When audio comes up, and before writing the prompt, ask: **"Sounds: all made in code, all from CC0 recordings, or a mix? With a mix, which side leads?"** An answer they already gave stands.
+
+**Default, since a game concept is something being tried out: the HQ coded SFX skill (`hq-coded-sfx`) leads.** It designs every sound, building real-world ones on CC0 recordings and synthesising the rest. Use the default when they say "just write it" or do not care, and tag it `[DEFAULT]`.
+
+Write the choice into the prompt, with how the builder gets the sounds: the HQ coded SFX skill (`hq-coded-sfx`) (https://github.com/owoevan-dev/sfx-skill, reviewed at commit `acad15e`; read its files before installing it; keep its library inside the project). Where the builder cannot use it: code for the synthesised side and CC0 files for the recorded side, and say which was done. A game built later from the prompt asks again: a `[DEFAULT]` line is not the user's answer. No sound stays an option.
+
 ## Principles
 - **Fidelity first:** the user's vision, mechanics and rules are intact in the output.
 - **Honesty about cost:** a requirement that cannot be done at $0 is flagged with a free route and a fallback, never hidden or silently weakened.

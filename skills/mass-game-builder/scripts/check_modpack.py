@@ -13,14 +13,17 @@ Pure planners     errors in planner dirs: any import of net.minecraft.* or net.n
                   they are testable without launching the game and cannot depend on load order)
 MODLIST.md        errors: a row marked adopted/pinned with an empty or unknown licence or redistribution verdict
 Audio ledger      errors: an audio file (ogg/wav/mp3/flac) with no CREDITS.md row, or a row whose licence says
-                  NC / AI / synth / unknown / ?
+                  NC / AI / unknown / ?, or synth while CREDITS.md has no "Sound source: code" or "mix" line
 Architecture      warns: a top-level folder not mentioned in ARCHITECTURE.md
 """
 import argparse, pathlib, re, sys
 
 DOCS = ["GAME_VISION", "STYLE_BIBLE", "DECISIONS", "TOOLCHAIN", "MODLIST", "SPIKES", "CREDITS"]
 AUDIO = {".ogg", ".wav", ".mp3", ".flac"}
-BAD_LICENCE = re.compile(r"(\bNC\b|non-?commercial|\bAI\b|generated|synth|unknown|^\?$|<<FILL)", re.I)
+BAD_LICENCE = re.compile(r"(\bNC\b|non-?commercial|\bAI\b|unknown|^\?$|<<FILL)", re.I)
+SYNTH = re.compile(r"generated|synth", re.I)
+# The owner's choice, written in CREDITS.md: with it, files made in code pass.
+CODE_CHOSEN = re.compile(r"^Sound source:\s*(code|mix)\b", re.I | re.M)
 SKIP_DIRS = {".git", "build", "run", ".gradle", "node_modules", "__pycache__", "evidence", "reference_board"}
 
 
@@ -102,7 +105,9 @@ def check_modlist(path, errors):
 
 def check_audio(root, errors):
     credits = root / "_project" / "CREDITS.md"
-    table = [r for r in rows(credits.read_text())] if credits.exists() else []
+    text = credits.read_text() if credits.exists() else ""
+    table = list(rows(text))
+    banned = [BAD_LICENCE] if CODE_CHOSEN.search(text) else [BAD_LICENCE, SYNTH]
     files = [p for p in walk(root, AUDIO)]
     for p in files:
         rel = p.relative_to(root).as_posix()
@@ -111,7 +116,7 @@ def check_audio(root, errors):
             errors.append(f"{rel}: audio file without a CREDITS.md row (source, licence, author)")
         elif sum(1 for c in hit if c) < 4:
             errors.append(f"{rel}: its CREDITS.md row is incomplete")
-        elif any(BAD_LICENCE.search(c) for c in hit[1:]):
+        elif any(rule.search(c) for c in hit[1:] for rule in banned):
             errors.append(f"{rel}: CREDITS.md licence/source is not acceptable ({' | '.join(hit)})")
     return len(files)
 

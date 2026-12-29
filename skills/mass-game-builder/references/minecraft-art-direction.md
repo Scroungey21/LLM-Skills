@@ -106,7 +106,7 @@ The world is mostly broken; the damage must read as **a real place that died**, 
 
 ## 13. Audio feel and provenance
 - The style bible has an **audio feel** line (for example dry, close, sparse, nothing musical during scavenging).
-- **Source policy (default, change only in the vision):** sounds come from existing mods or open libraries (CC0, CC-BY) whose licence allows distribution in a modpack. No AI-generated audio. No synthesized audio. No CC-BY-NC. No unknown licence. Basic editing (trim, pitch, EQ, layering of sourced sounds) is allowed and noted in the ledger.
+- **Source policy:** ask where the sounds come from (`audio.md` section 1). By default recordings lead: existing mods or open libraries (CC0, CC-BY) whose licence allows distribution in a modpack, picked by the owner on the mix board. Synthesised sounds only if the owner chose code or a mix. No generative audio models. No CC-BY-NC. No unknown licence. Basic editing (trim, pitch, EQ, layering of sourced sounds) is allowed and noted in the ledger.
 - Every audio file has a CREDITS row (file, source, licence, author, category, edits). `check_modpack.py` fails a file without a row or with a disallowed licence (gate M-A).
 - Some free sound bundles allow use inside a finished game but not redistribution of the raw files: a modpack ships the sounds inside a pack, so check whether that counts as redistribution before using them.
 - Gaps are filled by searching the libraries, not by generating audio. Listening review is the author's.

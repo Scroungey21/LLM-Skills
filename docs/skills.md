@@ -284,3 +284,7 @@ These five have a `.skill` file in `claude-web-skills/` and no folder in `skills
 - `scene-idea-to-build-prompt`: turns a short idea into a build prompt for a 3D scene.
 - `vn-maker`: makes a 3D visual novel as one offline HTML file.
 - `ytp-twister`: makes old-school YouTube Poop edits from a song or a clip.
+
+## HQ coded SFX (`hq-coded-sfx`)
+
+Makes game and app sound effects from code and CC0 recordings. You choose per sound and at each step: CC0 only, HQ coded only, a mix with either side first, or your own files. `game-builder` and `mass-game-builder` carry a copy in `assets/hq-coded-sfx.zip`. Based on owoevan-dev/sfx-skill 0.5.3 (MIT).

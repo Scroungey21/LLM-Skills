@@ -95,7 +95,6 @@ static var _written_voices := 0
 var _player: Node
 var _defaults := {}
 var _baseline := -20.0
-var _loudness := {}  # stream -> its loudest 30 ms, dB
 var _probed := {}    # coarse spot -> [until msec, what was found]
 
 
@@ -106,8 +105,11 @@ func _init(player: Node) -> void:
 		for name: String in PLAYER_KEYS:
 			if player.get(name) != null:
 				_written_player[name] = player.get(name)
-		_written_voices = player.get_child_count()
-	var louds: Array = _written_rows.values().filter(func(row: Dictionary) -> bool: return row.has("loud")).map(
+		_written_voices = player.voices if player.get("voices") != null else player.get_child_count()
+	# The usual loudness of the game: the middle one of its layers (or of the rows, where they carry it).
+	var held: Array = player.takes.values() if player.get("takes") is Dictionary else []
+	var louds: Array = (_written_rows.values() + held).filter(
+		func(row: Dictionary) -> bool: return row.has("loud") and row.loud > -60.0).map(
 		func(row: Dictionary) -> float: return row.loud)
 	louds.sort()
 	if not louds.is_empty():
@@ -406,38 +408,13 @@ func _way(spot: Variant, index: int, rays: int) -> Variant:
 
 
 ## dB to add to a take so that it sounds about as loud as the game's usual sound.
-func level(event: StringName, layer: Dictionary, stream: AudioStream) -> float:
+func level(event: StringName, layer: Dictionary) -> float:
 	var trim: float = get_value("sound.%s.trim_db" % event)
 	if not get_value("balance.on") or not get_value("sound.%s.balance" % event):
 		return trim
-	# A take of the game says how loud it is heard; one the sound lab sends is measured.
-	var heard: float = layer.loud
-	if layer.recorded == 0.0 and stream is AudioStreamWAV:
-		heard += loudness(stream as AudioStreamWAV)
+	var heard: float = layer.loud     # the mix says how loud every layer is heard, the sound lab's too
 	if heard < -60.0:  # silence, or next to it, is not raised
 		return trim
 	var wanted: float = _baseline + get_value("balance.offset_db")
 	return trim + clampf((wanted - heard) * get_value("balance.strength"),
 		-get_value("balance.max_cut_db"), get_value("balance.max_boost_db"))
-
-
-## The loudest 30 ms of a 16 bit take, in dB below full scale.
-func loudness(stream: AudioStreamWAV) -> float:
-	if not _loudness.has(stream):
-		var data := stream.data
-		var window := int(stream.mix_rate * 0.03)
-		var most := 1e-9
-		var sum := 0.0
-		var count := 0
-		for at in range(0, data.size() - 1, 4 if stream.stereo else 2):
-			var x := data.decode_s16(at) / 32768.0
-			sum += x * x
-			count += 1
-			if count == window:
-				most = maxf(most, sum / window)
-				sum = 0.0
-				count = 0
-		if count > 0:
-			most = maxf(most, sum / window)
-		_loudness[stream] = 10.0 * log(most) / log(10.0)
-	return _loudness[stream]

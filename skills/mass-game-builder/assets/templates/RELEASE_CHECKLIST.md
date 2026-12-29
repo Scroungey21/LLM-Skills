@@ -18,7 +18,7 @@
 - [ ] No placeholder, default or unfinished asset; the placeholder list in HANDOFF.md is empty
 - [ ] Nothing visibly clipped, flickering, misaligned or off screen (tours read by eye)
 - [ ] Look matches ART_DIRECTION.md; the lineup gate was run on every new class
-- [ ] Every sound is a recording unless the user asked otherwise; the whole game was played with sound
+- [ ] Every sound comes from the source the owner chose (SOUND_EVENTS.md) and was picked by them; the whole game was played with sound
 
 ## Legal and store
 - [ ] CREDITS.md complete; in-game credits and the store README generated from it

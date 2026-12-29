@@ -32,7 +32,7 @@ On macOS or Linux, the last two commands are `mkdir -p ~/.claude/skills` and `cp
 
 ## The 42 skills
 
-38 are folders in [`skills/`](skills): 16 are a single `SKILL.md`, 18 ship scripts and 4 ship reference files. The last 5 exist only as Claude.ai packages.
+39 are folders in [`skills/`](skills): 16 are a single `SKILL.md`, 19 ship scripts and 4 ship reference files. The last 5 exist only as Claude.ai packages.
 
 ### Research and learning material
 
