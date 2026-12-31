@@ -1,7 +1,7 @@
 # FILE: workspace.py
 # WHAT: Writes a run's readable outputs to disk: notebook, canvases, notes, JSON export, milestones.
 # ROLE: connections
-# TALKS TO: store.py, exports.py
+# TALKS TO: store.py, exports.py, opportunity.py
 # EDIT HERE: what publish() produces.
 
 # ===== 1. SETUP: imports, settings, connections, tools =====
@@ -12,6 +12,7 @@ import time
 from pathlib import Path
 
 import exports
+import opportunity
 import store
 
 ASSETS = Path(__file__).resolve().parents[2] / "assets"
@@ -46,18 +47,28 @@ def rubric_for(database):
     return json.loads((ASSETS / "rubrics.json").read_text("utf-8"))[kind]
 
 
+def measures():
+    """The target line, the kinds of thing and the interview questions."""
+    spec = json.loads((ASSETS / "measures.json").read_text("utf-8"))
+    for name in ("questions", "audiences"):
+        spec[name] = json.loads((ASSETS / f"{name}.json").read_text("utf-8"))
+    return spec
+
+
 def publish(database, folder, full=True):
     """Regenerate every output from one snapshot, so they cannot disagree with each other."""
     folder = Path(folder)
     snapshot = store.snapshot(database)
     generated = time.strftime("%Y-%m-%d %H:%M")
-    data = exports.notebook_data(snapshot, rubric_for(database), generated)
+    spec = measures()
+    data = exports.notebook_data(snapshot, rubric_for(database), generated, spec)
     write(folder / "data.js", exports.data_script(data))
     shutil.copyfile(ASSETS / "notebook.html", folder / "notebook.html")
     if not full:
         return data["metrics"]
     for name, canvas in exports.canvases(snapshot).items():
         write(folder / name, json.dumps(canvas, ensure_ascii=False, indent=1))
+    write(folder / "opportunities.md", opportunity.table(opportunity.rank(snapshot, spec)))
     wanted = exports.notes(snapshot)
     for stale in (folder / "notes").glob("*.md"):
         if f"notes/{stale.name}" not in wanted:

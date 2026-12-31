@@ -354,7 +354,7 @@ class Commands(unittest.TestCase):
     def test_adapter_defaults_survive_unless_the_caller_overrides_them(self):
         import web
         specs, asked = web.adapters(), []
-        real, web.download = web.download, lambda url: (asked.append(url) or b'{"items": []}', "")
+        real, web.download = web.download, lambda url, token=None: (asked.append(url) or b'{"items": []}', "")
         self.addCleanup(setattr, web, "download", real)
         web.search(specs["steam-search"], "x")
         web.search(specs["steam-search"], "x", language="german")
@@ -371,6 +371,172 @@ class Commands(unittest.TestCase):
         self.assertIn("Overlay with timers", sheet)
         self.assertNotIn("inversion", sheet)
         self.assertNotIn("I1", sheet)
+
+
+class Measuring(unittest.TestCase):
+    """Demand, competition, the target line and the interview, through the real commands."""
+    setUp = Commands.setUp
+    call = Commands.call
+    start = Commands.start
+    database = Commands.database
+
+    def source(self, host, text, fidelity="raw"):
+        page = self.folder / "page.txt"
+        page.write_text(text, "utf-8")
+        output = self.call("scour", "add", "--url", f"https://{host}/post/{abs(hash(text)) % 10**8}", "--file",
+                           str(page), "--fidelity", fidelity, "--type", "community")
+        return output.split()[0]
+
+    def ask(self, host, who, extra=(), match="exact", account="genuine", kind="ask"):
+        source = self.source(host, f"{who} writes: I really wish someone would build a guide pinning tool {who}")
+        self.call("measure", "signal", "I1", "--source", source, "--quote", "wish someone would build a guide",
+                  "--type", kind, "--match", match, "--who", who, "--account", account, *extra)
+
+    def card(self):
+        import opportunity
+        import workspace
+        return opportunity.card(store.snapshot(self.database()), "I1", workspace.measures())
+
+    def idea(self, category="local-offline-app"):
+        self.start()
+        self.call("scour", "node", "idea", "Guide pinning tool", "--category", category)
+
+    def state(self, name):
+        return next(item["state"] for item in self.card()["criteria"] if item["name"] == name)
+
+    def test_proven_demand_counts_distinct_genuine_people_only(self):
+        self.idea()
+        self.assertEqual(self.card()["demand"]["level"], "not proven")
+        self.ask("a.com", "ann", match="variant")
+        self.assertEqual(self.card()["demand"]["level"], "proven for a variant only")
+        self.ask("a.com", "bob")
+        self.ask("a.com", "bob", extra=())
+        self.ask("b.com", "seller9", account="seller")
+        source = self.source("c.com", "cat: wish someone would build a guide tool", "snippet")
+        self.call("measure", "signal", "I1", "--source", source, "--quote", "wish someone would build a guide",
+                  "--type", "ask", "--match", "exact", "--who", "cat")
+        found = self.card()["demand"]
+        self.assertEqual((found["exact"], found["variant"], found["platforms"], found["unopened"]), (1, 1, 1, 1))
+        self.assertEqual(self.state("demand proven"), "unmeasured")
+        for who, host in [("dee", "b.com"), ("eve", "b.com"), ("fay", "a.com"), ("gus", "b.com")]:
+            self.ask(host, who)
+        self.assertEqual(self.state("demand proven"), "pass")
+        self.call("measure", "signal", "I1", "--source", "S1", "--quote", "words that are not there at all",
+                  "--type", "ask", "--match", "exact", expect=1)
+
+    def test_industry_needs_are_potential_not_proof(self):
+        self.idea()
+        for host, industry in [("a.com", "speedrunning"), ("b.com", "esports coaching")]:
+            source = self.source(host, f"In {industry} teams review written routes during every practice session")
+            self.call("measure", "need", "I1", "--source", source, "--quote", "review written routes during every",
+                      "--industry", industry, "--because", "routes are consulted while playing")
+        found = self.card()
+        self.assertEqual(found["potential"]["level"], "justified")
+        self.assertEqual(found["demand"]["level"], "not proven")
+
+    def test_competition_ratio_needs_both_a_search_and_demand(self):
+        self.idea()
+        source = self.source("shop.com", "Pinned lets you pin any window")
+        self.call("measure", "competitor", "I1", "Pinned", "--source", source, "--match", "direct")
+        self.assertIsNone(self.card()["competition"]["ratio"])
+        self.assertEqual(self.card()["competition"]["uniqueness"], "already exists")
+        for who in ["ann", "bob", "cat", "dee"]:
+            self.ask("a.com", who)
+        self.assertEqual(self.card()["competition"]["ratio"], 0.25)
+        self.assertEqual(self.state("competition"), "fail")
+        self.call("measure", "competitor", "I1", "Pinned", "--source", source, "--match", "partial", "--state",
+                  "abandoned")
+        self.assertEqual(self.card()["competition"]["ratio"], 0)
+        self.assertEqual(self.state("competition"), "unmeasured", "too few searches to say there is no rival")
+
+    def test_estimates_are_labelled_and_the_least_favourable_counts(self):
+        self.idea()
+        self.call("measure", "record", "I1", "days to build", "3", "--by", "optimist")
+        self.call("measure", "record", "I1", "days to build", "20", "--by", "critic")
+        result = next(item for item in self.card()["criteria"] if item["name"] == "days to build")
+        self.assertEqual((result["state"], result["basis"], result["shown"]), ("fail", "estimate", "20"))
+        self.assertEqual(self.card()["verdict"], "below the line")
+
+    def test_virality_applies_to_media_and_needs_a_measured_comparable(self):
+        self.idea("video")
+        self.call("measure", "record", "I1", "comparable-outlier", "12", "--by", "me")
+        self.assertEqual(self.state("virality"), "unmeasured", "an estimate is not a measurement")
+        source = self.source("v.com", "That video reached 12 times the usual views of the channel")
+        self.call("measure", "record", "I1", "comparable-outlier", "12", "--by", "me", "--source", source,
+                  "--quote", "reached 12 times the usual views")
+        self.assertEqual(self.state("virality"), "pass")
+
+    def test_answers_move_the_line_and_open_searches(self):
+        self.idea()
+        asked = self.call("interview", "questions", "--count", "3")
+        self.assertIn("goal", asked)
+        for question, text in [("money_deadline", "30 days"), ("competition_ok", "Crowded is fine if demand is huge"),
+                               ("types", "video, game"), ("insider", "dental clinics"), ("languages", "Arabic, French"),
+                               ("avoid", "gambling"), ("deal_breaker", "needing phone calls")]:
+            self.call("interview", "answer", question, text)
+        summary = self.call("interview", "summary")
+        self.assertIn("days to first money at most 30", summary)
+        self.assertIn("competition at most 0.5", summary)
+        self.assertIn("Kinds allowed: video, game", summary)
+        targets = [task["target"] for task in store.tasks(self.database())]
+        self.assertTrue(any("dental clinics" in target for target in targets))
+        self.assertTrue(any("in Arabic" in target for target in targets))
+        self.assertIn("gambling", self.call("scour", "next"))
+        self.call("interview", "ask", "clinic_software", "Which software does the clinic use?")
+        self.assertIn("clinic_software", self.call("interview", "questions", "--group", "follow-up"))
+
+    def test_the_loop_measures_each_idea_and_tries_other_ways(self):
+        self.idea()
+        for _ in range(90):
+            task = self.call("scour", "next").split()[1]
+            self.call("scour", "done", task, "--searched", "x:en:a", "--searched", "reddit:en:b")
+        targets = [task["target"] for task in store.tasks(self.database()) if task["subject"] == "I1"]
+        self.assertTrue(any(target.startswith("demand of I1:") for target in targets))
+        self.assertTrue(any(target.startswith("need of I1:") for target in targets))
+        self.assertTrue(any("find a different one" in target for target in targets))
+        self.assertTrue(any(task["target"].startswith("category ") for task in store.tasks(self.database())))
+
+    def test_an_audience_is_studied_layer_by_layer(self):
+        self.idea()
+        self.call("measure", "audience", "I1", "speedrunners")
+        self.assertEqual(self.state("audience understood"), "unmeasured")
+        source = self.source("a.com", "Runners practise routes for hours and share their notes with each other")
+        for name in ["where they gather", "psychology", "culture and tradition", "spending", "social"]:
+            self.call("measure", "layer", "AU1", name, "--text", f"note on {name}", "--source", source,
+                      "--quote", "share their notes with each other")
+        self.call("measure", "layer", "AU1", "difficulties", "--text", "probably wary of overlays")
+        self.assertEqual(self.state("audience understood"), "unmeasured", "a guess does not count")
+        self.call("measure", "layer", "AU1", "approach", "--text", "post in their forum", "--source", source,
+                  "--quote", "share their notes with each other")
+        self.assertEqual(self.state("audience understood"), "pass")
+        self.call("measure", "layer", "AU1", "spending", "--text", "x", "--source", source, "--quote",
+                  "words the page never said", expect=1)
+        self.call("scour", "next")
+        task = self.call("scour", "next")
+        self.assertTrue(task)
+
+    def test_precedents_keep_the_mechanism(self):
+        self.idea()
+        source = self.source("a.com", "The tool spread because players showed it in their videos")
+        output = self.call("measure", "precedent", "I1", "--source", source, "--quote",
+                           "players showed it in their videos", "--because", "use is visible to other players")
+        self.assertIn("evolve.py component", output)
+        self.assertEqual(self.card()["precedents"], 1)
+
+    def test_own_metrics_join_the_line_but_cannot_replace_it(self):
+        self.idea()
+        self.call("measure", "define", "competition", "--how", "x", "--better", "low", "--target", "99", expect=1)
+        self.call("measure", "define", "support requests per week", "--how", "count them", "--better", "low",
+                  "--target", "2")
+        self.assertEqual(self.state("support requests per week"), "unmeasured")
+        self.call("report", "publish")
+        self.assertIn("I1 Guide pinning tool", (self.run_folder / "opportunities.md").read_text("utf-8"))
+        self.assertIn('"card"', (self.run_folder / "data.js").read_text("utf-8"))
+
+    def test_keyed_adapter_refuses_without_the_users_key(self):
+        self.start()
+        output = self.call("scour", "collect", "x-recent", "wish there was", expect=1, env={"SCOUR_X_TOKEN": ""})
+        self.assertIn("needs your own API key", output)
 
 
 if __name__ == "__main__":

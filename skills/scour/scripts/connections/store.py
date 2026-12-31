@@ -21,7 +21,7 @@ LEASE_SECONDS = 45 * 60
 MAX_ATTEMPTS = 3
 PREFIXES = {"objective": "OB", "source": "S", "finding": "F", "entity": "E", "concept": "C",
             "component": "D", "recipe": "R", "idea": "I", "opportunity": "O", "hypothesis": "H",
-            "question": "Q", "method": "M", "frame": "FR"}
+            "question": "Q", "method": "M", "frame": "FR", "metric": "K", "audience": "AU"}
 RELATIONS = ["discovered-from", "mentions", "supports", "contradicts", "derived-from", "variant-of",
              "competes-with", "solves", "depends-on", "combines-with", "inspired-by", "failed-because",
              "requires-investigation", "duplicate-of", "related-to", "unrelated-to"]
@@ -130,7 +130,9 @@ def add_edge(database, source, relation, target, note=""):
     for end in (source, target):
         if not node(database, end):
             raise SystemExit(f"No node {end}; a relationship needs two recorded things")
-    database.execute("INSERT OR IGNORE INTO edge VALUES(?,?,?,?,?)", (source, relation, target, note, time.time()))
+    database.execute("INSERT INTO edge VALUES(?,?,?,?,?) ON CONFLICT(source, relation, target) "
+                     "DO UPDATE SET note=excluded.note WHERE excluded.note<>''", (source, relation, target, note,
+                                                                                 time.time()))
 
 
 def add_source(database, url, text, info, task=None):

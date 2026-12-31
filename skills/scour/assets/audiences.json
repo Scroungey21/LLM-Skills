@@ -1,0 +1,62 @@
+{
+ "layers": [
+  {
+   "name": "who and how many",
+   "how": "who they are, how many there are and whether the number is growing; a primary source if one exists"
+  },
+  {
+   "name": "where they gather",
+   "how": "the exact communities, feeds, stores and places, their posting rules and how discovery works there"
+  },
+  {
+   "name": "language and jargon",
+   "how": "their own words for the problem, in their languages; search again with those words"
+  },
+  {
+   "name": "jobs and pains",
+   "how": "what their days and work require, where it breaks, how often and what it costs them"
+  },
+  {
+   "name": "current substitutes",
+   "how": "what they use or do today, what they hate about it and why they stay"
+  },
+  {
+   "name": "spending",
+   "how": "what they already pay for, how they pay, price sensitivity and who holds the money"
+  },
+  {
+   "name": "psychology",
+   "how": "motivations, fears, status, habits, identity and what makes them distrust an offer; prefer research and their own words"
+  },
+  {
+   "name": "social",
+   "how": "who they listen to, how things spread between them, what they are proud or ashamed to share"
+  },
+  {
+   "name": "culture and tradition",
+   "how": "norms, taboos, religion, holidays and buying seasons, local customs; per country, never assume one"
+  },
+  {
+   "name": "law and platform limits",
+   "how": "age, privacy, advertising and payment rules that apply to reaching them"
+  },
+  {
+   "name": "advantages",
+   "how": "why serving them could be easier than it looks"
+  },
+  {
+   "name": "difficulties",
+   "how": "why serving them is harder than it looks and who failed at it"
+  },
+  {
+   "name": "approach",
+   "how": "how to reach and help them honestly, at no cost, in a way they welcome"
+  }
+ ],
+ "must_have": [
+  "where they gather",
+  "psychology",
+  "culture and tradition",
+  "spending"
+ ]
+}

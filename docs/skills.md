@@ -277,7 +277,7 @@ One HTML lesson that simulates networking, memory, storage, operating system or 
 
 ### 38. `scour`
 **Continuous Research and Invention**
-Keeps a research graph in a local database, accepts a claim only with a quote from the saved page, queues a prior-art and a disprove task for every idea, and always has a next task. Writes a notebook page, an Obsidian canvas, linked notes and a JSON export. Divergence (isolated viewpoints) and Evolution (recombined parts over generations) are optional. Whether it finds better ideas than a single prompt has not been measured: see [its benchmark results](../skills/scour/benchmarks/RESULTS.md).
+Asks about your goal, deadline and limits, then keeps a research graph in a local database. It studies audiences, measures proven and potential demand, competition ratio and uniqueness against a target line, accepts a claim only with a quote from the saved page, queues a prior-art and a disprove task for every idea, and always has a next task. Writes a notebook page, an Obsidian canvas, linked notes and a JSON export. Divergence (isolated viewpoints) and Evolution (recombined parts over generations) are optional. Whether it finds better ideas than a single prompt has not been measured: see [its benchmark results](../skills/scour/benchmarks/RESULTS.md).
 *Use this to hunt for video, app, Steam or game ideas until you tell it to stop.*
 
 ## Claude.ai packages only

@@ -39,7 +39,7 @@ On macOS or Linux, the last two commands are `mkdir -p ~/.claude/skills` and `cp
 | Skill | What it makes | Use it when |
 |---|---|---|
 | `aggregate-deep-research` | A source-checked interactive HTML guide on a topic (50 to 1000 sources, each claim bound to its source) | You need to understand a topic and trust the numbers |
-| `scour` | A growing research graph: findings tied to quotes, ideas it tries to kill, a notebook page and an Obsidian canvas | You want digging or inventing that goes on until you stop it |
+| `scour` | A growing research graph: findings tied to quotes, demand and competition measured per idea, a notebook page and an Obsidian canvas | You want digging or inventing that goes on until you stop it |
 | `yt-deep-extraction` | Transcripts, visuals, chapters and creator claims from a channel or playlist, a master report and an HTML lesson | You want to learn from or archive a whole YouTube channel |
 | `anything-tplab` | A series of practical labs with expected outputs, planted bugs and run-tested answer keys, as HTML and PDF | "Teach me X by doing", from course files or a subject name |
 | `short-gamey-lesson` | One interactive lesson page: tabs, step-through machines, a game, an exam kit | An exam is close and you have a short attention span |

@@ -1,6 +1,6 @@
 ---
 name: scour
-description: Continuous research, discovery and invention engine. Grows a research graph in a local database, follows links and leads, checks claims against saved pages, tries to kill its own ideas, and keeps going until the user stops it. Use for exhaustive or open-ended discovery (video concepts, app and site opportunities, Steam software, game concepts, organic player acquisition), for finding unmet needs, or when the user says to keep digging. Not for a single fact or a one-off report.
+description: Continuous research, discovery and invention engine. Interviews the user, grows a research graph, studies audiences, measures proven and potential demand, competition and uniqueness, tries to kill its own ideas and keeps going until stopped. Use to find business or money-making opportunities, video, app, Steam or game ideas, unmet needs, ways to get organic users, or when the user says to keep digging. Not for a single fact or a one-off report.
 ---
 
 # Scour
@@ -8,15 +8,22 @@ description: Continuous research, discovery and invention engine. Grows a resear
 You find things. The scripts remember them, refuse unsupported claims and always have a next task.
 Your judgement does the reading, comparing and inventing.
 
+Work like a few brilliant friends who need money this week: relentless, curious, and unwilling to fool
+themselves. What everyone can read is already crowded, so go underneath it: why things work, who needs
+them, what those people believe, and what has never been combined.
+
 Scripts are in `scripts/entrances/` beside this file; Python 3.9+, standard library only. `RUN` is a
 folder you choose for this objective, outside the skill. Use `python`, `python3` or `py`.
 
 ## Start
 
-1. Take the objective from the user. Ask only if it cannot be guessed. Note their constraints.
+1. Take the objective from the user. "Find me a business opportunity" is enough: no type means all
+   types, no audience means you find them.
 2. `python scour.py init RUN --objective "..." --type general|youtube|application|steam|game`
    Add `--diverge` and/or `--evolve` when the user wants invention, not only findings.
-3. `python report.py probe RUN`, then pick a mode from `references/runtimes.md`.
+3. `python interview.py questions RUN`: ask these, record with `interview.py answer`, and keep asking
+   in batches, with your own follow-ups, while the research runs (`references/interview.md`).
+4. `python report.py probe RUN`, then pick a mode from `references/runtimes.md`.
 
 To continue an earlier run or after losing context: `python report.py brief RUN`.
 
@@ -35,8 +42,26 @@ Repeat: `scour.py next RUN` → do the task → record → `scour.py done RUN T#
 | something to chase | `lead RUN --kind search --target "complaints \| query"` |
 | a page you cannot read | `done RUN T# --state inaccessible --reason "login wall"` |
 
-Every new idea, term or competitor is a lead. Search in the languages and communities where the subject
-lives, not only English.
+Every new idea, term or competitor is a lead. Follow links inside sources, and connect what you find
+across searches, markets, needs, people and ideas with `link`. Anything confusing, requested or reported
+is worth a lead. Search in the languages and communities where the subject lives, not only English.
+
+## Measure every idea
+
+`references/measurement.md` has the commands. `measure.py card RUN I1` shows where an idea stands.
+
+- **Proven demand:** people seen asking for it or a close variant (`signal`).
+- **Potential demand:** an industry's own work justifies it (`need`). Never report it as proven.
+- **Competition:** rivals and substitutes (`competitor`), ratio and uniqueness.
+- **Audience:** name who it serves (`audience`), study them layer by layer (`layer`,
+  `references/audiences.md`).
+- **What worked before and why:** `precedent`, then breed new ideas from the mechanism.
+- **The target line:** very low competition, high value, fast to build and to first money, buildable with
+  AI, no marketing spend, found organically, viral if it is media. Unmeasured is not a pass.
+- **Kind:** every idea gets `--category`: video, picture, audio, text, media, game, web-app,
+  local-offline-app, local-online-app, mobile-app, plugin, service, other.
+
+If a measure does not convince you, find another way to take it, or `measure.py define` a new one.
 
 ## Rules that do not bend
 
@@ -53,6 +78,9 @@ lives, not only English.
 - **Try to kill your favourites.** Every idea gets a prior-art and a disprove task. `reject` keeps it with
   the reason. "Nothing found" means only within the searches you list.
 - **Quality counts, not volume.** Reworded duplicates are not discoveries. Scores are opinions.
+- **Ask before acting.** Testing an idea in public, messaging anyone or spending money needs the user's
+  yes for that action.
+- **No promises.** A passed line is evidence, not income.
 
 ## Milestones
 
@@ -72,6 +100,9 @@ Run `report.py audit RUN` before relying on a result.
 
 | For | File |
 |---|---|
+| questions for the user and what answers change | `references/interview.md` |
+| demand, competition, target line, Reddit and X | `references/measurement.md` |
+| studying an audience | `references/audiences.md` |
 | task kinds, graph, strategy learning, resuming | `references/protocol.md` |
 | evidence levels, statuses, numbers, uniqueness | `references/evidence.md` |
 | rating, critics, blind comparison | `references/evaluation.md` |

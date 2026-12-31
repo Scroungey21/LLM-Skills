@@ -20,6 +20,8 @@ FIDELITY_CAP = {"raw": 4, "transcript": 4, "summary": 2, "snippet": 1, "metadata
 CLAIM_KINDS = ["observation", "sourced-claim", "interpretation", "assumption", "hypothesis", "prediction"]
 # Estimated share of common word windows at which two texts count as copies (experiment 3).
 COPY_THRESHOLD = 0.5
+# A competitor search counts as done after this many different queries on this many platforms.
+SEARCHES_REQUIRED, PLATFORMS_REQUIRED = 3, 2
 SHINGLE_WORDS = 5
 # Chinese, Japanese and Korean are written without spaces, so each of their characters counts as a word.
 WORD = re.compile(r"[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]|\w+")
@@ -147,7 +149,7 @@ def challenge_status(level, searches, disproved, competitors, rejected):
         return "speculative"
     queries = {entry.lower() for entry in searches}
     platforms = {entry.split(":")[0] for entry in queries}
-    if len(queries) < 3 or len(platforms) < 2 or not disproved:
+    if len(queries) < SEARCHES_REQUIRED or len(platforms) < PLATFORMS_REQUIRED or not disproved:
         return "insufficiently validated"
     if level in ("none", "thin"):
         return "insufficiently validated"

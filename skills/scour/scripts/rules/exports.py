@@ -1,7 +1,7 @@
 # FILE: exports.py
 # WHAT: Turns a snapshot into JSON Canvas graphs, linked Markdown notes and the notebook's data.
 # ROLE: rules
-# TALKS TO: evaluation.py
+# TALKS TO: evaluation.py, opportunity.py
 # EDIT HERE: COLUMN_ORDER, COLORS and the page sizes that keep big graphs readable.
 
 # ===== 1. SETUP: imports, settings, connections, tools =====
@@ -9,6 +9,7 @@ import json
 import re
 
 import evaluation
+import opportunity
 
 CARD_WIDTH, CARD_HEIGHT, GAP = 300, 120, 30
 # Cards per group on the overview, and per page of the full catalogue canvases.
@@ -140,7 +141,7 @@ def notes(snapshot):
     return found
 
 
-def notebook_data(snapshot, rubric, generated):
+def notebook_data(snapshot, rubric, generated, spec):
     """Everything the notebook shows. Page texts stay in the database and the JSON export."""
     nodes = evaluation.index_nodes(snapshot)
     rows = []
@@ -149,6 +150,7 @@ def notebook_data(snapshot, rubric, generated):
         if row["kind"] in evaluation.SUBJECT_KINDS:
             item["standing"] = evaluation.standing(snapshot, nodes, row["id"])
             item["scores"] = evaluation.scores(row["data"].get("ratings", []), rubric)
+            item["card"] = opportunity.card(snapshot, row["id"], spec)
         rows.append(item)
     milestones = [event["data"] for event in snapshot["event"] if event["kind"] == "milestone"]
     return {"generated": generated, "metrics": evaluation.metrics(snapshot), "nodes": rows,

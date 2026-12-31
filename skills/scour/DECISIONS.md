@@ -16,3 +16,10 @@
 | No PDF output | not asked for; the notebook, Canvas, notes and JSON cover use | easy |
 | Checker: benchmarks and tests are relaxed; a function used by another file counts as used | contract scope | easy |
 | Run folders are not committed | they hold other people's page text | - |
+| Proven and potential demand are separate fields | an inference must never read as a request | hard |
+| Unmeasured is not a pass | a blank would otherwise look like a good idea | easy |
+| Target-line limits and competitor weights are chosen defaults | no outcome data to fit them | easy |
+| Own metrics add to the line, never replace a shipped one | an agent must not lower its own bar | easy |
+| Estimates allowed for build days and ratings, labelled; least favourable rater counts | no source exists before building | easy |
+| A measurement task keeps its own yield record | a shared record starved measuring behind searches | easy |
+| No Reddit adapter | unauthenticated access is blocked | easy |

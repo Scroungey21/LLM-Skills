@@ -1,0 +1,125 @@
+{
+ "categories": [
+  "video",
+  "picture",
+  "audio",
+  "text",
+  "media",
+  "game",
+  "web-app",
+  "local-offline-app",
+  "local-online-app",
+  "mobile-app",
+  "plugin",
+  "service",
+  "other"
+ ],
+ "media": [
+  "video",
+  "picture",
+  "audio",
+  "text",
+  "media",
+  "game"
+ ],
+ "by_objective": {
+  "youtube": [
+   "video"
+  ],
+  "game": [
+   "game"
+  ],
+  "steam": [
+   "local-offline-app",
+   "local-online-app",
+   "game"
+  ],
+  "application": [
+   "web-app",
+   "local-offline-app",
+   "local-online-app",
+   "mobile-app",
+   "plugin"
+  ]
+ },
+ "golden": [
+  {
+   "name": "demand proven",
+   "kind": "demand",
+   "min": 5,
+   "platforms": 2,
+   "how": "find people asking for this exact thing, on two or more platforms"
+  },
+  {
+   "name": "audience understood",
+   "kind": "audience",
+   "min": 6,
+   "how": "name who it serves (measure.py audience), then study that audience layer by layer"
+  },
+  {
+   "name": "competition",
+   "kind": "competition",
+   "max": 0.1,
+   "how": "search for every existing option, then record each with measure.py competitor"
+  },
+  {
+   "name": "public idea lists naming it",
+   "kind": "number",
+   "max": 1,
+   "how": "search '<kind> ideas' lists and roundups and count those that already suggest it; widely listed means assume crowded"
+  },
+  {
+   "name": "value",
+   "kind": "paying",
+   "min": 1,
+   "how": "find someone paying, or offering to pay, for this or for a poor substitute"
+  },
+  {
+   "name": "days to build",
+   "kind": "number",
+   "max": 7,
+   "how": "break the first sellable version into steps and estimate each"
+  },
+  {
+   "name": "days to first money",
+   "kind": "number",
+   "max": 7,
+   "how": "trace listing, review, discovery and payout delays from the platform's own pages"
+  },
+  {
+   "name": "ai can build it",
+   "kind": "number",
+   "min": 8,
+   "how": "name the parts AI cannot do, then rate 0 to 10"
+  },
+  {
+   "name": "marketing cost",
+   "kind": "marketing",
+   "max": 0,
+   "how": "find a free channel where these buyers already gather and record it with measure.py channel"
+  },
+  {
+   "name": "organic discovery",
+   "kind": "number",
+   "min": 7,
+   "how": "how do existing comparable things get found? rate 0 to 10"
+  },
+  {
+   "name": "virality",
+   "kind": "number",
+   "min": 5,
+   "media_only": true,
+   "sourced_only": true,
+   "record_as": "comparable-outlier",
+   "how": "views of a comparable item divided by that channel's or account's usual views, from the page itself"
+  }
+ ],
+ "competitor_weights": {
+  "direct active": 1.0,
+  "direct weak": 0.5,
+  "direct abandoned": 0.1,
+  "partial active": 0.25,
+  "partial weak": 0.1,
+  "partial abandoned": 0.0
+ }
+}

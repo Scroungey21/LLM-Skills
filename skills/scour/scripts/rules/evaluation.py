@@ -16,7 +16,8 @@ SUBJECT_KINDS = ["idea", "opportunity", "hypothesis"]
 # Every new idea is immediately researched from these angles.
 FOLLOWUPS = [("prior-art", "Find existing versions of {id} '{title}': other names, other languages, open source, "
                            "discontinued, substitutes. Record platform:language:query for each search", 0.85),
-             ("investigate", "Is there demand for {id} '{title}'? Complaints, workarounds, requests, spending", 0.75),
+             ("investigate", "Is there demand for {id} '{title}'? Search X, Reddit, forums, reviews and issues for people "
+                             "asking, complaining, working around or paying; record each with measure.py signal", 0.75),
              ("disprove", "Try to kill {id} '{title}': feasibility, costs, platform rules, acquisition, "
                           "legal limits, people who tried it", 0.7)]
 

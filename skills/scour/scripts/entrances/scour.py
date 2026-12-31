@@ -1,7 +1,7 @@
 # FILE: scour.py
 # WHAT: The research loop commands: start a run, take work, collect sources, record what was found.
 # ROLE: entrances
-# TALKS TO: store.py, web.py, intake.py, workspace.py, frontier.py, evidence.py, evaluation.py
+# TALKS TO: store.py web.py intake.py workspace.py frontier.py evidence.py evaluation.py opportunity.py tuning.py audience.py
 # EDIT HERE: HOW (instructions shown per task kind); platforms are listed in workspace.py.
 # WHY LONG: one command file per job; these commands are the single research loop.
 
@@ -16,15 +16,18 @@ from pathlib import Path
 
 SCRIPTS = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(SCRIPTS / "rules"), str(SCRIPTS / "connections")]
+import audience  # noqa: E402
 import evaluation  # noqa: E402
 import evidence  # noqa: E402
 import frontier  # noqa: E402
 import intake  # noqa: E402
+import opportunity  # noqa: E402
 import store  # noqa: E402
+import tuning  # noqa: E402
 import web  # noqa: E402
 import workspace  # noqa: E402
 
-FIRST_SEARCHES = ["literal", "expert-terms", "complaints", "failures", "alternatives", "history"]
+FIRST_SEARCHES = ["asks", "literal", "expert-terms", "complaints", "failures", "alternatives", "history"]
 THIN_FRONTIER, MILESTONE_EVERY, REVIEW_EVERY, FETCH_THREADS = 5, 20, 25, 8
 HOW = {
     "search": "Search, open what matters, record findings. Query in the language of the place or community.",
@@ -38,6 +41,8 @@ HOW = {
     "method": "Find and try a new source or method. Record it: node method \"...\" and add leads.",
     "diverge": "diverge.py briefs RUN, answer each brief in isolation, then diverge.py ingest.",
     "evolve": "evolve.py generate RUN, turn each recipe into an idea or discard it.",
+    "measure": "measure.py card RUN <idea> shows what is missing. Record with signal, need, competitor, channel, "
+               "record, audience, layer or precedent. If no way works, invent one: measure.py define.",
 }
 
 # ===== 2. FUNCTIONS: reusable pieces, called by this file or others =====
@@ -67,15 +72,21 @@ def initialise(args):
 
 def add_tasks(database, planned):
     for kind, target, weight, *subject in planned:
+        # "demand of I1: ..." keeps its own yield record, so one empty attempt cannot starve every measurement
+        own = re.match(r"[^:|]+ of \w+(?=:)", target)
+        place = target.split(" | ")[0] if kind == "search" else own.group(0) if own else kind
         store.add_task(database, kind, target, subject=subject[0] if subject else "", relevance=weight,
-                       cluster=target.split(" | ")[0] if kind == "search" else kind)
+                       cluster=place)
 
 
 # SPLIT: keeps its caller under the line cap
 def refill(database, turn, rng):
     """Graph gaps first, then invented directions. The queue is never allowed to run dry."""
     snapshot = store.snapshot(database)
-    add_tasks(database, frontier.gap_tasks(evaluation.gaps(snapshot)))
+    spec = workspace.measures()
+    add_tasks(database, frontier.gap_tasks(evaluation.gaps(snapshot))
+              + opportunity.measuring_tasks(snapshot, spec) + opportunity.coverage_tasks(snapshot, spec)
+              + audience.layer_tasks(snapshot, spec["audiences"]))
     modules = store.setting(database, "modules")
     if modules["diverge"] and turn % 30 == 29:
         store.add_task(database, "diverge", f"Divergence round at turn {turn}", relevance=0.75)
@@ -145,8 +156,12 @@ def print_card(database, run, task):
     pending = len(store.tasks(database, "pending"))
     print(f"TASK {task['id']} [{task['kind']}]  ({pending} more pending)")
     print(f"Objective: {store.setting(database, 'objective')}")
-    for constraint in store.setting(database, "constraints", []):
+    settings = {name: store.setting(database, name, default) for name, default in
+                (("profile", {}), ("custom_questions", []), ("constraints", []))}
+    for constraint in tuning.constraints(workspace.measures(), settings):
         print(f"Constraint: {constraint}")
+    if not settings["profile"]:
+        print(f"Interview not started: interview.py questions {run} (skip only if the user said so)")
     print(f"Target: {task['target']}")
     subject = store.node(database, task["subject"]) if task["subject"] else None
     if subject:
@@ -228,7 +243,7 @@ def collect(args):
     task = store.current_task(database, args.worker)
     new = 0
     for item in items:
-        info = {key: item[key] for key in ("title", "published", "fidelity", "type", "metrics")}
+        info = {key: item[key] for key in ("title", "published", "fidelity", "type", "metrics", "author")}
         ident, created = intake.save_source(database, item["url"], item["text"], info, task)
         new += created
         if created:
@@ -254,7 +269,7 @@ def add(args):
     if not text.strip():
         raise SystemExit("No text given. A source needs the text that was actually seen.")
     info = {"title": args.title or args.url, "published": args.published, "fidelity": args.fidelity,
-            "type": args.type}
+            "type": args.type, "author": args.author}
     ident, created = intake.save_source(database, args.url, text, info, store.current_task(database, args.worker))
     print(f"{ident} {'saved' if created else 'already had'} ({args.fidelity})")
 
@@ -295,7 +310,12 @@ def record_finding(args):
 
 def record_node(args):
     database = store.open_run(args.run)
+    allowed = workspace.measures()["categories"]
+    if args.category and args.category not in allowed:
+        raise SystemExit(f"Category must be one of: {', '.join(allowed)}")
     data = {"summary": args.summary, "state": "speculative", **dict(pair.split("=", 1) for pair in args.data or [])}
+    if args.category:
+        data["category"] = args.category
     missing = [origin for origin in args.origin or [] if not store.node(database, origin)]
     if missing:
         raise SystemExit(f"No node {', '.join(missing)}")
@@ -380,6 +400,7 @@ def parser():
             option("--option", action="append"))
     command("video", watch, option("url"), option("--comments", type=int, default=0))
     command("add", add, option("--url", required=True), option("--file"), option("--title"), option("--published", default=""),
+            option("--author", default=""),
             option("--fidelity", required=True, choices=sorted(evidence.FIDELITY_CAP)),
             option("--type", default="unknown", choices=sorted(evidence.SOURCE_TYPES)))
     command("show", show, option("source"), option("--part", type=int, default=1), option("--words", type=int, default=900))
@@ -388,6 +409,7 @@ def parser():
             option("--derived", default=""), option("--supports", action="append"), option("--contradicts", action="append"))
     command("node", record_node, option("kind", choices=["entity", "concept", "opportunity", "idea", "hypothesis",
             "question", "method"]), option("title"), option("--summary", default=""), option("--data", action="append"),
+            option("--category", default=""),
             option("--origin", action="append"))
     command("link", link, option("source"), option("relation", choices=store.RELATIONS), option("target"), option("--note", default=""))
     command("rate", judge, option("node"), option("scores", nargs="+"), option("--by", required=True), option("--note", default=""))

@@ -36,6 +36,7 @@ blockquote{margin:6px 0;padding-left:10px;border-left:3px solid var(--line);colo
 a{color:var(--accent)}
 table{border-collapse:collapse;width:100%}
 th,td{border-bottom:1px solid var(--line);padding:6px;text-align:left;vertical-align:top}
+.card td{overflow-wrap:normal}
 .scroll{overflow-x:auto}
 svg{width:100%;height:auto;background:var(--panel);border:1px solid var(--line);border-radius:10px}
 svg text{fill:var(--ink);font-size:12px}svg line{stroke:var(--line)}svg g{cursor:pointer}
@@ -55,7 +56,8 @@ svg text{fill:var(--ink);font-size:12px}svg line{stroke:var(--line)}svg g{cursor
 // ===== 1. SETUP: imports, settings, connections, tools =====
 const SUBJECTS = ["idea", "opportunity", "hypothesis"];
 const PAGE = 60;
-const VIEWS = {Overview: overview, Opportunities: () => listing(n => SUBJECTS.includes(n.kind) && n.data.state !== "rejected"),
+const VIEWS = {Overview: overview, "Target line": targetLine, Audiences: () => listing(n => n.kind === "audience"),
+  Opportunities: () => listing(n => SUBJECTS.includes(n.kind) && n.data.state !== "rejected"),
   Evidence: () => listing(n => n.kind === "finding"), Sources: () => listing(n => n.kind === "source"),
   Everything: () => listing(() => true), Graph: graph, Ancestry: ancestry, Compare: compare,
   Rejected: () => listing(n => n.data.state === "rejected"), Frontier: frontier};
@@ -106,6 +108,7 @@ function detail(box, node) {
     (node.scores.disagreements.length ? `; raters disagree on ${node.scores.disagreements.join(", ")}` : "")));
   if (node.data.reason) box.append(el("p", "Rejected because: " + node.data.reason));
   if (node.data.genes) box.append(el("p", `Generation ${node.data.generation}, operator ${node.data.operator}`));
+  if (node.card) scorecard(box, node.card);
   const list = el("ul");
   for (const next of neighbours(node.id)) {
     const item = el("li", next.relation + ": ");
@@ -114,6 +117,37 @@ function detail(box, node) {
     item.append(jump); list.append(item);
   }
   box.append(list);
+}
+function scorecard(box, found) {
+  const demand = found.demand, rivals = found.competition;
+  box.append(el("p", `${found.category || "uncategorised"}: ${found.verdict}`, {class: found.verdict === "meets the line" ? "tag good" : found.verdict === "unproven" ? "tag warn" : "tag bad"}),
+    el("p", `Proven demand: ${demand.level} (${demand.askers} asking on ${demand.platforms} platform(s), ${demand.paying} paying)`),
+    el("p", `Potential demand, inferred from industry needs: ${found.potential.level}`),
+    el("p", `Competition: ratio ${rivals.ratio ?? "unknown"}; ${rivals.uniqueness}`),
+    el("p", "Audiences: " + (found.audiences.map(a => `${a.name} (${a.sourced.length} sourced layers, ${a.inferred.length} assumed)`).join("; ") || "none linked")));
+  const table = el("table");
+  for (const item of found.criteria) {
+    const row = el("tr");
+    row.append(el("td", item.name), el("td", item.state + (item.basis ? ` (${item.basis})` : "")), el("td", item.shown));
+    table.append(row);
+  }
+  const wrap = el("div", null, {class: "scroll"}); wrap.append(table); box.append(wrap);
+}
+function targetLine() {
+  const rows = data.nodes.filter(n => n.card);
+  const passes = n => n.card.criteria.filter(c => c.state === "pass").length;
+  const order = ["meets the line", "unproven", "below the line", "rejected"];
+  rows.sort((a, b) => order.indexOf(a.card.verdict) - order.indexOf(b.card.verdict) || passes(b) - passes(a));
+  const pick = el("select"), out = el("div");
+  for (const value of ["every kind", ...new Set(rows.map(n => n.card.category || "uncategorised"))]) pick.append(el("option", value));
+  const draw = () => out.replaceChildren(...rows.filter(n => pick.value === "every kind" || (n.card.category || "uncategorised") === pick.value)
+    .slice(0, PAGE).map(node => {
+      const box = card(node);
+      box.querySelector("summary").append(" ", el("span", `${node.card.verdict}: ${passes(node)}/${node.card.criteria.length} passed`, {class: "tag"}));
+      return box;
+    }));
+  pick.onchange = draw;
+  view.append(el("p", "Closest to the target first. Unmeasured is not a pass."), pick, out); draw();
 }
 function listing(keep) {
   const bar = el("div", null, {class: "bar"}), out = el("div");

@@ -122,10 +122,13 @@ def wait_for_host(url):
     time.sleep(max(start - time.monotonic(), 0.0))
 
 
-def download(url):
+def download(url, token=None):
     """(bytes, headers, final url). Retries only when the server says try later."""
     check_public(url)
     request = urllib.request.Request(url, headers={"User-Agent": AGENT})
+    if token:
+        # not copied to another host if the server redirects
+        request.add_unredirected_header("Authorization", f"Bearer {token}")
     for attempt in range(RETRIES + 1):
         wait_for_host(url)
         try:
@@ -222,13 +225,17 @@ def first_value(item, choices, values):
 def search(spec, query, pages=1, **options):
     """Run one adapter over several result pages. Returns items ready to be saved as sources."""
     values = {"language": "en", **spec.get("defaults", {}), **options, "query": query}
-    found, cursor = [], "*"
+    found, cursor, token = [], "*", None
+    if spec.get("token_env"):
+        token = os.environ.get(spec["token_env"])
+        if not token:
+            raise Blocked(f"needs your own API key in the environment variable {spec['token_env']}")
     for index in range(pages):
         filled = {**values, "page": spec.get("first_page", 0) + index, "offset": index * 50, "cursor": cursor}
         address = re.sub(r"\{(\w+)\}", lambda match: urllib.parse.quote(str(filled[match[1]])), spec["url"])
         print(f"web.search: asking {urllib.parse.urlsplit(address).netloc} for '{query}' page {index + 1}")
         try:
-            reply = json.loads(download(address)[0].decode("utf-8", "replace"))
+            reply = json.loads(download(address, token)[0].decode("utf-8", "replace"))
         except json.JSONDecodeError as error:
             raise Blocked("the source did not answer with JSON") from error
         items = field(reply, spec["items"]) or []
@@ -246,6 +253,7 @@ def shape_item(spec, item, values):
     metrics = {name: field(item, name) for name in spec.get("metrics", []) if field(item, name) is not None}
     return {"url": first_value(item, spec["link"], values), "title": " ".join(title.split())[:160], "text": text,
             "published": str(field(item, spec.get("date", "")) or "")[:10], "metrics": metrics,
+            "author": str(field(item, spec.get("author", "")) or ""),
             "fidelity": spec["fidelity"], "type": spec["type"]}
 
 
