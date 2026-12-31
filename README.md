@@ -2,7 +2,7 @@
 
 Skills for Claude Code and Claude.ai that make an agent follow a fixed method for a long job: study a topic, turn course files into lessons, build an app or a game, test it, hand the work to another chat.
 
-[Install](#install) · [The 42 skills](#the-42-skills) · [Full descriptions](docs/skills.md)
+[Install](#install) · [The 45 skills](#the-45-skills) · [Full descriptions](docs/skills.md)
 
 ![A lab sheet with a time tag, three goal chips, two idea cards and a first numbered step with Python code](docs/media/sample-lab.png)
 
@@ -30,15 +30,16 @@ On macOS or Linux, the last two commands are `mkdir -p ~/.claude/skills` and `cp
 
 **Claude.ai.** Upload the matching file from [`claude-web-skills/`](claude-web-skills) (for example `minimal-code.skill`) on the plugin upload page, which accepts `.skill` files. A `.skill` file is a zip with the skill folder at its root.
 
-## The 42 skills
+## The 45 skills
 
-39 are folders in [`skills/`](skills): 16 are a single `SKILL.md`, 19 ship scripts and 4 ship reference files. The last 5 exist only as Claude.ai packages.
+39 are folders in [`skills/`](skills): 16 are a single `SKILL.md`, 19 ship scripts and 4 ship reference files. The last 6 exist only as Claude.ai packages.
 
 ### Research and learning material
 
 | Skill | What it makes | Use it when |
 |---|---|---|
 | `aggregate-deep-research` | A source-checked interactive HTML guide on a topic (50 to 1000 sources, each claim bound to its source) | You need to understand a topic and trust the numbers |
+| `scour` | A growing research graph: findings tied to quotes, ideas it tries to kill, a notebook page and an Obsidian canvas | You want digging or inventing that goes on until you stop it |
 | `yt-deep-extraction` | Transcripts, visuals, chapters and creator claims from a channel or playlist, a master report and an HTML lesson | You want to learn from or archive a whole YouTube channel |
 | `anything-tplab` | A series of practical labs with expected outputs, planted bugs and run-tested answer keys, as HTML and PDF | "Teach me X by doing", from course files or a subject name |
 | `short-gamey-lesson` | One interactive lesson page: tabs, step-through machines, a game, an exam kit | An exam is close and you have a short attention span |
@@ -102,6 +103,7 @@ On macOS or Linux, the last two commands are `mkdir -p ~/.claude/skills` and `cp
 |---|---|
 | `context-intake` | Asks a short set of questions with suggested answers before a task starts |
 | `interactive-full-guide` | Turns a whole course into one HTML exam course |
+| `mc-mod-idea-to-build-prompt` | Turns a Minecraft mod or modpack idea into a creative vision and a build prompt |
 | `scene-idea-to-build-prompt` | Turns a short idea into a build prompt for a 3D scene |
 | `vn-maker` | Makes a 3D visual novel as one offline HTML file |
 | `ytp-twister` | Makes old-school YouTube Poop edits from a song or a clip |

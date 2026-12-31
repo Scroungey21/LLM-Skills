@@ -1,0 +1,907 @@
+{
+ "experiment": "traversal",
+ "seeds": "100-129",
+ "seconds": 41.3,
+ "result": {
+  "clustered|breadth-first": {
+   "100": {
+    "gems": 2.5,
+    "clues": 20.6,
+    "hosts": 30.9,
+    "confirmed": 2.07
+   },
+   "300": {
+    "gems": 5.87,
+    "clues": 28.03,
+    "hosts": 70,
+    "confirmed": 8
+   },
+   "600": {
+    "gems": 9.53,
+    "clues": 33.2,
+    "hosts": 103.7,
+    "confirmed": 17.47
+   }
+  },
+  "clustered|depth-first": {
+   "100": {
+    "gems": 0.13,
+    "clues": 7.8,
+    "hosts": 41.1,
+    "confirmed": 0.43
+   },
+   "300": {
+    "gems": 1.27,
+    "clues": 17.77,
+    "hosts": 94.23,
+    "confirmed": 3.07
+   },
+   "600": {
+    "gems": 5.6,
+    "clues": 28.13,
+    "hosts": 115.43,
+    "confirmed": 11.37
+   }
+  },
+  "clustered|best-first": {
+   "100": {
+    "gems": 2.27,
+    "clues": 19.93,
+    "hosts": 47.57,
+    "confirmed": 3.07
+   },
+   "300": {
+    "gems": 7.33,
+    "clues": 30.57,
+    "hosts": 108.13,
+    "confirmed": 12.8
+   },
+   "600": {
+    "gems": 11.37,
+    "clues": 35.33,
+    "hosts": 119.9,
+    "confirmed": 25.17
+   }
+  },
+  "clustered|novelty": {
+   "100": {
+    "gems": 0.37,
+    "clues": 10.23,
+    "hosts": 78.07,
+    "confirmed": 1.07
+   },
+   "300": {
+    "gems": 3.37,
+    "clues": 23.9,
+    "hosts": 115.2,
+    "confirmed": 8.43
+   },
+   "600": {
+    "gems": 10.03,
+    "clues": 33.83,
+    "hosts": 119.53,
+    "confirmed": 22.47
+   }
+  },
+  "clustered|uncertainty": {
+   "100": {
+    "gems": 1.9,
+    "clues": 18.9,
+    "hosts": 45.63,
+    "confirmed": 2.83
+   },
+   "300": {
+    "gems": 6.7,
+    "clues": 29.5,
+    "hosts": 107,
+    "confirmed": 11.93
+   },
+   "600": {
+    "gems": 11.13,
+    "clues": 35.1,
+    "hosts": 119.43,
+    "confirmed": 25.7
+   }
+  },
+  "clustered|random": {
+   "100": {
+    "gems": 0.8,
+    "clues": 14.63,
+    "hosts": 35.67,
+    "confirmed": 1.37
+   },
+   "300": {
+    "gems": 3.67,
+    "clues": 23.9,
+    "hosts": 81.53,
+    "confirmed": 6.13
+   },
+   "600": {
+    "gems": 8,
+    "clues": 31.5,
+    "hosts": 112.13,
+    "confirmed": 15.63
+   }
+  },
+  "clustered|hybrid-even": {
+   "100": {
+    "gems": 1.9,
+    "clues": 19.57,
+    "hosts": 42.27,
+    "confirmed": 2.53
+   },
+   "300": {
+    "gems": 6.33,
+    "clues": 29.07,
+    "hosts": 107.33,
+    "confirmed": 9.77
+   },
+   "600": {
+    "gems": 10.6,
+    "clues": 34.43,
+    "hosts": 119.9,
+    "confirmed": 22.43
+   }
+  },
+  "clustered|best-first, no site memory": {
+   "100": {
+    "gems": 2.4,
+    "clues": 20.67,
+    "hosts": 37,
+    "confirmed": 3.07
+   },
+   "300": {
+    "gems": 6.87,
+    "clues": 29.87,
+    "hosts": 86.97,
+    "confirmed": 12.13
+   },
+   "600": {
+    "gems": 11.13,
+    "clues": 35.1,
+    "hosts": 116.6,
+    "confirmed": 25.93
+   }
+  },
+  "clustered|shipped blend": {
+   "100": {
+    "gems": 2.73,
+    "clues": 21.7,
+    "hosts": 41.6,
+    "confirmed": 3.17
+   },
+   "300": {
+    "gems": 7.13,
+    "clues": 30.2,
+    "hosts": 102.9,
+    "confirmed": 11.4
+   },
+   "600": {
+    "gems": 10.8,
+    "clues": 34.7,
+    "hosts": 119.33,
+    "confirmed": 23.53
+   }
+  },
+  "scattered|breadth-first": {
+   "100": {
+    "gems": 0.6,
+    "clues": 12,
+    "hosts": 47,
+    "confirmed": 0.7
+   },
+   "300": {
+    "gems": 3.03,
+    "clues": 21.63,
+    "hosts": 97.1,
+    "confirmed": 4.6
+   },
+   "600": {
+    "gems": 6.77,
+    "clues": 29.83,
+    "hosts": 118.17,
+    "confirmed": 12.97
+   }
+  },
+  "scattered|depth-first": {
+   "100": {
+    "gems": 0.03,
+    "clues": 7.2,
+    "hosts": 64.07,
+    "confirmed": 0.4
+   },
+   "300": {
+    "gems": 1.93,
+    "clues": 19.23,
+    "hosts": 108.47,
+    "confirmed": 4.03
+   },
+   "600": {
+    "gems": 6.57,
+    "clues": 29.43,
+    "hosts": 118.9,
+    "confirmed": 12.83
+   }
+  },
+  "scattered|best-first": {
+   "100": {
+    "gems": 0.6,
+    "clues": 14.9,
+    "hosts": 64.03,
+    "confirmed": 2
+   },
+   "300": {
+    "gems": 6.27,
+    "clues": 29.07,
+    "hosts": 116.87,
+    "confirmed": 11.13
+   },
+   "600": {
+    "gems": 10.87,
+    "clues": 34.83,
+    "hosts": 119.93,
+    "confirmed": 25.6
+   }
+  },
+  "scattered|novelty": {
+   "100": {
+    "gems": 0.2,
+    "clues": 9.53,
+    "hosts": 92.9,
+    "confirmed": 0.63
+   },
+   "300": {
+    "gems": 4.2,
+    "clues": 25.27,
+    "hosts": 119.43,
+    "confirmed": 8.17
+   },
+   "600": {
+    "gems": 10.13,
+    "clues": 34.03,
+    "hosts": 120,
+    "confirmed": 21.4
+   }
+  },
+  "scattered|uncertainty": {
+   "100": {
+    "gems": 0.5,
+    "clues": 13.13,
+    "hosts": 63.73,
+    "confirmed": 1.1
+   },
+   "300": {
+    "gems": 6.43,
+    "clues": 29.33,
+    "hosts": 115.73,
+    "confirmed": 11.6
+   },
+   "600": {
+    "gems": 11.07,
+    "clues": 35.07,
+    "hosts": 119.87,
+    "confirmed": 24.67
+   }
+  },
+  "scattered|random": {
+   "100": {
+    "gems": 0.23,
+    "clues": 7.73,
+    "hosts": 55.77,
+    "confirmed": 0.5
+   },
+   "300": {
+    "gems": 1.47,
+    "clues": 18.03,
+    "hosts": 106.2,
+    "confirmed": 3.5
+   },
+   "600": {
+    "gems": 6.1,
+    "clues": 28.4,
+    "hosts": 119.07,
+    "confirmed": 12.07
+   }
+  },
+  "scattered|hybrid-even": {
+   "100": {
+    "gems": 0.7,
+    "clues": 12.63,
+    "hosts": 60.47,
+    "confirmed": 0.87
+   },
+   "300": {
+    "gems": 4.8,
+    "clues": 26.17,
+    "hosts": 116.77,
+    "confirmed": 7.67
+   },
+   "600": {
+    "gems": 10.37,
+    "clues": 34.37,
+    "hosts": 120,
+    "confirmed": 22.1
+   }
+  },
+  "scattered|best-first, no site memory": {
+   "100": {
+    "gems": 1.1,
+    "clues": 17.43,
+    "hosts": 54.37,
+    "confirmed": 2.67
+   },
+   "300": {
+    "gems": 6.4,
+    "clues": 29.03,
+    "hosts": 107.43,
+    "confirmed": 11.1
+   },
+   "600": {
+    "gems": 11.17,
+    "clues": 35.17,
+    "hosts": 118.7,
+    "confirmed": 25.9
+   }
+  },
+  "scattered|shipped blend": {
+   "100": {
+    "gems": 1.17,
+    "clues": 14.87,
+    "hosts": 57.9,
+    "confirmed": 1.47
+   },
+   "300": {
+    "gems": 5.53,
+    "clues": 27.8,
+    "hosts": 114.2,
+    "confirmed": 10.43
+   },
+   "600": {
+    "gems": 10.67,
+    "clues": 34.53,
+    "hosts": 119.93,
+    "confirmed": 23.1
+   }
+  },
+  "spam-heavy|breadth-first": {
+   "100": {
+    "gems": 0.93,
+    "clues": 15.17,
+    "hosts": 37.73,
+    "confirmed": 1.2
+   },
+   "300": {
+    "gems": 3.73,
+    "clues": 24.47,
+    "hosts": 84.63,
+    "confirmed": 5.37
+   },
+   "600": {
+    "gems": 8.33,
+    "clues": 31.77,
+    "hosts": 114.23,
+    "confirmed": 14.6
+   }
+  },
+  "spam-heavy|depth-first": {
+   "100": {
+    "gems": 0.03,
+    "clues": 6.7,
+    "hosts": 54.87,
+    "confirmed": 0.47
+   },
+   "300": {
+    "gems": 1.83,
+    "clues": 19.03,
+    "hosts": 104.7,
+    "confirmed": 4.13
+   },
+   "600": {
+    "gems": 6.4,
+    "clues": 29.37,
+    "hosts": 118.7,
+    "confirmed": 13.1
+   }
+  },
+  "spam-heavy|best-first": {
+   "100": {
+    "gems": 0.03,
+    "clues": 6,
+    "hosts": 61.3,
+    "confirmed": 0.37
+   },
+   "300": {
+    "gems": 1.5,
+    "clues": 18.33,
+    "hosts": 115.63,
+    "confirmed": 3.57
+   },
+   "600": {
+    "gems": 8.33,
+    "clues": 31.5,
+    "hosts": 119.8,
+    "confirmed": 15.63
+   }
+  },
+  "spam-heavy|novelty": {
+   "100": {
+    "gems": 0.1,
+    "clues": 4.8,
+    "hosts": 92,
+    "confirmed": 0.4
+   },
+   "300": {
+    "gems": 0.7,
+    "clues": 14.37,
+    "hosts": 119.53,
+    "confirmed": 2.77
+   },
+   "600": {
+    "gems": 6.33,
+    "clues": 28.77,
+    "hosts": 120,
+    "confirmed": 12.77
+   }
+  },
+  "spam-heavy|uncertainty": {
+   "100": {
+    "gems": 0.13,
+    "clues": 6.3,
+    "hosts": 61.77,
+    "confirmed": 0.27
+   },
+   "300": {
+    "gems": 1.1,
+    "clues": 16.73,
+    "hosts": 115.33,
+    "confirmed": 3.57
+   },
+   "600": {
+    "gems": 7.87,
+    "clues": 31.13,
+    "hosts": 119.8,
+    "confirmed": 15.5
+   }
+  },
+  "spam-heavy|random": {
+   "100": {
+    "gems": 0.23,
+    "clues": 8.83,
+    "hosts": 44.37,
+    "confirmed": 0.6
+   },
+   "300": {
+    "gems": 1.9,
+    "clues": 19,
+    "hosts": 97.1,
+    "confirmed": 4.23
+   },
+   "600": {
+    "gems": 6.2,
+    "clues": 29.1,
+    "hosts": 118.3,
+    "confirmed": 12.17
+   }
+  },
+  "spam-heavy|hybrid-even": {
+   "100": {
+    "gems": 0.23,
+    "clues": 10.07,
+    "hosts": 54.87,
+    "confirmed": 0.63
+   },
+   "300": {
+    "gems": 1.77,
+    "clues": 18.93,
+    "hosts": 116.27,
+    "confirmed": 3.77
+   },
+   "600": {
+    "gems": 6.87,
+    "clues": 29.57,
+    "hosts": 119.93,
+    "confirmed": 12.8
+   }
+  },
+  "spam-heavy|best-first, no site memory": {
+   "100": {
+    "gems": 0.03,
+    "clues": 6.73,
+    "hosts": 46.03,
+    "confirmed": 0.37
+   },
+   "300": {
+    "gems": 1.7,
+    "clues": 18.93,
+    "hosts": 103.23,
+    "confirmed": 4.4
+   },
+   "600": {
+    "gems": 8.13,
+    "clues": 31.43,
+    "hosts": 118.93,
+    "confirmed": 16.6
+   }
+  },
+  "spam-heavy|shipped blend": {
+   "100": {
+    "gems": 0.4,
+    "clues": 10.23,
+    "hosts": 55.03,
+    "confirmed": 0.83
+   },
+   "300": {
+    "gems": 2.2,
+    "clues": 19.83,
+    "hosts": 111.03,
+    "confirmed": 3.8
+   },
+   "600": {
+    "gems": 7.73,
+    "clues": 31.07,
+    "hosts": 119.57,
+    "confirmed": 15.1
+   }
+  },
+  "content-farms|breadth-first": {
+   "100": {
+    "gems": 1.3,
+    "clues": 15.93,
+    "hosts": 36.5,
+    "confirmed": 1.37
+   },
+   "300": {
+    "gems": 4.5,
+    "clues": 25.53,
+    "hosts": 83.73,
+    "confirmed": 5.5
+   },
+   "600": {
+    "gems": 8.67,
+    "clues": 32.17,
+    "hosts": 113.8,
+    "confirmed": 14.53
+   }
+  },
+  "content-farms|depth-first": {
+   "100": {
+    "gems": 0.07,
+    "clues": 7.3,
+    "hosts": 55.27,
+    "confirmed": 0.7
+   },
+   "300": {
+    "gems": 1.6,
+    "clues": 19.6,
+    "hosts": 106.4,
+    "confirmed": 4.13
+   },
+   "600": {
+    "gems": 6.2,
+    "clues": 28.93,
+    "hosts": 118.63,
+    "confirmed": 12.77
+   }
+  },
+  "content-farms|best-first": {
+   "100": {
+    "gems": 0.57,
+    "clues": 12.87,
+    "hosts": 45.67,
+    "confirmed": 1.17
+   },
+   "300": {
+    "gems": 4.87,
+    "clues": 26.73,
+    "hosts": 99.7,
+    "confirmed": 9.03
+   },
+   "600": {
+    "gems": 9.03,
+    "clues": 32.83,
+    "hosts": 118.9,
+    "confirmed": 19.43
+   }
+  },
+  "content-farms|novelty": {
+   "100": {
+    "gems": 0.27,
+    "clues": 10.1,
+    "hosts": 92.03,
+    "confirmed": 1.23
+   },
+   "300": {
+    "gems": 3.37,
+    "clues": 23.87,
+    "hosts": 119.23,
+    "confirmed": 7.07
+   },
+   "600": {
+    "gems": 9.43,
+    "clues": 33.23,
+    "hosts": 119.97,
+    "confirmed": 20.3
+   }
+  },
+  "content-farms|uncertainty": {
+   "100": {
+    "gems": 0.37,
+    "clues": 11.93,
+    "hosts": 49.9,
+    "confirmed": 0.93
+   },
+   "300": {
+    "gems": 4.57,
+    "clues": 25.93,
+    "hosts": 100.1,
+    "confirmed": 7.83
+   },
+   "600": {
+    "gems": 9.07,
+    "clues": 32.53,
+    "hosts": 118.9,
+    "confirmed": 18.53
+   }
+  },
+  "content-farms|random": {
+   "100": {
+    "gems": 0.3,
+    "clues": 9.13,
+    "hosts": 45.4,
+    "confirmed": 0.63
+   },
+   "300": {
+    "gems": 1.83,
+    "clues": 19.7,
+    "hosts": 96.4,
+    "confirmed": 3.8
+   },
+   "600": {
+    "gems": 6.37,
+    "clues": 29.13,
+    "hosts": 118.3,
+    "confirmed": 12.13
+   }
+  },
+  "content-farms|hybrid-even": {
+   "100": {
+    "gems": 0.83,
+    "clues": 13.8,
+    "hosts": 51.47,
+    "confirmed": 1.3
+   },
+   "300": {
+    "gems": 4.77,
+    "clues": 26.2,
+    "hosts": 115.07,
+    "confirmed": 7.9
+   },
+   "600": {
+    "gems": 9.3,
+    "clues": 33.03,
+    "hosts": 119.93,
+    "confirmed": 17.4
+   }
+  },
+  "content-farms|best-first, no site memory": {
+   "100": {
+    "gems": 0,
+    "clues": 6.37,
+    "hosts": 31.27,
+    "confirmed": 0.37
+   },
+   "300": {
+    "gems": 1.43,
+    "clues": 16.67,
+    "hosts": 65.37,
+    "confirmed": 2.8
+   },
+   "600": {
+    "gems": 7.4,
+    "clues": 30.43,
+    "hosts": 102.97,
+    "confirmed": 12.7
+   }
+  },
+  "content-farms|shipped blend": {
+   "100": {
+    "gems": 1.17,
+    "clues": 14.83,
+    "hosts": 48.1,
+    "confirmed": 1.17
+   },
+   "300": {
+    "gems": 5.27,
+    "clues": 26.7,
+    "hosts": 93.3,
+    "confirmed": 7.73
+   },
+   "600": {
+    "gems": 9.37,
+    "clues": 33.13,
+    "hosts": 118.7,
+    "confirmed": 18.1
+   }
+  },
+  "buried|breadth-first": {
+   "100": {
+    "gems": 1.47,
+    "clues": 16.23,
+    "hosts": 35.73,
+    "confirmed": 1.13
+   },
+   "300": {
+    "gems": 5.4,
+    "clues": 26.5,
+    "hosts": 76.77,
+    "confirmed": 6.63
+   },
+   "600": {
+    "gems": 9.23,
+    "clues": 32.87,
+    "hosts": 111.27,
+    "confirmed": 15.9
+   }
+  },
+  "buried|depth-first": {
+   "100": {
+    "gems": 0.13,
+    "clues": 7.93,
+    "hosts": 44.27,
+    "confirmed": 0.57
+   },
+   "300": {
+    "gems": 1.83,
+    "clues": 19.43,
+    "hosts": 92.37,
+    "confirmed": 4.07
+   },
+   "600": {
+    "gems": 7.23,
+    "clues": 30.17,
+    "hosts": 115.97,
+    "confirmed": 12.6
+   }
+  },
+  "buried|best-first": {
+   "100": {
+    "gems": 0.83,
+    "clues": 14.17,
+    "hosts": 50.27,
+    "confirmed": 1.53
+   },
+   "300": {
+    "gems": 4.87,
+    "clues": 26.63,
+    "hosts": 106.7,
+    "confirmed": 8.97
+   },
+   "600": {
+    "gems": 10.73,
+    "clues": 34.63,
+    "hosts": 119.63,
+    "confirmed": 21.57
+   }
+  },
+  "buried|novelty": {
+   "100": {
+    "gems": 0.27,
+    "clues": 8.8,
+    "hosts": 72.47,
+    "confirmed": 0.8
+   },
+   "300": {
+    "gems": 2.57,
+    "clues": 21.5,
+    "hosts": 112.77,
+    "confirmed": 5.33
+   },
+   "600": {
+    "gems": 9.23,
+    "clues": 32.93,
+    "hosts": 119.3,
+    "confirmed": 18.4
+   }
+  },
+  "buried|uncertainty": {
+   "100": {
+    "gems": 0.7,
+    "clues": 13.23,
+    "hosts": 50.3,
+    "confirmed": 1
+   },
+   "300": {
+    "gems": 4.13,
+    "clues": 25.4,
+    "hosts": 107.1,
+    "confirmed": 8.3
+   },
+   "600": {
+    "gems": 10.47,
+    "clues": 34.43,
+    "hosts": 119.43,
+    "confirmed": 21.3
+   }
+  },
+  "buried|random": {
+   "100": {
+    "gems": 0.57,
+    "clues": 11.8,
+    "hosts": 41.37,
+    "confirmed": 1.07
+   },
+   "300": {
+    "gems": 3.33,
+    "clues": 23.2,
+    "hosts": 85.6,
+    "confirmed": 5.3
+   },
+   "600": {
+    "gems": 8.47,
+    "clues": 32.13,
+    "hosts": 114.27,
+    "confirmed": 15.13
+   }
+  },
+  "buried|hybrid-even": {
+   "100": {
+    "gems": 0.6,
+    "clues": 13.2,
+    "hosts": 47.27,
+    "confirmed": 0.87
+   },
+   "300": {
+    "gems": 4.47,
+    "clues": 25.7,
+    "hosts": 109.8,
+    "confirmed": 6.83
+   },
+   "600": {
+    "gems": 9.53,
+    "clues": 33.47,
+    "hosts": 119.53,
+    "confirmed": 18.77
+   }
+  },
+  "buried|best-first, no site memory": {
+   "100": {
+    "gems": 1.03,
+    "clues": 16,
+    "hosts": 39.73,
+    "confirmed": 1.7
+   },
+   "300": {
+    "gems": 5.63,
+    "clues": 28.13,
+    "hosts": 91.2,
+    "confirmed": 8.97
+   },
+   "600": {
+    "gems": 10.77,
+    "clues": 34.73,
+    "hosts": 117.57,
+    "confirmed": 23.13
+   }
+  },
+  "buried|shipped blend": {
+   "100": {
+    "gems": 0.97,
+    "clues": 14.63,
+    "hosts": 46.87,
+    "confirmed": 1.17
+   },
+   "300": {
+    "gems": 4.97,
+    "clues": 26.9,
+    "hosts": 102.33,
+    "confirmed": 7.7
+   },
+   "600": {
+    "gems": 10.17,
+    "clues": 34.03,
+    "hosts": 119.5,
+    "confirmed": 19.07
+   }
+  }
+ }
+}

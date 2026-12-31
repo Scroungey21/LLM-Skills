@@ -1,0 +1,7 @@
+{
+ "pages": 32,
+ "delay seconds": 0.25,
+ "one at a time": 8.31,
+ "eight at once": 1.02,
+ "note": "one host, pause between requests switched off"
+}

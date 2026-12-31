@@ -1,0 +1,7 @@
+{
+  "general": {"creativity": ["originality", "non-obviousness", "semantic-distance"], "opportunity": ["usefulness", "demand", "feasibility", "distribution", "sustainability", "objective-fit"]},
+  "youtube": {"creativity": ["novelty", "format-originality"], "opportunity": ["emotional-appeal", "curiosity", "retention-potential", "shareability", "audience-breadth", "production-feasibility", "comparable-audience-behavior"]},
+  "application": {"creativity": ["differentiation", "non-obviousness"], "opportunity": ["problem-severity", "problem-frequency", "existing-purchasing", "open-space", "acquisition", "implementation-feasibility", "operating-economics"]},
+  "steam": {"creativity": ["differentiation", "non-obviousness"], "opportunity": ["repeat-use", "steam-specific-benefit", "store-discoverability", "willingness-to-pay", "platform-eligibility", "implementation-feasibility", "localization-potential"]},
+  "game": {"creativity": ["gameplay-novelty", "identity"], "opportunity": ["core-loop-appeal", "replayability", "social-propagation", "creator-suitability", "accessibility", "localization-potential", "store-discoverability", "production-feasibility", "comparable-player-behavior"]}
+}

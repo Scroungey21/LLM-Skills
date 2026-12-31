@@ -275,12 +275,18 @@ Turns PDFs, slides or notes into one HTML deck with simulations, exercises with 
 One HTML lesson that simulates networking, memory, storage, operating system or database concepts as real hardware and APIs do them.
 *Use this when an abstract explanation is not enough.*
 
+### 38. `scour`
+**Continuous Research and Invention**
+Keeps a research graph in a local database, accepts a claim only with a quote from the saved page, queues a prior-art and a disprove task for every idea, and always has a next task. Writes a notebook page, an Obsidian canvas, linked notes and a JSON export. Divergence (isolated viewpoints) and Evolution (recombined parts over generations) are optional. Whether it finds better ideas than a single prompt has not been measured: see [its benchmark results](../skills/scour/benchmarks/RESULTS.md).
+*Use this to hunt for video, app, Steam or game ideas until you tell it to stop.*
+
 ## Claude.ai packages only
 
-These five have a `.skill` file in `claude-web-skills/` and no folder in `skills/`.
+These six have a `.skill` file in `claude-web-skills/` and no folder in `skills/`.
 
 - `context-intake`: asks a short set of questions with suggested answers before a task starts.
 - `interactive-full-guide`: turns a whole course into one HTML exam course.
+- `mc-mod-idea-to-build-prompt`: turns a Minecraft mod or modpack idea into a creative vision and a build prompt.
 - `scene-idea-to-build-prompt`: turns a short idea into a build prompt for a 3D scene.
 - `vn-maker`: makes a 3D visual novel as one offline HTML file.
 - `ytp-twister`: makes old-school YouTube Poop edits from a song or a clip.

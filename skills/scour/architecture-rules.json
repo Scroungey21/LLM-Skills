@@ -1,0 +1,14 @@
+{
+  "style": "functional core, imperative shell: pure rules, outside systems in connections, commands in entrances",
+  "roles": {
+    "rules":       { "may_import": ["rules"], "meaning": "decisions and formats: no files, network, clock or own randomness" },
+    "connections": { "may_import": ["rules", "connections"], "meaning": "the database, the web, the run folder" },
+    "entrances":   { "may_import": ["rules", "connections"], "meaning": "commands an agent or person runs" },
+    "tools":       { "may_import": [], "meaning": "checks on this package" },
+    "benchmarks":  { "may_import": ["rules", "connections", "benchmarks"], "meaning": "measurements", "relaxed": true },
+    "tests":       { "may_import": ["rules", "connections"], "meaning": "tests", "relaxed": true }
+  },
+  "forbidden_by_role": { "rules": ["open(", "time.", "datetime", "random.Random(", "sqlite3", "urllib.request", "os.environ", "subprocess"] },
+  "limits": { "function_lines": 30, "file_lines": 400 },
+  "names": { "banned_words": ["utils", "helpers", "common", "misc", "stuff", "temp", "new", "final", "copy", "backup"], "allowed_short_words": ["api", "url", "web", "id", "run", "llm", "md"], "min_word_length": 4 }
+}

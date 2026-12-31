@@ -1,0 +1,49 @@
+{
+ "experiment": "evolution",
+ "seeds": "100-129",
+ "seconds": 28.0,
+ "result": {
+  "conventional association (modelled)": {
+   "gems": "2.0 \u00b1 1.2",
+   "niches": "86.8 \u00b1 4.7",
+   "distinct": "422.6 \u00b1 7.2",
+   "pairs": "869.4 \u00b1 21.9"
+  },
+  "uniform random": {
+   "gems": "4.5 \u00b1 1.9",
+   "niches": "180.5 \u00b1 2.9",
+   "distinct": "499.8 \u00b1 0.4",
+   "pairs": "1809.7 \u00b1 11.2"
+  },
+  "pair-coverage only": {
+   "gems": "4.1 \u00b1 1.7",
+   "niches": "196.0 \u00b1 0.2",
+   "distinct": "500.0 \u00b1 0.0",
+   "pairs": "1745.6 \u00b1 4.2"
+  },
+  "breed the top scorers": {
+   "gems": "4.2 \u00b1 1.3",
+   "niches": "183.6 \u00b1 4.4",
+   "distinct": "500.0 \u00b1 0.0",
+   "pairs": "1298.4 \u00b1 26.5"
+  },
+  "Pareto (quality, novelty)": {
+   "gems": "4.1 \u00b1 1.7",
+   "niches": "193.0 \u00b1 3.8",
+   "distinct": "500.0 \u00b1 0.0",
+   "pairs": "1460.8 \u00b1 129.5"
+  },
+  "MAP-Elites": {
+   "gems": "4.0 \u00b1 1.7",
+   "niches": "185.6 \u00b1 4.1",
+   "distinct": "500.0 \u00b1 0.0",
+   "pairs": "1345.9 \u00b1 20.2"
+  },
+  "Scour mix (shipped)": {
+   "gems": "5.3 \u00b1 1.7",
+   "niches": "187.8 \u00b1 4.8",
+   "distinct": "500.0 \u00b1 0.0",
+   "pairs": "1286.2 \u00b1 26.6"
+  }
+ }
+}

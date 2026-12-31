@@ -1,0 +1,23 @@
+{
+ "experiment": "dedup",
+ "seeds": "100-129",
+ "seconds": 2.7,
+ "result": {
+  "8-word windows every 4th word (existing skill), threshold 0.6": {
+   "copies caught": "449/600",
+   "distinct pages wrongly merged": "0/450"
+  },
+  "5-word sketch, threshold 0.3": {
+   "copies caught": "600/600",
+   "distinct pages wrongly merged": "0/450"
+  },
+  "5-word sketch, threshold 0.5": {
+   "copies caught": "600/600",
+   "distinct pages wrongly merged": "0/450"
+  },
+  "5-word sketch, threshold 0.7": {
+   "copies caught": "568/600",
+   "distinct pages wrongly merged": "0/450"
+  }
+ }
+}

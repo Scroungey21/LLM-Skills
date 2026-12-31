@@ -1,0 +1,261 @@
+<!doctype html>
+<!-- FILE: notebook.html
+     WHAT: The research notebook and opportunity explorer. Reads data.js beside it; nothing is sent anywhere.
+     ROLE: assets
+     TALKS TO: data.js (written by workspace.py)
+     EDIT HERE: VIEWS (tabs) and the colours under :root. -->
+<html lang="en">
+<head>
+<!-- ===== 1. SETUP: imports, settings, connections, tools ===== -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'self' file:; style-src 'unsafe-inline'">
+<title>Scour notebook</title>
+<style>
+:root{--bg:#f6f5f1;--panel:#fff;--ink:#1c1c1a;--soft:#66655f;--line:#dedbd2;--accent:#1f5fbf;--good:#1d7a4a;--warn:#9a6400;--bad:#b3261e}
+@media(prefers-color-scheme:dark){:root{--bg:#121311;--panel:#1b1c19;--ink:#e9e8e2;--soft:#a3a199;--line:#31322d;--accent:#7fb0ff;--good:#6fd39b;--warn:#f0bd5a;--bad:#ff8f85}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+header,main{max-width:1100px;margin:0 auto;padding:12px 16px}
+h1{font-size:1.25rem;margin:6px 0}
+nav{display:flex;gap:6px;overflow-x:auto;padding:6px 0}
+button,select,input{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 10px}
+button{cursor:pointer;text-align:left;max-width:100%;overflow-wrap:anywhere}
+nav button{white-space:nowrap}
+button[aria-current=true]{border-color:var(--accent);color:var(--accent);font-weight:600}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.bar input{flex:1;min-width:180px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
+.tile,.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.tile b{display:block;font-size:1.6rem;font-variant-numeric:tabular-nums}
+.card{margin:8px 0;overflow-wrap:anywhere}
+.card summary{cursor:pointer;font-weight:600}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:0 8px;margin:2px 4px 2px 0;font-size:.8rem;color:var(--soft)}
+.tag.good{color:var(--good);border-color:var(--good)}.tag.warn{color:var(--warn);border-color:var(--warn)}.tag.bad{color:var(--bad);border-color:var(--bad)}
+blockquote{margin:6px 0;padding-left:10px;border-left:3px solid var(--line);color:var(--soft)}
+a{color:var(--accent)}
+table{border-collapse:collapse;width:100%}
+th,td{border-bottom:1px solid var(--line);padding:6px;text-align:left;vertical-align:top}
+.scroll{overflow-x:auto}
+svg{width:100%;height:auto;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+svg text{fill:var(--ink);font-size:12px}svg line{stroke:var(--line)}svg g{cursor:pointer}
+</style>
+</head>
+<body>
+<!-- ===== 3. RUN: what executes when this file is used (markup first, start-up at the end) ===== -->
+<header>
+  <h1 id="title">Scour notebook</h1>
+  <div id="stamp" class="tag"></div>
+  <button id="reload">Reload data</button>
+  <nav id="tabs"></nav>
+</header>
+<main id="view"></main>
+<script src="data.js"></script>
+<script>
+// ===== 1. SETUP: imports, settings, connections, tools =====
+const SUBJECTS = ["idea", "opportunity", "hypothesis"];
+const PAGE = 60;
+const VIEWS = {Overview: overview, Opportunities: () => listing(n => SUBJECTS.includes(n.kind) && n.data.state !== "rejected"),
+  Evidence: () => listing(n => n.kind === "finding"), Sources: () => listing(n => n.kind === "source"),
+  Everything: () => listing(() => true), Graph: graph, Ancestry: ancestry, Compare: compare,
+  Rejected: () => listing(n => n.data.state === "rejected"), Frontier: frontier};
+let data, byId, current = "Overview", focus = null;
+const view = document.getElementById("view");
+
+// ===== 2. FUNCTIONS: reusable pieces, called by this file or others =====
+function el(tag, text, attributes) {
+  const node = document.createElement(tag);
+  if (text !== undefined && text !== null) node.textContent = text;
+  for (const [key, value] of Object.entries(attributes || {})) node.setAttribute(key, value);
+  return node;
+}
+function link(url) {
+  // only web addresses become links; anything else found in a page stays plain text
+  return /^https?:\/\//i.test(url || "") ? el("a", url, {href: url, rel: "noopener noreferrer", target: "_blank"}) : el("span", url);
+}
+function neighbours(id) {
+  return data.edges.filter(e => e[0] === id || e[2] === id)
+    .map(e => ({other: e[0] === id ? e[2] : e[0], relation: e[0] === id ? e[1] : e[1] + " (incoming)"}));
+}
+function tone(status) {
+  if (/^survived/.test(status)) return "tag good";
+  if (status === "rejected") return "tag bad";
+  return "tag warn";
+}
+function card(node) {
+  const box = el("details", null, {class: "card", id: "n-" + node.id});
+  const head = el("summary", node.id + "  " + node.title);
+  box.append(head);
+  if (node.standing) {
+    head.append(" ", el("span", node.standing.status, {class: tone(node.standing.status)}),
+                el("span", "evidence: " + node.standing.confidence, {class: "tag"}));
+  } else head.append(" ", el("span", node.kind, {class: "tag"}));
+  box.addEventListener("toggle", () => { if (box.open && box.childElementCount === 1) detail(box, node); });
+  return box;
+}
+function detail(box, node) {
+  if (node.data.summary) box.append(el("p", node.data.summary));
+  if (node.data.url) { const p = el("p"); p.append(link(node.data.url)); box.append(p,
+    el("p", `seen as ${node.data.fidelity}; ${node.data.type}; ${node.data.published || "undated"}` +
+      (node.data.copy_of ? `; copy of ${node.data.copy_of}` : ""))); }
+  if (node.data.quote) box.append(el("blockquote", node.data.quote), el("p", `${node.data.kind} from ${node.data.source}`));
+  if (node.standing) box.append(el("p", node.standing.scope), el("p",
+    `Findings for: ${node.standing.supporting}. Against: ${node.standing.against}. Competitors recorded: ${node.standing.competitors}.`));
+  if (node.scores && (node.scores.creativity !== null || node.scores.opportunity !== null)) box.append(el("p",
+    `Judged (opinion, not evidence): creativity ${node.scores.creativity ?? "-"}, opportunity ${node.scores.opportunity ?? "-"}` +
+    (node.scores.disagreements.length ? `; raters disagree on ${node.scores.disagreements.join(", ")}` : "")));
+  if (node.data.reason) box.append(el("p", "Rejected because: " + node.data.reason));
+  if (node.data.genes) box.append(el("p", `Generation ${node.data.generation}, operator ${node.data.operator}`));
+  const list = el("ul");
+  for (const next of neighbours(node.id)) {
+    const item = el("li", next.relation + ": ");
+    const jump = el("button", next.other + " " + (byId[next.other] || {}).title);
+    jump.onclick = () => { focus = next.other; show("Graph"); };
+    item.append(jump); list.append(item);
+  }
+  box.append(list);
+}
+function listing(keep) {
+  const bar = el("div", null, {class: "bar"}), out = el("div");
+  const search = el("input", null, {type: "search", placeholder: "Search titles, summaries, quotes"});
+  const status = el("select");
+  const rows = data.nodes.filter(keep);
+  for (const value of ["any status", ...new Set(rows.map(n => n.standing && n.standing.status).filter(Boolean))])
+    status.append(el("option", value));
+  let shown = PAGE;
+  const draw = () => {
+    const words = search.value.toLowerCase();
+    const hits = rows.filter(n => (status.value === "any status" || (n.standing && n.standing.status === status.value)) &&
+      (n.title + " " + JSON.stringify(n.data)).toLowerCase().includes(words));
+    out.replaceChildren(el("p", `${hits.length} of ${rows.length}`), ...hits.slice(0, shown).map(card));
+    if (hits.length > shown) { const more = el("button", "Show more"); more.onclick = () => { shown += PAGE; draw(); }; out.append(more); }
+  };
+  search.oninput = () => { shown = PAGE; draw(); };
+  status.onchange = draw;
+  bar.append(search, status); view.append(bar, out); draw();
+}
+function overview() {
+  const tiles = el("div", null, {class: "grid"});
+  for (const [name, value] of Object.entries(data.metrics)) {
+    const tile = el("div", null, {class: "tile"}); tile.append(el("b", value), el("span", name)); tiles.append(tile);
+  }
+  const objective = data.nodes.find(n => n.kind === "objective");
+  view.append(el("p", objective ? objective.title : ""), tiles, el("h2", "Milestones"));
+  if (!data.milestones.length) view.append(el("p", "No milestone recorded yet."));
+  for (const item of [...data.milestones].reverse()) {
+    const box = el("div", null, {class: "card"});
+    box.append(el("b", `Milestone ${item.number}, ${item.when}`), el("p", item.note),
+      el("p", Object.entries(item.changes).map(([k, v]) => `${k} ${v > 0 ? "+" : ""}${v}`).join(", ")));
+    view.append(box);
+  }
+}
+function graph() {
+  const pick = el("select", null, {style: "max-width:100%"});
+  for (const n of data.nodes) pick.append(el("option", `${n.id} ${n.title}`.slice(0, 80), {value: n.id}));
+  // open on the best connected thing, so the first view shows relationships
+  const degree = {};
+  data.edges.forEach(e => { degree[e[0]] = (degree[e[0]] || 0) + 1; degree[e[2]] = (degree[e[2]] || 0) + 1; });
+  focus = byId[focus] ? focus : ([...data.nodes].sort((a, b) => (degree[b.id] || 0) - (degree[a.id] || 0))[0] || {}).id;
+  pick.value = focus;
+  pick.onchange = () => { focus = pick.value; show("Graph"); };
+  view.append(el("p", "One thing and what it connects to. Click a neighbour to walk the graph."), pick);
+  if (!focus) return;
+  const around = neighbours(focus), shown = around.slice(0, 10);
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("viewBox", "0 0 420 440");
+  svg.style.maxWidth = "640px";
+  const draw = (tag, attributes, text, parent) => {
+    const node = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    for (const [k, v] of Object.entries(attributes)) node.setAttribute(k, v);
+    if (text) node.textContent = text;
+    (parent || svg).append(node); return node;
+  };
+  const points = shown.map((_, i) => { const a = 2 * Math.PI * i / shown.length - Math.PI / 2; return [210 + 130 * Math.cos(a), 220 + 170 * Math.sin(a)]; });
+  points.forEach(([x, y]) => draw("line", {x1: 210, y1: 220, x2: x, y2: y}));
+  [[210, 220, {other: focus, relation: ""}], ...points.map((p, i) => [...p, shown[i]])].forEach(([x, y, item]) => {
+    const group = draw("g", {});
+    draw("circle", {cx: x, cy: y, r: item.other === focus ? 9 : 6, fill: "var(--accent)"}, null, group);
+    draw("text", {x, y: y - 12, "text-anchor": "middle"}, `${item.other} ${byId[item.other].title}`.slice(0, 22), group);
+    draw("text", {x, y: y + 20, "text-anchor": "middle"}, item.relation, group);
+    group.onclick = () => { focus = item.other; show("Graph"); };
+  });
+  view.append(svg);
+  if (around.length > shown.length) view.append(el("p", `${around.length - shown.length} more neighbours are listed below.`));
+  view.append(card(byId[focus]));
+}
+function ancestry() {
+  const ideas = data.nodes.filter(n => n.kind === "idea");
+  const children = {};
+  for (const [from, relation, to] of data.edges) if (relation === "derived-from") (children[to] ||= []).push(from);
+  const hasParent = new Set(Object.values(children).flat());
+  const branch = (id, seen) => {
+    const item = el("li"), jump = el("button", `${id} ${byId[id].title}`);
+    jump.onclick = () => { focus = id; show("Graph"); };
+    item.append(jump);
+    if (children[id] && !seen.has(id)) {
+      const list = el("ul");
+      children[id].forEach(child => list.append(branch(child, new Set([...seen, id]))));
+      item.append(list);
+    }
+    return item;
+  };
+  const tree = el("ul", null, {class: "scroll"});
+  ideas.filter(n => !hasParent.has(n.id)).forEach(n => tree.append(branch(n.id, new Set())));
+  view.append(el("p", ideas.length ? "Each idea with the ideas bred from it." : "No ideas yet."), tree);
+}
+function compare() {
+  const rows = data.nodes.filter(n => SUBJECTS.includes(n.kind));
+  const table = el("table"), head = el("tr");
+  const columns = [["idea", n => n.id + " " + n.title], ["creativity (judged)", n => n.scores.creativity ?? "-"],
+    ["opportunity (judged)", n => n.scores.opportunity ?? "-"], ["evidence", n => n.standing.confidence],
+    ["status", n => n.standing.status], ["for / against", n => `${n.standing.supporting} / ${n.standing.against}`],
+    ["competitors", n => n.standing.competitors]];
+  columns.forEach(([name, read], index) => {
+    const cell = el("th"), sort = el("button", name);
+    sort.onclick = () => { rows.sort((a, b) => String(read(b)).localeCompare(String(read(a)), undefined, {numeric: true})); body(); };
+    cell.append(sort); head.append(cell);
+  });
+  const tbody = el("tbody"), thead = el("thead"); thead.append(head); table.append(thead, tbody);
+  const body = () => tbody.replaceChildren(...rows.map(n => { const tr = el("tr"); columns.forEach(([, read]) => tr.append(el("td", read(n)))); return tr; }));
+  const wrap = el("div", null, {class: "scroll"}); wrap.append(table);
+  view.append(el("p", "Judged scores are opinions. Evidence and status come from what was actually recorded."), wrap); body();
+}
+function frontier() {
+  const states = {};
+  for (const task of data.tasks) (states[task.state] ||= []).push(task);
+  for (const [name, tasks] of Object.entries(states)) {
+    const box = el("details", null, {class: "card"}), list = el("ul");
+    box.append(el("summary", `${name}: ${tasks.length}`), list);
+    tasks.slice(0, 500).forEach(t => list.append(el("li", `${t.id} [${t.kind}] ${t.target}` + (t.reason ? ` (${t.reason})` : ""))));
+    if (tasks.length > 500) box.append(el("p", `${tasks.length - 500} more are in export/scour.json.`));
+    view.append(box);
+  }
+}
+function show(name) {
+  current = name; view.replaceChildren();
+  for (const button of document.querySelectorAll("#tabs button")) button.setAttribute("aria-current", button.textContent === name);
+  VIEWS[name]();
+}
+function load() {
+  data = window.SCOUR;
+  if (!data) { view.replaceChildren(el("p", "data.js was not found beside this file. Run: report.py publish RUN")); return; }
+  byId = Object.fromEntries(data.nodes.map(n => [n.id, n]));
+  document.getElementById("stamp").textContent = "data written " + data.generated;
+  show(current);
+}
+
+// ===== 3. RUN: what executes when this file is used =====
+for (const name of Object.keys(VIEWS)) {
+  const button = el("button", name); button.onclick = () => show(name);
+  document.getElementById("tabs").append(button);
+}
+document.getElementById("reload").onclick = () => {
+  // file:// cannot fetch, but it can load a script again
+  const script = el("script", null, {src: "data.js?t=" + Date.now()});
+  script.onload = () => { script.remove(); load(); };
+  document.body.append(script);
+};
+load();
+</script>
+</body>
+</html>

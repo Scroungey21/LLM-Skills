@@ -1,0 +1,31 @@
+{
+ "experiment": "strategy",
+ "seeds": "100-129",
+ "seconds": 11.6,
+ "result": {
+  "fixed rotation": {
+   "slow drift": "689.6 \u00b1 119.4",
+   "fast drift": "1012.9 \u00b1 109.1"
+  },
+  "random": {
+   "slow drift": "678.8 \u00b1 122.6",
+   "fast drift": "1002.5 \u00b1 101.5"
+  },
+  "best mean so far": {
+   "slow drift": "801.5 \u00b1 210.8",
+   "fast drift": "1049.2 \u00b1 209.1"
+  },
+  "Thompson (no discount)": {
+   "slow drift": "858.0 \u00b1 197.8",
+   "fast drift": "1136.4 \u00b1 137.0"
+  },
+  "Thompson, discount 0.9": {
+   "slow drift": "763.5 \u00b1 139.5",
+   "fast drift": "1113.1 \u00b1 109.7"
+  },
+  "UCB1 (shipped)": {
+   "slow drift": "875.3 \u00b1 173.6",
+   "fast drift": "1242.6 \u00b1 140.1"
+  }
+ }
+}
