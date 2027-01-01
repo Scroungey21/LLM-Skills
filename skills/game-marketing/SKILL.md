@@ -44,7 +44,7 @@ rest with the user.
 **When a platform lacks a step** (no demo, no wishlist, no coming-soon page), say so, offer the nearest thing and what it
 requires, and let the user choose. Do not invent a step.
 
-**Videos** (trailers, gameplay, devlogs) are not a step. Make them when the user asks: [videos.md](references/videos.md).
+**Videos** can start at any point. For a standalone video request, use the known brief and [videos.md](references/videos.md) directly. Use `youtube-game-marketing` when available for a single proof shot, a developer series, a YouTube edit or a creator pitch. Keep the campaign, contacts and permission to publish here.
 
 ## Words and pictures
 

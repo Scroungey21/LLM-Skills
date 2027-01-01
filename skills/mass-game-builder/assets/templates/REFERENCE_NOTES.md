@@ -6,7 +6,10 @@ Take / Adapt / Avoid: TAKE = use the principle nearly as is; ADAPT = use the pri
 - Why the user chose it:
 - Aspects the user wants from it: [ ] game loop  [ ] atmosphere  [ ] visual design / art direction  [ ] animations  [ ] impact and effects feel  [ ] audio  [ ] UI/UX  [ ] pacing and difficulty  [ ] progression  [ ] controls feel  [ ] onboarding  [ ] story  [ ] other:
 - What the user does NOT want from it:
-- Sources used (links, titles):
+- Public sources and dates or revisions. Keep private identifiers in local notes only.
+- Evidence status, original author, engine compatibility and reuse terms.
+- What remains unknown or inaccessible, duplicates and the reason to skip any item.
+- Before and after, with the same input, camera, route or listening test. Mark unrun checks.
 
 ### Why it works (per chosen aspect)
 | Aspect | What it does | Why it works (the principle behind it) | Evidence / source |

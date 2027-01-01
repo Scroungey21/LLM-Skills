@@ -28,10 +28,11 @@ A project is one format, up to three styles, an optional analogy-layer composer,
 | archive-photo-motion | ready | 12, 34-36 | real pictures, parallax, grain, archive TV |
 | character-scenes | ready (low-poly adaptation) | 11, 14, 15, 21 | low-poly figures, camera-directed moments |
 | [2-5d-comedy](2-5d-comedy/STYLE.md) | tested in three screening cuts | none | fully drawn actors, 3D sets and prop performance |
+| [3d-narrated-comedy](3d-narrated-comedy/STYLE.md) | ready | none | semi-real 3D people, one narrator, a shot per clause |
 | interface-widgets | ready | 09, 17-19, 33 | UI cards, screens, scans |
 | typography-and-brand | ready | 16, 30-32 | titles, logo, kinetic type, lower thirds |
 | whiteboard-ink | spec-only | none | drawn ink, vector strokes |
-| papercraft-ink | pending-input | none | paper cut-outs and ink accents |
+| [papercraft-ink](papercraft-ink/STYLE.md) | prototype-needed | none | hinged paper sets and ink accents |
 | analogy-layer | composer | none | big-picture metaphor that grows |
 
 ## Adding a style

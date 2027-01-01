@@ -9,7 +9,7 @@ Walks the package and writes:
 Standard library only. Re-run after any change: the index is generated, never hand-edited.
 Usage: build_index.py [--root .] [--channel-stages formats/documentary-long-form/stages.json]
 """
-import argparse, ast, collections, glob, json, os, re, sys
+import argparse, ast, collections, json, os, re, sys
 
 # Pipeline stages for the Abstract channel. Owner is the model that does the work; GATE marks a human decision.
 STAGES = [
@@ -119,8 +119,18 @@ def main(argv=None):
     ap.add_argument("--root", default=".")
     a = ap.parse_args(argv)
     root = os.path.abspath(a.root)
-    files = sorted(os.path.relpath(p, root).replace("\\", "/") for p in glob.glob(os.path.join(root, "**", "*"), recursive=True) if os.path.isfile(p))
-    files = [f for f in files if not f.startswith(("diagrams/", "INDEX.md", "tests/", ".git"))]
+    # Prune local caches before traversal. A Graft index can sit below any folder.
+    files = []
+    for folder, dirs, names in os.walk(root):
+        dirs[:] = [d for d in dirs if not d.startswith(".")
+                   and d not in {"graft", "__pycache__", "node_modules"}]
+        for name in names:
+            if name.startswith(".") or name.endswith((".pyc", ".pyo")):
+                continue
+            rel = os.path.relpath(os.path.join(folder, name), root).replace(os.sep, "/")
+            if not rel.startswith(("diagrams/", "INDEX.md", "tests/")):
+                files.append(rel)
+    files.sort()
     md = [f for f in files if f.endswith(".md")]
     py = [f for f in files if f.endswith(".py")]
 

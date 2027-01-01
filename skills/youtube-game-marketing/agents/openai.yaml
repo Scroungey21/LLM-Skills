@@ -1,0 +1,4 @@
+interface:
+  display_name: "YouTube Game Marketing"
+  short_description: "Plan a game channel and edit proof-led developer episodes"
+  default_prompt: "Use $youtube-game-marketing in Plan mode. Start with my game and release platforms, then suggest an episode roadmap and visual concepts."

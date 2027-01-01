@@ -1,11 +1,13 @@
 ---
 name: ai-video-factory
-description: Plan, produce, QA and schedule AI-assisted faceless videos in any style. For Orynidium, Ricks-style animated comedy, 2.5D rig QA and hook research, start at references/animated-comedy.md. Select a FORMAT, one to three STYLES and a CHANNEL. Supports documentaries and Shorts using Blender, animated diagrams, object explainers, archive, miniature sets, character scenes, typography and other styles. Includes Abstract and five legacy presets, a bundled toolkit (dots.tts narration server, Remotion renderer, VoiceStudio client), and a release-calendar/ledger system. Use whenever the user wants to make, script, voice, render, review, schedule or upload a video or Short, asks which style fits a topic, starts a new channel or video format, or asks about narration, captions, thumbnails, camera moves, render budget, release scheduling or video QA, even if no channel or tool is named.
+description: Plan, produce, QA and schedule AI-assisted faceless videos in any style. For Orynidium use the cinematic 3D channel brief. Select a FORMAT, one to three STYLES and a CHANNEL. Supports documentaries and Shorts using Blender, animated diagrams, object explainers, archive, miniature sets, character scenes, typography and other styles. Includes Abstract and five legacy presets, a bundled toolkit (dots.tts narration server, Remotion renderer, VoiceStudio client), and a release-calendar/ledger system. Use whenever the user wants to make, script, voice, render, review, schedule or upload a video or Short, asks which style fits a topic, starts a new channel or video format, or asks about narration, captions, thumbnails, camera moves, render budget, release scheduling or video QA, even if no channel or tool is named.
 ---
 
 # AI Video Factory
 
-**Animated comedy** · [Start here](references/animated-comedy.md) · [Gates](references/animated-comedy-qa.md) · [Research and data](references/animated-comedy-research.md) · [Motion tool](tools/animation/README.md) · [Orynidium](channels/orynidium/CHANNEL.md)
+**Orynidium** · [Current cinematic 3D brief](channels/orynidium/CHANNEL.md) · [Reuse engine and review](references/orynidium-engine.md) · [Picture and sound](styles/3d-narrated-comedy/STYLE.md)
+
+**Earlier animated comedy and 2.5D work** · [2.5D desk](references/animated-comedy.md) · [Gates](references/animated-comedy-qa.md) · [Research and data](references/animated-comedy-research.md) · [Motion tool](tools/animation/README.md) · [Orynidium](channels/orynidium/CHANNEL.md)
 
 One skill for making faceless AI-assisted video. It separates three things that earlier versions mixed together:
 a **format** (length and structure), **styles** (how the picture is made) and a **channel** (brand rules). Pick
@@ -36,10 +38,11 @@ Step 2 — the style(s), one to three, plus an optional composer. Read only the 
 | archive-photo-motion | real pictures, parallax, grain, archive TV | `styles/archive-photo-motion/STYLE.md` |
 | character-scenes | low-poly figures in frozen, camera-directed moments | `styles/character-scenes/STYLE.md` |
 | 2-5d-comedy | drawn people acting in 3D sets, comedic timing, contact and light | [Style](styles/2-5d-comedy/STYLE.md) |
+| 3d-narrated-comedy | semi-real 3D people, one deadpan narrator, a shot per clause | [Style](styles/3d-narrated-comedy/STYLE.md) |
 | interface-widgets | UI cards, screens, scans (concept only for scam and hacking topics) | `styles/interface-widgets/STYLE.md` |
 | typography-and-brand | titles, logo reveal, kinetic type, lower thirds | `styles/typography-and-brand/STYLE.md` |
 | whiteboard-ink | drawn ink strokes (spec only; prototype needed) | `styles/whiteboard-ink/STYLE.md` |
-| papercraft-ink | paper cut-outs and ink accents (waiting for the papercraft skill) | `styles/papercraft-ink/STYLE.md` |
+| papercraft-ink | paper folds and ink accents (prototype needed) | `styles/papercraft-ink/STYLE.md` |
 | analogy-layer | a big-picture metaphor that grows across a film (composer) | `styles/analogy-layer/STYLE.md` |
 
 Full index and the non-overlap rules: `styles/README.md`. Every prompt recipe belongs to exactly one style:
@@ -48,7 +51,7 @@ Full index and the non-overlap rules: `styles/README.md`. Every prompt recipe be
 Step 3 — the channel: `channels/README.md` lists the channels. The Abstract channel is in
 `channels/abstract/CHANNEL.md`.
 
-If a request names no channel, ask before acting. Never mix channels: each has its own voice, rules, ledger and calendar.
+For a standalone test, reference review or unbranded draft, use a separate project workspace. Ask which channel to use if its identity affects the work. Keep every channel's voice, rules, ledger and calendar separate.
 
 ## 1a. Ownership
 No single owner. This skill is for anyone making any kind of video. Anyone may edit it. Skill-wide decisions go in `DECISIONS.md` with a date. A channel workspace belongs to the person who creates it, and its own decisions stay in its own files.
@@ -56,7 +59,7 @@ No single owner. This skill is for anyone making any kind of video. Anyone may e
 ## 2. Universal workflow
 Topic and repeat check → research with claim-to-source mapping → script to the format's length and cadence →
 voice → visuals (styles) → render → objective QA plus human viewing and listening → metadata and thumbnail →
-release-calendar scheduling → post-release learning. The format file gives the exact stage table. A stage whose
+release planning → post-release learning. Stop at the requested deliverable. For game footage or a real location, read [capture and evidence](references/capture-and-evidence.md) before choosing shots. The format file gives the exact stage table. A stage whose
 gate has not passed is not done: "files exist" is not "done".
 
 ## 3. Shared references (read the one you need)
@@ -78,6 +81,7 @@ gate has not passed is not done: "files exist" is not "done".
 | Installing and providing the toolchain | `references/environment-setup.md` |
 | Designing a new channel | `references/new-channel-playbook.md` |
 | Topic history and novelty (no repeated ideas) | `references/topic-history.md` (tool: `tools/topic/novelty_check.py`) |
+| Real locations, game capture, concept footage, references and location sound | [Capture and evidence](references/capture-and-evidence.md) |
 | Information verification and the two-source rule | `references/information-verification.md` (tool: `tools/verify/check_claims.py`) |
 | Metadata, tags, titles, manifest and ledger (canonical) | `references/release-and-metadata.md` (tools: `tools/release/build_metadata.py`, `tools/release/ledger.py`) |
 | Decisions log (skill-wide, dated) | `DECISIONS.md` |

@@ -55,10 +55,14 @@ Anything not specified here is **yours to decide** (§3.3): decide it, keep it s
 {{Engine + version + language, one line each. Say it was chosen with the user. If a choice such as Blueprint vs C++ is open, tag it [ASK].}}
 
 ### 2.2 Vision and style
-> The visual style the user confirmed, the single rule "no model, shader or visual deviation is accepted", and the lineup gate: every new asset is placed beside existing ones under the shared shader and palette and rejected if it does not fit. If the style is still open, tag [ASK] with a recommendation.
+> The visual style the user confirmed, the single rule "no model, shader or visual deviation is accepted", and the lineup gate: every new asset is placed beside existing ones under matched lighting with the approved material families and rejected if it does not fit. If the style is still open, tag [ASK] with a recommendation.
+
+> For a real place include the boundary, date, camera stations, measured anchors, uncertainty, sky and exposure, sound sources and route checks from [the field guide](real-places.md). State any gaps in real-world coverage.
 
 ### 2.3 Assets
 {{Sourcing order (engine primitives, then free CC0 packs, then Blender MCP, generative AI last), a CREDITS.md license ledger, glTF/FBX export rules in one line.}}
+
+> For a reconstruction, prioritize authorized survey or capture data for fixed landmarks. Label procedural fill and generic proxies in the asset ledger.
 
 ### 2.4 Tools and research
 {{Research once at the start, verify the tool references in Part 4 are current, pin the result in `_project/TOOLCHAIN.md`. List any tools the user named and what to do with each (use, mine for ideas, skip).}}
@@ -74,7 +78,7 @@ Anything not specified here is **yours to decide** (§3.3): decide it, keep it s
 
 ### 2.8 Execution rules
 **Phases.** Work in phases, each ending with something demoable and a short report (done, deferred, open questions):
-1 Intake (read this, resolve [ASK] items), 2 Toolchain (§2.4), 3 Style (style bible, shared palette and shader, lineup scene), 4 Skeleton (menu, room, empty level, two instances connected if multiplayer),
+1 Intake (read this, resolve [ASK] items), 2 Toolchain (§2.4), 3 Style (style bible, material families, lineup scene), 4 Skeleton (menu, room, empty level, two instances connected if multiplayer),
 5 Vertical slice (one level, full loop, fully playable), 6 Content (one category at a time), 7 Hardening (edge cases, performance), 8 Handover (README, `ARCHITECTURE.md`, recipes).
 **Gates** (a phase is done only when they pass; a parse check is not a run):
 G1 the project boots with zero script errors; G2 the game is launched and the key screen is seen (screenshot saved); G3 rules with numbers or state have tests;

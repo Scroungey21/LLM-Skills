@@ -19,7 +19,8 @@ Every module writes its results into the standard's files so nothing drifts: `_p
 Module R has three stages. The user can stop after any of them. Stage R3 is itself optional: offer it once at the end of R2, do not push.
 
 ### R1: Research
-**Ask first:** which game(s) they like; how deep (quick summary vs. thorough); whether they want ideas pitched back.
+Use [game sources by problem](game-sources.md) when a library or tool is supplied. Reuse the existing answers. Track scope, source coverage, observations and one test per adopted idea in `assets/templates/REFERENCE_NOTES.md`. For a location use [the route test](real-places.md) and distinguish reconstruction from inspiration.
+Ask only for missing decisions that would change the result, such as which games to study, depth or whether to pitch ideas.
 1. Study what makes the reference game(s) fun and why players love them (search the web for current info; paraphrase, never copy text).
 2. Name the **core loop** and the **core fantasy** (what the player should feel). Note what the genre's players expect and where games in it commonly fail.
 3. Do not clone someone else's game or IP: borrow the loop, never characters, names or art.

@@ -2,7 +2,7 @@
 
 Skills for Claude Code and Claude.ai that make an agent follow a fixed method for a long job: study a topic, turn course files into lessons, build an app or a game, test it, hand the work to another chat.
 
-[Install](#install) · [The 42 skills](#the-42-skills) · [Full descriptions](docs/skills.md)
+[Install](#install) · [Skill catalog](#skill-catalog) · [Full descriptions](docs/skills.md)
 
 ![A lab sheet with a time tag, three goal chips, two idea cards and a first numbered step with Python code](docs/media/sample-lab.png)
 
@@ -30,7 +30,7 @@ On macOS or Linux, the last two commands are `mkdir -p ~/.claude/skills` and `cp
 
 **Claude.ai.** Upload the matching file from [`claude-web-skills/`](claude-web-skills) (for example `minimal-code.skill`) on the plugin upload page, which accepts `.skill` files. A `.skill` file is a zip with the skill folder at its root.
 
-## The 42 skills
+## Skill catalog
 
 39 are folders in [`skills/`](skills): 16 are a single `SKILL.md`, 19 ship scripts and 4 ship reference files. The last 5 exist only as Claude.ai packages.
 
@@ -95,6 +95,7 @@ On macOS or Linux, the last two commands are `mkdir -p ~/.claude/skills` and `cp
 | `text-unslop` | Plain, human text, from ASD-STE100 Simplified Technical English with a few more rules | Text sounds like AI, marketing or business writing |
 | `github-expressive-page` | A repo page: README, real screenshots, About text, topics and a legal note | You want a repo that explains itself |
 | `game-marketing` | A store page, then a demo, then a checked list of creators with draft messages | You are about to release a game |
+| `youtube-game-marketing` | Game-specific Shorts, developer explainers, creator pitches and cut reviews from verified gameplay | You want a decision a viewer can see and understand |
 
 ### Claude.ai packages only
 

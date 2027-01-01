@@ -33,11 +33,14 @@ import csv
 import json
 import os
 import re
+from statistics import median
 import subprocess
 import sys
 import textwrap
 import time
 from collections import Counter, defaultdict
+from tempfile import TemporaryDirectory
+from urllib.parse import parse_qs, urlsplit
 from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
@@ -94,43 +97,89 @@ def ensure_dependencies():
 
 # --- URL / ID Parsing ---
 
-VIDEO_ID_PATTERN = re.compile(
-    r'(?:youtube\.com/watch\?.*?[&?]v=|youtu\.be/|youtube\.com/shorts/|'
-    r'youtube\.com/embed/|youtube\.com/live/)([a-zA-Z0-9_-]{11})'
-)
-BARE_ID_PATTERN = re.compile(r'^[a-zA-Z0-9_-]{11}$')
-CHANNEL_HANDLE_PATTERN = re.compile(r'youtube\.com/@([a-zA-Z0-9_.-]+)')
-CHANNEL_ID_PATTERN = re.compile(r'youtube\.com/channel/(UC[a-zA-Z0-9_-]{22})')
-PLAYLIST_PATTERN = re.compile(r'youtube\.com/playlist\?list=([a-zA-Z0-9_-]+)')
+BARE_ID_PATTERN = re.compile(r'[a-zA-Z0-9_-]{11}')
+YOUTUBE_HOSTS = {"youtube.com", "www.youtube.com", "m.youtube.com", "music.youtube.com"}
+SHORT_HOSTS = {"youtu.be", "www.youtu.be"}
+EMBED_HOSTS = {"youtube-nocookie.com", "www.youtube-nocookie.com"}
+
+
+def youtube_url(value):
+    """Accept whole YouTube URLs, never host-looking substrings in other URLs."""
+    value = value.strip()
+    if re.search(r"[\s\\\x00-\x1f]", value):
+        return None
+    if value.startswith("//"):
+        value = "https:" + value
+    elif "://" not in value:
+        value = "https://" + value
+    try:
+        u = urlsplit(value)
+        if u.scheme in ("https", "http") and u.netloc.lower() in YOUTUBE_HOSTS | SHORT_HOSTS | EMBED_HOSTS:
+            return u
+    except ValueError:
+        pass
+    return None
 
 
 def extract_video_id(url_or_id: str) -> Optional[str]:
-    url_or_id = url_or_id.strip()
-    match = VIDEO_ID_PATTERN.search(url_or_id)
-    if match:
-        return match.group(1)
-    if BARE_ID_PATTERN.match(url_or_id):
-        return url_or_id
+    value = url_or_id.strip()
+    if BARE_ID_PATTERN.fullmatch(value):
+        return value
+    u = youtube_url(value)
+    if not u:
+        return None
+    path = u.path.removesuffix("/")
+    if u.hostname in SHORT_HOSTS:
+        candidate = path[1:]
+    elif u.hostname in YOUTUBE_HOSTS and path == "/watch":
+        values = parse_qs(u.query, keep_blank_values=True).get("v", [])
+        candidate = values[0] if len(values) == 1 else ""
+    else:
+        routes = "embed" if u.hostname in EMBED_HOSTS else "shorts|embed|live"
+        match = re.fullmatch(r"/(?:" + routes + r")/([^/]+)", path)
+        candidate = match[1] if match else ""
+    return candidate if BARE_ID_PATTERN.fullmatch(candidate) else None
+
+
+def source_time(url: str) -> Optional[str]:
+    """Retain a valid viewing offset separately from the canonical ID."""
+    u = youtube_url(url)
+    if u:
+        for args in (parse_qs(u.query), parse_qs(u.fragment)):
+            for key in ("t", "start"):
+                for stamp in args.get(key, ()):
+                    if re.fullmatch(r"(?:\d+|(?:\d+h)?(?:\d+m)?(?:\d+s)?)", stamp):
+                        return stamp
     return None
 
 
 def extract_playlist_id(url: str) -> Optional[str]:
-    match = PLAYLIST_PATTERN.search(url)
-    return match.group(1) if match else None
+    u = youtube_url(url)
+    if u and u.hostname in YOUTUBE_HOSTS and u.path.removesuffix("/") in ("/playlist", "/watch"):
+        values = parse_qs(u.query, keep_blank_values=True).get("list", [])
+        if len(values) == 1 and re.fullmatch(r"[a-zA-Z0-9_-]+", values[0]):
+            return values[0]
+    return None
 
 
 def extract_channel_handle(url: str) -> Optional[str]:
-    match = CHANNEL_HANDLE_PATTERN.search(url)
-    return match.group(1) if match else None
+    u = youtube_url(url)
+    if u and u.hostname in YOUTUBE_HOSTS:
+        match = re.fullmatch(r"/@([\w.-]+)(?:/(?:videos|shorts|streams|playlists|featured))?/?", u.path)
+        if match:
+            return match[1]
+    return None
 
 
 def is_channel_url(url: str) -> bool:
-    return bool(CHANNEL_HANDLE_PATTERN.search(url) or CHANNEL_ID_PATTERN.search(url) or
-                re.search(r'youtube\.com/@[^/]+/?$', url))
+    u = youtube_url(url)
+    return bool(u and u.hostname in YOUTUBE_HOSTS and
+                (extract_channel_handle(url) or re.fullmatch(
+                    r"/channel/UC[a-zA-Z0-9_-]{22}(?:/(?:videos|shorts|streams|playlists|featured))?/?", u.path)))
 
 
 def is_playlist_url(url: str) -> bool:
-    return bool(PLAYLIST_PATTERN.search(url))
+    return bool(extract_playlist_id(url))
 
 
 def format_timestamp(seconds: float) -> str:
@@ -175,8 +224,8 @@ class YtDlpBackend:
         if not self.available:
             return None
         try:
-            cmd = ["yt-dlp"] + args
-            result = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
+            cmd = [sys.executable, "-m", "yt_dlp"] + args
+            result = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=timeout)
             if result.returncode == 0 and result.stdout.strip():
                 return result.stdout.strip()
             return None
@@ -214,19 +263,22 @@ class YtDlpBackend:
         lang_str = ",".join(languages or ["en"])
         output_template = str(output_dir / f"{video_id}.%(ext)s")
         args = [
-            "--write-auto-sub", "--write-sub",
+            "--write-auto-subs", "--write-subs",
             "--skip-download",
             "--sub-format", "json3",
-            "--sub-lang", lang_str,
+            "--sub-langs", lang_str,
             "--output", output_template,
             f"https://youtube.com/watch?v={video_id}"
         ]
         self._run_yt_dlp(args, timeout=60)
-        for ext in ["json3", "vtt", "srt"]:
-            p = output_dir / f"{video_id}.{ext}"
-            if p.exists():
-                return p
-        return None
+        # yt-dlp normally inserts the language before the extension.
+        choices = sorted(output_dir.glob(f"{video_id}.*.json3"))
+        for language in languages or ["en"]:
+            preferred = output_dir / f"{video_id}.{language}.json3"
+            if preferred in choices:
+                return preferred
+        plain = output_dir / f"{video_id}.json3"
+        return choices[0] if choices else (plain if plain.is_file() else None)
 
     def channel_info(self, channel_url: str) -> Optional[Dict]:
         first = self._run_yt_dlp(["--dump-json", "--playlist-items", "1", channel_url])
@@ -256,6 +308,8 @@ class TranscriptBackend:
         try:
             from youtube_transcript_api import YouTubeTranscriptApi
             self.api = YouTubeTranscriptApi()
+            self.language = None
+            self.generated = None
             self.available = True
         except ImportError:
             pass
@@ -268,6 +322,8 @@ class TranscriptBackend:
                 result = self.api.fetch(video_id, languages=languages)
             else:
                 result = self.api.fetch(video_id)
+            self.language = getattr(result, "language_code", None)
+            self.generated = getattr(result, "is_generated", None)
             return [
                 {"text": seg.text, "start": seg.start, "duration": seg.duration}
                 for seg in result
@@ -297,12 +353,14 @@ def fetch_transcript(url: str, languages: List[str] = None,
     result = {
         "video_id": video_id,
         "url": f"https://youtube.com/watch?v={video_id}",
+        "source_time": source_time(url),
         "backend": None,
         "segments": [],
         "full_text": "",
         "timestamped_text": "",
         "duration": "0:00",
         "language": None,
+        "is_generated": None,
         "available_languages": [],
     }
 
@@ -316,39 +374,32 @@ def fetch_transcript(url: str, languages: List[str] = None,
         if segments:
             result["backend"] = "youtube-transcript-api"
             result["segments"] = segments
-            result["language"] = languages[0] if languages else "auto"
+            result["language"] = tb.language
+            result["is_generated"] = tb.generated
 
     # Backend 2: yt-dlp subtitles fallback
     if not segments:
         yb = YtDlpBackend()
         if yb.available:
-            sub_file = yb.download_subtitles(video_id, Path("."))
-            if sub_file and sub_file.suffix == ".json3":
-                try:
-                    data = json.loads(sub_file.read_text(encoding="utf-8"))
-                    events = data.get("events", [])
-                    segs = []
-                    for ev in events:
-                        if "segs" in ev:
-                            text = "".join(s.get("utf8", "") for s in ev["segs"]).strip()
-                            if text and text != "\n":
-                                segs.append({
-                                    "text": text,
+            # Never read or unlink a similarly named file in the current directory.
+            try:
+                with TemporaryDirectory(prefix="yt-captions-") as folder:
+                    sub = yb.download_subtitles(video_id, Path(folder), languages)
+                    if sub:
+                        data = json.loads(sub.read_text(encoding="utf-8"))
+                        for ev in data.get("events", []):
+                            line = "".join(part.get("utf8", "") for part in ev.get("segs", [])).strip()
+                            if line:
+                                result["segments"].append({
+                                    "text": line,
                                     "start": ev.get("tStartMs", 0) / 1000,
                                     "duration": ev.get("dDurationMs", 0) / 1000,
                                 })
-                    if segs:
-                        result["backend"] = "yt-dlp"
-                        result["segments"] = segs
-                        segments = segs
-                        result["language"] = "auto"
-                except (json.JSONDecodeError, KeyError):
-                    pass
-            if sub_file and sub_file.exists():
-                try:
-                    sub_file.unlink()
-                except OSError:
-                    pass
+                        if result["segments"]:
+                            result["backend"] = "yt-dlp"
+                            result["language"] = sub.stem.partition(".")[2] or None
+            except (OSError, ValueError, KeyError, TypeError, AttributeError):
+                result["segments"].clear()
 
     if not result["segments"]:
         return {"error": "No transcript available for this video", **result}
@@ -386,13 +437,14 @@ def fetch_video_metadata(url: str) -> Dict[str, Any]:
         "video_id": video_id,
         "title": meta.get("title", ""),
         "url": f"https://youtube.com/watch?v={video_id}",
+        "source_time": source_time(url),
         "channel": meta.get("channel", ""),
         "channel_id": meta.get("channel_id", ""),
         "uploader": meta.get("uploader", ""),
         "upload_date": meta.get("upload_date", ""),
         "duration": meta.get("duration", 0),
         "duration_string": meta.get("duration_string", ""),
-        "view_count": meta.get("view_count", 0),
+        "view_count": meta.get("view_count"),
         "like_count": meta.get("like_count", 0),
         "comment_count": meta.get("comment_count", 0),
         "description": description,
@@ -405,8 +457,10 @@ def fetch_video_metadata(url: str) -> Dict[str, Any]:
         "available_subtitles": list(meta.get("subtitles", {}).keys()),
         "available_auto_captions": list(meta.get("automatic_captions", {}).keys())[:10],
         "engagement": {
-            "like_view_ratio": round(meta.get("like_count", 0) / max(meta.get("view_count", 1), 1), 4),
-            "comment_view_ratio": round(meta.get("comment_count", 0) / max(meta.get("view_count", 1), 1), 4),
+            "like_view_ratio": (round(meta["like_count"] / meta["view_count"], 4)
+                                          if meta.get("view_count") and meta.get("like_count") is not None else None),
+            "comment_view_ratio": (round(meta["comment_count"] / meta["view_count"], 4)
+                                          if meta.get("view_count") and meta.get("comment_count") is not None else None),
         },
     }
 
@@ -424,11 +478,15 @@ def extract_chapters_from_description(description: str) -> List[Dict[str, str]]:
 
 def fetch_channel(channel_url: str, limit: int = 0) -> Dict[str, Any]:
     """Full channel reconnaissance."""
-    handle = extract_channel_handle(channel_url)
-    if handle:
-        channel_url = f"https://www.youtube.com/@{handle}"
-    elif not channel_url.startswith("http"):
-        channel_url = f"https://www.youtube.com/{channel_url}"
+    channel_url = channel_url.strip()
+    if channel_url.startswith(("@", "channel/")):
+        channel_url = "https://www.youtube.com/" + channel_url
+    elif re.fullmatch(r"UC[a-zA-Z0-9_-]{22}", channel_url):
+        channel_url = "https://www.youtube.com/channel/" + channel_url
+    if not is_channel_url(channel_url):
+        return {"error": "Expected a YouTube @handle, channel ID or channel URL"}
+    # Keep an explicitly requested /shorts, /videos or /streams tab.
+    channel_url = "https://www.youtube.com" + youtube_url(channel_url).path
 
     yb = YtDlpBackend()
     if not yb.available:
@@ -440,13 +498,18 @@ def fetch_channel(channel_url: str, limit: int = 0) -> Dict[str, Any]:
     enriched = []
     total_views = 0
     total_duration = 0
+    seen = set()
     for v in videos:
+        video_id = extract_video_id(v.get("id") or v.get("url") or "")
+        if not video_id or video_id in seen:
+            continue
+        seen.add(video_id)
         vid = {
-            "video_id": v.get("id", ""),
+            "video_id": video_id,
             "title": v.get("title", ""),
-            "url": v.get("url") or v.get("webpage_url") or f"https://youtube.com/watch?v={v.get('id', '')}",
+            "url": f"https://youtube.com/watch?v={video_id}",
             "duration": v.get("duration", 0),
-            "view_count": v.get("view_count") or v.get("approx_duration_ms", 0),
+            "view_count": v.get("view_count"),
             "upload_date": v.get("upload_date", ""),
             "description": v.get("description", ""),
         }
@@ -454,16 +517,18 @@ def fetch_channel(channel_url: str, limit: int = 0) -> Dict[str, Any]:
         total_duration += vid["duration"] or 0
         enriched.append(vid)
 
+    known_views = sum(v["view_count"] is not None for v in enriched)
     return {
         "channel": (info.get("channel") or info.get("uploader", "")) if info else "",
         "channel_id": info.get("channel_id", "") if info else "",
         "description": info.get("description", "") if info else "",
         "subscriber_count": info.get("subscriber_count", 0) if info else 0,
         "total_videos": len(enriched),
-        "total_views": total_views,
+        "total_views": total_views if known_views else None,
         "total_duration_seconds": total_duration,
         "total_duration_string": format_timestamp(total_duration),
-        "average_views": round(total_views / max(len(enriched), 1)),
+        "videos_with_view_counts": known_views,
+        "average_views": round(total_views / known_views) if known_views else None,
         "videos": enriched,
     }
 
@@ -565,10 +630,10 @@ def channel_analytics(channel_url: str) -> Dict[str, Any]:
         return {"error": "No videos found on channel"}
 
     # View Distribution
-    view_counts = [v["view_count"] for v in videos if v["view_count"]]
+    view_counts = [v["view_count"] for v in videos if v["view_count"] is not None]
     view_counts.sort(reverse=True)
     avg_views = sum(view_counts) / max(len(view_counts), 1)
-    median_views = view_counts[len(view_counts) // 2] if view_counts else 0
+    median_views = median(view_counts) if view_counts else 0
     max_views = max(view_counts) if view_counts else 0
     min_views = min(view_counts) if view_counts else 0
     p25 = view_counts[len(view_counts) * 3 // 4] if view_counts else 0
@@ -627,7 +692,8 @@ def channel_analytics(channel_url: str) -> Dict[str, Any]:
     word_freq = Counter(all_words).most_common(30)
 
     # Top Videos
-    top_by_views = sorted(videos, key=lambda x: x.get("view_count", 0), reverse=True)[:10]
+    top_by_views = sorted((v for v in videos if v["view_count"] is not None),
+                          key=lambda x: x["view_count"], reverse=True)[:10]
 
     # Engagement
     engagement_data = []
@@ -647,6 +713,7 @@ def channel_analytics(channel_url: str) -> Dict[str, Any]:
         "channel_id": channel_data["channel_id"],
         "subscriber_count": channel_data["subscriber_count"],
         "total_videos_analyzed": len(videos),
+        "videos_with_view_counts": len(view_counts),
         "views": {
             "total": channel_data["total_views"],
             "average": round(avg_views),
@@ -655,7 +722,7 @@ def channel_analytics(channel_url: str) -> Dict[str, Any]:
             "min": min_views,
             "p25": p25,
             "p75": p75,
-        },
+        } if view_counts else {},
         "duration": {
             "average_seconds": round(avg_duration),
             "average_string": format_timestamp(avg_duration),
@@ -726,6 +793,7 @@ def save_markdown(data: Dict, path: str):
     views = data.get("views", {})
     if views:
         lines.append("## View Statistics\n")
+        lines.append(f"Videos with view counts: {data.get('videos_with_view_counts', 'unknown')}\n")
         lines.append("| Metric | Value |")
         lines.append("|--------|-------|")
         for k, label in [("total","Total"),("average","Average"),("median","Median"),
@@ -830,7 +898,8 @@ def cmd_video(args):
 
     print(f"  Title: {result['title']}")
     print(f"  Channel: {result['channel']}")
-    print(f"  Views: {result['view_count']:,}")
+    views = result["view_count"]
+    print(f"  Views: {views:,}" if views is not None else "  Views: unavailable")
     lc = result.get('like_count')
     print(f"  Likes: {lc:,}" if lc else "  Likes: N/A")
     print(f"  Duration: {result.get('duration_string', 'N/A')}")
@@ -859,9 +928,12 @@ def cmd_channel(args):
     sc = result.get('subscriber_count', 0)
     print(f"  Subscribers: {sc:,}" if sc else "  Subscribers: N/A")
     print(f"  Videos: {result['total_videos']}")
-    print(f"  Total Views: {result['total_views']:,}")
+    total = result["total_views"]
+    print(f"  Total Views: {total:,}" if total is not None else "  Total Views: unavailable")
+    print(f"  Videos with view counts: {result['videos_with_view_counts']}")
     print(f"  Total Duration: {result['total_duration_string']}")
-    print(f"  Avg Views/Video: {result['average_views']:,}")
+    avg = result["average_views"]
+    print(f"  Avg Views/Video: {avg:,}" if avg is not None else "  Avg Views/Video: unavailable")
 
     out_dir = args.out or f"yt-channel-{result['channel'].replace(' ', '_').lower()}"
     Path(out_dir).mkdir(parents=True, exist_ok=True)
@@ -952,7 +1024,7 @@ def main():
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog=textwrap.dedent("""\
             Examples:
-              python yt_analyzer.py transcript "https://youtube.com/watch?v=abc123" --timestamps
+              python yt_analyzer.py transcript "https://youtube.com/watch?v=T01vMi-6Nhw" --timestamps
               python yt_analyzer.py video "https://youtu.be/abc123def45"
               python yt_analyzer.py channel "@MrBeast" --limit 50 --out ./beast_data/
               python yt_analyzer.py batch "@TechLinked" --limit 20 --transcripts --lang en

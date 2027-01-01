@@ -1,0 +1,4 @@
+interface:
+  display_name: "Game Unslop"
+  short_description: "Find and repair inconsistent or generic game art"
+  default_prompt: "Use $game-unslop to inspect this game at play scale, explain what looks generic or out of place, and propose verifiable fixes."

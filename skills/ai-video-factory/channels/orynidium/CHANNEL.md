@@ -1,55 +1,38 @@
 ---
 channel: Orynidium
 status: active
-formats: [short-vertical]
-styles: [2-5d-comedy]
+formats: [short-vertical, documentary-long-form]
+styles: [3d-narrated-comedy]
 ---
-# Orynidium · animated comedy
+# Orynidium production brief · 2027-01-01
 
-[Production desk](../../references/animated-comedy.md) · [Short format](../../formats/short-vertical/SUBSKILL.md) · [Picture and acting](../../styles/2-5d-comedy/STYLE.md) · [Research](../../references/animated-comedy-research.md)
+Use GPT-6.3 Astra at High for production by default. Apply this direction to all new Orynidium work. Preserve old briefs, original files and receipts for reproducing previous releases.
 
-Owner preferences recorded 2026-12-20. Scope these to Orynidium. Keep project paths, rights evidence, credentials, audio and unreleased masters in the owner's workspace.
+## One visual identity, different stories
 
-## Editorial identity
+Use original Zack D. Films-style cinematic 3D throughout. Retain believable semi-real people, staged objects with working joints, physically motivated lighting, stable close views, expressive acting, section views and decisive match cuts. Fact, history, geography and hypothetical scenarios use this same visual grammar. Other references may inform an individual technique. Keep the retired 2.5D and drawn actor styles in the archive.
 
-English-language original comedy for adults. The audience should recognize the irritation before seeing the absurd solution.
+Lead with the hybrid. An adult encounters a visible contradiction, gets the cause wrong, and a real mechanism explains the final joke. Show it muted by the first second. Keep one question alive through the middle. Make the answer change the outcome. Cut on proof. Once the joke lands, no unrelated escalation. A real source must support the mechanism on the exact model or variant. Show what is known and avoid imaginary internals.
 
-- **Weaponized stupidity.** Someone applies a rule literally until it costs its author something. A diner asked to subsidize lobster with his salad orders three steaks to go. Let the cartons count themselves. The character can be clever for the wrong reason.
-- **Overengineering.** A reasonable inconvenience leads to a solution with precisely one fatal oversight. Follow the power cord from a perfect cable elevator to the only outlet. State the premise once. Show the proof before the last line finishes.
-- **Retired** as of this update — social embarrassment, including variants driven by strangers watching someone squirm. Test by removing the audience from the scene. If the central joke disappears, replace the premise. Old shorts remain available for craft study. A reaction shot alone is fine.
-- Ground each escalation in the last action. A bigger setting can intensify frustration but scale alone cannot rescue an arbitrary twist. Give the character a plausible wrong belief, then exploit it. Avoid melodrama, interchangeable morals, interchangeable curses and lucky rescues.
-- Use the owner's approved subject for production. Separate an excerpt, a new script and a full release. Production default is GPT 6.3 Astra High when available and requested in the working environment. Keep the instructions usable by other models. Model choice grants no publication rights.
+Rotate four editorial families. Give every upload dry, surprising humor, a human point of view and a narrator who varies disbelief, irritation, silence and deadpan timing. Let a swear or a roast land when it earns the laugh. No quota, forced insult or compulsory placement. Social embarrassment stays retired.
 
-## Voice and sound
+- Absurd character comedy, overengineering or weaponized stupidity.
+- Factual everyday mechanisms, usually inside a character-driven mystery.
+- Clearly hypothetical personal, invention, home or world scenarios. State assumptions and follow the chain of consequences.
+- Sourced history or geography with a funny consequence. Keep facts separate from invented dialogue and avoid making victims the punchline.
 
-Use the approved male Austin performance where available. Direct distinct attitudes such as confidence, dawning suspicion, exasperated aside and a dry finish. Put breaths where a thought changes. Try one take with emphasis on the noun and another with the punch word thrown away. Keep strong language occasional and motivated. It can be the character's line, the narrator judging the decision, or frustration with a thing. Avoid a predictable swear at the same time each episode. Review the actual cut against [current ad suitability guidance](https://support.google.com/youtube/answer/6162278?hl=en) before packaging.
+At two Shorts per day, pair different families and rotate across days. At four, cover each family once with distinct settings, openings and payoffs. Four is a capacity goal. Keep existing schedules, long-form plans and owner title, cover, metadata and release approvals intact.
 
-Local production by default. Use archived approved takes or audition original local male voices. Keep one picture and one background mix for all voice comparisons. A local VoiceStudio / VoxCPM2 test gave useful variation on the turn from confidence to disbelief. It did not change the approved narrator. Confirm voice and model usage terms for a release. Never clone a third-party performer or call a paid service without appropriate authorization.
+## Scope and release
 
-All effects and music come from licensed recordings. No procedurally generated sound effects, music or ambience. TTS applies only to speech. Store source link, creator, license, file hash, cue offset, mix decisions and required attribution for each recording. Keep narration dry, intelligible and comfortably forward. See [sound method and audition targets](../../references/animated-comedy-qa.md#sound).
+Work from an owner-selected premise. The standing production plan covers two Shorts a day and one longer story per week. Preserve the weekly film and treat four daily Shorts as a capacity trial. Keep names, handles and channel settings unchanged unless asked. Offer title alternatives per film plus any variant descriptions, metadata and covers for the owner to select. Only the release workflow may act on an explicit, applicable upload request. A screening copy has no publication approval. Keep packaging suitable for ads, credit every required source, disclose actual sponsorships and make no revenue guarantees.
 
-## Approved picture direction for new Shorts
+## Build from a library
 
-The owner selected the combined treatment from the three first-second studies. Use all three principles within a single story.
+Before scripting, retrieve only the relevant asset cards using the Orynidium engine. Start from the approved local narrator, recorded licensed effects, licensed recorded music and existing cast, rig, action, object, texture, shader, light, set, camera and post libraries. Check scale, contacts, look, rights and story fit. Reuse directly when it fits, version the smallest useful change when it does not, and build only missing pieces. Freeze dependencies and record why each choice is suitable. Harvest every new reusable component after the cut. Never destroy an earlier version or clone a finished sequence. Spend the saved time on staging, acting, material response, sound perspective, shot design and script.
 
-- **A · The $80 Salad.** Put the contradiction in the opening composition. Test the first second muted at phone size. Let the viewer identify the problem while the payoff is still hidden.
-- **B · Night Bites.** Light the action from a recognizable source. Let reflections, edge light and quieter background detail establish depth. Keep the face, fingers and hero prop easiest to read. Adapt the palette to the setting.
-- **C · Penthouse, Please.** Move the camera with an action or a discovery. Honor the screen direction and carry the same attachment through the cut. Settle on the physical proof and hold for the reaction.
+Use the local synthetic narrator in VoiceStudio from the approved reference. Review short takes by ear. Keep breaths natural and dialogue clear of bass buildup and artificial room tails. All effects, ambience and music come from local licensed recordings, never procedural synthesis. Fit timing to the chosen performance. Verify captions, 3D contacts and motion across every cut, and check the final encode at phone size. Aim for 1080×1920, 30 fps, about −16 LUFS, a clean true peak and a 30–38 second hybrid when the premise supports it. A brief silent end graphic must preserve the visual payoff.
 
-Keep the established Cut A character drawings and the WebGL finish. The narrator selection and release workflow are unchanged. Use the [checks](../../references/animated-comedy-qa.md) and [experiment record](../../references/animated-comedy-research.md) when reviewing a new cut. The combination is an editorial choice. Its effect on retention is still unmeasured.
+Record production time, actual token counts when available, missing asset work, reuse and render costs separately. Demonstrate throughput with comparable completed films and passing reviews before increasing volume. Measure performance at matched release ages. Never infer a ban or a guaranteed viral threshold from a view count.
 
-## Direction bar (owner, 2026-12-26)
-
-- Aim for the best direction available on YouTube. Every camera position and every set piece has a stated reason. Cut the ones that do not.
-- Reach the point as fast as possible. The first line and the first frame carry the problem.
-- Scripts sound like a person telling a story: plain rhythm, natural speech, events nobody can call in advance. Now and then make a fully random episode where the next move cannot be predicted.
-- Rarely, hide a cameo or an Easter egg in the background or as a passer-by, including edgy ones. Draw original parody types in the Cut A language. Do not trace real people's likenesses or someone else's characters.
-- Keep captions off signs, faces and hero props. Check one frame per caption line before release.
-
-## Continuity and releases
-
-Use the approved Cut A drawing language. Preserve reusable cast, wardrobe layers, expressions, accessories, performance sequences, rigs, environments and material versions. Evaluate their fit before reuse. A fresh visual approach is a demo until chosen. No new default art style based on a technical experiment.
-
-The standing production plan, from owner instruction on 2026-12-26, is two Shorts each day and one longer story a week, prepared on weekends where feasible. The first daily Short comes from the unpublished GPT-6.3 Astra cuts while unique scripts remain. The second is made in Claude Code. Do not reupload a script that is already on the channel. Update the schedule only on an owner instruction. A weekly retrospective compares like formats at the same age. Do not infer a universal upload hour from a small sample.
-
-Keep upload operations separate. Use the configured release workflow when requested. Offer multiple title choices per video and let the owner select variants of metadata and covers where these differ. Respect prior approvals for the named cuts. A screening file carries no release approval. Preserve the channel name and handle unless expressly changed. Disclose actual placements accurately. Never promise ad eligibility, outcomes or sponsorships.
+[Production and evidence](../../references/orynidium-engine.md) · [Archived preferences](previous-directions.md)

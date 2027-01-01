@@ -5,7 +5,11 @@ description: Build, extend, inspect, and playtest readable games with a free too
 
 # Game Builder
 
-Build for players and leave the project readable to a teammate new to the engine. Use Godot 4 with GDScript for a new project when the user's choices and platform permit it. The principles are engine-neutral and `references/engines.md` maps them onto **Unity** and **Unreal Engine 5**; the runnable scripts and code templates are Godot-specific (scaffold and checker also work for Unity/Unreal folders and docs).
+Build for players and leave the project readable to a teammate new to the engine. For a new project, weigh the brief, target hardware and platform first. Godot 4 with GDScript remains the general fallback. For a high-end real city, compare the routes in `references/real-places.md`. The principles are engine-neutral and `references/engines.md` maps them onto **Unity** and **Unreal Engine 5**; the runnable scripts and code templates are Godot-specific (scaffold and checker also work for Unity/Unreal folders and docs).
+
+## Optional Meshy modules
+
+For complex vehicles and interiors, consider a matched studio view to spot panel breaks, bad UVs and over-glossy trim. For large worlds, compare modular seams, instancing and LODs along a playable route. For layered effects, check silhouette, cue timing, overdraw and GPU cost. See the optional workflow guide (`references/meshy-optional.md`) for module names, trade-offs and native alternatives. The local Meshy/INDEX.md links the full catalog. Use only a relevant module if available. Both the builder and its normal workflow work without Meshy. No install or account is required.
 
 ## Choose the smallest useful entry point
 
@@ -30,6 +34,8 @@ When the user says this, or says the words in the game sound like AI or marketin
 | Situation | Read | Expected output |
 |---|---|---|
 | Long or interrupted build | `references/agent-process.md` | Current playable checkpoint and next concrete test |
+| A real place, calibrated lighting or a city reconstruction | `references/real-places.md` | Capture ledger, matched camera stations and a repeatable walk and listening test |
+| A saved reference, specialist tool or visual defect | `references/game-sources.md` | One relevant method, compatible version, fallback and in-engine comparison |
 | Direction, texture, lighting | `references/art-direction.md`, `references/assets.md` | One approved scene, lineup and material scale |
 | Any screen: HUD, shop, inventory, collection, settings | `references/ui-and-camera.md`, `references/opengame.md` | Chosen reference links per screen, then an own layout that fits |
 | Walk, IK, capture, HUD | `references/motion-and-interaction.md`, `references/ui-and-camera.md`, `references/clipping.md` | Side and player views of the same action, movement trace and contact report |
@@ -48,7 +54,7 @@ Select only relevant sections. Treat examples and suggested measurements as star
 
 ### A. Direction, readable darkness and surfaces
 
-1. Reduce the reference to tangible properties. Record horizon height, camera field of view, silhouette, shape language, value groups, colour temperature, scale of wear, shadow behaviour, animation timing and the loudest perceptual cue. Name one original deviation that belongs to this game's fiction.
+1. Reduce the reference to tangible properties. Record horizon height, camera field of view, silhouette, shape language, value groups, colour temperature, scale of wear, shadow behaviour, animation timing and the loudest perceptual cue. For fiction, name a deliberate departure. For a real place, flag every unsupported reconstruction and preserve measured features.
 2. Block a hero route with a foreground interaction, mid-ground decision and distant landmark. Use one neutral light pass, the intended game light, and a thumbnail or greyscale test. Locate the next action in each. Check whether framing still works in motion and with the HUD hidden.
 3. Build an authored kit with real scale, shared grid, facing, sockets, origins, collision, material groups and texel density. Keep silhouette detail in geometry. Put fine grain, erosion and marks in a coherent material library. Wear accumulates at grips, joints, traffic lines and runoff. Check UV islands at the actual mip levels, seams after rotation, bevel widths, tiling, bleeding and contact shadows.
 4. Treat visibility as a gameplay parameter. Establish a readable near range, a transitional band and a far value. For requested blackout, attenuate by world-space distance, introduce low-frequency variation only in the transition, clamp the final band to black, and test emissive signs, silhouettes, sky horizon, transparent particles, reflections and UI separately. Avoid a sharp screen-space ring. Prevent exposure adaptation from lifting the floor.
@@ -83,13 +89,15 @@ Select only relevant sections. Treat examples and suggested measurements as star
 ### E. Worlds, tension and playable evidence
 
 - Structure generated space in causal order. Build a connectivity graph from authored modules, solve heights and door sockets, reserve traversal and camera clearances, match encounter and loot tags to local history, then dress unused space. Derive independent seeded streams for geometry, vegetation, loot and threats. Save a failing seed and generator version with reproduction steps.
-- Before a large generated world, write its rule book: the forms, their size ranges, where each may appear, how rare, and what stays fixed for a saved game. Give every new save its own seed (`references/qa.md` section 4).
+- Before a large generated world, write its rule book: the forms, their size ranges, where each may appear, how rare, and what stays fixed for a saved game. Use fresh save seeds only for variable elements and keep measured geography fixed (`references/qa.md` section 4).
 - Sweep starts, exits, item reach, use angle, rescue radius, clearance, spawn safety and return paths with the actual avatar dimensions. Compare navigation data with rendered geometry. Run both a breadth-first connectivity check and a controller-driven traversal. Check visual repetition by comparing route sequence, silhouette and decision distribution across seeds.
 - Give hazards a readable tell, an escalation trigger, a counteraction and a way to recover. Keep player knowledge separate from simulated perception. Check transitions at exact timer boundaries. Compare cautious, greedy, rushing and intentionally disruptive strategies across crew sizes. Track payoff, time to first decision, danger exposure, deaths, idle stretches and loss recovery. Tune incentives when one strategy bypasses the intended drama.
 - For multiplayer, replay the same trace on a host and a remote client. Interpolate unwrapped angles, avoid interpolating teleports, deduplicate one-shots and bound extrapolation. Record jitter, event counts, object ownership and end state under delayed, duplicated and dropped messages. Include host departure and two full resets.
 - For review requests, rank observed problems by effect on play and frequency. Provide the exact moment, evidence, smallest useful fix and repeatable retest. When authorized to build, apply fixes and repeat the route. A beautiful still cannot prove animation continuity. A harness cannot establish fun. Annotate unknowns and give the highest-value human test.
 
 ### Specialist sources on demand
+
+For a developer video, see the handoff in `references/game-sources.md`. Use `youtube-game-marketing` if available, or provide the same capture notes directly.
 
 Use compatible installed tools first. Check the upstream file and license before adopting external material. Choose the narrowest relevant guide and translate its technique into the current project. No mass installation.
 

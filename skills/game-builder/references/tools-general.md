@@ -72,7 +72,7 @@ Precedence: companion skills give API detail; **this skill's folder, seam, style
 | Tool | Take | Leave |
 |---|---|---|
 | **Claude Code Game Studios** (49 agents, 72 to 74 skills) | Run-and-look evidence, design-before-code discipline, path-scoped coding rules | The agent hierarchy: its own measurement ranked a 30-document process last on play quality against a one-page brief |
-| **Genex Desktop** (open source) | Useful only if the user picks a Three.js or other web-first engine | Not for Godot, Unity or Unreal |
+| [Genex Desktop](https://genex.games/desktop) | The developer lists Three.js, Godot, Unity, Unreal and Roblox. Verify the exact editor task on a test project. | Skip redundant setup when the existing tools already capture the needed evidence |
 
 ## 7. Rejected for the $0 rule
 Scenario's free local expert skill families (Blender, Godot, Unity, Unreal; MIT, no Scenario account) are not rejected: see `resources.md`.

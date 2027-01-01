@@ -8,3 +8,8 @@ temp/
 /skills/waifu-exam-engine
 claude-web-skills/waifu-exam-engine.skill
 .DS_Store
+
+# Optional local Meshy workflows, skill bundles and model studies
+/Meshy/
+/Codex backups
+/graft

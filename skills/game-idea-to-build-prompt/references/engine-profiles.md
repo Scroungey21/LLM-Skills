@@ -12,12 +12,14 @@ deliverable prompt verbatim), and **$0 flags**. Facts verified October 2026; ite
 6. Web-first alternative
 
 ## 1. How to choose and present the engine
+For real-world fidelity, use [the route test](real-places.md). Keep an existing toolchain. Substitute verified engine and integration versions for the historical examples throughout the prompt. Compare the same views and hardware when considering a switch.
+
 The engine is the one decision that is truly expensive to reverse. Present it as a short table with a recommendation and one-line reasons, then ask the user to confirm:
 
 | Engine | Choose when | Costs |
 |---|---|---|
 | **Godot 4 (GDScript)** | Simple/goofy/low-poly, friends multiplayer, $0, a reviewer who knows no engine | Smaller asset ecosystem; fewer polished AI helpers than Unity |
-| **Unity 6.3 LTS (C#, URP)** | User wants C#, knows Unity, needs the Asset Store or mobile reach | Heavier project; free Personal-tier terms and Relay/Vivox limits need *verify* |
+| **Unity 6.3 LTS (C#, URP or HDRP)** | User wants C#, knows Unity, needs the Asset Store or mobile reach | Heavier project; free Personal-tier terms and Relay/Vivox limits need *verify* |
 | **Unreal 5.8 (C++ + Blueprints)** | High-end visuals or large worlds, or the user already knows Unreal | Heaviest build and review; Blueprint files are binary; weak fit with "simple and goofy" |
 
 Default recommendation for "friendslop / party / low-poly / $0": **Godot**. Say why in one line, and accept the user's choice either way.
@@ -35,7 +37,7 @@ objects/      items shared across levels: scene + script + models together
 characters/   players/ (player.tscn, players.gd, models/), enemies/
 ui/           main_menu/, room/, hud/, game_over/, victory/, settings/
 network/      net.gd (all multiplayer), roomlogic.gd
-shared/       palette, the one shader, state.gd, events.gd
+shared/       approved materials and shaders, state.gd, events.gd
 audio/ addons/ tests/ _project/   (docs: vision, style bible, decisions, credits, toolchain)
 ```
 
@@ -81,14 +83,14 @@ Assets/Game/Objects/      items shared across levels: prefab + script + models t
 Assets/Game/Characters/   Players/ (Player.prefab, Players.cs, Models/), Enemies/
 Assets/Game/UI/           MainMenu/, Room/, Hud/, GameOver/, Victory/, Settings/
 Assets/Game/Network/      NetService.cs (all multiplayer), RoomLogic.cs
-Assets/Game/Shared/       palette, the one material/shader, GameState.cs, Events.cs
+Assets/Game/Shared/       approved material families, GameState.cs, Events.cs
 Assets/Game/Audio/  Assets/Tests/  _project/ (repo root: vision, style bible, decisions, credits, toolchain)
 Keep everything under Assets/Game/ so plugins and samples do not mix with the game.
 ```
 
 **Tool References block (paste into Part 4):**
 ```
-ENGINE: Unity 6.3 LTS (6000.3), URP, C#. (Verify Unity's current free Personal-tier terms against the $0 rule before starting.)
+ENGINE: Unity 6.3 LTS (6000.3), C#. Keep the active render pipeline. On a new project compare HDRP for high-end desktop targets and URP for wider device reach. (Verify Unity's current free Personal-tier terms against the $0 rule before starting.)
 
 EDITOR CONTROL (install ONE):
 - Default: CoplayDev/unity-mcp ("MCP for Unity", v10.3.0 on 2026-10-04; Unity 2021.3 LTS to 6.x; needs Python 3.10+ via uv).
@@ -149,7 +151,7 @@ SKILLS (engine detail only; this prompt's structure rules win):
 
 ASSETS: Blender MCP (ahujasid/blender-mcp, MIT): DISABLE_TELEMETRY=true claude mcp add blender uvx blender-mcp. Free: Kenney, Quaternius, KayKit (CC0); Fab free items
   (Standard License; read each asset's license; the full Megascans library is no longer free, a starter pack and rotating free drops remain).
-  Keep the style stylized/low-poly; switch Nanite, Lumen and photoreal scans off unless the vision needs them.
+  Match the chosen art direction. For a real district compare the same playable route with and without relevant Nanite, Lumen and streaming options. Record visual differences, frame times and memory.
 
 NETWORKING: built-in replication with a listen server (host-authoritative is native), Online Subsystem Null for LAN. Epic Online Services for NAT traversal: verify free terms.
 VOICE (only if required): EOS Voice (verify) or ODIN by 4Players (verify pricing). Fallback: Discord + speaking indicator.
@@ -167,7 +169,7 @@ CUSTOM AGENTS (optional, for large builds): the nine step-specific agents of the
 tech-artist, level-builder, qa-edge-hunter, performance-profiler, handover-reviewer). General second-opinion agent: voltagent-domains:game-developer
 (claude plugin marketplace add VoltAgent/awesome-claude-code-subagents; claude plugin install voltagent-domains).
 IDEA SOURCES (read for ideas, do not adopt wholesale): Claude Code Game Studios (a heavy 30-document process ranked last on play quality in its own measurement),
-Genex Desktop (web/Three.js only), Scenario (2D only, free tier unclear): none is required.
+Genex Desktop (verify the target integration) and Scenario (separate local guidance from credit-backed generation). All are optional.
 RESEARCH RULE: research tools once, at the start; verify each version, license and free-tier limit above is still current; pin the result in _project/TOOLCHAIN.md. Do not re-research later.
 ```
 

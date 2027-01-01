@@ -14,10 +14,12 @@ so the architecture, code style and gates stay identical whatever engine the use
 8. What the scripts do per engine
 
 ## 1. Engine choice
+For a real place, use the [route test](real-places.md) before committing to new tooling. The versions below are reference baselines. Preserve a compatible project pin and verify support before a new build.
+
 | Situation | Recommend |
 |---|---|
 | Default: small team or solo, friends multiplayer, beginner-reviewable code, $0 | **Godot 4 (GDScript)**: no build step, text scenes, smallest project |
-| Wants C#, a huge asset store, existing Unity knowledge, mobile reach | **Unity 6.3 LTS (C#, URP)** |
+| Wants C#, a huge asset store, existing Unity knowledge, mobile reach | **Unity 6.3 LTS (C#)**. Keep an existing pipeline. Compare URP for reach with HDRP for high-end desktop visuals. |
 | Needs high-end 3D visuals, large worlds, or the user already knows Unreal | **Unreal 5.8 (C++ base + Blueprint subclasses)**: heaviest to build, review and run |
 | Browser-first, tiny scope | Three.js / Phaser (`awesome-gamedev-agent-skills` web-engines) |
 This is an expensive-to-reverse decision. Always ask, recommend Godot for "simple, goofy, low-poly, friends, $0", and log it in `DECISIONS.md`.

@@ -30,6 +30,12 @@ sources.json: { "S1": { "title", "publisher", "url", "tier": "primary|secondary|
 facts.json:   { "facts": [ { "id", "text", "category", "sources": ["S1","S2"], "volatile": bool,
                             "qualification": "", "status": "verified|unverified|disputed", "hedge_in_narration": bool } ] }
 
+## Checking the sources
+
+For footage use [capture and evidence](capture-and-evidence.md) to classify the shot first. The gate checks the record. A human still has to compare the claims with the actual material and spot syndicated reports, summaries of the same press release and copies under another domain. Count each original once. Keep unresolved leads outside the factual narration.
+
+Supply distinct HTTP(S) destinations and publisher names. Query tracking, fragments and common YouTube share links can point to the same item. Each citation needs a real retrieval date no later than the review date. A fact, vendor claim or attribution must be verified or explicitly disputed with a narration hedge. Mark opinion and inference separately.
+
 ## Gate
 Run: python tools/verify/check_claims.py --sources sources.json --facts facts.json --as-of YYYY-MM-DD --csv claims.csv
 Exit 1 on any fail. Warnings (stale sources) do not block but are written to the QA report.

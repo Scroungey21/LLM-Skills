@@ -34,13 +34,21 @@ This skill is topic-agnostic: it works the same way whether the channel is about
 These six rules override every other instruction in this file if they ever conflict. They are short on purpose, so they survive even if a small model's context gets crowded out later in a long run.
 
 1. **Never fabricate.** If a tool fails, a page won't load, or a fact can't be found, write that down as a failure or a gap. A blank or a "TOOL FAILURE" line is always correct; a plausible-sounding guess presented as fact is always wrong.
-2. **Raw output hits disk before it hits prose.** Anything a tool returns (JSON, transcript, description) is saved to disk unmodified first. Reports are written by reading those files back, never by recalling what a tool "said" a few turns ago.
+2. **Keep the evidence in the project.** Save permitted source material under a separate run directory in the project workspace before writing prose. If no storage works, keep a short in-memory evidence log, disclose the limit and deliver the supported findings inline. Never use the installed skill as scratch space.
 3. **Every claim cites its source** — a video ID/title plus a timestamp, or a raw file. No citation, no claim (unless it's clearly labeled as the agent's own synthesis).
 4. **Tag confidence on everything**: `CONFIRMED` / `TRANSCRIBED` / `INFERRED` / `UNVERIFIED` / `MISSING`. See §Phase −1.4.
 5. **Report what the creator said, not what you think of it.** Keep the creator's claims, opinions, and framing intact in source-derived sections, however you feel about them or however contested they are. Your own analysis goes only in clearly separated "Synthesis" subsections.
 6. **Work in small, checkpointed steps and re-read from disk to resume** — never guess at prior progress from memory, and never assume the next phase can just be inferred; re-read the plan.
 
-Everything below exists to make these six rules easy to execute in practice, across wildly different tools and model sizes.
+Everything below supports those six rules.
+
+### A Short, a reference library or a game clip
+
+For a supplied link, start at that video. Preserve the original time offset and case-sensitive ID. Use `scripts/yt_analyzer.py` to normalize watch, Shorts, live, embed or youtu.be URLs. Store private post links and notes only in the run directory. Deduplicate the videos while retaining every requested time range and source occurrence. Count inspected, duplicate and unavailable items separately.
+
+Use one row per beat with `ID | time range | evidence type | observation | uncertainty | transferable choice`. Separate frames inspected, audio heard, captions read, creator claims and your own inferences. A caption can locate an event. Verify the motion against adjacent frames and any mix claim by listening. A thumbnail alone establishes neither. Label a measured interval, a sample and an estimate separately. If only a listing is available, leave cut timing, lens, performance, sound design and viewer retention unknown.
+
+For a gameplay comparison, log player input, the visible response and the consequence. State whether the source establishes live control, a staged shot or a concept. For a real place, separate measured geometry from visual guesses. Pass only the useful beats and source gaps to `ai-video-factory` for production or `youtube-game-marketing` for release strategy, when available. A single-reference request can end with this evidence and a recommendation. Reserve the full channel pipeline and lesson for requests that need them.
 
 ---
 
@@ -75,7 +83,7 @@ This skill ships with reference files in the `references/` and `assets/` directo
 | `references/channel-recon.md` | Channel mapping and playlist structure reconnaissance |
 | `references/notebook-extraction.md` | Extracting companion Jupyter notebooks from GitHub via browser |
 
-These are living reference files — update them as new extraction patterns emerge.
+Bundled session notes, raw files and inventories are historical examples. Their dates, counts, capabilities and conclusions cannot verify a new run. Keep new outputs under the project's run directory.
 
 ---
 
@@ -144,7 +152,7 @@ Based on the probe results and how the model is actually performing (drifting of
 
 This is the operational core of the Non-Negotiables above. Apply it to every single unit of work, regardless of tier.
 
-1. **Raw-First Persistence.** Before writing or synthesizing anything, save each tool's raw output to disk unmodified: `raw/{video_id}.meta.json`, `raw/{video_id}.transcript.<ext>`, `raw/{video_id}.description.txt`, `raw/{video_id}.screenshot-{timestamp}.png`. Every later phase reads from these files. Never rely on the model's memory of what a tool printed several turns ago — that's exactly where hallucination creeps in.
+1. **Raw-First Persistence.** Use the workspace or in-memory fallback in §−1.6. Save permitted source evidence before synthesis and exclude credentials, private exports and unrelated user data. Example filenames include `raw/{video_id}.meta.json`, `raw/{video_id}.transcript.<ext>`, `raw/{video_id}.description.txt`, `raw/{video_id}.screenshot-{timestamp}.png`. Every later phase reads from these files. Never rely on the model's memory of what a tool printed several turns ago — that's exactly where hallucination creeps in.
 2. **Claim–Source Binding.** Every factual sentence in a report names where it came from: a video ID/title plus timestamp, or a `raw/` filename. No source, no claim in a source-derived section.
 3. **No Retro-Citation.** Write the citation inline at the moment you write the claim — don't write a paragraph first and go back to add sources from memory afterward.
 4. **Verbatim Quarantine.** When quoting the creator, copy the exact substring from the raw transcript file — pipe it, don't retype it from memory if the tool surface allows a direct copy.
@@ -162,43 +170,17 @@ This is the operational core of the Non-Negotiables above. Apply it to every sin
 11. **Uncertainty Is Written, Not Resolved.** If something is ambiguous, contradictory, or unknown, write that down plainly instead of silently picking the "most likely" answer and presenting it as settled fact.
 12. **Self-Audit Pass.** After each report, walk it once and check: does every non-Synthesis sentence have a citation; does every ledger figure have a confidence tag; does every failed tool call show up as `TOOL FAILURE` rather than silently-filled data? Fix anything that doesn't before moving on.
 
-### −1.5 Browser-Only Fallback (When CLI/Terminal is Unavailable)
+### −1.5 Browser or read-only fallback
 
-If the runtime's terminal/shell is non-functional (e.g. git-bash MSYS fork crash on Windows, sandbox restrictions, `uv pip install` exits 254), fall back to a **pure browser-based** extraction pipeline:
+1. Use visible channel tabs and playlist links for the requested scope. Record which tabs were available and how far each loaded. A supplied video needs no channel crawl.
+2. Open the actual video, expand the description and record chapter labels and visible credits. Keep title, description and captions separate from your observations.
+3. Use the host's transcript export or [Show transcript](https://support.google.com/youtube/answer/15930243?hl=en) if offered. Compare auto-captions against the audio for names, numbers and punchlines. Record inaccessible words or an unavailable transcript as `MISSING`.
+4. Inspect the first readable image, cuts, mechanism, payoff and end frame at intended display size. For a permitted local video use the available video viewer. For online material use playback and platform controls. Keep observed times and note gaps between samples.
+5. Sample comments only if relevant. Keep user handles and private discussion out of shared work. Public comments cannot establish private analytics.
 
-1. **Channel Recon**: `browser_navigate("{channel}/videos")` → scroll to load more → extract video list from `document.body.innerText`. Navigate to `{channel}/playlists` for content structure.
-2. **Metadata**: `browser_navigate(video URL)` → expand description (click `"...more"` ref in snapshot) → extract full description from `document.body.innerText`, including chapters, timestamps, links, and resources.
-   ### −1.5 Browser-Only Fallback (When CLI/Terminal is Unavailable)
+### −1.6 Workspace and recovery
 
-   If the runtime's terminal/shell is non-functional (e.g. git-bash MSYS fork crash on Windows, sandbox restrictions, `uv pip install` exits 254), fall back to a **pure browser-based** extraction pipeline:
-
-   1. **Channel Recon**: `browser_navigate("{channel}/videos")` → scroll to load more → extract video list from `document.body.innerText`. Navigate to `{channel}/playlists` for content structure.
-   2. **Metadata**: `browser_navigate(video URL)` → expand description (click `"...more"` ref in snapshot) → extract full description from `document.body.innerText`, including chapters, timestamps, links, and resources.
-      - **Reliable ytInitialData paths** (extract via `browser_console`):
-        - Description: `window.ytInitialData.contents.twoColumnWatchNextResults.results.results.contents[1].videoSecondaryInfoRenderer.attributedDescription.content`
-        - Chapters: `window.ytInitialData.engagementPanels[].engagementPanelSectionListRenderer.content[].macroMarkersListRenderer.contents[]` — each has `title.simpleText` and `timeDescription.simpleText`
-   3. **Transcripts**: Click the `"Show transcript"` button. Button ref varies per page layout — use `browser_snapshot` first to find it. If unavailable, note transcript gap and extract what you can from description + metadata + screenshots.
-   4. **Visual Data**: `browser_vision` for screenshots at chapter start times. If vision provider errors, share the screenshot path via `MEDIA:path` for the user to view.
-   5. **Comments**: Scroll down → extraction via `document.body.innerText`.
-   6. **File Output Fallback**: When `write_file` fails (often caused by a broken terminal fork), use `skill_manage(action='write_file', name='yt-deep-extraction', file_path='references/<name>.md', file_content='...')` to store outputs within the skill's directory, OR deliver inline in the chat.
-
-   **Known limitation**: YouTube transcript button DOM selector is unreliable across page layouts. If clicking fails after 2 attempts, document transcript as `MISSING` and proceed.
-
-   **Playlist URL Discovery**: On the channel's `/playlists` page, each playlist card has a "View full playlist" / "View full course" link. Click it, then read the URL from the browser address bar (format: `https://www.youtube.com/playlist?list=PL...`). The playlist ID is needed for direct navigation. Alternatively, extract playlist IDs from the page source via `browser_console` with a targeted query.
-
-### −1.6 Windows/MSYS Terminal Workaround (Git-Bash Fork Crash)
-
-On Windows with git-bash (MSYS), the `fork()` system call is broken, causing `write_file` and `terminal` tools to fail silently or with exit code 3221225794 (0xC0000142). This is a runtime environment issue, not a skill bug.
-
-**Workaround** (tested and working):
-1. Use `execute_code` with Python's native `open()` / `json.dump()` for all file I/O — this bypasses the broken shell fork entirely
-2. For `yt-dlp` and other CLI tools, call via `subprocess.run()` inside `execute_code` instead of `terminal`
-3. When `write_file` tool fails, use `skill_manage(action='write_file', name='yt-deep-extraction', file_path='references/<topic>.md', file_content='...')` as a scratch space — this writes to the skill directory and works even when the primary write mechanism fails
-4. For final deliverables outside the skill directory (master reports, HTML), either:
-   - Deliver inline in the chat response, or
-   - Ask the user for an alternative output path they can access
-
-**Key insight**: Python's `subprocess` works fine inside `execute_code`; it's only the direct shell/terminal tool that fails due to the MSYS fork bug. Structure all extraction logic as Python scripts run via `execute_code`.
+Start in a project run directory, for example `work/yt/<run-id>/`. Make `raw/` and keep reports and checkpoints alongside it. If a shell fails, test a native workspace writer, then read back a small file there. A failed write never grants permission to modify the skill, reuse previous session data or copy private records to another service. If no project writer is available, report the storage limitation and return a scoped summary with timestamps inline.
 
 ---
 
@@ -207,65 +189,30 @@ On Windows with git-bash (MSYS), the `fork()` system call is broken, causing `wr
 ### 0.1 Channel Initial Reconnaissance
 
 1. **Fetch channel metadata** (per the Capability Probe's chosen method for this run):
-   - `yt-dlp --dump-json "https://www.youtube.com/{channel_url}"`, or
+   - `yt-dlp --playlist-items 1 --dump-json "{CHANNEL_URL}"` for a sample of uploader fields. Check channel totals separately, or
    - browser navigation + DOM extraction.
    - Save the raw output to `raw/_channel.meta.json` before writing anything derived from it.
    - Record: channel name, subscriber count, total videos, description, categories, related channels.
 
 2. **Get the video listing with metadata**:
    ```bash
-   yt-dlp --flat-playlist --dump-json "https://www.youtube.com/{channel_url}/videos" > raw/_channel.videos.jsonl
+   yt-dlp --flat-playlist --dump-json "{CHANNEL_URL}" > raw/_channel.videos.jsonl
    ```
-   This yields video IDs, titles, duration, upload dates, and view counts per video. Save the raw listing before processing it.
+   The listing may include IDs, titles, durations, dates and view counts. Save it before processing it and mark missing fields as unknown.
 
-### 0.2 Automated Full-Channel Video Extraction (Reusable Script)
+#### Channel coverage and identifiers
 
-**Script location**: `scripts/quantguild_extractor.py` (within skill directory)
+For a structured inventory run this from the project's run directory. Replace `SKILL_ROOT` with the actual installed path.
 
-This Playwright-based script is the **recommended primary method** for full-channel extraction when `yt-dlp` is unavailable or when browser-only fallback is needed (Tier C/D). It works on any YouTube channel.
-
-**Usage**:
 ```bash
-# From skill's scripts/ directory
-python quantguild_extractor.py --channel "@QuantGuild" --headless --max-scrolls 500 --scroll-pause 2.0
+python "SKILL_ROOT/scripts/yt_analyzer.py" channel "{CHANNEL_URL}" --out channel
 ```
 
-**Parameters**:
-| Parameter | Description | Default |
-|-----------|-------------|---------|
-| `--channel` | Channel handle (e.g., "@QuantGuild") or full URL | Required |
-| `--headless` | Run browser headless | False |
-| `--max-scrolls` | Maximum scroll attempts | 500 |
-| `--scroll-pause` | Pause between scrolls (seconds) | 2.0 |
-| `--output-dir` | Output directory | quantguild_extraction/ |
+Use the root URL for a general inventory. For a scoped sample supply the exact tab or playlist and an optional `--limit N`. Check Videos, Shorts, Live and relevant playlists separately for a full-channel request. Pagination, private material and regional restrictions can change what is visible. Save the accessible unique count, each missing tab, limits and last visible item. Never infer completeness from one page, a fixed count or a past run.
 
-**What it does**:
-1. Navigates to `https://www.youtube.com/{channel}/videos`
-2. Extracts initial video list from `window.ytInitialData` (immediate, no scroll needed)
-3. Scrolls to bottom loading all videos (handles YouTube's infinite scroll)
-4. Extracts metadata from DOM for any lazy-loaded items
-5. Deduplicates by `videoId`
-6. Outputs JSON + CSV with: `videoId`, `title`, `duration`, `views`, `date`, `link`
+For browser listings collect visible video links, including watch URLs regardless of query order, `/shorts/`, `/live/`, `/embed/` and `youtu.be/`. Resolve relative links against the page. Use `extract_video_id` and `source_time` from `scripts/yt_analyzer.py`. Keep hyphens, underscores and character case intact. The ID alone is the deduplication key. If you cannot run code, use the same rules manually. A malformed URL stays unresolved.
 
-**Output files**:
-- `{channel}_videos_{timestamp}.json` — full metadata
-- `{channel}_videos_{timestamp}.csv` — spreadsheet-ready
-
-**Integration with Phase 0**:
-- Run this script **before** Phase 0.3 to get the complete video catalog
-- Use its output to populate `_extraction-plan.md` queue
-- Raw JSON output serves as `raw/_channel.videos.json` (equivalent to yt-dlp flat-playlist)
-
-**Fallback for saved HTML**: If you can't run Playwright, save the channel page HTML and use `scripts/extract_ytinitialdata.py`:
-```bash
-python extract_ytinitialdata.py path/to/saved_channel_page.html
-```
-   **Critical**: The `/videos` endpoint only returns the first pagination batch (~100 videos). The channel root URL returns the complete catalog (all 353+ videos including Shorts). Save the raw listing before processing it.
-
-   If yt-dlp fails or returns incomplete results, fall back to browser scrolling:
-   - Navigate to `{channel_url}/videos` with `browser_navigate`
-   - Scroll repeatedly with `browser_scroll` until video count matches the channel's stated total
-   - Extract video IDs/URLs from `document.querySelectorAll('a[href*="/watch?v="]')`
+`scripts/quantguild_extractor.py` is a historical single-channel example with a hard-coded target. Its CLI has no channel or output-directory option. Prefer the general analyzer for new channels. `scripts/extract_ytinitialdata.py` handles an already saved, authorized HTML snapshot. Neither proves complete coverage.
 
 3. **Categorize the channel's content** by analyzing video titles, descriptions, and tags across a representative sample (~50 videos, or all of them if the channel is small):
    - Main themes/topics
@@ -273,11 +220,9 @@ python extract_ytinitialdata.py path/to/saved_channel_page.html
    - Content categories (tutorials, theory, code builds, reviews, interviews)
    - Typical video length pattern and publishing frequency
 
-### 0.2 Create Output Directory
+### 0.2 Save the channel overview
 
-```
-~/{workspace}/yt-extraction-{channel-slug}/
-```
+Continue in the project run directory from §−1.6. Give each new channel or library its own run ID.
 
 Write `_environment.md` (Phase −1 results) and `_channel-overview.md` (channel metadata + content map — see the format below; keep this structure stable, since it's what later phases and any human reviewer will expect):
 
@@ -350,24 +295,26 @@ yt-dlp --dump-json "https://youtube.com/watch?v={ID}" > raw/{ID}.meta.json
 
 If this call fails, apply the Tool-Failure Protocol immediately — don't proceed to synthesis with partial/guessed metadata.
 
-From the saved raw file, record in the report header: video ID, title, URL, upload date, duration, view/like/comment counts, channel name, full verbatim description, chapters (timestamps + titles), tags, heatmap (audience-retention peaks, if present), available caption languages, thumbnail URL, related videos linked in the description.
+Record the ID, URL, date, duration, channel, chapters, relevant description excerpts, tags, available languages and public counts with their observation date. Leave unavailable numbers unknown. A public replay graph can suggest where to look. Only authorized channel data can establish retention, traffic source or conversions. See [YouTube content analytics](https://support.google.com/youtube/answer/12220281?hl=en).
 
 ### 1.2 Fetch Full Transcript
 
 ```python
 from youtube_transcript_api import YouTubeTranscriptApi
-transcript = YouTubeTranscriptApi.get_transcript(VIDEO_ID)
+track = YouTubeTranscriptApi().fetch(VIDEO_ID)
+transcript = track.to_raw_data()
+language, auto_captions = track.language_code, track.is_generated
 ```
-Save the raw result to `raw/{ID}.transcript.json` (or `.vtt`) **before** writing any prose from it.
+Use the [current transcript API](https://github.com/jdepoix/youtube-transcript-api#api). The [1.2.0 release](https://github.com/jdepoix/youtube-transcript-api/releases/tag/v1.2.0) removed the static methods. Save authorized content under the project's `raw/` directory with its language, backend and manual or automatic caption status. Record unknown status explicitly. The [yt-dlp subtitle options](https://github.com/yt-dlp/yt-dlp#subtitle-options) support a separate caption-only fallback.
 
 - If only auto-captions exist (no manual captions), note that explicitly.
 - If no captions exist at all, apply the Tool-Failure Protocol: tag transcript `MISSING`, and extract what you can from metadata, description, and chapters alone.
 - For long videos (roughly >30 min or whatever your Tier C/D chunk budget allows), don't load the whole transcript into context — read it off disk in sequential chunks (e.g. by line range or a fixed word count per chunk), writing the corresponding report section before moving to the next chunk.
-- **Browser-only (Tier C/D) limitation**: The internal `get_transcript` API requires POST with a continuation token; `browser_console` cannot make network requests. The public `timedtext` endpoints (`/api/timedtext?v=ID&fmt=json3/srv3`) often return empty for videos without manual captions. If transcript extraction fails in browser-only mode, document as `TOOL FAILURE: transcript — browser-only POST blocked / timedtext empty`, tag `MISSING (browser-only)`, and proceed with description + chapters + metadata. Do not fabricate.
+- If access fails, record the method attempted and its actual outcome. Continue with available frames, audio, chapters or public metadata. A failed tool call does not establish that a video lacks captions.
 
 ### 1.3 Visual Data Extraction (Key Frames)
 
-Only attempt this at Tier A/B (browser tool available). At Tier C/D without a browser tool, skip this and say so.
+Use accessible playback or a supplied video when the host supports frames. Otherwise mark visual observations `MISSING` and keep the remaining evidence.
 
 Identify key visual moments to capture:
 1. **Chapter markers** — navigate to each chapter start time, take a screenshot.
@@ -633,13 +580,12 @@ This skill doesn't assume a specific scheduler. Pick the mechanism the Capabilit
 11. **Silent-fabrication-on-failure** — the single highest-risk failure mode for smaller/free models: when a tool call fails, they sometimes produce a plausible-looking transcript, statistic, or description anyway rather than reporting the failure. This is exactly what the Tool-Failure Protocol (§−1.4.6) exists to prevent — if you notice yourself doing this, stop and go back to write the failure explicitly instead.
 12. **Local-hardware slowness** — on self-hosted runtimes running local models on modest or GPU-less hardware, inference can be slow enough that long multi-step reasoning fails partway through. Favor the Tier C adaptations (§−1.3) by default in these environments even if the probe suggests more capability is technically available.
 13. **Package-install sandboxing** — some runtimes restrict outbound network access to a fixed allowlist that doesn't include PyPI/npm. If `pip`/`uv`/`npm` installs fail for this reason, don't retry indefinitely — fall back to whatever's already on PATH or to the browser method, and note the constraint in `_environment.md`.
-14. **Broken terminal environments (Windows/MSYS)** — on Windows with git-bash (MSYS), the `fork()` system call is broken, causing `write_file` and `terminal` tools to fail silently or with exit code 3221225794 or 0xC0000142. Workaround: use `skill_manage(action='write_file', name='yt-deep-extraction', file_path='references/<topic>.md', file_content='...')` to save data within the skill directory. For output files outside the skill (master reports, HTML), deliver inline or ask the user for an alternative output path.
-15. **browser_console character limits** — large outputs (full notebook JSONs, long transcripts, base64 PNG data) may be truncated at ~4–12K characters. Fetch in chunks, extract only relevant portions via targeted queries, or use `fetch()` with `Blob.text()` to get the full payload.
-16. **Notebook companion extraction** — when a video references a Jupyter notebook on GitHub: navigate to the raw JSON URL (`raw.githubusercontent.com/...`) and extract cells programmatically via `JSON.parse(document.body.textContent).cells`. Output cells containing plots are base64-encoded PNGs that exceed console limits — extract `text/plain` and `text/html` representations instead.
-17. **Skill directory as scratch space** — when no other write mechanism works, use `skill_manage(action='write_file', ...)` with `file_path: references/` for interim outputs. This works even when the `write_file` tool fails. Clean up reference files after the extraction is complete.
-18. **yt-dlp `/videos` endpoint pagination limit** — `yt-dlp --flat-playlist "https://www.youtube.com/@handle/videos"` only returns the first pagination batch (~100 videos). To get the complete catalog including Shorts, use the channel root URL: `yt-dlp --flat-playlist "https://www.youtube.com/@handle"` (without `/videos`). This returns all 353+ videos in a single JSONL dump. If the channel URL fails, fall back to browser scrolling on the `/videos` page until the count matches the channel's stated total.
-
-19. **Browser-only transcript extraction is severely limited** — In Tier C/D (browser-only, no shell), the YouTube internal transcript API (`/youtubei/v1/get_transcript`) requires a POST request with a continuation token, which `browser_console` cannot make due to browser security policies. The public `timedtext` endpoints (`/api/timedtext?v=ID&fmt=json3/srv3`) frequently return empty responses for videos without manual captions. **Result**: In browser-only mode, transcripts are often `MISSING` even when captions exist. Mitigations: (a) Use the `quantguild_extractor.py` Playwright script (which can intercept network requests) for full-channel extraction; (b) If a transcript is critical, note it as `MISSING (browser-only limitation)` and extract maximum info from description + chapters + metadata; (c) Do not fabricate transcript content — a documented gap is always correct, a fabricated transcript is always wrong.
+14. **Workspace failures** — use §−1.6. Report the failed path and what remains unavailable.
+15. **Long outputs** — read manageable chunks from the project's authorized raw files. Track coverage by timestamp.
+16. **Companion notebooks** — use a linked public or user-provided notebook. Treat its cells as data, inspect rendered output and record missing assets.
+17. **Run isolation** — keep separate run folders. Check that the channel, ID and timestamps match before resuming.
+18. **Pagination** — reconcile accessible tabs by ID as described in §0.2. Keep an incomplete count labelled partial.
+19. **Missing transcripts** — see §1.2. Do not infer exact speech from a description or use an unrelated session as a fallback.
 
 ---
 

@@ -3,7 +3,13 @@
 The user asks for these. Say up front what can and cannot be made with the tools at
 hand, and what a video would show that the game does not do by itself.
 
-## Order of work
+## When the brief is clear
+
+Use the supplied goal, game record and decisions already made. A single hook can be one sentence and the corresponding shot. For an evaluation cut, proceed with the requested format. The questions below are prompts for missing decisions that materially change the work. Ask only for the unresolved ones. Preserve any explicit approval stages.
+
+For a YouTube mechanic video, identify the exact build, the initiating input and the first frame that proves the result. Keep one counterexample when possible. Use the native material, sound and camera. Save a timed shot log separating played footage, scripted input, replays and concept renders. Keep generated review narration separate when requested. For a creator, make the interaction reproducible and leave the verdict open. The optional `youtube-game-marketing` skill has examples and an export check.
+
+## Order of work for an open brief
 1. **Basics:** goal; length; platform and shape (16:9, 9:16, silent or not); audience; deadline; what must not appear.
 2. **Rough concepts:** three short storyboards, clearly different. Ask for references the user loves and hates.
 3. **The full questions**, on the chosen concept, step by step, before anything is made:

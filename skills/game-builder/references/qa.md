@@ -68,7 +68,7 @@ For each mechanic, answer in writing (in `DECISIONS.md` or a comment):
 Then pick: prevent, handle, or accept (and say why). Test the "handle" ones.
 
 Saves and generated worlds have their own cases:
-- Every new save draws and stores its own seed, the first and default slot too. Make two new saves in each slot and difficulty and compare their layouts: a default seed that works silently gives the same map every time.
+- Vary and store seeds where the design calls for variety, including the first slot. Compare two new saves and a reload. For a [mapped location](real-places.md), verify that street geometry and landmark IDs remain fixed while only approved incidental details vary.
 - A change to the generator must not move what a save already holds: store a generator version, or mark new saves by their seed range.
 - A save replaces the old one only after it reads back whole, a save file counts even when the list of saves is damaged, and a save's time never goes backwards.
 - Nothing goes to the cloud while the tutorial runs, and a save taken from the cloud counts as already played.

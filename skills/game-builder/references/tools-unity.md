@@ -2,7 +2,7 @@
 
 Read at Phase 2 (Toolchain) for any Unity project. Facts marked **verify** were not confirmed against current official terms: check them before relying on them.
 
-Pin: **Unity 6.3 LTS (6000.3)**, the baseline the companion skills are written against. Language: C#. Render pipeline: URP (simplest for low-poly styles).
+The historical baseline is **Unity 6.3 LTS (6000.3)** and C#. Check the project pin and target device. Keep its active pipeline. For a new project, [compare URP and HDRP](https://docs.unity.com/en-us/engine/6000.0/manual/render-pipelines/choose-a-render-pipeline/pipeline) on the same route. Weigh broad device coverage against high-end desktop lighting. Record the choice before authoring shaders.
 Unity's own license and any revenue threshold for the free Personal tier: **verify** current terms against the $0 rule before starting.
 
 ## Contents
@@ -43,7 +43,7 @@ claude plugin install unity@awesome-gamedev-agent-skills
 ```
 | Workflow phase | Unity skills | Cross-engine skills |
 |---|---|---|
-| 3 Style | (URP shader graph by hand) | `create-game-assets`, `shader-programming` |
+| 3 Style | Shader Graph for the selected pipeline | `create-game-assets`, `shader-programming` |
 | 4 Skeleton | `unity-csharp-scripting`, `unity-input-system`, `unity-scriptableobjects` | `input-systems`, `game-ui-ux` |
 | 5 Vertical slice | `unity-physics`, `unity-animation`, `unity-navmesh` (if AI) | `game-feel`, `camera-systems`, `level-design`, `prototype-fast`, genre skill |
 | 6 Content | `unity-scriptableobjects`, `unity-tilemap-2d` (2D) | `save-systems`, `game-ai`, `procedural-gen`, `audio-design` |
@@ -56,7 +56,7 @@ claude plugin install unity@awesome-gamedev-agent-skills
 - Unity Asset Store free assets: licensed for use inside Unity projects only; you cannot extract them from a compiled game. Log each in `CREDITS.md`.
 - Fab also lists Unity-compatible content (see `tools-general.md`; read each license).
 - CC0 packs (Kenney, Quaternius, KayKit) import as `.fbx`/`.glb` (glTF needs a package such as glTFast: **verify** current recommendation).
-- Style enforcement in Unity: one URP material (or Shader Graph toon shader) with a palette texture; lineup scene `Assets/Game/_Lineup.unity`.
+- Review the chosen material families in `Assets/Game/_Lineup.unity`. For a real location, check [calibration and streaming seams](real-places.md) in the player build as well.
 - Blender MCP as in `tools-general.md`; export FBX or glTF with 1 unit = 1 m and applied transforms.
 - **Environments (authored by default, `standard.md` section 6).** Make levels as Unity scenes and prefabs (variants for the repeats), terrain with Terrain, graybox with ProBuilder (replace it before the level counts as done), 2D with Tilemaps, and stream big worlds with additive scene loading. A procedural level is a generator that instantiates authored prefabs at computed spots; it never builds level geometry with `GameObject.CreatePrimitive` loops or `new Mesh()`. Tunables are `[SerializeField]` fields, styles are shared materials. Open the scene and it must show the level.
 

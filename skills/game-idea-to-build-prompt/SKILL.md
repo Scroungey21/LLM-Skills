@@ -5,6 +5,8 @@ description: Guides the full workflow for turning a game idea into a complete bu
 
 # Game Idea to Build Prompt
 
+For an existing location or calibrated lighting, use `references/real-places.md`. For saved examples and named tools, consult only the matching row of `references/game-sources.md`. Carry the selected evidence, reuse limits and one repeatable comparison into the brief. When the user wants an engine recommendation, answer that first. A reference clip alone warrants neither a build nor a claim that its world is fully playable.
+
 Turn a game idea into **one deliverable: a build prompt** addressed to the coding agent, after a short discussion that settles the vision, mechanics and toolchain.
 The prompt states **what** the game is and **which constraints** the build follows (architecture, execution rules, tool references). The building agent decides the rest and logs it.
 No game is built in this skill, and no concept artifact is required: the output is a Markdown prompt (plus a short discussion before it).
@@ -69,6 +71,7 @@ Rules:
    Own mistakes plainly. Keep the prompt and the conversation consistent: if a decision changes, check every section that mentions it.
 
 ## Sound: ask where it comes from
+Reuse any approved field recordings and the user’s source policy. For a real place, identify substitutions and check contact timing, direction and occlusion along the route. The following options apply to missing sounds.
 When audio comes up, and before writing the prompt, ask: **"Sounds: all made in code, all from CC0 recordings, or a mix? With a mix, which side leads?"** An answer they already gave stands.
 
 **Default, since a game concept is something being tried out: the HQ coded SFX skill (`hq-coded-sfx`) leads.** It designs every sound, building real-world ones on CC0 recordings and synthesising the rest. Use the default when they say "just write it" or do not care, and tag it `[DEFAULT]`.

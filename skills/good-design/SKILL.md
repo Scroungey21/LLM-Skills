@@ -1,6 +1,6 @@
 ---
 name: good-design
-description: Design and build UI that looks made by a designer, not generated, for a web page, app screen, desktop tool, launcher, dashboard or concept mock-up. Picks one deliberate direction from a deck instead of defaults, builds from tokens, uses material and purposeful interaction states, holds a floor (contrast, focus, motion, touch targets, no invented facts), checks the result in a real browser with a linter and screenshots at three widths, and routes detail work to the specialist skills installed on the machine (typography, colour, layout, motion, accessibility, writing). Use whenever the user asks to design, build, mock up, restyle, polish or review a UI, or says it looks generic, templated or AI-made. Not for backend work or non-visual scripts.
+description: Design and build UI that looks made by a designer, not generated, for a web page, app screen, desktop tool, launcher, dashboard, game interface, in-world cue or concept mock-up. Picks one deliberate direction from a deck instead of defaults, builds from tokens, uses material and purposeful interaction states, holds a floor (contrast, focus, motion, touch targets, no invented facts), checks the result in a real browser with a linter and screenshots at three widths, and routes detail work to the specialist skills installed on the machine (typography, colour, layout, motion, accessibility, writing). Use whenever the user asks to design, build, mock up, restyle, polish or review a UI, or says it looks generic, templated or AI-made. Not for backend work or non-visual scripts.
 ---
 
 # Good design
@@ -15,6 +15,8 @@ Informed by four MIT-licensed skill sets (Hallmark, Taste Skill, UI/UX Pro Max, 
 2. **Show, never invent.** No made-up metrics, testimonials, logos or screenshots. A missing fact is an honest empty slot, named as one.
 3. **Look at it.** Every claim about how it looks comes from a screenshot you took of the real page. Say so when you could not.
 4. **Do not redesign what was not asked.** An existing design gets edits in its own system. A full redesign needs the user to say so.
+
+**For a game interface or an in-world explanation**, use [gameplay cues](references/gameplay-cues.md). Check the actual game or captured frames at delivery size. The web headline, browser linter and page-width checks below apply only to web surfaces. For game marketing, leave the game, copies and settings untouched. Exclude GUI only by cropping existing footage in postproduction. Retain an essential cue only for its beat.
 
 ## 1. Read the room (5 minutes, before any pixels)
 

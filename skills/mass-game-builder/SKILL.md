@@ -9,6 +9,10 @@ game-builder's build method, plus a guided question system, two more platforms (
 
 **The one rule about this skill itself: load only your path.** Pick the job and platform, open the files in that row, ignore the rest. Reading other platforms' files mixes their rules into yours.
 
+## Optional Meshy modules
+
+For complex vehicles and interiors, consider a matched studio view to spot panel breaks, bad UVs and over-glossy trim. For large worlds, compare modular seams, instancing and LODs along a playable route. For layered effects, check silhouette, cue timing, overdraw and GPU cost. See [the optional workflow guide](references/meshy-optional.md) for module names, trade-offs and native alternatives. The local Meshy/INDEX.md links the full catalog. Use only a relevant module if available. Both the builder and its normal workflow work without Meshy. No install or account is required.
+
 ## Rule 0: ask first, starting from what you already know
 Before doing work, confirm **what job** and **how involved** the user wants to be, as `references/question-system.md` describes: if their message already says it, show your read-back with one tap to go; if it does not, ask. Never make them repeat themselves.
 
@@ -27,6 +31,8 @@ Before doing work, confirm **what job** and **how involved** the user wants to b
 | Job | Read |
 |---|---|
 | Build a game (default) | the platform row above |
+| Reconstruct a real place or match a field reference | `references/real-places.md` and the selected platform. Keep real street anchors fixed. |
+| Evaluate a saved example, tool or developer video handoff | `references/game-sources.md` for the relevant row. The optional `youtube-game-marketing` handoff also works as plain capture notes. |
 | Research a game the user likes, pitch ideas, spec the vision | `references/optional-modules.md`, module R |
 | Step-by-step build loop | module L |
 | Juice and polish | module P |

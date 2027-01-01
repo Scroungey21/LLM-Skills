@@ -105,7 +105,8 @@ The HQ coded SFX skill (`hq-coded-sfx`) (`~/.claude/skills/hq-coded-sfx`; source
   listener (level, off-screen fade, stereo pan, muffling by covers); sounds are presets or per-topic recipes synthesised from the part's physics (`sfx_v3.py`, `P.sound(...)`, at least one sound required by
   `validate_sounds`); the SFX stem is ducked under the voice, levelled to pass the `audio_bands` SFX margins, and QA re-checks it. Chapter changes in long videos get one quiet procedural whoosh (never over the hook).
 - **Material Trials:** recorded CC0 foley (licences logged in `assets/sfx/LICENSES.csv`) placed on impacts the simulation actually produced; crisp mix, no beds, no reverb tails, "near-dry room" (config `room_wet` 0.035, `room_seconds` 0.28);
-  **no generative audio, video or 3D anywhere**. Rule of thumb for any new channel: an effect that does not correspond to a visible event is a defect.
+  **no generative audio, video or 3D anywhere**. Check each impact against its visible event in this simulation.
+- **Location or game capture:** distant traffic, room tone and sounds around a corner may be off camera. Record their location and source. See [capture and evidence](capture-and-evidence.md) before replacing a live mix or layering effects.
 
 ## 7. Objective audio QA (quick reference)
 

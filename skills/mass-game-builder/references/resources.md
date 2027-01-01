@@ -49,6 +49,8 @@ Source: a thread by `@rosemoni18` (x.com/rosemoni18/status/2124998123210891290) 
 
 ## 3. Skill collection: awesome-gamedev-agent-skills
 
+Treat the counts and pins below and in the engine sheets as historical snapshots. On 2027-01-01 the [upstream catalog](https://github.com/gamedev-skills/awesome-gamedev-agent-skills) lists 82 skills across 12 engines, including web-game-playtest. Check the version guide before mixing a newer guide with a pinned project. For targeted modeling, effects, UI or sound studies, see [game sources by problem](game-sources.md).
+
 `github.com/gamedev-skills/awesome-gamedev-agent-skills`. **Licence Apache-2.0.** About 12k stars. **v2.0.0 (2026-11-11): 79 skills and a router, for 12 engines** (Godot 16, Unity 9, Unreal 6, web engines 6, other engines 12, disciplines 15, genres 9, workflows 5, Ebitengine 1). Written from official docs and pinned to Godot 4.7.2, Unity 6.3 LTS, Unreal 5.8. Format: Agent Skills (`SKILL.md`), which Claude Code reads natively.
 
 - **Size.** The skills folders total about **1.8 MB** (the repo is 4.7 MB with its banner image and docs). By group: Godot about 265 KB, Unity 225 KB, Unreal 71 KB, disciplines 327 KB, genres 153 KB, workflows 164 KB, router 59 KB.

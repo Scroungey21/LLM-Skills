@@ -84,7 +84,7 @@ Godot 4.7.x, GDScript. Chosen with the user (recommended for a simple, goofy, lo
 
 ### 2.4 Tools and research
 - Research tools, skills, agent configurations and full coding tools for vibe-coding games and game assets. Use only the highest-quality, most developed ones; do not waste time on ones you judge unfit; never compromise quality.
-- Tools the user named: https://genex.games/desktop (web/Three.js only: skip for Godot), https://github.com/gamedev-skills/awesome-gamedev-agent-skills (use), https://www.scenario.com/ (2D only: skip),
+- Tools the user named: https://genex.games/desktop (skip here because the existing Godot tools cover the task), https://github.com/gamedev-skills/awesome-gamedev-agent-skills (use), https://www.scenario.com/ (skip external generation for this project),
   https://github.com/Donchitos/Claude-Code-Game-Studios (mine for ideas only), https://github.com/Coding-Solo/godot-mcp (use).
 - Verify the tool references in Part 4 are current, then pin the result once in `_project/TOOLCHAIN.md`.
 
@@ -192,6 +192,6 @@ CUSTOM AGENTS (optional, for large builds): the nine step-specific agents of the
 tech-artist, level-builder, qa-edge-hunter, performance-profiler, handover-reviewer). General second-opinion agent: voltagent-domains:game-developer
 (claude plugin marketplace add VoltAgent/awesome-claude-code-subagents; claude plugin install voltagent-domains).
 IDEA SOURCES (read for ideas, do not adopt wholesale): Claude Code Game Studios (a heavy 30-document process ranked last on play quality in its own measurement),
-Genex Desktop (web/Three.js only), Scenario (2D only, free tier unclear): none is required.
+Genex Desktop and Scenario are optional. Keep the chosen Godot tools and verify terms before adding a service.
 RESEARCH RULE: research tools once, at the start; verify each version, license and free-tier limit above is still current; pin the result in _project/TOOLCHAIN.md. Do not re-research later.
 ```

@@ -2,7 +2,7 @@
 
 Read at Phase 2 (Toolchain) for any UE5 project. Facts marked **verify** were not confirmed against current official terms.
 
-Pin: **Unreal Engine 5.8** (released June 2026; the companion skills are written against it). UE licensing: free to use with a royalty above a revenue threshold set by Epic:
+The historical baseline is **Unreal Engine 5.8**. Check actual project, plugin and skill versions together before adopting it. UE licensing: free to use with a royalty above a revenue threshold set by Epic:
 **verify** current terms against the $0 rule before starting.
 
 ## Contents
@@ -62,9 +62,9 @@ Whichever is chosen, the folder, seam and header-comment rules still apply (see 
 ## 4. Assets
 - **Fab** (successor to the Unreal Marketplace, Sketchfab Store and Quixel): Standard License is stated by Epic to work in any engine, but a third-party summary claims some free Megascans use is limited to Unreal: **read each asset's license**. The full free Megascans library ended 2024-12-31; a permanent free starter pack (over 1,500 assets) and a rotating free drop every two weeks remain.
 - CC0 packs (Kenney, Quaternius, KayKit) import as FBX or glTF (Interchange).
-- Blender MCP as in `tools-general.md`. Style gate: one master material with a palette texture and a Lineup level `/Game/_Lineup`.
+- Follow `tools-general.md` for Blender. Inspect material families under neutral light and production lighting in `/Game/_Lineup`. A palette atlas is optional when it fits the art direction.
 - Same principle as Godot and Unity: levels are made in the editor (levels, level instances, Landscape) or in Blender by default; documented exceptions follow standard.md section 6 (`standard.md` section 6).
-- Prefer stylized low-poly. Nanite, Lumen and Megascans-scale realism are the opposite of "simple and goofy" and cost performance on integrated graphics: switch them off unless the vision needs them.
+- For detailed places, read [the route test](real-places.md). Profile Nanite, Lumen, virtual shadows and World Partition where supported. Retain only features that improve the target view within measured budgets. A headless null-renderer test covers boot and logic. Check actual lighting, streaming and sound on a rendered build.
 
 ## 5. Networking and voice
 - **Built in and free:** the replication framework (Actors, RPCs, `GameMode`/`GameState`/`PlayerState`), listen server, Online Subsystem Null for LAN. Host-authoritative is the engine's native model (the server owns the truth), so the standard's authority rules map directly.
