@@ -1,0 +1,27 @@
+[
+  {
+    "channel": "Example project diary",
+    "game": "Example project",
+    "edition": "Windows",
+    "episode": "D01",
+    "title": "Returning to the entrance",
+    "history": "Example only. Replace with verified coverage from this edition.",
+    "reason": "No comparable data. These are provisional examples for a fictional game.",
+    "themes": [
+      {
+        "theme": "Finding the way back",
+        "why": "Shows a player decision.",
+        "script": "I put a light above the entrance so you can find it again on the way back.",
+        "q1": "What should the player recognize?",
+        "q2": "Is this the reason for the light?"
+      },
+      {
+        "theme": "Keeping a landmark visible",
+        "why": "Connects the change to a technical constraint.",
+        "script": "I moved the light up here. When I turn this corner I can still see it over the wall.",
+        "q1": "Which corner made this difficult?",
+        "q2": "What did you actually change?"
+      }
+    ]
+  }
+]

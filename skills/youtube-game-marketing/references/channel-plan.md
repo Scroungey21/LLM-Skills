@@ -1,53 +1,36 @@
-# Plan a game channel with the owner
+# Plan a channel with its developer
 
-Use a local studio folder outside any game or skill. Start from [the channel record](../assets/CHANNEL.md), [episode record](../assets/EPISODE.md) and [reveal ledger](../assets/reveals.csv). Keep a separate record per game and label ports or editions explicitly. Ask compact numbered questions in conversational language, in the user's language. Offer a suggested answer and alternatives. A custom answer, “use these defaults” or an override of a single detail is enough. Never ask the owner to repeat decisions already recorded.
+Use a private studio folder outside the game, skill checkout and any shared vault. Keep the [channel record](../assets/CHANNEL.md), [style examples](../assets/STYLE.md), [coverage inventory](../assets/COVERAGE.csv), [episode record](../assets/EPISODE.md) and [reveal history](../assets/reveals.csv) together. Use separate channel, game and edition keys. First read existing decisions. In chat, ask a short group of targeted questions with suggested answers and a custom choice. Do not repeat known answers. Previous approval of a different cut is historical.
 
-## Plan mode
+## Global plan
 
-Start with facts, then suggestions. Read the current record and permitted release notes first. Do not create a channel, schedule, commit resources or contact people in this phase. If the user wants a channel overhaul, preserve the prior record and propose a dated change.
+**First, confirm destination.** “Which edition and platform is this for, and where can someone actually wishlist it? I have [current evidence]. Is it a live Steam page, another verified action, or still in development?” If the owner already answered, state the answer and recheck only on a material change. A platform used to capture video is not a release promise.
 
-**First question.** “Where is the game going to release, and what can a viewer actually do today? I found [specific evidence]. Is it A. Steam wishlist, B. mobile pre-registration, C. a different confirmed store action, or D. no live page yet? Give the public link if available.” Recommend only a verified route. Capture platform, edition, geography if relevant, product name, page state, date checked and source. A prototype can have a private mock-up. Ask whether the owner wants one. A mock-up has to say so in the film.
+1. **What is the experience you want to share?** “When someone plays for the first few minutes, what do you want them to enjoy? Is the pleasure in finding a route, repeating a satisfying action, improving a run, or something else?” Offer game-specific alternatives.
+2. **Who should understand it?** Recommend players first with a technical detail when it explains play. Offer a deeper implementation log or a blend. Ask what the developer wants to teach, not what character they should perform.
+3. **How often?** Recommend three devlogs per week with time to review footage and iterate. Offer five for a busier development week or a custom cadence. Do not turn an earlier daily suggestion into the default. Agree on working days and language only when scheduling matters. A cadence is a planning target, never a reason to repeat material or permission to publish.
+4. **What should remain private?** Ask about build access, spoilers, sensitive numbers, names, background audio, unreleased features and unwanted subjects. Confirm whether short excerpts of approved scripts may inform future drafts. Store style observations separately from voice files.
+5. **How do you usually speak and show the game?** Recommend conversational first person with uninterrupted footage. Ask which earlier recordings feel authentic, whose examples help and which styles to avoid. Ask about game effects, voice, graphics, captions, accessibility, length, approval steps and editing discretion. Use the reference creators for specific techniques. A developer diary does not need a teaser, host, catchphrase or recurring format.
+6. **What should improve?** Default to Stayed to watch, then average percentage viewed in the same comparable Shorts. Check whether a viewer can describe the player decision in their own words. Record eligible uploads, observation window and minimum difference that matters before looking for a winner. Keep wishlist attribution separate.
 
-For this owner, begin with the approved mix of passionate one-feature developer diaries and occasional player challenges. For a challenge, let viewers predict, show the outcome, then explain the technical reason. Use game sounds, accessible text, lively but purposeful movement and simple supporting visuals. Reconfirm the product and page without assuming an earlier mock wishlist became real.
+Offer a provisional one-week plan with the intended experience, new evidence, format, withheld detail and decision needed per film. A possible three-day week is a player action, the reason it works and one development change. At five, add a real technical obstacle and an answer to a player question or an unexplained detail. Only use a question from a player if it exists. Never force each game into this order. Agree the plan before treating it as a commitment.
 
-Use the rest of the form for decisions that matter. Adapt the choices to the game and keep it easy to answer. For a complex channel, group questions into short rounds.
+## Before each video
 
-1. **Whose curiosity are we trying to earn?** Recommend players who like this type of decision. Alternatives include builders interested in implementation, speedrunners, a specific genre community or a mixture. Give an example opening for the strongest two.
-2. **What is the channel's promise?** Suggest a casual developer diary, one surprising rule, failure or technical choice per episode. Mix in occasional player challenges. Offer which should lead and why. A reasonable starting experiment is two diary stories then one challenge. Do not enforce a ratio. A puzzle game might start with the challenge.
-3. **What can we reveal?** Recommend the first satisfying action now, the consequence next and the deeper exception later. Ask which characters, areas, tools, numbers, technical details, release dates or endgame states are off-limits. Keep spoilers in a private register.
-4. **What should the channel look and sound like?** Suggest an actual reference pair and the detail to borrow. Examples are Dune Field’s physical consequence with BeiraDev’s controlled comparison, or Hamuno’s exchange with Decay’s visible fix. Offer close versus wide framing, source platform, language, accessibility, game sound, narrator, typography, pace, opening and closing style. Ask for disliked examples too.
-5. **How should we work?** Suggest a test sequence and feasible frequency. Agree on length ranges, Shorts versus long episodes, release windows, who reviews, what may be reused, how much discretion the editor has and where to keep the records. Distinguish internal preview, approval to finish, and authorization to release.
-6. **How will we tell if it worked?** Recommend one viewer question and a relevant measure. Examples include identifying the second car, predicting the route or recalling the title. Agree on the comparison window before looking at results. Only use data the owner has made available.
+Read the latest public and private history. Map what a player can already know. Check which approved examples capture the developer’s language. If there is no approved sample, use plain provisional language and say that the voice has not yet been learned. Do not use generated narration or a discarded draft as evidence of style.
 
-Give back a one-paragraph channel brief, an open choices list and two or three **concrete looks** using permitted frames. Each look needs an opening picture and line, main action, payoff image, caption placement, sound cue and honest last frame. If only a concept exists, use text or a labelled original storyboard. Ask “Keep A, choose B, combine these parts or revise?” Record the choice before committing to a new series. A request to try both authorizes private examples only.
+Offer two concrete subjects with a short optional draft for each. Explain why each is timely, what is newly visible, what is still unknown and what the developer could demonstrate. If the owner has chosen theme-only assistance, leave out the drafts. Give one recommendation with calibrated confidence. Then ask in a single compact set, using their actual mechanic.
 
-## Make a reveal roadmap
+1. “Which direction fits this week? A. [player experience], B. [technical cause], C. another idea. Would you like to speak freely, read one of these, dictate your own version or give me written notes?”
+2. “What did you want the player to notice or enjoy here? Which decision or sensation should still be clear when the video ends?”
+3. “How would you explain [specific rule]? Is [plausible interpretation] accurate, or would that leave out an important case? Which detail should I keep in your exact words?”
+4. “What should stay out? Do you prefer me to suggest corrections only, or can I offer a close alternative for review?”
 
-Set out the first few episodes through the next decision point. Use one row per episode. Include the question, why a player cares, confirmed source or missing take, exact new information, what stays hidden, format, outcome and intended viewer action. Check prior posts and rejected drafts. A repeated subject needs a new decision, a failure, a different constraint or an answer to a real question. Keep the road map flexible. Release dates are optional until confirmed.
+Offer a recorder only for the selected video. After transcription, ask the developer to compare the actual performances and explain the picture options with one concrete beat each. For example, stay with Bo and the pick for the whole sweep, use one restrained contact marker, draw the shifting surface briefly, or keep only game sounds and approved captions. Include the option of no extra graphics. Ask for their choice. Confirm the voice treatment, length, captions, final cue and specific takes. Follow [listening and agreement](recording.md). No production before the developer and editor both agree.
 
-Example sequence for a driving game, using our references as editorial models.
+## When returning to a series
 
-| Episode | Mode and reference | Reveal | Hold back or verify |
-|---|---|---|---|
-| 01 | Mystery diary · Ethermoor | An earlier line reappears as a car. The old choice creates the next one. | The method of aligning the trace. No claim that every song does this. |
-| 02 | Developer comparison · BeiraDev | Following or leaving the ghost can change the coin result. | Needs matched existing footage. A test log alone cannot show both attempts. |
-| 03 | Predict the outcome · Dune Field | Pause before the split. Will both routes reunite? Show the answer, then explain why the coin result differs. | Confirm the previous episode did not already spoil the reunion rule. Swap in a new question if it did. |
-| 04 | Technical follow-up · Decay | Reveal how positions align when the lengths differ. | Show only after the explanation can be proved. Offer the permission question if a true visual comparison is missing. |
-
-For a digging game, teach the movement first. Next, ask what happens when rock replaces soil. Then invite a player to predict where to dig through the ceiling of an existing chamber. Treat different editions as separate series unless the comparison itself is verified. The audience must know when the footage switches editions.
-
-## Episode mode
-
-Lead with a recommendation, including the shot that makes it worth filming. Ask several relevant questions per video in one small form. Pre-fill the known decisions. Do not repeat an interview across a batch whose treatment has already been approved. Give the owner per-video overrides.
-
-1. “I’d show [specific decision] because [visible payoff]. Which angle? A. my suggestion, B. [different player question], C. your angle.”
-2. “A. open on the mystery, B. let the viewer make the risky choice first, or C. show the failure and fix? My pick is [one], like [reference], because [reason].”
-3. “Which reveal and which detail should stay hidden? I propose [boundary]. Can we use these exact takes and this version?”
-4. “Which look? A. full gameplay with a restrained crop, B. two matched gameplay crops for the comparison, or C. a brief simple illustration only if needed. Here are the actual sample frames.”
-5. “I’d use [sample line] with [game sound] and hold the ending on [shot]. Keep it, make it more playful, make it quieter or rewrite it? Which caption size, narrator, duration and store wording fit?”
-6. “Do you want concept frames, an animatic, or a private finished draft first? What should be approved before we proceed?”
-
-Save responses, assumptions, unanswered items and the selected take. Never interpret skipped questions as permission to spend, publish, send, copy or modify. Make the least consequential draft compatible with what the owner already requested.
+Keep versioned references to approved excerpts and their date. Store details such as how the developer begins, sentence length, vocabulary, amount of explanation before a term, self-corrections to preserve and phrases the owner rejected. Prefer exact recent feedback over statistical patterns. Before each new proposal, name one relevant earlier decision internally and one genuinely unshown piece of the game. Never recycle personal details. Update the map only with the facts actually shown in the finished file. Track release and private approval separately.
 
 ## When a faithful explanation is missing
 
@@ -67,6 +50,6 @@ Prefer the copy for a faithful explanation when authorized and feasible. For oth
 
 ## Show the owner the result
 
-Ask “Which opening makes you want to play? What felt slow or confusing? Keep, revise or reject this exact cut?” Offer actionable choices, such as shortening the setup, changing the narrator, enlarging type, moving a cue, revealing less or testing the alternate hook. Keep the previous version until review. Record satisfaction separately from release permission. Confirm the exact destination, version and timing for any external action. A mock wishlist, unverified destination, withheld material or missing usage rights remains private.
+Ask “Does this feel like you explaining your game? Is anything missing, too fast or too emphatic? Keep, revise or reject this exact cut?” Offer actionable choices, such as shortening the setup, changing the voice treatment, enlarging type, moving a cue, revealing less or testing the alternate hook. Keep the previous version until review. Record satisfaction separately from release permission. Confirm the exact destination, version and timing for any external action. A mock wishlist, unverified destination, withheld material or missing usage rights remains private.
 
-Update the reveal ledger for every draft and released video. Store facts with dates and sources. Preserve rejected ideas and reasons. Log the payoff, the proof, the hook, how it was shown, which questions remain open, the approved next episode and what changed after feedback. Store measured outcomes only when available. Do not store secrets, private audience details or keys in these records.
+Update the reveal ledger for every draft and released video. Store facts with dates and sources. Preserve rejected ideas and reasons. Log the payoff, the proof, the opening, how it was shown, which questions remain open, the approved next episode and what changed after feedback. Store measured outcomes only when available. Do not store secrets, private audience details or keys in these records.

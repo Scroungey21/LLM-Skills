@@ -40,7 +40,7 @@ For outreach, track sent, relevant responses, accepted builds, coverage and attr
 
 All examples assume a phone build with Copycat selected and a real recording to show. Use the paid line only if an agreement exists.
 
-- **Developer episode.** “I taught Bo one move. First time through, he broke 135 blocks. Three passes in, he broke 28. What changed under his feet?” Stay with the same pick, reveal the rock, then return to the idle player. Counts must match this take and worker.
+- **Developer diary.** “I made a mining game where a miner can learn the movement I just did. I can leave him digging there while I start another tunnel.” Confirm the edition and selected strategy. Use the developer’s own words.
 - **Editorial pitch, unsent.** “Can you teach a miner a bad habit? I can share a short example where the helper repeats the exact route as the floor changes. I’d love to see what happens if you teach him to miss.” Confirm access, inspect the replay and let the creator choose the verdict.
 - **Paid version, conditional.** “This is an ad for Infinity Miner. I’m going to dig a zigzag, hire Bo and lift my thumb.” Keep the relationship clear, use the platform’s applicable disclosure controls and demonstrate the claimed action on a device. Do not put an untested zigzag or a real thumb into the current scripted demo description.
 

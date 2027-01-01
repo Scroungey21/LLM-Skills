@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="session" content="__SESSION__"><title>Developer notes · Local recorder</title>
+<link rel="stylesheet" href="style.css"><script src="recorder.js" defer></script></head>
+<body><main>
+<header><div class="brand"><div class="glyph" aria-hidden="true">▏▍▎▊</div><div>Developer notes<small>Private recording desk</small></div></div>
+<p class="status"><span id="led"></span><span id="model" role="status">Loading speech recognition…</span></p></header>
+<div id="notice" role="alert" hidden></div>
+<div class="layout"><aside>
+<section id="briefcard">
+<p class="idx">01 &nbsp; / &nbsp; Channel</p>
+<label>Game and edition<select id="preset"></select></label>
+<details id="identity"><summary>Channel and video details</summary>
+<label>Channel<input id="channel" maxlength="120"></label>
+<label>Game<input id="game" maxlength="120"></label>
+<label>Edition<input id="edition" maxlength="120"></label>
+<label>Video ID<input id="episode" placeholder="Devlog-01" maxlength="60"></label>
+<label>Working title<input id="title" maxlength="200"></label></details>
+<p id="context"></p>
+<label>Spoken language<select id="language"><option value="en">English</option><option value="auto">Detect locally</option><option value="fr">Français</option><option value="ar">العربية</option><option value="de">Deutsch</option><option value="es">Español</option><option value="it">Italiano</option><option value="pt">Português</option><option value="zh">中文</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="nl">Nederlands</option><option value="pl">Polski</option><option value="ru">Русский</option><option value="tr">Türkçe</option></select></label>
+<label>What may the editor do?<select id="mode"><option value="own">Keep my words and edit around me</option><option value="dictate">Help me tidy a dictated draft</option><option value="review">Offer close revisions for my approval</option></select></label>
+</section>
+<section><p class="idx">Saved takes</p><p id="empty">After you stop, recordings stay on this computer. You can come back to a take.</p><div id="takes"></div></section>
+<p class="fine">No cloud speech service or synthetic voice. Your mic starts only when you press Record. Headphones help prevent speaker bleed.</p>
+</aside>
+<div class="workspace">
+<div id="choose">
+<p class="idx">02 &nbsp; / &nbsp; Choose a subject</p><h1>What are you building?</h1>
+<p id="evidence">These are starting points. You decide what the player should understand.</p>
+<div id="cards"></div>
+<label>Or bring your own idea<input id="custom" placeholder="One detail I want to explain in my own words"></label>
+<div id="questions" hidden>
+<label><span id="questionA">What are you trying to give the player?</span><textarea id="intention" rows="2" placeholder="The feeling or decision to keep in the cut"></textarea></label>
+<label><span id="questionB">What should I be careful to explain?</span><textarea id="nuance" rows="2" placeholder="What matters, what is uncertain, what must stay private"></textarea></label>
+<label>What should this video achieve?<input id="goal" value="Stayed to watch first, then average percentage viewed"></label>
+<button id="proceed" class="primary">Use this theme and open the recorder →</button></div>
+</div>
+<section id="desk" hidden>
+<div class="line"><p id="linked" class="idx"></p><button id="change" class="link">Change topic</button></div>
+<h1 id="subject"></h1><p id="hint"></p>
+<div class="panel"><div class="line"><b id="state">Ready when you are</b><span class="timer" id="clock">00:00</span></div>
+<canvas id="meter" width="920" height="86" aria-label="Microphone waveform"></canvas>
+<div class="line controls"><button id="record" class="red">● &nbsp; Record</button><button id="stop" disabled>■ &nbsp; Stop</button><button id="pick">Import audio</button><input id="file" type="file" accept="audio/*" hidden><span id="level" class="fine"></span></div>
+<label id="manualbox" class="check" hidden><input id="manual" type="checkbox">Record audio only and type the missing transcript myself.</label></div>
+<label class="line heading" for="words">Your words <span id="sync" class="fine"></span></label>
+<textarea id="words" dir="auto" rows="7" placeholder="Start speaking or write first. You can edit this text while recording."></textarea>
+<div class="line"><button id="use" class="link">Use full transcript</button><button class="link" id="undo">Restore previous text</button><button id="reread" class="link">Read this as a new take</button></div>
+<details id="draftbox"><summary>Suggested draft and reading copy</summary><p id="sample" class="reading" dir="auto"></p><button id="load" class="link">Copy this into the text box</button></details>
+<details id="livebox" open><summary>What the microphone heard</summary><p id="live" dir="auto">Live words will appear here. Check names and technical terms after stopping.</p></details>
+<div id="review" hidden>
+<h2>Listen and choose</h2><p id="stats"></p><div class="line" id="profiles"></div>
+<audio id="audio" controls preload="metadata"></audio>
+<p class="fine">The two altered options gently shift pitch and tone. They can still be recognizable. Listen for artifacts and personal clues. Editing text never erases spoken audio.</p>
+<label>How should the picture work?<select id="visual"><option value="">Choose a treatment…</option><option value="plain">My voice over uninterrupted gameplay</option><option value="annotated">My voice with a few in-world cues</option><option value="drawing">Gameplay and a simple drawn explanation</option><option value="game">Game sound only, with approved captions</option></select></label>
+<label>Anything to change in the edit?<textarea id="notes" rows="2" placeholder="Where to linger, which sounds matter, what to keep out"></textarea></label>
+<button id="saveDraft" class="link">Save my draft locally</button><p id="draftResult" class="fine" role="status"></p>
+<div class="panel" id="flags"></div>
+<h2>Check it together</h2>
+<p>Save only this audition and text to the local review folder. Give the review ID to the editor here in chat. The editor checks what you said, the build, privacy, context and the visual idea. You can reject suggestions or record again.</p>
+<label class="check"><input type="checkbox" id="share">I’ve listened to this version and want it reviewed locally.</label>
+<button id="ask" class="primary">Prepare local review</button>
+<div id="decision" aria-live="polite" hidden><p class="idx">Review</p><p id="instructions"></p><code id="reference"></code><button id="copyref" class="link">Copy review ID</button>
+<div id="reply"></div><button id="apply" class="link" hidden>Try this suggested text</button></div>
+<div id="approval" hidden><label class="check"><input type="checkbox" id="agree">I approve this exact take, text, sound and picture plan for a private edit.</label>
+<button id="commit" class="primary">Use this take for the edit</button></div>
+<div id="receipt" hidden><p id="saved"></p><button id="download">Download editor package</button></div>
+</div></section>
+</div></div>
+<footer>Local only &nbsp; / &nbsp; 48 kHz mono &nbsp; / &nbsp; No automatic publishing</footer>
+</main></body></html>

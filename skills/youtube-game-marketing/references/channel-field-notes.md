@@ -1,5 +1,7 @@
 # Channel field notes
 
+Read these as examples of what the camera can prove. Borrow useful comparisons, staging and sound timing only. The developer’s own purpose, wording, calm cadence and decision on graphics take precedence. A channel that performs a joke or a challenge is not a mandate to do the same.
+
 These are public examples of storytelling choices. Timings are approximate from the sampled English captions, most of them automatic. Look at the moving image before making a claim about a cut, camera move or sound. Use the linked example as a lead, then check recent uploads and current submission terms. No sponsorship terms or production tools can be inferred from a channel's visual style.
 
 ## Developers explaining a game

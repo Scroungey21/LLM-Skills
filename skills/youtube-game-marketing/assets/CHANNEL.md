@@ -17,12 +17,12 @@ Status • proposed / approved / revised    |    Decision date    |    Owner
 
 - Audience and the feeling we want to leave
 - Promise and the first question a player would ask
-- Diary and challenge mix, length, platform, language, accessibility and cadence
+- Plain developer logs first. Any optional formats, length, platform, language, accessibility and cadence. Suggest three per week or five by agreement
 - Two reference channels, the exact examples, strengths to study and what to avoid
 - Footage edition and why, crop, type, contrast, cuts, sound, narration and pacing
 - Creative decisions the owner delegates and decisions reserved for review
 - How private reviews work and who can approve release
-- Feedback window and metric appropriate to the actual destination
+- For Shorts, track Stayed to watch first and average percentage viewed second. Save observation window, sample limits and the distinct store goal
 
 ## Proposed reveal order
 
@@ -37,3 +37,7 @@ Status • proposed / approved / revised    |    Decision date    |    Owner
 ## Maintenance
 
 Link each episode and the reveal ledger. Keep older facts with their superseding date. Do not store credentials, keys, private contacts or unreleased links in anything shared externally.
+
+## Approved memory
+
+Link the channel-specific STYLE.md, feature inventory and approved examples. Record consent for any reuse. Separate private films from public coverage. Never put a recording or sensitive details in this sheet.

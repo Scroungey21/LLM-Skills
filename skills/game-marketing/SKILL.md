@@ -44,7 +44,7 @@ rest with the user.
 **When a platform lacks a step** (no demo, no wishlist, no coming-soon page), say so, offer the nearest thing and what it
 requires, and let the user choose. Do not invent a step.
 
-**Videos** can start at any point. For a standalone video request, use the known brief and [videos.md](references/videos.md) directly. Use `youtube-game-marketing` when available for a single proof shot, a developer series, a YouTube edit or a creator pitch. Keep the campaign, contacts and permission to publish here.
+**Videos** can start at any point. For a standalone video request, use the known brief and [videos.md](references/videos.md) directly. Use `youtube-game-marketing` for a developer series, recording, YouTube edit or creator pitch. For a devlog, agree on the topic, real words, visual treatment and voice audition with the developer before editing. Prefer steady, real-time gameplay. Keep the campaign, contacts and permission to publish here.
 
 ## Words and pictures
 

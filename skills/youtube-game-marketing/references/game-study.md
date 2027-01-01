@@ -33,8 +33,8 @@ Recheck these examples on a later build. For an unseen project, never import the
 - **Source available.** Use read-only evidence. Never write to the original or make a working copy on your own. If the explanation needs a modified scene, ask the separate [permission question](channel-plan.md) before creating anything. HUD removal always stays a video crop.
 
 
-## Windows challenge · Infinity Miner Deep Frontier
+## Windows crew · Infinity Miner Deep Frontier
 
-The Windows project has its own footage. In the studied surface example, follow the yellow helmet among five workers. Ask which side the player will finish on before answering it. Keep the full width while the helmets cross. Replay slowly after the reveal, label the replay, then use the visible ropes to explain the behavior. In this project Centre favors the middle part of the shaft. Follow favors an area around the leader. Treat these as preferences with fallback, not a promise that every miner stays inside a rigid boundary. Check the take's assigned strategy in the accompanying production notes. Avoid transferring Bo’s mining totals or reciting an old platform end card.
+The Windows project has its own existing wide recordings. A single normal-speed take shows individual ropes and miners working at different heights. Ask why that matters to the developer. Centre favors the middle part of the shaft. Follow favors an area around the leader. Treat these as preferences with fallback. The surface and underground takes are different runs. Neither proves the player switched assignments during that shot. The tracked-helmet challenge is a previous private example, not a default opening. Keep the Windows crew separate from the phone Copycat evidence.
 
-This challenge and the phone diary serve different purposes. Pick the desktop clip for the crew-position question and the phone clip for the specific Bo recording. When the owner requests one default version, start with Windows.
+A separate 22-second Windows Echo recording shows steering, a collision and recovery. It is silent. Use the older short staged fork recordings for the successful return only, with their matching effects. Never attach one run’s synchronized sounds to another. Confirm that the supplied evidence suits the developer’s actual explanation.

@@ -3,13 +3,16 @@
 The user asks for these. Say up front what can and cannot be made with the tools at
 hand, and what a video would show that the game does not do by itself.
 
-## When the brief is clear
+## Developer logs
 
-Use the supplied goal, game record and decisions already made. A single hook can be one sentence and the corresponding shot. For an evaluation cut, proceed with the requested format. The questions below are prompts for missing decisions that materially change the work. Ask only for the unresolved ones. Preserve any explicit approval stages.
+Use `youtube-game-marketing` for developer-led video work. Start from the right channel, game, edition, prior releases and approved voice examples. Suggest three development logs weekly or five if the owner chooses. Offer two fresh subjects with optional drafts. Ask what the developer wants the player to experience and how they would explain it. For Shorts compare Stayed to watch first and average percentage viewed second on comparable material. A lack of data is a reason to suggest a test.
 
-For a YouTube mechanic video, identify the exact build, the initiating input and the first frame that proves the result. Keep one counterexample when possible. Use the native material, sound and camera. Save a timed shot log separating played footage, scripted input, replays and concept renders. Keep generated review narration separate when requested. For a creator, make the interaction reproducible and leave the verdict open. The optional `youtube-game-marketing` skill has examples and an export check.
+Give the developer the portable recorder after selection. Allow free speech, a self-written reading or approved text-only footage. For narration, listen and verify names, meaning, claims, privacy, tone and edit notes. Propose minimal corrections. Use the chosen real performance with natural, cleaned or gently altered audio, without synthesis. Get editor and owner agreement on the same take and wording, visual plan and sound before making any new devlog cut. Preserve the original game. Remove UI only by postproduction crop. Check source motion, abrupt reframing and flicker. No live store action means no false claim. A private mockup needs explicit consent and a visible label.
 
-## Order of work for an open brief
+For narrower tasks, use the supplied brief and skip unrelated intake. For outside creators, make the interaction reproducible and leave the verdict open. Track proof, edition, source and actual speed.
+
+## Open briefs for other formats
+
 1. **Basics:** goal; length; platform and shape (16:9, 9:16, silent or not); audience; deadline; what must not appear.
 2. **Rough concepts:** three short storyboards, clearly different. Ask for references the user loves and hates.
 3. **The full questions**, on the chosen concept, step by step, before anything is made:
